@@ -92,6 +92,7 @@ export function AssistedVerificationSection({
   sliceScopeNote,
   recommendations,
   assistedLogs,
+  hasManualVerification = false,
 }: {
   assisted: VerifiedAssistedRun;
   repo?: string;
@@ -100,6 +101,7 @@ export function AssistedVerificationSection({
   sliceScopeNote?: string | null;
   recommendations?: string[];
   assistedLogs?: ReportLog[];
+  hasManualVerification?: boolean;
 }) {
   const { t } = useLanguage();
   const [showReadmeBlock, setShowReadmeBlock] = useState(false);
@@ -222,6 +224,8 @@ export function AssistedVerificationSection({
                 <InlineCodeText text={localizedSkipReason} />
               ) : assisted.passed ? (
                 t("verified.assisted.passedBody")
+              ) : hasManualVerification ? (
+                t("verified.assisted.stoppedBodyWithManual")
               ) : (
                 t("verified.assisted.stoppedBody")
               )}

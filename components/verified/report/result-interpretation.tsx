@@ -27,6 +27,8 @@ function extractTerminalSignals(text: string): {
   configHint: string | null;
   missingCmd: string | null;
   runtimeException: string | null;
+  condaConflict: boolean;
+  pipConflict: boolean;
 } {
   if (!text) {
     return {
@@ -35,6 +37,8 @@ function extractTerminalSignals(text: string): {
       configHint: null,
       missingCmd: null,
       runtimeException: null,
+      condaConflict: false,
+      pipConflict: false,
     };
   }
 
@@ -73,12 +77,23 @@ function extractTerminalSignals(text: string): {
     ? `${mExc[1]}: ${mExc[2].trim()}`
     : null;
 
+  const condaConflict =
+    /UnsatisfiableError|LibMambaUnsatisfiableError|Could not solve for environment specs|PackagesNotFoundError/i.test(
+      text,
+    );
+  const pipConflict =
+    /ResolutionImpossible|No matching distribution found for|Requires-Python/i.test(
+      text,
+    );
+
   return {
     exitCode,
     missingFile,
     configHint,
     missingCmd,
     runtimeException,
+    condaConflict,
+    pipConflict,
   };
 }
 
@@ -231,7 +246,19 @@ export function buildResultInterpretation(
         : "1";
 
     let causeBody: string;
-    if (signals.missingFile && signals.configHint) {
+    if (!effectiveInstalls) {
+      if (signals.condaConflict || diagIds.has("conda_unsatisfiable")) {
+        causeBody = t("verified.interp.causeCondaUnsatisfiable");
+      } else if (
+        signals.pipConflict ||
+        diagIds.has("pip_unresolvable") ||
+        diagIds.has("python_version_mismatch")
+      ) {
+        causeBody = t("verified.interp.causeDependencyConflict");
+      } else {
+        causeBody = t("verified.interp.causeBuildFailed");
+      }
+    } else if (signals.missingFile && signals.configHint) {
       causeBody = t("verified.interp.causeMissingFileAndConfig", {
         file: signals.missingFile,
         config: signals.configHint,
@@ -246,8 +273,6 @@ export function buildResultInterpretation(
       });
     } else if (diagIds.has("bad_option")) {
       causeBody = t("verified.interp.causeBadOption");
-    } else if (!effectiveInstalls) {
-      causeBody = t("verified.interp.causeBuildFailed");
     } else if (effectiveRuns && !effectiveIo) {
       causeBody = t("verified.interp.causeNoValidOutput");
     } else {
@@ -344,7 +369,9 @@ export function ResultInterpretationCard({
       <ul className="space-y-3">
         {items.map((item) => (
           <li key={item.title} className="space-y-1">
-            <p className="font-semibold text-foreground">{item.title}</p>
+            <p className="font-semibold text-foreground">
+              <InlineCodeText text={item.title} />
+            </p>
             <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
               <InlineCodeText text={item.body} />
             </p>

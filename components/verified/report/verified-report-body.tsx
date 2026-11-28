@@ -93,6 +93,7 @@ export function VerifiedReportBody({
   backLink = true,
   afterHeader,
   afterAssisted,
+  hasExistingManual = false,
   afterSource,
   strictDockerfile,
   repoDockerfile,
@@ -118,6 +119,8 @@ export function VerifiedReportBody({
   afterHeader?: ReactNode;
   /** Follow-up options rendered after both automatic tracks complete. */
   afterAssisted?: ReactNode;
+  /** Whether a published manual verification already exists for this commit/tool. */
+  hasExistingManual?: boolean;
   /** Legacy optional slot after metadata (omitted when installBlocked). */
   afterSource?: ReactNode;
   /** Evaluator Dockerfile for Run 1, shown in the Technical Annex. */
@@ -476,6 +479,7 @@ export function VerifiedReportBody({
                     sliceScopeNote={report.slice_scope_note}
                     recommendations={normalizedRecommendations}
                     assistedLogs={assistedLogs}
+                    hasManualVerification={Boolean(hasExistingManual || note)}
                   />
                 </Section>
               </div>
@@ -569,7 +573,7 @@ export function VerifiedReportBody({
 
             {!installBlocked && afterSource}
 
-            {/* Collapsible Technical Annex (open by default when neither run passed) */}
+            {/* Collapsible Technical Annex (collapsed by default when Section 2 already shows the error terminal inline) */}
             <TechnicalAnnex
               report={report}
               strictLogs={strictLogs}
@@ -583,7 +587,11 @@ export function VerifiedReportBody({
               repoDockerfile={repoDockerfile}
               localizedCaveats={localizedCaveats}
               conclusionItems={certificate.conclusion}
-              defaultOpen={!passedRun && !report.assisted_run?.passed}
+              defaultOpen={
+                !passedRun &&
+                !report.assisted_run?.passed &&
+                !(report.assisted_run?.attempted && assistedLogs.length > 0)
+              }
             />
 
             {staticPageUrl && <DisputeCard report={report} slug={slug} staticPageUrl={staticPageUrl} />}

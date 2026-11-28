@@ -234,9 +234,17 @@ export function TechnicalAnnex({
             </h3>
             {assistedVc?.run && (
               <AnnexCodeCard
-                label={t("verified.annex.run2ContainerCmd")}
+                label={
+                  assisted.gates?.installs
+                    ? t("verified.annex.run2ContainerCmd")
+                    : t("verified.annex.run2PlannedCmd")
+                }
                 code={assistedVc.run}
-                note={t("verified.annex.run2ContainerNote")}
+                note={
+                  assisted.gates?.installs
+                    ? t("verified.annex.run2ContainerNote")
+                    : t("verified.annex.run2PlannedNote")
+                }
               />
             )}
             {assistedVc?.dockerfile && (

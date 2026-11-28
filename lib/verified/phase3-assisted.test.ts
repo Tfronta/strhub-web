@@ -348,5 +348,29 @@ describe("Phase 3 — Assisted track ('Corre con ajustes') & canonical report", 
     expect(interpEs[1].body).toContain("reference-data/hg19.STRdecoys.sorted.fasta");
     expect(interpEs[1].body).toContain("pipelines/pipeline_config.groovy");
     expect(interpEs[2].body).toContain("NO demuestra que el método científico");
+
+    // Conda LibMambaUnsatisfiableError during Step 2 install explains environment.yml pin conflict instead of generic runtime exception
+    const stoppedInstallReport: VerifiedReport = {
+      ...stoppedRun2Report,
+      tool: { name: "RepeatHMM", version: "v2.0.3" },
+      assisted_run: {
+        attempted: true,
+        evaluated: true,
+        passed: false,
+        level: "available",
+        adjustments: [],
+        gates: { available: true, installs: false, runs: false, io: false, content: false },
+      },
+    };
+    const condaTerminal = [
+      "LibMambaUnsatisfiableError: Encountered problems while solving:",
+      "  - nothing provides openssl >=1.1.1,<1.1.2.0a0 needed by libcurl-7.61.1",
+      "[exit 1]",
+    ].join("\n");
+    const interpCondaEn = buildResultInterpretation(stoppedInstallReport, condaTerminal, tEn);
+    expect(interpCondaEn[1].body).toContain("environment.yml");
+    expect(interpCondaEn[1].body).not.toContain("started running");
+    expect(tEn("verified.annex.run2PlannedCmd")).toContain("Planned command");
+    expect(tEs("verified.assisted.stoppedBodyWithManual")).toContain("verificación manual disponible");
   });
 });

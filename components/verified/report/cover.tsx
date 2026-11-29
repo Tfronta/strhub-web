@@ -411,13 +411,20 @@ export function Cover({
                   )}
                 >
                   <div className="space-y-1">
-                    <p className="font-semibold text-foreground">
+                    <p className="text-sm font-semibold leading-snug text-foreground">
                       {t("verified.levels.card1Title")}
                     </p>
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                    <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                       {t("verified.levels.scope1")}
                     </p>
-                    <p className="pt-0.5 text-muted-foreground">
+                    <p
+                      className={cn(
+                        "pt-0.5 text-sm font-normal leading-relaxed",
+                        strictPassed
+                          ? "text-emerald-900 dark:text-emerald-300"
+                          : "text-muted-foreground",
+                      )}
+                    >
                       {describeStep1Outcome(report, t)}
                     </p>
                   </div>
@@ -430,7 +437,7 @@ export function Cover({
                   </a>
                 </div>
 
-                {/* Level 2: Automated with standard adjustments (0 files modified) */}
+                {/* Level 2: Automated with standard adjustments (repo untouched) */}
                 <div
                   className={cn(
                     "flex flex-col justify-between rounded-md border p-3.5 text-sm",
@@ -440,17 +447,17 @@ export function Cover({
                   )}
                 >
                   <div className="space-y-1">
-                    <p className="font-semibold text-foreground">
+                    <p className="text-sm font-semibold leading-snug text-foreground">
                       {t("verified.levels.card2Title")}
                     </p>
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                    <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                       {t("verified.levels.scope2")}
                     </p>
                     <p
                       className={cn(
-                        "pt-0.5",
+                        "pt-0.5 text-sm font-normal leading-relaxed",
                         assisted?.passed
-                          ? "font-medium text-amber-900 dark:text-amber-300"
+                          ? "text-amber-900 dark:text-amber-300"
                           : "text-muted-foreground",
                       )}
                     >
@@ -481,16 +488,12 @@ export function Cover({
                       onClick={() => openVerificationLevel(2)}
                       className="mt-2.5 inline-block text-xs font-semibold text-primary hover:underline"
                     >
-                      {!assisted.attempted
-                        ? t("verified.assisted.dualStep2JumpEvaluated")
-                        : assisted.passed
-                          ? t("verified.assisted.dualStep2JumpPassed")
-                          : t("verified.assisted.dualStep2JumpStopped")}
+                      {t("verified.levels.openLevel2")}
                     </a>
                   )}
                 </div>
 
-                {/* Level 3: Manual Verification by STRhub */}
+                {/* Level 3: Manual Verification by STRhub (custom recipe / fixes allowed) */}
                 <div
                   className={cn(
                     "flex flex-col justify-between rounded-md border p-3.5 text-sm",
@@ -502,10 +505,10 @@ export function Cover({
                   )}
                 >
                   <div className="space-y-1">
-                    <p className="font-semibold text-foreground">
+                    <p className="text-sm font-semibold leading-snug text-foreground">
                       {t("verified.levels.card3Title")}
                     </p>
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                    <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                       {manualCompanion
                         ? manualPatched
                           ? t("verified.levels.scope3Patch")
@@ -514,11 +517,11 @@ export function Cover({
                     </p>
                     <p
                       className={cn(
-                        "pt-0.5",
+                        "pt-0.5 text-sm font-normal leading-relaxed",
                         manualCompanion && manualPassed
-                          ? "font-medium text-teal-900 dark:text-teal-300"
+                          ? "text-teal-900 dark:text-teal-300"
                           : manualCompanion
-                            ? "font-medium text-amber-900 dark:text-amber-300"
+                            ? "text-amber-900 dark:text-amber-300"
                             : "text-muted-foreground",
                       )}
                     >

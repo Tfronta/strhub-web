@@ -7,6 +7,7 @@ import { useLanguage } from "@/contexts/language-context";
 import type { VerifiedReport } from "@/types/verified";
 import { classifyManual } from "@/lib/verified/status-summary";
 import { cn } from "@/lib/utils";
+import { HeadedProvider } from "./certificate";
 import { ManualExecutionContext, ManualReproSteps, ManualSuggestions } from "./instrument";
 import { OutputContent } from "./output";
 
@@ -212,16 +213,18 @@ export function ManualLevelBody({
           <h3 className="text-base font-semibold text-foreground">
             {t("verified.content.heading")}
           </h3>
-          <OutputContent
-            stats={run.content_detail?.outputs?.[0]?.stats}
-            io={run.io_detail?.outputs?.[0]}
-            panelLoci={panelLoci}
-            outputVerification={run.output_verification}
-            verdict={run.verdict}
-            gates={run.gates}
-            outputPreview={run.output_preview}
-            sliceScopeNote={run.slice_scope_note}
-          />
+          <HeadedProvider>
+            <OutputContent
+              stats={run.content_detail?.outputs?.[0]?.stats}
+              io={run.io_detail?.outputs?.[0]}
+              panelLoci={panelLoci}
+              outputVerification={run.output_verification}
+              verdict={run.verdict}
+              gates={run.gates}
+              outputPreview={run.output_preview}
+              sliceScopeNote={run.slice_scope_note}
+            />
+          </HeadedProvider>
         </div>
       )}
 

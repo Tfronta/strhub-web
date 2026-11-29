@@ -460,7 +460,7 @@ export default {
       card3Title: "3. Revisão manual STRhub",
       section3Title: "Verificação manual pela equipe do STRhub",
       scope1: "Automático · Literal",
-      scope2: "Automático · Repositório sem alterações",
+      scope2: "Automático · Repositório intacto",
       scope3Env: "Equipe STRhub · Receita sob medida",
       scope3Patch: "Equipe STRhub · Receita e patch",
       scope3Pending: "Equipe STRhub · Receita ou patch",

@@ -313,8 +313,14 @@ export function localizeManualStepLine(line: string, lang: Lang): string {
   }
   if ((m = line.match(/^Prepared (`[^`]+`) with the (\d+) CODIS loci in RepeatHMM's 8-column (`[^`]+`) format \((.+)\), staged (`[^`]+`) \(\+ (`[^`]+`)\) and (`[^`]+`) \(\+ (`[^`]+`)\), and ran (`[^`]+`)\.$/))) {
     const note = lang === "es"
-      ? m[4].replace("predefined CODIS entries from", "entradas CODIS predefinidas de").replace(" plus ", " más ")
-      : m[4].replace("predefined CODIS entries from", "entradas CODIS predefinidas de").replace(" plus ", " mais ");
+      ? m[4]
+          .replace("predefined CODIS entries from", "entradas CODIS predefinidas de")
+          .replace(" plus ", " más ")
+          .replace(/\s+and\s+/g, " y ")
+      : m[4]
+          .replace("predefined CODIS entries from", "entradas CODIS predefinidas de")
+          .replace(" plus ", " mais ")
+          .replace(/\s+and\s+/g, " e ");
     return lang === "es"
       ? `Se preparó ${m[1]} con los ${m[2]} loci CODIS en el formato ${m[3]} de 8 columnas de RepeatHMM (${note}), se dispusieron ${m[5]} (${m[6]}) y ${m[7]} (${m[8]}), y se ejecutó ${m[9]}.`
       : `Preparado ${m[1]} com os ${m[2]} loci CODIS no formato ${m[3]} de 8 colunas do RepeatHMM (${note}), preparados ${m[5]} (${m[6]}) e ${m[7]} (${m[8]}), e executado ${m[9]}.`;

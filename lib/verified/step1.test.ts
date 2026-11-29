@@ -126,7 +126,7 @@ describe("step 1, the documented run", () => {
   it("uses polite suggestion phrasing instead of imperative orders across ES, EN, and PT", () => {
     const esDoesNotRun = step1For(step1({ code: "does_not_run" }), translator(es))!.body;
     expect(esDoesNotRun).toContain(
-      "Significa que un tercero, siguiendo el README en este commit, no puede ejecutar de inicio a fin.",
+      "Significa que un tercero, siguiendo la documentación del repositorio (README y documentos enlazados) en este commit, no puede ejecutar de inicio a fin.",
     );
     expect(esDoesNotRun).toContain(
       "Sugerimos corregir la documentación, o el paso en el que se rompió, y volver a probar con el link sobre el commit nuevo.",

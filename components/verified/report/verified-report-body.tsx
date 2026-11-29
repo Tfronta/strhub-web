@@ -16,17 +16,17 @@
  * the metadata); a published page its history and the note. A page that IS
  * a run of STRhub's recipe opens with chapter two and shows the run in full.
  */
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, Terminal } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import {
   type VerifiedInstrument,
-  type VerifiedLevel,
   type VerifiedReport,
 } from "@/types/verified";
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
 import { badgeFor } from "@/lib/verified/badge";
+import { classifyManual } from "@/lib/verified/status-summary";
 import { blockedBeforeInstall, blockedGateOf } from "@/lib/verified/gate-state";
 import {
   certificateOf,
@@ -36,8 +36,8 @@ import {
 } from "@/lib/verified/certificate";
 import { summarizeDatasets } from "@/lib/verified/dataset-provenance";
 import { terminalOutputSummary } from "@/lib/verified/output-evidence";
-import { Cover } from "./cover";
-import { Section, BoxedList, ConclusionBox, sectionCounter } from "./certificate";
+import { Cover, describeStep1Outcome } from "./cover";
+import { Section, BoxedList, ConclusionBox, HeadedProvider, sectionCounter } from "./certificate";
 import { HumanConclusionCard } from "./human-conclusion";
 import { ResultInterpretationCard } from "./result-interpretation";
 import { GatesLadder, type ExtraGateRow } from "./gates";
@@ -57,13 +57,19 @@ import { VersionHistory, OlderVersionNotice, RetiredNotice, rowHref } from "./hi
 import { AsItIsOpening } from "./verdict";
 import { InlineCodeText, normalizeRecommendationText } from "./inline-code";
 import {
-  CompanionManualBanner,
   ManualExecutionContext,
   ManualReproSteps,
   ManualSuggestions,
   NotDocumentedNotice,
 } from "./instrument";
 import { AssistedVerificationSection } from "./assisted-section";
+import {
+  hasManualCodePatch,
+  LevelAccordionItem,
+  ManualLevelBody,
+  type ManualCompanionData,
+  type VerificationLevelNumber,
+} from "./level-accordion";
 import { TechnicalAnnex } from "./technical-annex";
 import { documentedOf, newestOfKind, type HistoryRow } from "@/lib/verified/history";
 
@@ -94,6 +100,7 @@ export function VerifiedReportBody({
   afterHeader,
   afterAssisted,
   hasExistingManual = false,
+  manualCompanion,
   afterSource,
   strictDockerfile,
   repoDockerfile,
@@ -121,6 +128,8 @@ export function VerifiedReportBody({
   afterAssisted?: ReactNode;
   /** Whether a published manual verification already exists for this commit/tool. */
   hasExistingManual?: boolean;
+  /** Full manual verification companion report for inline Level 3 presentation. */
+  manualCompanion?: ManualCompanionData | null;
   /** Legacy optional slot after metadata (omitted when installBlocked). */
   afterSource?: ReactNode;
   /** Evaluator Dockerfile for Run 1, shown in the Technical Annex. */
@@ -220,6 +229,76 @@ export function VerifiedReportBody({
       ? (strictLogs.find((l) => l.leg === preferredLog) ?? strictLogs[0])?.href
       : undefined;
   const outputSectionHref = hasOutputSection ? "#verified-output-content" : undefined;
+  const effectiveManualCompanion: ManualCompanionData | null =
+    manualCompanion ??
+    (note
+      ? {
+          report: note.report,
+          href: rowHref(note.row),
+          pdfUrl: note.row.pdf
+            ? `https://raw.githubusercontent.com/Tfronta/strhub-verified-next/gh-pages/${note.row.pdf.replace(/^\/+/, "")}`
+            : undefined,
+        }
+      : null);
+  const hasNextSteps = Boolean(
+    !passedRun &&
+      !report.assisted_run?.passed &&
+      (afterAssisted || report.manual_verification?.eligible),
+  );
+
+  // Open ONLY the furthest/most actionable verification level by default so the
+  // reader sees the concrete outcome first without scrolling through 3 open reports.
+  const initialOpenLevel: VerificationLevelNumber = passedRun
+    ? 1
+    : report.assisted_run?.passed
+      ? 2
+      : effectiveManualCompanion
+        ? 3
+        : report.assisted_run?.attempted || report.assisted_run?.evaluated
+          ? 2
+          : 1;
+
+  const [openLevels, setOpenLevels] = useState<Record<VerificationLevelNumber, boolean>>({
+    1: initialOpenLevel === 1,
+    2: initialOpenLevel === 2,
+    3: initialOpenLevel === 3,
+  });
+
+  // Sync default open level when `effectiveManualCompanion` arrives asynchronously (e.g. trial poll)
+  useEffect(() => {
+    if (effectiveManualCompanion && !passedRun && !report.assisted_run?.passed) {
+      setOpenLevels({ 1: false, 2: false, 3: true });
+    }
+  }, [Boolean(effectiveManualCompanion), passedRun, Boolean(report.assisted_run?.passed)]);
+
+  useEffect(() => {
+    function syncFromHash() {
+      if (typeof window === "undefined") return;
+      const h = window.location.hash;
+      if (h === "#verified-literal-run") {
+        setOpenLevels((prev) => ({ ...prev, 1: true }));
+      } else if (h === "#verified-assisted-run") {
+        setOpenLevels((prev) => ({ ...prev, 2: true }));
+      } else if (h === "#verified-manual-run") {
+        setOpenLevels((prev) => ({ ...prev, 3: true }));
+      }
+    }
+    function onOpenLevel(ev: Event) {
+      const custom = ev as CustomEvent<{ level?: VerificationLevelNumber }>;
+      const lv = custom.detail?.level;
+      if (lv === 1 || lv === 2 || lv === 3) {
+        setOpenLevels((prev) => ({ ...prev, [lv]: true }));
+      }
+    }
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    window.addEventListener("strhub:open-level", onOpenLevel);
+    return () => {
+      window.removeEventListener("hashchange", syncFromHash);
+      window.removeEventListener("strhub:open-level", onOpenLevel);
+    };
+  }, []);
+
   const next = sectionCounter();
 
   const datasetsLabel = data.provenance.length
@@ -266,13 +345,11 @@ export function VerifiedReportBody({
           pdfUrl={pdfUrl}
           jsonUrl={jsonUrl}
           isManualRun={isStrhubRun}
+          manualCompanion={effectiveManualCompanion}
+          hasNextSteps={hasNextSteps}
         />
 
         {history?.current.retired && <RetiredNotice row={history.current} />}
-
-        {/* On an automatic report that also has a standalone manual verification,
-            keep the two reports strictly separated and link cleanly to the manual one. */}
-        {note && !isStrhubRun && <CompanionManualBanner row={note.row} />}
 
         {/* On a standalone manual report, link cleanly to the automated run. */}
         {isStrhubRun && (
@@ -389,12 +466,31 @@ export function VerifiedReportBody({
           </>
         ) : (
           <>
-            {/* Section 1: Automated Run Strictly as Documented in the Repository */}
-            <div id="verified-literal-run" className="scroll-mt-20">
-              <Section
-                n={next()}
-                title={t("verified.assisted.asIsAfterAssistedHeading")}
-              >
+            {/* Collapsible 3-Level Verification Accordion:
+                Level 1: Automated literally as documented (0 changes)
+                Level 2: Automated with standard setup adjustments (0 files modified)
+                Level 3: Manual verification by STRhub (custom env or suggested code patch) */}
+            <LevelAccordionItem
+              level={1}
+              id="verified-literal-run"
+              title={t("verified.assisted.asIsAfterAssistedHeading")}
+              scopeLabel={t("verified.levels.scope1")}
+              statusLabel={describeStep1Outcome(report, t)}
+              statusTone={
+                passedRun
+                  ? "green"
+                  : report.verdict?.code === "fails"
+                    ? "red"
+                    : "slate"
+              }
+              open={openLevels[1]}
+              onToggle={() => setOpenLevels((prev) => ({ ...prev, 1: !prev[1] }))}
+            >
+              <HeadedProvider>
+                {(() => {
+                  next();
+                  return null;
+                })()}
                 <AsItIsOpening report={report}>{afterHeader}</AsItIsOpening>
 
                 {!installBlocked && !afterHeader && !!report.install_detail?.diagnostics?.length && (
@@ -464,31 +560,105 @@ export function VerifiedReportBody({
                     </ul>
                   </div>
                 )}
-              </Section>
-            </div>
+              </HeadedProvider>
+            </LevelAccordionItem>
 
-            {/* Section 2: Automated Run with Suggested Documentation Adjustments */}
             {(report.assisted_run?.attempted || report.assisted_run?.evaluated) && report.assisted_run && (
-              <div id="verified-assisted-run" className="scroll-mt-20">
-                <Section n={next()} title={t("verified.assisted.heading")}>
-                  <AssistedVerificationSection
-                    assisted={report.assisted_run}
-                    repo={report.source.repo}
-                    sha={report.source.ref_resolved ?? report.source.ref}
-                    panelLoci={data.provenance.length === 1 ? data.provenance[0].loci : undefined}
-                    sliceScopeNote={report.slice_scope_note}
-                    recommendations={normalizedRecommendations}
-                    assistedLogs={assistedLogs}
-                    hasManualVerification={Boolean(hasExistingManual || note)}
-                  />
-                </Section>
-              </div>
+              <LevelAccordionItem
+                level={2}
+                id="verified-assisted-run"
+                title={t("verified.assisted.heading")}
+                scopeLabel={t("verified.levels.scope2")}
+                statusLabel={
+                  !report.assisted_run.attempted
+                    ? t("verified.assisted.dualStep2NotExecutable")
+                    : report.assisted_run.passed
+                      ? t("verified.assisted.dualStep2Passed", {
+                          count: String(report.assisted_run.adjustments?.length ?? 1),
+                        })
+                      : report.assisted_run.gates?.runs
+                        ? t("verified.assisted.dualStep2StoppedOutput", {
+                            count: String(report.assisted_run.adjustments?.length ?? 1),
+                          })
+                        : report.assisted_run.gates?.installs
+                          ? t("verified.assisted.dualStep2StoppedRun", {
+                              count: String(report.assisted_run.adjustments?.length ?? 1),
+                            })
+                          : t("verified.assisted.dualStep2StoppedInstall", {
+                              count: String(report.assisted_run.adjustments?.length ?? 1),
+                            })
+                }
+                statusTone={
+                  !report.assisted_run.attempted
+                    ? "slate"
+                    : report.assisted_run.passed
+                      ? "amber"
+                      : "red"
+                }
+                open={openLevels[2]}
+                onToggle={() => setOpenLevels((prev) => ({ ...prev, 2: !prev[2] }))}
+              >
+                {(() => {
+                  next();
+                  return null;
+                })()}
+                <AssistedVerificationSection
+                  assisted={report.assisted_run}
+                  repo={report.source.repo}
+                  sha={report.source.ref_resolved ?? report.source.ref}
+                  panelLoci={data.provenance.length === 1 ? data.provenance[0].loci : undefined}
+                  sliceScopeNote={report.slice_scope_note}
+                  recommendations={normalizedRecommendations}
+                  assistedLogs={assistedLogs}
+                  hasManualVerification={Boolean(hasExistingManual || effectiveManualCompanion)}
+                />
+              </LevelAccordionItem>
             )}
 
-            {/* Section 3: Verification Data and Inputs Supplied Beyond the Repository */}
+            {effectiveManualCompanion && (() => {
+              const mSum = classifyManual({
+                level: effectiveManualCompanion.report.level,
+                verdict: effectiveManualCompanion.report.verdict?.code,
+                instrument: "curated",
+              });
+              const mPassed = mSum?.kind === "pass" || mSum?.kind === "pass_errors";
+              const mPatched = hasManualCodePatch(effectiveManualCompanion.report);
+              return (
+                <LevelAccordionItem
+                  level={3}
+                  id="verified-manual-run"
+                  title={t("verified.levels.section3Title")}
+                  scopeLabel={
+                    mPatched
+                      ? t("verified.levels.scope3Patch")
+                      : t("verified.levels.scope3Env")
+                  }
+                  statusLabel={
+                    mPassed
+                      ? t("verified.levels.step3Passed")
+                      : t("verified.levels.step3FailedPatch")
+                  }
+                  statusTone={mPassed ? "teal" : "amber"}
+                  open={openLevels[3]}
+                  onToggle={() => setOpenLevels((prev) => ({ ...prev, 3: !prev[3] }))}
+                >
+                  {(() => {
+                    next();
+                    return null;
+                  })()}
+                  <ManualLevelBody
+                    companion={effectiveManualCompanion}
+                    panelLoci={data.provenance.length === 1 ? data.provenance[0].loci : undefined}
+                  />
+                </LevelAccordionItem>
+              );
+            })()}
+
+            {/* Verification Data and Inputs Supplied Beyond the Repository */}
             {((!installBlocked ||
               Boolean(report.assisted_run?.gates?.installs) ||
-              Boolean(report.assisted_run?.passed)) &&
+              Boolean(report.assisted_run?.passed) ||
+              Boolean(effectiveManualCompanion?.report.gates?.installs)) &&
               (data.provenance.length > 0 || data.hasStrhubFixture || !!localizedNeeded?.length)) && (
               <Section n={next()} title={t("verified.data.consolidatedHeading")}>
                 {(data.provenance.length > 0 || data.hasStrhubFixture) && (
@@ -496,7 +666,9 @@ export function VerifiedReportBody({
                     provenance={data.provenance}
                     hasStrhubFixture={data.hasStrhubFixture}
                     installsPassed={Boolean(
-                      report.gates?.installs || report.assisted_run?.gates?.installs,
+                      report.gates?.installs ||
+                        report.assisted_run?.gates?.installs ||
+                        effectiveManualCompanion?.report.gates?.installs,
                     )}
                   />
                 )}
@@ -525,22 +697,23 @@ export function VerifiedReportBody({
               </Section>
             )}
 
-            {/* Section 4: Plain-language explanation of what the console / run result means */}
+            {/* Plain-language explanation of what the console / run result means */}
             <Section n={next()} title={t("verified.certificate.section.howToInterpret")}>
               <ResultInterpretationCard
                 report={report}
                 activeLogHref={activeInterpretationLogHref}
+                manualReport={effectiveManualCompanion?.report}
               />
             </Section>
 
-            {/* Section 5: Clear titled Next Steps ("What can you do now?") BEFORE Conclusion */}
-            {!passedRun &&
-              !report.assisted_run?.passed &&
-              Boolean(afterAssisted || report.manual_verification?.eligible) && (
+            {/* Clear titled Next Steps ("What can you do now?") BEFORE Conclusion */}
+            {hasNextSteps && (
+              <div id="verified-next-steps" className="scroll-mt-20">
                 <Section n={next()} title={t("verified.trial.manualReview.nextStepsHeading")}>
                   {afterAssisted ?? <ManualOffer report={report} slug={slug} />}
                 </Section>
-              )}
+              </div>
+            )}
 
             {history && (
               <Section n={next()} title={t("verified.history.heading")}>
@@ -552,9 +725,12 @@ export function VerifiedReportBody({
               </Section>
             )}
 
-            {/* Section 6: Plain-Language Executive Conclusion */}
+            {/* Plain-Language Executive Conclusion */}
             <Section n={next()} title={t("verified.certificate.section.conclusion")}>
-              <HumanConclusionCard report={report} />
+              <HumanConclusionCard
+                report={report}
+                manualReport={effectiveManualCompanion?.report}
+              />
             </Section>
 
             {/* Section 7: STRhub Scope and Methodological Disclaimer (below Conclusion) */}

@@ -49,6 +49,8 @@ const VERDICT_REASON_EXACT: Record<string, string> = {
     "verified.engineText.verdictReason.installedThenRunFailed",
   "STRhub could not work out how to install or run this tool from its repository. The README does not say enough for a stranger to run it; each missing item is listed below.":
     "verified.engineText.verdictReason.readmeInsufficient",
+  "STRhub could not work out how to install or run this tool from its repository. The repository documentation (README, linked docs, and build files) does not say enough for a stranger to run it; each missing item is listed below.":
+    "verified.engineText.verdictReason.readmeInsufficient",
   "The pinned source could not be fetched.":
     "verified.engineText.verdictReason.sourceNotFetched",
   "The environment did not build from the declared install steps.":

@@ -376,11 +376,43 @@ describe("Phase 3 — Assisted track ('Corre con ajustes') & canonical report", 
 
     // Step 1 and Step 2 comparison boxes speak the exact same plain outcome language (zero "1/5 gates passed")
     expect(describeStep1Outcome(stoppedInstallReport, tEn)).toBe(
-      "Could not start · Missing copyable steps in README",
+      "Could not start · Missing copyable steps in repository docs",
     );
     expect(describeStep1Outcome(stoppedInstallReport, tEn)).not.toContain("passed");
     expect(tEn("verified.assisted.dualStep2StoppedInstall", { count: "2" })).toBe(
       "Stopped during installation (2 adjustment(s) tried)",
     );
+
+    // Level 3 manual companion seamlessly updates interpretation & conclusion without contradictions
+    const mockManualPass: VerifiedReport = {
+      ...stoppedInstallReport,
+      instrument: "curated",
+      environment: { source: "prepared", os: ["ubuntu-22.04"] },
+      gates: { none: false, available: true, installs: true, runs: true, io: true, content: true },
+      level: "content",
+      verdict: { code: "runs", title: "Runs", reason: "Manual pass" },
+      preparation: {
+        file: "preparations/repeathmm-ont.yml",
+        steps: ["conda create -n repeathmm python=3.10 cython numpy samtools -y"],
+      },
+    };
+    const interpWithManual = buildResultInterpretation(
+      stoppedInstallReport,
+      condaTerminal,
+      tEs,
+      mockManualPass,
+    );
+    expect(interpWithManual).toHaveLength(4);
+    expect(interpWithManual[3].title).toContain("Nivel 3");
+    expect(interpWithManual[3].body).toContain("sin cambios en su código");
+
+    const concWithManual = buildHumanConclusion(
+      stoppedInstallReport,
+      false,
+      tEs,
+      mockManualPass,
+    );
+    expect(concWithManual.items[0].body).toContain("Nivel 3");
+    expect(concWithManual.items[1].body).toContain("Nivel 3");
   });
 });

@@ -2,6 +2,7 @@
 
 import { useLanguage } from "@/contexts/language-context";
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
+import { classifyManual } from "@/lib/verified/status-summary";
 import { blockedBeforeInstall, blockedGateOf } from "@/lib/verified/gate-state";
 import type { VerifiedReport } from "@/types/verified";
 
@@ -14,6 +15,7 @@ export function buildHumanConclusion(
   report: VerifiedReport,
   isManualRun: boolean,
   t: (key: string, vars?: Record<string, string>) => string,
+  manualReport?: VerifiedReport | null,
 ): { items: HumanConclusionItem[] } {
   const gates = report.gates ?? {};
   const v = report.verdict;
@@ -39,6 +41,17 @@ export function buildHumanConclusion(
       (installBlocked || procUnestablished) &&
       report.step1?.code !== "cannot_tell");
 
+  const manualSum = manualReport
+    ? classifyManual({
+        level: manualReport.level,
+        verdict: manualReport.verdict?.code,
+        instrument: "curated",
+      })
+    : null;
+  const manualCompanionPassed =
+    !isManualRun &&
+    (manualSum?.kind === "pass" || manualSum?.kind === "pass_errors");
+
   let workBody: string;
   let docsBody: string;
 
@@ -58,6 +71,9 @@ export function buildHumanConclusion(
   } else if (assistedPassed) {
     workBody = t("verified.humanConclusion.workAdjusted");
     docsBody = t("verified.humanConclusion.docsAdjusted");
+  } else if (manualCompanionPassed) {
+    workBody = t("verified.humanConclusion.workManualCompanionPass");
+    docsBody = t("verified.humanConclusion.docsManualCompanionPass");
   } else if (assistedAttempted && assistedInstalls) {
     workBody = t("verified.humanConclusion.workAssistedStoppedRun");
     docsBody = t("verified.humanConclusion.docsAssistedStoppedRun");
@@ -83,6 +99,8 @@ export function buildHumanConclusion(
     dataBody = t("verified.humanConclusion.dataExample");
   } else if (strictRuns || assistedPassed || (isManualRun && gates.installs)) {
     dataBody = t("verified.humanConclusion.dataPublic");
+  } else if (manualCompanionPassed) {
+    dataBody = t("verified.humanConclusion.dataManualCompanionPublic");
   } else if ((gates.installs && code === "fails") || (assistedAttempted && assistedInstalls)) {
     dataBody = t("verified.humanConclusion.dataAttempted");
   } else {
@@ -105,12 +123,14 @@ export function buildHumanConclusion(
 export function HumanConclusionCard({
   report,
   isManualRun = false,
+  manualReport,
 }: {
   report: VerifiedReport;
   isManualRun?: boolean;
+  manualReport?: VerifiedReport | null;
 }) {
   const { t } = useLanguage();
-  const { items } = buildHumanConclusion(report, isManualRun, t);
+  const { items } = buildHumanConclusion(report, isManualRun, t, manualReport);
 
   return (
     <div className="mt-4 rounded-lg border border-teal-600/50 bg-teal-50/60 p-5 text-base leading-relaxed dark:bg-teal-950/20">

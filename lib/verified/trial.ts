@@ -60,6 +60,8 @@ export interface TrialStatus {
   files?: Partial<Record<TrialFileName, string>>;
   /** Published catalogue entry for this exact (repo, commit), when already evaluated. */
   existing?: ExistingCatalogMatch;
+  /** Full published manual verification report for this exact commit, when available. */
+  manualReport?: VerifiedReport | null;
 }
 
 /** Trial dispatch ids are distinguishable from verification ones (sv_…). */

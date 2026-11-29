@@ -14,6 +14,8 @@ export interface ExistingRunSnapshot {
   assisted_runs?: boolean;
   assisted_level?: VerifiedLevel | null;
   href: string;
+  reportPath?: string;
+  pdfPath?: string;
 }
 
 export interface ExistingCatalogMatch {
@@ -74,6 +76,8 @@ export function findExistingCommitMatch(
           verdict: manualRow.verdict,
           errors_reported: manualRow.errors_reported,
           href: rowHref(manualRow),
+          reportPath: manualRow.report,
+          pdfPath: manualRow.pdf,
         }
       : null,
   };

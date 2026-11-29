@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 import { Info } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
+import { classifyManual } from "@/lib/verified/status-summary";
 import { blockedBeforeInstall, blockedGateOf } from "@/lib/verified/gate-state";
 import type { VerifiedDiagnostic, VerifiedReport } from "@/types/verified";
 import { InlineCodeText } from "./inline-code";
+import { hasManualCodePatch } from "./level-accordion";
 
 export interface InterpretationItem {
   title: string;
@@ -119,6 +121,7 @@ export function buildResultInterpretation(
   report: VerifiedReport,
   terminalText: string,
   t: (key: string, vars?: Record<string, string>) => string,
+  manualReport?: VerifiedReport | null,
 ): InterpretationItem[] {
   const gates = report.gates ?? {};
   const v = report.verdict;
@@ -290,7 +293,18 @@ export function buildResultInterpretation(
             body: t("verified.interp.exitNonZeroBody", { code: shownExit }),
           };
 
-    return [
+    const manualSum = manualReport
+      ? classifyManual({
+          level: manualReport.level,
+          verdict: manualReport.verdict?.code,
+          instrument: "curated",
+        })
+      : null;
+    const manualPassed =
+      manualSum?.kind === "pass" || manualSum?.kind === "pass_errors";
+    const manualPatched = manualReport ? hasManualCodePatch(manualReport) : false;
+
+    const baseItems: InterpretationItem[] = [
       firstItem,
       {
         title: t("verified.interp.causeTitle"),
@@ -301,6 +315,16 @@ export function buildResultInterpretation(
         body: t("verified.interp.reviewerStoppedBody"),
       },
     ];
+
+    if (manualReport && manualPassed) {
+      baseItems.push({
+        title: t("verified.interp.manualLevelTitle"),
+        body: manualPatched
+          ? t("verified.interp.manualLevelPatchBody")
+          : t("verified.interp.manualLevelEnvBody"),
+      });
+    }
+    return baseItems;
   }
 
   // 7. No container executed: technical boundary of our test runner vs missing public setup steps
@@ -332,9 +356,11 @@ export function buildResultInterpretation(
 export function ResultInterpretationCard({
   report,
   activeLogHref,
+  manualReport,
 }: {
   report: VerifiedReport;
   activeLogHref?: string;
+  manualReport?: VerifiedReport | null;
 }) {
   const { t } = useLanguage();
   const [terminalText, setTerminalText] = useState("");
@@ -358,7 +384,7 @@ export function ResultInterpretationCard({
     return () => controller.abort();
   }, [activeLogHref]);
 
-  const items = buildResultInterpretation(report, terminalText, t);
+  const items = buildResultInterpretation(report, terminalText, t, manualReport);
 
   return (
     <div className="mt-4 rounded-lg border bg-card p-5 space-y-3.5 text-base leading-relaxed">

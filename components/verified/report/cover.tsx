@@ -20,6 +20,11 @@ import { cn } from "@/lib/utils";
 import type { PanelKind } from "@/lib/verified/dataset-provenance";
 import { KvTable, type KvRow } from "./certificate";
 import { InlineCodeText, manualLocale } from "./inline-code";
+import {
+  hasManualCodePatch,
+  openVerificationLevel,
+  type ManualCompanionData,
+} from "./level-accordion";
 
 export function describeStep1Outcome(
   report: VerifiedReport,
@@ -71,6 +76,8 @@ export function Cover({
   pdfUrl,
   jsonUrl,
   isManualRun,
+  manualCompanion,
+  hasNextSteps = false,
 }: {
   report: VerifiedReport;
   certificate: VerifiedCertificate;
@@ -87,6 +94,8 @@ export function Cover({
   pdfUrl?: string;
   jsonUrl?: string;
   isManualRun?: boolean;
+  manualCompanion?: ManualCompanionData | null;
+  hasNextSteps?: boolean;
 }) {
   const { t, language } = useLanguage();
   const [copiedTrial, setCopiedTrial] = useState(false);
@@ -365,82 +374,184 @@ export function Cover({
         </div>
         <KvTable rows={rows} labelWidth="11.5rem" />
 
-      {!isManual && (report.assisted_run?.attempted || report.assisted_run?.evaluated) && report.assisted_run && (
-        <div className="mt-5 border-t pt-4 space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            {report.assisted_run.attempted
-              ? t("verified.assisted.dualBannerTitle")
-              : t("verified.assisted.dualBannerEvaluatedTitle")}
-          </p>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="flex flex-col justify-between rounded-md border bg-muted/30 p-3.5 text-sm">
-              <div className="space-y-1">
-                <p className="font-semibold text-foreground">
-                  {t("verified.assisted.dualStep1Tag")}
-                </p>
-                <p className="text-muted-foreground">
-                  {describeStep1Outcome(report, t)}
-                </p>
-              </div>
-              <a
-                href="#verified-literal-run"
-                className="mt-2 inline-block text-xs font-semibold text-primary hover:underline"
-              >
-                {t("verified.assisted.dualStep1Jump")}
-              </a>
-            </div>
+      {!isManual &&
+        (report.assisted_run?.attempted ||
+          report.assisted_run?.evaluated ||
+          Boolean(manualCompanion)) && (() => {
+          const strictPassed =
+            report.verdict?.code === "runs" ||
+            Boolean(report.gates?.runs && report.gates?.io);
+          const assisted = report.assisted_run;
+          const manualSummary = manualCompanion
+            ? classifyManual({
+                level: manualCompanion.report.level,
+                verdict: manualCompanion.report.verdict?.code,
+                instrument: "curated",
+              })
+            : null;
+          const manualPassed =
+            manualSummary?.kind === "pass" || manualSummary?.kind === "pass_errors";
+          const manualPatched = manualCompanion
+            ? hasManualCodePatch(manualCompanion.report)
+            : false;
 
-            <div
-              className={
-                report.assisted_run.passed
-                  ? "flex flex-col justify-between rounded-md border border-amber-500/45 bg-amber-50/60 p-3.5 text-sm dark:border-amber-600/50 dark:bg-amber-950/25"
-                  : "flex flex-col justify-between rounded-md border bg-muted/30 p-3.5 text-sm"
-              }
-            >
-              <div className="space-y-1">
-                <p className="font-semibold text-foreground">
-                  {t("verified.assisted.dualStep2Tag")}
-                </p>
-                <p
-                  className={
-                    report.assisted_run.passed
-                      ? "font-medium text-amber-900 dark:text-amber-300"
-                      : "text-muted-foreground"
-                  }
+          return (
+            <div className="mt-5 border-t pt-4 space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                {t("verified.levels.progressionTitle")}
+              </p>
+              <div className="grid gap-3 md:grid-cols-3">
+                {/* Level 1: Literal from repository */}
+                <div
+                  className={cn(
+                    "flex flex-col justify-between rounded-md border p-3.5 text-sm",
+                    strictPassed
+                      ? "border-emerald-600/45 bg-emerald-50/55 dark:border-emerald-500/45 dark:bg-emerald-950/25"
+                      : "bg-muted/30",
+                  )}
                 >
-                  {!report.assisted_run.attempted
-                    ? t("verified.assisted.dualStep2NotExecutable")
-                    : report.assisted_run.passed
-                      ? t("verified.assisted.dualStep2Passed", {
-                          count: String(report.assisted_run.adjustments?.length ?? 1),
-                        })
-                      : report.assisted_run.gates?.runs
-                        ? t("verified.assisted.dualStep2StoppedOutput", {
-                            count: String(report.assisted_run.adjustments?.length ?? 1),
-                          })
-                        : report.assisted_run.gates?.installs
-                          ? t("verified.assisted.dualStep2StoppedRun", {
-                              count: String(report.assisted_run.adjustments?.length ?? 1),
-                            })
-                          : t("verified.assisted.dualStep2StoppedInstall", {
-                              count: String(report.assisted_run.adjustments?.length ?? 1),
-                            })}
-                </p>
+                  <div className="space-y-1">
+                    <p className="font-semibold text-foreground">
+                      {t("verified.levels.card1Title")}
+                    </p>
+                    <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                      {t("verified.levels.scope1")}
+                    </p>
+                    <p className="pt-0.5 text-muted-foreground">
+                      {describeStep1Outcome(report, t)}
+                    </p>
+                  </div>
+                  <a
+                    href="#verified-literal-run"
+                    onClick={() => openVerificationLevel(1)}
+                    className="mt-2.5 inline-block text-xs font-semibold text-primary hover:underline"
+                  >
+                    {t("verified.levels.openLevel1")}
+                  </a>
+                </div>
+
+                {/* Level 2: Automated with standard adjustments (0 files modified) */}
+                <div
+                  className={cn(
+                    "flex flex-col justify-between rounded-md border p-3.5 text-sm",
+                    assisted?.passed
+                      ? "border-amber-500/45 bg-amber-50/60 dark:border-amber-600/50 dark:bg-amber-950/25"
+                      : "bg-muted/30",
+                  )}
+                >
+                  <div className="space-y-1">
+                    <p className="font-semibold text-foreground">
+                      {t("verified.levels.card2Title")}
+                    </p>
+                    <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                      {t("verified.levels.scope2")}
+                    </p>
+                    <p
+                      className={cn(
+                        "pt-0.5",
+                        assisted?.passed
+                          ? "font-medium text-amber-900 dark:text-amber-300"
+                          : "text-muted-foreground",
+                      )}
+                    >
+                      {strictPassed && !assisted
+                        ? t("verified.levels.notNeededPassed1")
+                        : !assisted?.attempted
+                          ? t("verified.assisted.dualStep2NotExecutable")
+                          : assisted.passed
+                            ? t("verified.assisted.dualStep2Passed", {
+                                count: String(assisted.adjustments?.length ?? 1),
+                              })
+                            : assisted.gates?.runs
+                              ? t("verified.assisted.dualStep2StoppedOutput", {
+                                  count: String(assisted.adjustments?.length ?? 1),
+                                })
+                              : assisted.gates?.installs
+                                ? t("verified.assisted.dualStep2StoppedRun", {
+                                    count: String(assisted.adjustments?.length ?? 1),
+                                  })
+                                : t("verified.assisted.dualStep2StoppedInstall", {
+                                    count: String(assisted.adjustments?.length ?? 1),
+                                  })}
+                    </p>
+                  </div>
+                  {(assisted?.attempted || assisted?.evaluated) && (
+                    <a
+                      href="#verified-assisted-run"
+                      onClick={() => openVerificationLevel(2)}
+                      className="mt-2.5 inline-block text-xs font-semibold text-primary hover:underline"
+                    >
+                      {!assisted.attempted
+                        ? t("verified.assisted.dualStep2JumpEvaluated")
+                        : assisted.passed
+                          ? t("verified.assisted.dualStep2JumpPassed")
+                          : t("verified.assisted.dualStep2JumpStopped")}
+                    </a>
+                  )}
+                </div>
+
+                {/* Level 3: Manual Verification by STRhub */}
+                <div
+                  className={cn(
+                    "flex flex-col justify-between rounded-md border p-3.5 text-sm",
+                    manualCompanion
+                      ? manualPassed
+                        ? "border-teal-600/45 bg-teal-50/60 dark:border-teal-500/45 dark:bg-teal-950/25"
+                        : "border-amber-500/45 bg-amber-50/60 dark:border-amber-600/50 dark:bg-amber-950/25"
+                      : "border-dashed bg-muted/20",
+                  )}
+                >
+                  <div className="space-y-1">
+                    <p className="font-semibold text-foreground">
+                      {t("verified.levels.card3Title")}
+                    </p>
+                    <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                      {manualCompanion
+                        ? manualPatched
+                          ? t("verified.levels.scope3Patch")
+                          : t("verified.levels.scope3Env")
+                        : t("verified.levels.scope3Pending")}
+                    </p>
+                    <p
+                      className={cn(
+                        "pt-0.5",
+                        manualCompanion && manualPassed
+                          ? "font-medium text-teal-900 dark:text-teal-300"
+                          : manualCompanion
+                            ? "font-medium text-amber-900 dark:text-amber-300"
+                            : "text-muted-foreground",
+                      )}
+                    >
+                      {manualCompanion
+                        ? manualPassed
+                          ? t("verified.levels.step3Passed")
+                          : t("verified.levels.step3FailedPatch")
+                        : strictPassed || assisted?.passed
+                          ? t("verified.levels.notNeededAuto")
+                          : t("verified.levels.step3Pending")}
+                    </p>
+                  </div>
+                  {manualCompanion ? (
+                    <a
+                      href="#verified-manual-run"
+                      onClick={() => openVerificationLevel(3)}
+                      className="mt-2.5 inline-block text-xs font-semibold text-teal-800 hover:underline dark:text-teal-300"
+                    >
+                      {t("verified.levels.openLevel3")}
+                    </a>
+                  ) : !strictPassed && !assisted?.passed && hasNextSteps ? (
+                    <a
+                      href="#verified-next-steps"
+                      className="mt-2.5 inline-block text-xs font-semibold text-primary hover:underline"
+                    >
+                      {t("verified.levels.requestLevel3")}
+                    </a>
+                  ) : null}
+                </div>
               </div>
-              <a
-                href="#verified-assisted-run"
-                className="mt-2 inline-block text-xs font-semibold text-primary hover:underline"
-              >
-                {!report.assisted_run.attempted
-                  ? t("verified.assisted.dualStep2JumpEvaluated")
-                  : report.assisted_run.passed
-                    ? t("verified.assisted.dualStep2JumpPassed")
-                    : t("verified.assisted.dualStep2JumpStopped")}
-              </a>
             </div>
-          </div>
-        </div>
-      )}
+          );
+        })()}
       </div>
     </div>
   );

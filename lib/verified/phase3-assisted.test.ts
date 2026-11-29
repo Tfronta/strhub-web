@@ -6,7 +6,7 @@ import { buildHumanConclusion } from "@/components/verified/report/human-conclus
 import { describeStep1Outcome } from "@/components/verified/report/cover";
 import { buildResultInterpretation } from "@/components/verified/report/result-interpretation";
 import type { VerifiedReport } from "@/types/verified";
-import { badgeFor } from "./badge";
+import { badgeFor, unifiedReportBadge } from "./badge";
 import { certificateOf, localizeNeededItem } from "./certificate";
 import { isTrialFileName, LOG_LEGS } from "./log-files";
 import {
@@ -374,16 +374,18 @@ describe("Phase 3 — Assisted track ('Corre con ajustes') & canonical report", 
     expect(tEn("verified.annex.run2PlannedCmd")).toContain("Planned command");
     expect(tEs("verified.assisted.stoppedBodyWithManual")).toContain("verificación manual disponible");
 
-    // Step 1 and Step 2 comparison boxes speak the exact same plain outcome language (zero "1/5 gates passed")
+    // Step 1 and Step 2 comparison boxes speak the exact same plain outcome language (zero "1/5 gates passed" and zero informal "docs"/"repo")
     expect(describeStep1Outcome(stoppedInstallReport, tEn)).toBe(
-      "Could not start · Missing copyable steps in repository docs",
+      "Could not start · Missing copyable steps in documentation",
     );
     expect(describeStep1Outcome(stoppedInstallReport, tEn)).not.toContain("passed");
+    expect(tEn("verified.levels.scope2")).toBe("Automated · Unmodified repository");
+    expect(tEs("verified.levels.scope2")).toBe("Automático · Repositorio sin modificar");
     expect(tEn("verified.assisted.dualStep2StoppedInstall", { count: "2" })).toBe(
       "Stopped during installation (2 adjustment(s) tried)",
     );
 
-    // Level 3 manual companion seamlessly updates interpretation & conclusion without contradictions
+    // Level 3 manual companion seamlessly updates unified header badge, interpretation & conclusion without contradictions
     const mockManualPass: VerifiedReport = {
       ...stoppedInstallReport,
       instrument: "curated",
@@ -396,6 +398,52 @@ describe("Phase 3 — Assisted track ('Corre con ajustes') & canonical report", 
         steps: ["conda create -n repeathmm python=3.10 cython numpy samtools -y"],
       },
     };
+    const mockManualFail: VerifiedReport = {
+      ...mockManualPass,
+      gates: { none: false, available: true, installs: true, runs: false, io: false, content: false },
+      level: "installs",
+      verdict: { code: "fails", title: "Fails", reason: "Upstream script fails" },
+    };
+
+    expect(unifiedReportBadge(stoppedInstallReport, mockManualPass, false, tEn)).toEqual({
+      label: "Runs with manual setup",
+      tone: "tealSoft",
+    });
+    expect(unifiedReportBadge(stoppedInstallReport, mockManualPass, false, tEs)).toEqual({
+      label: "Ejecuta con configuración manual",
+      tone: "tealSoft",
+    });
+    expect(unifiedReportBadge(stoppedInstallReport, mockManualFail, false, tEn)).toEqual({
+      label: "Requires code fix",
+      tone: "red",
+    });
+    expect(unifiedReportBadge(stoppedInstallReport, null, false, tEn)).toEqual({
+      label: "Automated setup failed",
+      tone: "red",
+    });
+    expect(unifiedReportBadge(stoppedRun2Report, null, false, tEn)).toEqual({
+      label: "Automated execution failed",
+      tone: "red",
+    });
+    expect(
+      unifiedReportBadge(
+        {
+          ...stoppedInstallReport,
+          assisted_run: {
+            ...stoppedInstallReport.assisted_run!,
+            attempted: false,
+            evaluated: true,
+            passed: false,
+          },
+        },
+        null,
+        false,
+        tEn,
+      ),
+    ).toEqual({
+      label: "Incomplete documentation",
+      tone: "grey",
+    });
     const interpWithManual = buildResultInterpretation(
       stoppedInstallReport,
       condaTerminal,

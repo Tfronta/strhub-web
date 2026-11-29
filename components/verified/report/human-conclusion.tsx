@@ -74,6 +74,9 @@ export function buildHumanConclusion(
   } else if (manualCompanionPassed) {
     workBody = t("verified.humanConclusion.workManualCompanionPass");
     docsBody = t("verified.humanConclusion.docsManualCompanionPass");
+  } else if (!isManualRun && manualSum?.kind === "fail") {
+    workBody = t("verified.humanConclusion.workManualFail");
+    docsBody = t("verified.humanConclusion.docsManualFail");
   } else if (assistedAttempted && assistedInstalls) {
     workBody = t("verified.humanConclusion.workAssistedStoppedRun");
     docsBody = t("verified.humanConclusion.docsAssistedStoppedRun");
@@ -101,7 +104,11 @@ export function buildHumanConclusion(
     dataBody = t("verified.humanConclusion.dataPublic");
   } else if (manualCompanionPassed) {
     dataBody = t("verified.humanConclusion.dataManualCompanionPublic");
-  } else if ((gates.installs && code === "fails") || (assistedAttempted && assistedInstalls)) {
+  } else if (
+    (gates.installs && code === "fails") ||
+    (assistedAttempted && assistedInstalls) ||
+    (!isManualRun && manualSum?.kind === "fail" && Boolean(manualReport?.gates?.installs))
+  ) {
     dataBody = t("verified.humanConclusion.dataAttempted");
   } else {
     dataBody = t("verified.humanConclusion.dataNone");

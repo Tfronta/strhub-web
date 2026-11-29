@@ -17,9 +17,16 @@
  * STRhub wrote read as the tool's own — which would make every first-time
  * user repeat STRhub's work to find out.
  */
-import { VERIFIED_LEVELS, type VerifiedInstrument, type VerifiedLevel, type VerifiedVerdictCode } from "@/types/verified";
+import {
+  VERIFIED_LEVELS,
+  type VerifiedInstrument,
+  type VerifiedLevel,
+  type VerifiedReport,
+  type VerifiedVerdictCode,
+} from "@/types/verified";
+import { classifyManual } from "./status-summary";
 
-export type BadgeTone = "green" | "amber" | "red" | "grey";
+export type BadgeTone = "green" | "tealSoft" | "amber" | "red" | "grey";
 
 export interface BadgeDisplay {
   label: string;
@@ -28,6 +35,8 @@ export interface BadgeDisplay {
 
 export const TONE: Record<BadgeTone, string> = {
   green: "bg-teal-600 text-white border-transparent",
+  tealSoft:
+    "border border-teal-600/50 bg-teal-50 text-teal-900 hover:bg-teal-50 dark:border-teal-500/50 dark:bg-teal-950/60 dark:text-teal-200",
   amber: "bg-amber-500 text-white border-transparent",
   red: "bg-red-600 text-white border-transparent",
   grey: "bg-slate-500 text-white border-transparent",
@@ -68,6 +77,74 @@ export function badgeFor(run: BadgeInput, t: Translate): BadgeDisplay {
   if (run.verdict === "undetermined") return { label: t("verified.headline.undetermined"), tone: "grey" };
   if (run.verdict === "out_of_scope") return { label: t("verified.headline.outOfScope"), tone: "grey" };
   return { label: t("verified.headline.notRun", { where: t(`verified.headline.stopsAt.${run.level}`) }), tone: "red" };
+}
+
+/**
+ * Primary outcome badge for the unified 3-level report header (`Cover`).
+ * Reflects the highest verified outcome reached across Level 1 (literal),
+ * Level 2 (automated standard adjustments), and Level 3 (STRhub manual review),
+ * eliminating ambiguous "Could not be determined" headers when a conclusion
+ * was established or when specific documentation/setup blockers were identified.
+ */
+export function unifiedReportBadge(
+  report: VerifiedReport,
+  manualReport: VerifiedReport | null | undefined,
+  errorsReported: boolean,
+  t: Translate,
+): BadgeDisplay {
+  if (
+    report.instrument === "curated" ||
+    report.environment?.source === "prepared" ||
+    Boolean(report.preparation)
+  ) {
+    return { label: t("verified.headline.notDocumented"), tone: "grey" };
+  }
+
+  const strictRuns =
+    report.verdict?.code === "runs" ||
+    Boolean(report.gates?.runs && report.gates?.io);
+  if (strictRuns) {
+    return errorsReported
+      ? { label: t("verified.unifiedHeadline.runsErrors"), tone: "amber" }
+      : { label: t("verified.unifiedHeadline.runs"), tone: "green" };
+  }
+
+  if (report.assisted_run?.passed) {
+    return { label: t("verified.unifiedHeadline.runsAdjusted"), tone: "amber" };
+  }
+
+  if (manualReport) {
+    const manualSummary = classifyManual({
+      level: manualReport.level,
+      verdict: manualReport.verdict?.code,
+      instrument: "curated",
+    });
+    if (manualSummary?.kind === "pass" || manualSummary?.kind === "pass_errors") {
+      return { label: t("verified.unifiedHeadline.runsManual"), tone: "tealSoft" };
+    }
+    return { label: t("verified.unifiedHeadline.requiresCodeFix"), tone: "red" };
+  }
+
+  if (report.assisted_run?.attempted || report.verdict?.code === "fails") {
+    const effGates = report.assisted_run?.attempted
+      ? (report.assisted_run.gates ?? {})
+      : (report.gates ?? {});
+    return effGates.installs
+      ? { label: t("verified.unifiedHeadline.autoRunFailed"), tone: "red" }
+      : { label: t("verified.unifiedHeadline.autoSetupFailed"), tone: "red" };
+  }
+
+  if (
+    report.verdict?.code === "out_of_scope" ||
+    report.step1?.code === "ours" ||
+    report.verdict?.basis === "strhub_infra" ||
+    report.verdict?.basis === "scope" ||
+    report.verdict?.basis === "strhub"
+  ) {
+    return { label: t("verified.unifiedHeadline.outOfScope"), tone: "grey" };
+  }
+
+  return { label: t("verified.unifiedHeadline.incompleteDocs"), tone: "grey" };
 }
 
 /** The rung reached, for the line under the label. */

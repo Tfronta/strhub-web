@@ -183,7 +183,13 @@ export function Cover({
       : []),
     {
       label: t("verified.mode.tableLabel"),
-      value: isManual ? t("verified.mode.manualDetail") : t("verified.mode.autoDetail"),
+      value: isManual
+        ? t("verified.mode.manualDetail")
+        : manualCompanion
+          ? t("verified.mode.unifiedDetail")
+          : report.assisted_run?.attempted || report.assisted_run?.evaluated
+            ? t("verified.mode.autoLevelsDetail")
+            : t("verified.mode.autoDetail"),
     },
     ...(!report.assisted_run?.attempted && !report.assisted_run?.evaluated
       ? [{ label: t("verified.certificate.cover.reached"), value: certificate.summary.reached }]
@@ -286,7 +292,11 @@ export function Cover({
             />
           )}
           <span className="text-sm sm:text-base font-bold tracking-wide">
-            {isManual ? t("verified.mode.bannerManual") : t("verified.mode.eyebrowAuto")}
+            {isManual
+              ? t("verified.mode.bannerManual")
+              : manualCompanion
+                ? t("verified.mode.eyebrowUnified")
+                : t("verified.mode.eyebrowAuto")}
           </span>
         </div>
 

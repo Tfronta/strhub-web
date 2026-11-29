@@ -25,7 +25,7 @@ import {
   type VerifiedReport,
 } from "@/types/verified";
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
-import { badgeFor } from "@/lib/verified/badge";
+import { badgeFor, unifiedReportBadge } from "@/lib/verified/badge";
 import { classifyManual } from "@/lib/verified/status-summary";
 import { blockedBeforeInstall, blockedGateOf } from "@/lib/verified/gate-state";
 import {
@@ -240,6 +240,12 @@ export function VerifiedReportBody({
             : undefined,
         }
       : null);
+  const coverBadge = unifiedReportBadge(
+    report,
+    effectiveManualCompanion?.report,
+    hasReportedErrors(report.diagnostics),
+    t,
+  );
   const hasNextSteps = Boolean(
     !passedRun &&
       !report.assisted_run?.passed &&
@@ -333,7 +339,7 @@ export function VerifiedReportBody({
         <Cover
           report={report}
           certificate={certificate}
-          level={level}
+          level={coverBadge}
           panel={data.panel}
           title={toolDisplayName(report)}
           slug={slug}

@@ -7,7 +7,8 @@ import { describeStep1Outcome } from "@/components/verified/report/cover";
 import { buildResultInterpretation } from "@/components/verified/report/result-interpretation";
 import type { VerifiedReport } from "@/types/verified";
 import { badgeFor, unifiedReportBadge } from "./badge";
-import { certificateOf, localizeNeededItem } from "./certificate";
+import { certificateOf, localizeNeededItem, localizeRecommendationItem } from "./certificate";
+import { localizeAssistedAdjustment, localizeManualStepLine } from "./localize-assisted";
 import { isTrialFileName, LOG_LEGS } from "./log-files";
 import {
   classifyAuto,
@@ -462,5 +463,31 @@ describe("Phase 3 — Assisted track ('Corre con ajustes') & canonical report", 
     );
     expect(concWithManual.items[0].body).toContain("Nivel 3");
     expect(concWithManual.items[1].body).toContain("Nivel 3");
+
+    // Assisted adjustments, recommendations, and manual narrative steps translate cleanly to ES and PT
+    const sampleAdj = {
+      rule_id: "standard_manifest_in_root",
+      category: "environment" as const,
+      what_failed_strict: "No literally copyable installation code block was admitted from README.md.",
+      adjustment_applied: "Built Conda environment directly from root `environment.yml` shipped in the commit.",
+      author_fix: "Add a copyable installation block to README.md:\n`conda env create -n tool -f environment.yml && conda activate tool`.",
+    };
+    const adjEs = localizeAssistedAdjustment(sampleAdj, "es");
+    const adjPt = localizeAssistedAdjustment(sampleAdj, "pt");
+    expect(adjEs.what_failed_strict).toContain("No se encontró un bloque de instalación");
+    expect(adjEs.adjustment_applied).toContain("entorno Conda");
+    expect(adjPt.what_failed_strict).toContain("Nenhum bloco de instalação");
+    expect(adjPt.adjustment_applied).toContain("ambiente Conda");
+
+    const recRaw =
+      "The repository ships no example input. A small example the documented command can read, with the output it should produce, would let any user reproduce the run without outside data.";
+    expect(localizeRecommendationItem(recRaw, tEs)).toContain("El repositorio no incluye datos de entrada de ejemplo");
+    expect(localizeRecommendationItem(recRaw, tPt)).toContain("O repositório não inclui dados de entrada de exemplo");
+    expect(
+      localizeManualStepLine(
+        "Cloned `https://github.com/WGLab/RepeatHMM` at commit `fa6c108` without modifying any file in the checkout.",
+        "es",
+      ),
+    ).toContain("Se clonó");
   });
 });

@@ -9,6 +9,7 @@ import type {
   VerifiedOutputVerification,
 } from "@/types/verified";
 import { reachedLabel } from "@/lib/verified/badge";
+import { localizeAssistedAdjustment } from "@/lib/verified/localize-assisted";
 import { cn } from "@/lib/utils";
 import { GatesLadder } from "./gates";
 import { InlineCodeText } from "./inline-code";
@@ -103,7 +104,7 @@ export function AssistedVerificationSection({
   assistedLogs?: ReportLog[];
   hasManualVerification?: boolean;
 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [showReadmeBlock, setShowReadmeBlock] = useState(false);
 
   const vc = assisted.verified_commands;
@@ -256,19 +257,22 @@ export function AssistedVerificationSection({
                 </tr>
               </thead>
               <tbody className="divide-y">
-                {assisted.adjustments.map((adj, idx) => (
-                  <tr key={`${adj.rule_id}-${idx}`} className="align-top">
-                    <td className="px-3.5 py-3 leading-relaxed text-muted-foreground">
-                      <InlineCodeText text={adj.what_failed_strict} />
-                    </td>
-                    <td className="px-3.5 py-3 leading-relaxed font-medium text-foreground">
-                      <InlineCodeText text={adj.adjustment_applied} />
-                    </td>
-                    <td className="px-3.5 py-3 leading-relaxed text-foreground/90">
-                      <InlineCodeText text={adj.author_fix} />
-                    </td>
-                  </tr>
-                ))}
+                {assisted.adjustments.map((rawAdj, idx) => {
+                  const adj = localizeAssistedAdjustment(rawAdj, language);
+                  return (
+                    <tr key={`${adj.rule_id}-${idx}`} className="align-top">
+                      <td className="px-3.5 py-3 leading-relaxed text-muted-foreground">
+                        <InlineCodeText text={adj.what_failed_strict} />
+                      </td>
+                      <td className="px-3.5 py-3 leading-relaxed font-medium text-foreground">
+                        <InlineCodeText text={adj.adjustment_applied} />
+                      </td>
+                      <td className="px-3.5 py-3 leading-relaxed text-foreground/90">
+                        <InlineCodeText text={adj.author_fix} />
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

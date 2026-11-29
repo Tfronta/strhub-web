@@ -1360,6 +1360,8 @@ export default {
       },
       recommendations: {
         externalCatalog: "O comando documentado lê um arquivo externo de regiões ou catálogo de variantes (esquema {schema}). Incluir um pequeno catálogo padrão ou de exemplo junto ao código tornaria o comando documentado autocontido.",
+        noExampleInput: "O repositório não inclui dados de entrada de exemplo. Incluir um pequeno arquivo de amostra que o comando documentado possa ler, junto com a saída esperada, permitiria a qualquer usuário reproduzir a execução sem dados externos.",
+        noRefAssembly: "O comando documentado lê um genoma de referência e o README não informa qual montagem requer; nesta execução foi utilizado {assembly}. Indicar a montagem esperada no README evita incompatibilidades.",
       },
       readmeGaps: {
         readme: "Nenhum arquivo README foi encontrado no repositório.",

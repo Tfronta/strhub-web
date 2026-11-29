@@ -1360,6 +1360,8 @@ export default {
       },
       recommendations: {
         externalCatalog: "The documented command reads an external target-regions or variant-catalog file ({schema} schema). Shipping a small default or example catalog alongside the code would make the documented command self-contained.",
+        noExampleInput: "The repository ships no example input. Including a small sample file that the documented command can read, along with its expected output, would let any user reproduce the run without external data.",
+        noRefAssembly: "The documented command reads a reference genome and the README does not state which assembly; this run supplied {assembly}. Naming the expected assembly in the README avoids mismatches.",
       },
       readmeGaps: {
         readme: "No README was found in the repository.",

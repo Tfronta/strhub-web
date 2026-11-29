@@ -482,13 +482,7 @@ export function VerifiedReportBody({
               title={t("verified.assisted.asIsAfterAssistedHeading")}
               scopeLabel={t("verified.levels.scope1")}
               statusLabel={describeStep1Outcome(report, t)}
-              statusTone={
-                passedRun
-                  ? "green"
-                  : report.verdict?.code === "fails"
-                    ? "red"
-                    : "slate"
-              }
+              statusTone={passedRun ? "green" : "red"}
               open={openLevels[1]}
               onToggle={() => setOpenLevels((prev) => ({ ...prev, 1: !prev[1] }))}
             >
@@ -594,13 +588,7 @@ export function VerifiedReportBody({
                               count: String(report.assisted_run.adjustments?.length ?? 1),
                             })
                 }
-                statusTone={
-                  !report.assisted_run.attempted
-                    ? "slate"
-                    : report.assisted_run.passed
-                      ? "amber"
-                      : "red"
-                }
+                statusTone={report.assisted_run.passed ? "amber" : "red"}
                 open={openLevels[2]}
                 onToggle={() => setOpenLevels((prev) => ({ ...prev, 2: !prev[2] }))}
               >
@@ -644,7 +632,7 @@ export function VerifiedReportBody({
                       ? t("verified.levels.step3Passed")
                       : t("verified.levels.step3FailedPatch")
                   }
-                  statusTone={mPassed ? "teal" : "amber"}
+                  statusTone={mPassed ? "teal" : "red"}
                   open={openLevels[3]}
                   onToggle={() => setOpenLevels((prev) => ({ ...prev, 3: !prev[3] }))}
                 >

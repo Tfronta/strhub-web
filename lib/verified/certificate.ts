@@ -255,6 +255,22 @@ function localizeBaseEnvDescription(base: string, t: Translate): string {
 }
 
 export function localizeRecommendationItem(item: string, t: Translate): string {
+  if (
+    item ===
+    "The repository ships no example input. A small example the documented command can read, with the output it should produce, would let any user reproduce the run without outside data."
+  ) {
+    const val = t("verified.engineText.recommendations.noExampleInput");
+    if (val !== "verified.engineText.recommendations.noExampleInput") return val;
+  }
+  const mRefAsm = item.match(
+    /^The documented command reads a reference genome and the README does not say which assembly; this run supplied (.+)\. Naming the expected assembly in the README avoids mismatches\.$/,
+  );
+  if (mRefAsm) {
+    const val = t("verified.engineText.recommendations.noRefAssembly", {
+      assembly: mRefAsm[1],
+    });
+    if (val !== "verified.engineText.recommendations.noRefAssembly") return val;
+  }
   const mExtCat = item.match(
     /^The documented command reads an external target-regions or variant-catalog file \((.+) schema\)\. Shipping a small default or example catalog alongside the code would make the documented command self-contained\.$/,
   );

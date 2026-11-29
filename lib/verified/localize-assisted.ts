@@ -1,0 +1,324 @@
+import type { VerifiedAssistedAdjustment } from "@/types/verified";
+
+type Lang = "es" | "en" | "pt";
+
+function localizeWhatFailed(text: string, lang: Lang): string {
+  if (lang === "en" || !text) return text;
+
+  if (text === "No literally copyable installation code block was admitted from README.md.") {
+    return lang === "es"
+      ? "No se encontró un bloque de instalación copiable literalmente en `README.md`."
+      : "Nenhum bloco de instalação literalmente copiável foi encontrado no `README.md`.";
+  }
+  if (text === "The documented command passes a multi-sample comma-separated input list.") {
+    return lang === "es"
+      ? "El comando documentado pasa una lista de múltiples muestras separadas por comas."
+      : "O comando documentado passa uma lista de múltiplas amostras separadas por vírgula.";
+  }
+  if (text === "Repository contains `.gitmodules`, but README.md did not specify `--recursive`.") {
+    return lang === "es"
+      ? "El repositorio contiene `.gitmodules`, pero `README.md` no especificó `--recursive`."
+      : "O repositório contém `.gitmodules`, mas o `README.md` não especificou `--recursive`.";
+  }
+  if (text === "The documented command writes into a subdirectory that may not exist in a clean checkout.") {
+    return lang === "es"
+      ? "El comando documentado escribe en un subdirectorio que puede no existir en una descarga limpia."
+      : "O comando documentado grava em um subdiretório que pode não existir em um clone limpo.";
+  }
+
+  let m: RegExpMatchArray | null;
+
+  if ((m = text.match(/^Positional read-file argument (`[^`]+`) has no explicit input flag, so the literal profile refused to guess it\.$/))) {
+    return lang === "es"
+      ? `El argumento posicional de lectura ${m[1]} no tiene un parámetro explícito de entrada, por lo que el perfil literal no lo asumió.`
+      : `O argumento posicional de leitura ${m[1]} não possui um parâmetro explícito de entrada, portanto o perfil literal não o presumiu.`;
+  }
+  if ((m = text.match(/^Read-file argument (`[^`]+`) passed to tool-specific flag (`[^`]+`) is outside the closed literal input-flag table\.$/))) {
+    return lang === "es"
+      ? `El archivo de entrada ${m[1]} pasado al parámetro propio ${m[2]} está fuera de la tabla cerrada de parámetros literales.`
+      : `O arquivo de entrada ${m[1]} passado ao parâmetro específico ${m[2]} está fora da tabela fechada de parâmetros literais.`;
+  }
+  if ((m = text.match(/^The documented command ends with a variadic ellipsis marker \((`[^`]+`)\)\.$/))) {
+    return lang === "es"
+      ? `El comando documentado termina con un marcador de puntos suspensivos (${m[1]}).`
+      : `O comando documentado termina com um marcador de reticências (${m[1]}).`;
+  }
+  if ((m = text.match(/^Command paths \((.+)\) prefix the parent folder (`[^`]+`), assuming invocation from one directory above `git clone`\.$/))) {
+    return lang === "es"
+      ? `Las rutas del comando (${m[1]}) anteponen la carpeta superior ${m[2]}, asumiendo ejecución desde un nivel arriba de \`git clone\`.`
+      : `Os caminhos do comando (${m[1]}) incluem a pasta superior ${m[2]}, assumindo execução um nível acima do \`git clone\`.`;
+  }
+  if ((m = text.match(/^Parameter (`[^`]+`) uses `=`-joined syntax outside the literal flag table\.$/))) {
+    return lang === "es"
+      ? `El parámetro ${m[1]} usa sintaxis unida con \`=\` fuera de la tabla literal de parámetros.`
+      : `O parâmetro ${m[1]} usa sintaxe unida por \`=\` fora da tabela literal de parâmetros.`;
+  }
+  if ((m = text.match(/^Reference parameter (`[^`]+`) uses `=`-joined syntax outside the literal flag table\.$/))) {
+    return lang === "es"
+      ? `El parámetro de referencia ${m[1]} usa sintaxis unida con \`=\` fuera de la tabla literal de parámetros.`
+      : `O parâmetro de referência ${m[1]} usa sintaxis unida por \`=\` fora da tabela literal de parâmetros.`;
+  }
+  if ((m = text.match(/^Parameter (`[^`]+`) references an external `\.bed` file (`[^`]+`) not shipped in the commit\.$/))) {
+    return lang === "es"
+      ? `El parámetro ${m[1]} referencia un archivo externo \`.bed\` (${m[2]}) que no está incluido en el commit.`
+      : `O parâmetro ${m[1]} referencia um arquivo externo \`.bed\` (${m[2]}) não incluído no commit.`;
+  }
+  if ((m = text.match(/^The documented command lists multiple positional sample files \((`[^`]+`)\), which cannot map directly to one single-sample reference slice\.$/))) {
+    return lang === "es"
+      ? `El comando documentado lista múltiples archivos posicionales de muestra (${m[1]}), que no mapean de forma directa a una única muestra de referencia.`
+      : `O comando documentado lista múltiplos arquivos posicionais de amostra (${m[1]}), que não mapeiam diretamente para uma única amostra de referência.`;
+  }
+  if ((m = text.match(/^Build (?:file\(s\)|step)(?: \((`[^`]+`)\))? clones? public GitHub dependencies via `git@github\.com:` SSH URLs, which fail without a configured SSH key\.$/))) {
+    const where = m[1] ? ` (${m[1]})` : "";
+    return lang === "es"
+      ? `El paso de compilación${where} clona dependencias públicas de GitHub mediante URLs SSH \`git@github.com:\`, que fallan sin clave SSH configurada.`
+      : `A etapa de compilação${where} clona dependências públicas do GitHub via URLs SSH \`git@github.com:\`, que falham sem chave SSH configurada.`;
+  }
+  if ((m = text.match(/^Build failed due to undeclared system packages \((.+)\)\.$/))) {
+    return lang === "es"
+      ? `La compilación falló por paquetes de sistema no declarados (${m[1]}).`
+      : `A compilação falhou devido a pacotes de sistema não declarados (${m[1]}).`;
+  }
+  if ((m = text.match(/^Conda environment commands installed dependencies without installing the repository's root Python package \((`[^`]+`)\), leaving CLI scripts off `\$PATH`\.$/))) {
+    return lang === "es"
+      ? `Los comandos de entorno Conda instalaron las dependencias sin instalar el paquete Python raíz del repositorio (${m[1]}), dejando sus scripts fuera de \`$PATH\`.`
+      : `Os comandos do ambiente Conda instalaram as dependências sem instalar o pacote Python raiz do repositório (${m[1]}), deixando os scripts fora do \`$PATH\`.`;
+  }
+  if ((m = text.match(/^Command invokes (`[^`]+`) without `\.\/` or `python3`, and `\.` is not on `\$PATH`\.$/))) {
+    return lang === "es"
+      ? `El comando invoca ${m[1]} sin \`./\` ni \`python3\`, y el directorio actual no está en \`$PATH\`.`
+      : `O comando invoca ${m[1]} sem \`./\` nem \`python3\`, e o diretório atual não está no \`$PATH\`.`;
+  }
+  if ((m = text.match(/^Command targets nested output path\(s\) (`[^`]+`)\.$/))) {
+    return lang === "es"
+      ? `El comando escribe en ruta(s) de salida anidada(s) ${m[1]}.`
+      : `O comando grava em caminho(s) de saída aninhado(s) ${m[1]}.`;
+  }
+
+  return text;
+}
+
+function localizeAdjustmentApplied(text: string, lang: Lang): string {
+  if (lang === "en" || !text) return text;
+
+  let m: RegExpMatchArray | null;
+
+  if ((m = text.match(/^Built Conda environment directly from root (`[^`]+`) shipped in the commit\.$/))) {
+    return lang === "es"
+      ? `Se construyó el entorno Conda directamente desde el archivo raíz ${m[1]} incluido en el commit.`
+      : `O ambiente Conda foi construído diretamente a partir do arquivo raiz ${m[1]} incluído no commit.`;
+  }
+  if ((m = text.match(/^Executed root `install\.sh` script shipped in the commit with standard Ubuntu 22\.04 build packages\.$/))) {
+    return lang === "es"
+      ? "Se ejecutó el script raíz `install.sh` del commit junto con los paquetes estándar de compilación en Ubuntu 22.04."
+      : "O script raiz `install.sh` do commit foi executado com os pacotes padrão de compilação do Ubuntu 22.04.";
+  }
+  if ((m = text.match(/^Installed Python package in a clean virtualenv from root (`[^`]+`)\.$/))) {
+    return lang === "es"
+      ? `Se instaló el paquete Python en un entorno virtual limpio desde el archivo raíz ${m[1]}.`
+      : `O pacote Python foi instalado em um ambiente virtual limpo a partir do arquivo raiz ${m[1]}.`;
+  }
+  if (text === "Installed standard Ubuntu 22.04 C/C++ build packages and ran `make` against the root `Makefile` shipped in the commit.") {
+    return lang === "es"
+      ? "Se instalaron los paquetes estándar de compilación C/C++ de Ubuntu 22.04 y se ejecutó `make` sobre el `Makefile` raíz del commit."
+      : "Foram instalados os pacotes padrão de compilação C/C++ do Ubuntu 22.04 e executado `make` sobre o `Makefile` raiz do commit.";
+  }
+  if (text === "Installed standard Ubuntu 22.04 C/C++ build packages and ran CMake against the root `CMakeLists.txt` shipped in the commit.") {
+    return lang === "es"
+      ? "Se instalaron los paquetes estándar de compilación C/C++ de Ubuntu 22.04 y se ejecutó CMake sobre el `CMakeLists.txt` raíz del commit."
+      : "Foram instalados os pacotes padrão de compilação C/C++ do Ubuntu 22.04 e executado CMake sobre o `CMakeLists.txt` raiz do commit.";
+  }
+  if ((m = text.match(/^Bound positional read-file token (`[^`]+`) to (`[^`]+`)\.$/))) {
+    return lang === "es"
+      ? `Se vinculó el marcador de archivo de entrada ${m[1]} a la muestra de referencia ${m[2]}.`
+      : `O marcador de arquivo de entrada ${m[1]} foi vinculado à amostra de referência ${m[2]}.`;
+  }
+  if ((m = text.match(/^Bound (`[^`]+`) to (?:reference sample )?(`[^`]+`)\.$/))) {
+    return lang === "es"
+      ? `Se vinculó ${m[1]} a ${m[2]}.`
+      : `Vinculado ${m[1]} a ${m[2]}.`;
+  }
+  if ((m = text.match(/^Bound (`[^`]+`) to the public GRCh38 reference genome\.$/))) {
+    return lang === "es"
+      ? `Se vinculó ${m[1]} al genoma público de referencia GRCh38.`
+      : `Vinculado ${m[1]} ao genoma público de referência GRCh38.`;
+  }
+  if ((m = text.match(/^Bound (`[^`]+`) to STRhub's public reference panel (`[^`]+`)\.$/))) {
+    return lang === "es"
+      ? `Se vinculó ${m[1]} al panel público de referencia de STRhub ${m[2]}.`
+      : `Vinculado ${m[1]} ao painel público de referência do STRhub ${m[2]}.`;
+  }
+  if ((m = text.match(/^Removed trailing (`[^`]+`) synopsis marker for single-sample execution\.$/))) {
+    return lang === "es"
+      ? `Se quitó el marcador final ${m[1]} para ejecutar sobre una única muestra.`
+      : `Removido o marcador final ${m[1]} para execução em amostra única.`;
+  }
+  if ((m = text.match(/^Resolved (`[^`]+`) paths relative to the cloned repository root\.$/))) {
+    return lang === "es"
+      ? `Se resolvieron las rutas ${m[1]} de forma relativa a la raíz del repositorio clonado.`
+      : `Os caminhos ${m[1]} foram resolvidos em relação à raiz do repositório clonado.`;
+  }
+  if ((m = text.match(/^Collapsed (?:the multi-sample input list|multi-sample positional arguments \((`[^`]+`)\)) to (?:the single reference sample )?(`[^`]+`)\.$/))) {
+    return lang === "es"
+      ? `Se redujo la lista de múltiples muestras a la muestra única de referencia ${m[2]}.`
+      : `A lista de múltiplas amostras foi reduzida para a amostra única de referência ${m[2]}.`;
+  }
+  if ((m = text.match(/^Installed standard Ubuntu 22\.04 build packages: (`[^`]+`)\.$/))) {
+    return lang === "es"
+      ? `Se instalaron paquetes estándar de compilación en Ubuntu 22.04: ${m[1]}.`
+      : `Foram instalados pacotes padrão de compilação no Ubuntu 22.04: ${m[1]}.`;
+  }
+  if (text.startsWith("Configured Git HTTPS URL rewrite (")) {
+    const code = text.slice("Configured Git HTTPS URL rewrite ".length);
+    return lang === "es"
+      ? `Se configuró la reescritura de URLs Git a HTTPS ${code}`
+      : `Configurada a reescrita de URLs Git para HTTPS ${code}`;
+  }
+  if (text === "Initialized Git submodules (`git submodule update --init --recursive`) before building.") {
+    return lang === "es"
+      ? "Se inicializaron los submódulos Git (`git submodule update --init --recursive`) antes de compilar."
+      : "Os submódulos Git (`git submodule update --init --recursive`) foram inicializados antes da compilação.";
+  }
+  if (text === "Installed the verified commit's Python package into the Conda environment (`python -m pip install --no-deps .`).") {
+    return lang === "es"
+      ? "Se instaló el paquete Python del commit verificado dentro del entorno Conda (`python -m pip install --no-deps .`)."
+      : "O pacote Python do commit verificado foi instalado dentro do ambiente Conda (`python -m pip install --no-deps .`).";
+  }
+  if ((m = text.match(/^Invoked root script explicitly as (`[^`]+`)\.$/))) {
+    return lang === "es"
+      ? `Se invocó explícitamente el script raíz como ${m[1]}.`
+      : `O script raiz foi invocado explicitamente como ${m[1]}.`;
+  }
+  if ((m = text.match(/^Pre-created output parent directory \((`[^`]+`)\)\.$/))) {
+    return lang === "es"
+      ? `Se creó previamente el directorio de salida (${m[1]}).`
+      : `O diretório de saída foi criado previamente (${m[1]}).`;
+  }
+
+  return text;
+}
+
+function localizeAuthorFix(text: string, lang: Lang): string {
+  if (lang === "en" || !text) return text;
+
+  let m: RegExpMatchArray | null;
+
+  if ((m = text.match(/^Add a copyable installation block to README\.md:\n(`[^`]+`)\.$/))) {
+    return lang === "es"
+      ? `Agregar un bloque de instalación copiable en \`README.md\`:\n${m[1]}.`
+      : `Adicionar um bloco de instalação copiável no \`README.md\`:\n${m[1]}.`;
+  }
+  if (text === "Add a copyable installation block directly to README.md.") {
+    return lang === "es"
+      ? "Agregar un bloque de instalación copiable directamente en `README.md`."
+      : "Adicionar um bloco de instalação copiável diretamente no `README.md`.";
+  }
+  if ((m = text.match(/^Document an explicit input flag \(e\.g\. `--bam` \/ `-i`\) if supported, or ship a small example file at (`[^`]+`) in the repository so the documented command runs verbatim\.$/))) {
+    return lang === "es"
+      ? `Documentar un parámetro explícito de entrada (por ejemplo \`--bam\` o \`-i\`) si está soportado, o incluir un pequeño archivo de ejemplo en ${m[1]} dentro del repositorio para que el comando corra tal cual.`
+      : `Documentar um parâmetro explícito de entrada (por exemplo \`--bam\` ou \`-i\`) se suportado, ou incluir um pequeno arquivo de exemplo em ${m[1]} no repositório para que o comando execute literalmente.`;
+  }
+  if ((m = text.match(/^Ship a small example file at (`[^`]+`) in the repository so (`[^`]+`) runs verbatim, or document a standard input flag \(e\.g\. `--bam` \/ `-i`\) if supported\.$/))) {
+    return lang === "es"
+      ? `Incluir un pequeño archivo de ejemplo en ${m[1]} dentro del repositorio para que ${m[2]} corra sin cambios, o documentar un parámetro estándar de entrada (por ejemplo \`--bam\` o \`-i\`).`
+      : `Incluir um pequeno arquivo de exemplo em ${m[1]} no repositório para que ${m[2]} execute sem alterações, ou documentar um parâmetro padrão de entrada (por exemplo \`--bam\` ou \`-i\`).`;
+  }
+  if (text === "Include a single-sample invocation example in README.md alongside multi-sample syntax.") {
+    return lang === "es"
+      ? "Incluir un ejemplo de invocación para una única muestra en `README.md` junto a la sintaxis multimuestra."
+      : "Incluir um exemplo de invocação para amostra única no `README.md` junto à sintaxe multiamostra.";
+  }
+  if (text === "Provide a concrete copy-pasteable single-sample command without ellipsis markers in README.md.") {
+    return lang === "es"
+      ? "Incluir en `README.md` un comando concreto para una muestra sin puntos suspensivos."
+      : "Incluir no `README.md` um comando concreto para uma amostra sem reticências.";
+  }
+  if ((m = text.match(/^Write paths relative to the repository root after (`[^`]+`) in README\.md\.$/))) {
+    return lang === "es"
+      ? `Escribir las rutas relativas a la raíz del repositorio tras ${m[1]} en \`README.md\`.`
+      : `Escrever os caminhos relativos à raiz do repositório após ${m[1]} no \`README.md\`.`;
+  }
+  if ((m = text.match(/^Add (`[^`]+`) (?:before the command )?to README\.md\.$/))) {
+    return lang === "es"
+      ? `Agregar ${m[1]} en \`README.md\`.`
+      : `Adicionar ${m[1]} no \`README.md\`.`;
+  }
+  if (text === "Document `git clone --recursive <repo-url>` in README.md.") {
+    return lang === "es"
+      ? "Documentar `git clone --recursive <url-del-repositorio>` en `README.md`."
+      : "Documentar `git clone --recursive <url-do-repositorio>` no `README.md`.";
+  }
+
+  return text;
+}
+
+export function localizeAssistedAdjustment(
+  adj: VerifiedAssistedAdjustment,
+  lang: Lang,
+): VerifiedAssistedAdjustment {
+  if (lang === "en") return adj;
+  return {
+    ...adj,
+    what_failed_strict: localizeWhatFailed(adj.what_failed_strict, lang),
+    adjustment_applied: localizeAdjustmentApplied(adj.adjustment_applied, lang),
+    author_fix: localizeAuthorFix(adj.author_fix, lang),
+  };
+}
+
+export function localizeManualBaseEnv(base: string | null | undefined, lang: Lang): string | undefined {
+  if (!base) return undefined;
+  if (lang === "en") return base;
+  if (lang === "es") {
+    return base
+      .replace(/\bConda ([^\s]+) Python ([0-9.]+) environment\b/i, "Entorno Conda $1 con Python $2")
+      .replace(/\bwith compiled SWIG C extension\b/i, "con extensión C SWIG compilada")
+      .replace(/\benvironment\b/gi, "entorno");
+  }
+  return base
+    .replace(/\bConda ([^\s]+) Python ([0-9.]+) environment\b/i, "Ambiente Conda $1 com Python $2")
+    .replace(/\bwith compiled SWIG C extension\b/i, "com extensão C SWIG compilada")
+    .replace(/\benvironment\b/gi, "ambiente");
+}
+
+export function isNarrativeStepsList(steps: string[] | undefined): boolean {
+  if (!steps || steps.length === 0) return false;
+  return steps.every((s) => {
+    const t = s.trim();
+    return /^[A-ZÁÉÍÓÚÑ]/.test(t) && /\.\s*$/.test(t);
+  });
+}
+
+export function localizeManualStepLine(line: string, lang: Lang): string {
+  if (lang === "en" || !line) return line;
+  let m: RegExpMatchArray | null;
+
+  if ((m = line.match(/^Cloned (`[^`]+`) at commit (`[^`]+`) without modifying any file in the checkout\.$/))) {
+    return lang === "es"
+      ? `Se clonó ${m[1]} en el commit ${m[2]} sin modificar ningún archivo del repositorio.`
+      : `Clonado ${m[1]} no commit ${m[2]} sem modificar nenhum arquivo do repositório.`;
+  }
+  if ((m = line.match(/^Created an isolated (`[^`]+`) conda environment with (.+)\.$/))) {
+    const rest = lang === "es" ? m[2].replace(/\s+and\s+(`[^`]+`)$/, " y $1") : m[2].replace(/\s+and\s+(`[^`]+`)$/, " e $1");
+    return lang === "es"
+      ? `Se creó un entorno Conda aislado (${m[1]}) con ${rest}.`
+      : `Criado um ambiente Conda isolado (${m[1]}) com ${rest}.`;
+  }
+  if ((m = line.match(/^Built the SWIG C extension \((.+)\) to produce (`[^`]+`) while keeping the upstream checkout untouched\.$/))) {
+    const inner = lang === "es"
+      ? m[1].replace(" inside ", " dentro de ").replace(" in a separate build copy ", " en una copia de compilación separada ")
+      : m[1].replace(" inside ", " dentro de ").replace(" in a separate build copy ", " em uma cópia de compilação separada ");
+    return lang === "es"
+      ? `Se compiló la extensión C SWIG (${inner}) generando ${m[2]} sin alterar el código original.`
+      : `Compilada a extensão C SWIG (${inner}) gerando ${m[2]} sem alterar o código original.`;
+  }
+  if ((m = line.match(/^Prepared (`[^`]+`) with the (\d+) CODIS loci in RepeatHMM's 8-column (`[^`]+`) format \((.+)\), staged (`[^`]+`) \(\+ (`[^`]+`)\) and (`[^`]+`) \(\+ (`[^`]+`)\), and ran (`[^`]+`)\.$/))) {
+    const note = lang === "es"
+      ? m[4].replace("predefined CODIS entries from", "entradas CODIS predefinidas de").replace(" plus ", " más ")
+      : m[4].replace("predefined CODIS entries from", "entradas CODIS predefinidas de").replace(" plus ", " mais ");
+    return lang === "es"
+      ? `Se preparó ${m[1]} con los ${m[2]} loci CODIS en el formato ${m[3]} de 8 columnas de RepeatHMM (${note}), se dispusieron ${m[5]} (${m[6]}) y ${m[7]} (${m[8]}), y se ejecutó ${m[9]}.`
+      : `Preparado ${m[1]} com os ${m[2]} loci CODIS no formato ${m[3]} de 8 colunas do RepeatHMM (${note}), preparados ${m[5]} (${m[6]}) e ${m[7]} (${m[8]}), e executado ${m[9]}.`;
+  }
+
+  return line;
+}

@@ -1,8 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import Link from "next/link";
-import { ChevronDown, ExternalLink, FileDown, ShieldCheck, Wrench } from "lucide-react";
+import { ChevronDown, ShieldCheck, Wrench } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import type { VerifiedReport } from "@/types/verified";
 import { classifyManual } from "@/lib/verified/status-summary";
@@ -236,26 +235,6 @@ export function ManualLevelBody({
           <ManualSuggestions run={run} />
         </div>
       )}
-
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-3 text-xs sm:text-sm">
-        <Link
-          href={companion.href}
-          className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline"
-        >
-          <span>{t("verified.levels.openStandaloneManual")}</span>
-          <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-        </Link>
-        {companion.pdfUrl && (
-          <a
-            href={companion.pdfUrl}
-            download
-            className="inline-flex items-center gap-1.5 font-medium text-teal-800 hover:underline dark:text-teal-300"
-          >
-            <FileDown className="h-4 w-4" aria-hidden />
-            <span>{t("verified.levels.downloadManualPdf")}</span>
-          </a>
-        )}
-      </div>
     </div>
   );
 }

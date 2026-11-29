@@ -19,6 +19,11 @@ import type { VerifiedReport, VerifiedWorkaround } from "@/types/verified";
 import { localizeVerdictReason } from "@/lib/verified/certificate";
 import { type HistoryRow } from "@/lib/verified/history";
 import { classifyManual } from "@/lib/verified/status-summary";
+import {
+  isNarrativeStepsList,
+  localizeManualBaseEnv,
+  localizeManualStepLine,
+} from "@/lib/verified/localize-assisted";
 import { GUIDE_URL } from "@/lib/verified/step1";
 import { cn } from "@/lib/utils";
 import { rowHref } from "./history";
@@ -175,8 +180,9 @@ export function ManualExecutionContext({ run }: { run: VerifiedReport }) {
   const withoutPrep =
     normalizeWithoutPreparation(loc?.without_preparation) ||
     normalizeWithoutPreparation(prep?.without_preparation);
-  const baseEnv = loc?.base || prep?.base;
-  const localizedReason = loc?.reason || localizeVerdictReason(run.verdict?.reason, t);
+  const baseEnv = loc?.base || localizeManualBaseEnv(prep?.base, language);
+  const localizedReason =
+    loc?.reason || loc?.plain_why || localizeVerdictReason(run.verdict?.reason, t);
   const failurePhase = run.verdict?.failure_phase ?? null;
   const manualSummary = classifyManual({
     level: run.level,
@@ -318,10 +324,25 @@ export function ManualReproSteps({ run }: { run: VerifiedReport }) {
       )}
 
       {prep?.steps && prep.steps.length > 0 && (
-        <CopyableCommandBlock
-          label={t("verified.strhubDid.prepStepsLabel")}
-          code={prep.steps.join("\n")}
-        />
+        isNarrativeStepsList(prep.steps) ? (
+          <div className="space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              {t("verified.strhubDid.prepStepsLabel")}
+            </p>
+            <ol className="list-decimal space-y-1.5 pl-5 leading-relaxed text-muted-foreground">
+              {prep.steps.map((stepLine, idx) => (
+                <li key={idx}>
+                  <InlineCodeText text={localizeManualStepLine(stepLine, language)} />
+                </li>
+              ))}
+            </ol>
+          </div>
+        ) : (
+          <CopyableCommandBlock
+            label={t("verified.strhubDid.prepStepsLabel")}
+            code={prep.steps.join("\n")}
+          />
+        )
       )}
 
       {verifiedRunCmd && (

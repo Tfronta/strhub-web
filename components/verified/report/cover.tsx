@@ -510,7 +510,7 @@ export function Cover({
                     manualCompanion
                       ? manualPassed
                         ? "border-teal-600/45 bg-teal-50/60 dark:border-teal-500/45 dark:bg-teal-950/25"
-                        : "border-amber-500/45 bg-amber-50/60 dark:border-amber-600/50 dark:bg-amber-950/25"
+                        : "border-red-500/45 bg-red-50/60 dark:border-red-600/50 dark:bg-red-950/25"
                       : "border-dashed bg-muted/20",
                   )}
                 >
@@ -531,7 +531,7 @@ export function Cover({
                         manualCompanion && manualPassed
                           ? "text-teal-900 dark:text-teal-300"
                           : manualCompanion
-                            ? "text-amber-900 dark:text-amber-300"
+                            ? "text-red-900 dark:text-red-300"
                             : "text-muted-foreground",
                       )}
                     >

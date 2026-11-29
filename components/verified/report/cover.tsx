@@ -424,7 +424,7 @@ export function Cover({
                     <p className="text-sm font-semibold leading-snug text-foreground">
                       {t("verified.levels.card1Title")}
                     </p>
-                    <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    <p className="text-xs font-medium text-muted-foreground">
                       {t("verified.levels.scope1")}
                     </p>
                     <p
@@ -460,7 +460,7 @@ export function Cover({
                     <p className="text-sm font-semibold leading-snug text-foreground">
                       {t("verified.levels.card2Title")}
                     </p>
-                    <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    <p className="text-xs font-medium text-muted-foreground">
                       {t("verified.levels.scope2")}
                     </p>
                     <p
@@ -518,7 +518,7 @@ export function Cover({
                     <p className="text-sm font-semibold leading-snug text-foreground">
                       {t("verified.levels.card3Title")}
                     </p>
-                    <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    <p className="text-xs font-medium text-muted-foreground">
                       {manualCompanion
                         ? manualPatched
                           ? t("verified.levels.scope3Patch")

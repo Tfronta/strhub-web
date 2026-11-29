@@ -3,6 +3,7 @@ import en from "@/lib/i18n/locales/en/verified";
 import es from "@/lib/i18n/locales/es/verified";
 import pt from "@/lib/i18n/locales/pt/verified";
 import { buildHumanConclusion } from "@/components/verified/report/human-conclusion";
+import { describeStep1Outcome } from "@/components/verified/report/cover";
 import { buildResultInterpretation } from "@/components/verified/report/result-interpretation";
 import type { VerifiedReport } from "@/types/verified";
 import { badgeFor } from "./badge";
@@ -372,5 +373,14 @@ describe("Phase 3 — Assisted track ('Corre con ajustes') & canonical report", 
     expect(interpCondaEn[1].body).not.toContain("started running");
     expect(tEn("verified.annex.run2PlannedCmd")).toContain("Planned command");
     expect(tEs("verified.assisted.stoppedBodyWithManual")).toContain("verificación manual disponible");
+
+    // Step 1 and Step 2 comparison boxes speak the exact same plain outcome language (zero "1/5 gates passed")
+    expect(describeStep1Outcome(stoppedInstallReport, tEn)).toBe(
+      "Could not start · Missing copyable steps in README",
+    );
+    expect(describeStep1Outcome(stoppedInstallReport, tEn)).not.toContain("passed");
+    expect(tEn("verified.assisted.dualStep2StoppedInstall", { count: "2" })).toBe(
+      "Stopped during installation (2 adjustment(s) tried)",
+    );
   });
 });

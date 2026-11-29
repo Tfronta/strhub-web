@@ -9,17 +9,52 @@
  * place on both.
  */
 import { useState } from "react";
-import { AlertTriangle, Check, ClipboardCheck, Copy, ExternalLink, FileDown, FileJson, Flag, Play, X } from "lucide-react";
+import { AlertTriangle, Check, ClipboardCheck, Copy, ExternalLink, FileDown, FileJson, Flag, Play, ShieldCheck, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/language-context";
 import type { VerifiedCertificate, VerifiedReport } from "@/types/verified";
-import { TONE, reachedLabel, type BadgeDisplay } from "@/lib/verified/badge";
+import { TONE, type BadgeDisplay } from "@/lib/verified/badge";
 import { classifyManual } from "@/lib/verified/status-summary";
 import { formatDate } from "@/lib/verified/format-date";
 import { cn } from "@/lib/utils";
 import type { PanelKind } from "@/lib/verified/dataset-provenance";
 import { KvTable, type KvRow } from "./certificate";
 import { InlineCodeText, manualLocale } from "./inline-code";
+
+export function describeStep1Outcome(
+  report: VerifiedReport,
+  t: (key: string, vars?: Record<string, string>) => string,
+): string {
+  const gates = report.gates ?? {};
+  const code = report.verdict?.code;
+  const step1Code = report.step1?.code;
+  const passed = code === "runs" || Boolean(gates.runs && gates.io);
+
+  if (passed) {
+    return t("verified.assisted.dualStep1Passed");
+  }
+  if (
+    code === "out_of_scope" ||
+    step1Code === "ours" ||
+    report.verdict?.basis === "strhub_infra" ||
+    report.verdict?.basis === "scope" ||
+    report.verdict?.basis === "strhub"
+  ) {
+    return t("verified.assisted.dualStep1ScopeBoundary");
+  }
+  if (code === "undetermined" || step1Code === "cannot_tell") {
+    return gates.installs
+      ? t("verified.assisted.dualStep1InstalledNotRun")
+      : t("verified.assisted.dualStep1MissingDocs");
+  }
+  if (gates.runs && !gates.io) {
+    return t("verified.assisted.dualStep1StoppedOutput");
+  }
+  if (gates.installs && !gates.runs) {
+    return t("verified.assisted.dualStep1StoppedRun");
+  }
+  return t("verified.assisted.dualStep1StoppedInstall");
+}
 
 export function Cover({
   report,
@@ -214,123 +249,121 @@ export function Cover({
             : "border-t-teal-600",
       )}
     >
-      {isManual && (
-        <div
-          className={cn(
-            "flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3 sm:px-6",
-            selfManual?.kind === "fail"
+      {/* Top prominent institutional banner + document actions */}
+      <div
+        className={cn(
+          "flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3.5 sm:px-6",
+          isManual
+            ? selfManual?.kind === "fail"
               ? "border-red-200/80 bg-red-50/90 text-red-950 dark:border-red-800/50 dark:bg-red-950/40 dark:text-red-200"
-              : "border-teal-200/80 bg-teal-50/90 text-teal-950 dark:border-teal-800/50 dark:bg-teal-950/40 dark:text-teal-200",
-          )}
-        >
-          <span className="inline-flex items-center gap-2 text-sm sm:text-base font-bold uppercase tracking-wide">
-            <ClipboardCheck className="h-4 w-4 shrink-0" aria-hidden />
-            {t("verified.mode.bannerManual")}
-          </span>
-          <span className="text-xs font-medium opacity-75">STRhub Verified</span>
-        </div>
-      )}
-      <div className="p-5 sm:p-6">
-      {!isManual && (
-        <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
-          {t("verified.mode.eyebrowAuto")}
-        </p>
-      )}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          {isManual && selfManual ? (
-            <span
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-sm font-bold tabular-nums",
-                selfManual.kind === "fail"
-                  ? "border-red-600/45 bg-red-50 text-red-900 dark:border-red-500/45 dark:bg-red-950/50 dark:text-red-200"
-                  : "border-teal-600/45 bg-teal-50 text-teal-900 dark:border-teal-500/45 dark:bg-teal-950/50 dark:text-teal-200"
-              )}
-            >
-              {selfManual.kind === "fail" ? (
-                <X className="h-3.5 w-3.5 shrink-0 stroke-[2.5]" aria-hidden />
-              ) : (
-                <Check className="h-3.5 w-3.5 shrink-0 stroke-[2.5]" aria-hidden />
-              )}
-              <span>{t("verified.statusTag.manualLabel")}</span>
-              <span className="opacity-55">·</span>
-              <span>
-                {selfManual.kind === "fail"
-                  ? t("verified.statusTag.manual.fail", { passed: String(selfManual.gatesPassed), total: "5" })
-                  : selfManual.kind === "pass_errors"
-                    ? t("verified.statusTag.manual.passErrors", { passed: String(selfManual.gatesPassed), total: "5" })
-                    : t("verified.statusTag.manual.pass", { passed: String(selfManual.gatesPassed), total: "5" })}
-              </span>
-            </span>
-          ) : (
-            <>
-              <Badge className={cn("w-fit px-2.5 py-0.5 text-sm font-bold", TONE[level.tone])}>{level.label}</Badge>
-              {report.assisted_run?.attempted && !report.assisted_run.passed && (
-                <a
-                  href="#verified-assisted-run"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/55 bg-amber-50/90 px-2.5 py-0.5 text-xs sm:text-sm font-semibold text-amber-950 transition-colors hover:bg-amber-100 dark:border-amber-500/60 dark:bg-amber-950/50 dark:text-amber-200"
-                >
-                  <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden />
-                  <span>
-                    {report.assisted_run.gates?.installs
-                      ? t("verified.assisted.coverPillStoppedRun")
-                      : t("verified.assisted.coverPillStoppedInstall")}
-                  </span>
-                </a>
-              )}
-              <span className="inline-flex items-center rounded-full border border-teal-600/40 bg-teal-50/70 px-2.5 py-0.5 text-xs sm:text-sm font-medium text-teal-900 dark:border-teal-600/50 dark:bg-teal-950/40 dark:text-teal-200">
-                {t("verified.mode.autoBadge")}
-              </span>
-              {(report.verdict?.code === "runs" || Boolean(report.gates?.runs && report.gates?.io)) &&
-                (report.output_verification?.content_verified === false ||
-                  report.verdict?.content_verified === false ||
-                  report.gates?.content === false) && (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/45 bg-amber-50/80 px-2.5 py-0.5 text-xs font-semibold text-amber-950 dark:border-amber-600/50 dark:bg-amber-950/40 dark:text-amber-200">
-                    <AlertTriangle className="h-3 w-3 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden />
-                    {t("verified.content.unverifiedBadge")}
-                  </span>
-                )}
-            </>
-          )}
-          {panel && (
-            <span className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs sm:text-sm text-muted-foreground">
-              {t(`verified.panel.${panel}`)}
-            </span>
-          )}
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          {effectiveCiRun && (
-            <a
-              href={effectiveCiRun}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted"
-            >
-              <Play className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
-              {t("verified.trial.runLink")}
-              <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
-            </a>
-          )}
-          {pdfUrl && (
-            <a
-              href={pdfUrl}
-              download
-              className="inline-flex items-center gap-1.5 rounded-md border border-teal-600/50 bg-teal-50/70 px-3 py-1.5 text-sm font-semibold text-teal-800 shadow-sm transition-colors hover:bg-teal-100/80 dark:bg-teal-950/40 dark:text-teal-300 dark:hover:bg-teal-950/70"
-            >
-              <FileDown className="h-4 w-4" />
-              {t("verified.files.pdf")}
-            </a>
-          )}
-        </div>
-      </div>
-      <h1 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">
-        {title}
-        {report.tool.version && (
-          <span className="ml-3 align-middle text-xl sm:text-2xl font-semibold text-muted-foreground">{report.tool.version}</span>
+              : "border-teal-200/80 bg-teal-50/90 text-teal-950 dark:border-teal-800/50 dark:bg-teal-950/40 dark:text-teal-200"
+            : report.assisted_run?.passed
+              ? "border-amber-200/80 bg-amber-50/70 text-amber-950 dark:border-amber-800/50 dark:bg-amber-950/30 dark:text-amber-100"
+              : "border-teal-200/70 bg-teal-50/60 text-teal-950 dark:border-teal-800/50 dark:bg-teal-950/30 dark:text-teal-100",
         )}
-      </h1>
-      <p className="font-mono text-sm sm:text-base text-muted-foreground">{slug}</p>
-      <KvTable rows={rows} labelWidth="11.5rem" />
+      >
+        <div className="inline-flex items-center gap-2.5">
+          {isManual ? (
+            <ClipboardCheck className="h-5 w-5 shrink-0 text-teal-700 dark:text-teal-400" aria-hidden />
+          ) : (
+            <ShieldCheck
+              className={cn(
+                "h-5 w-5 shrink-0",
+                report.assisted_run?.passed
+                  ? "text-amber-700 dark:text-amber-400"
+                  : "text-teal-700 dark:text-teal-400",
+              )}
+              aria-hidden
+            />
+          )}
+          <span className="text-sm sm:text-base font-bold tracking-wide">
+            {isManual ? t("verified.mode.bannerManual") : t("verified.mode.eyebrowAuto")}
+          </span>
+        </div>
+
+        {(effectiveCiRun || pdfUrl) && (
+          <div className="flex flex-wrap items-center gap-2">
+            {effectiveCiRun && (
+              <a
+                href={effectiveCiRun}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-md border bg-background/90 px-3 py-1.5 text-xs sm:text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-background"
+              >
+                <Play className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+                {t("verified.trial.runLink")}
+                <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
+              </a>
+            )}
+            {pdfUrl && (
+              <a
+                href={pdfUrl}
+                download
+                className="inline-flex items-center gap-1.5 rounded-md border border-teal-600/55 bg-background/95 px-3 py-1.5 text-xs sm:text-sm font-semibold text-teal-800 shadow-sm transition-colors hover:bg-teal-50 dark:text-teal-300 dark:hover:bg-teal-950/60"
+              >
+                <FileDown className="h-4 w-4" />
+                {t("verified.files.pdf")}
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+
+      <div className="p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
+            {title}
+            {report.tool.version && (
+              <span className="ml-2.5 align-middle text-xl sm:text-2xl font-semibold text-muted-foreground">
+                {report.tool.version}
+              </span>
+            )}
+          </h1>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {isManual && selfManual ? (
+              <span
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-md border px-3 py-1 text-sm font-bold tabular-nums",
+                  selfManual.kind === "fail"
+                    ? "border-red-600/45 bg-red-50 text-red-900 dark:border-red-500/45 dark:bg-red-950/50 dark:text-red-200"
+                    : "border-teal-600/45 bg-teal-50 text-teal-900 dark:border-teal-500/45 dark:bg-teal-950/50 dark:text-teal-200",
+                )}
+              >
+                {selfManual.kind === "fail" ? (
+                  <X className="h-3.5 w-3.5 shrink-0 stroke-[2.5]" aria-hidden />
+                ) : (
+                  <Check className="h-3.5 w-3.5 shrink-0 stroke-[2.5]" aria-hidden />
+                )}
+                <span>{t("verified.statusTag.manualLabel")}</span>
+                <span className="opacity-55">·</span>
+                <span>
+                  {selfManual.kind === "fail"
+                    ? t("verified.statusTag.manual.fail", { passed: String(selfManual.gatesPassed), total: "5" })
+                    : selfManual.kind === "pass_errors"
+                      ? t("verified.statusTag.manual.passErrors", { passed: String(selfManual.gatesPassed), total: "5" })
+                      : t("verified.statusTag.manual.pass", { passed: String(selfManual.gatesPassed), total: "5" })}
+                </span>
+              </span>
+            ) : (
+              <>
+                <Badge className={cn("w-fit px-3 py-1 text-sm font-bold", TONE[level.tone])}>
+                  {level.label}
+                </Badge>
+                {(report.verdict?.code === "runs" || Boolean(report.gates?.runs && report.gates?.io)) &&
+                  (report.output_verification?.content_verified === false ||
+                    report.verdict?.content_verified === false ||
+                    report.gates?.content === false) && (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/45 bg-amber-50/80 px-2.5 py-0.5 text-xs font-semibold text-amber-950 dark:border-amber-600/50 dark:bg-amber-950/40 dark:text-amber-200">
+                      <AlertTriangle className="h-3 w-3 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden />
+                      {t("verified.content.unverifiedBadge")}
+                    </span>
+                  )}
+              </>
+            )}
+          </div>
+        </div>
+        <KvTable rows={rows} labelWidth="11.5rem" />
 
       {!isManual && (report.assisted_run?.attempted || report.assisted_run?.evaluated) && report.assisted_run && (
         <div className="mt-5 border-t pt-4 space-y-3">
@@ -346,7 +379,7 @@ export function Cover({
                   {t("verified.assisted.dualStep1Tag")}
                 </p>
                 <p className="text-muted-foreground">
-                  {certificate.summary.reached}
+                  {describeStep1Outcome(report, t)}
                 </p>
               </div>
               <a
@@ -379,7 +412,6 @@ export function Cover({
                     ? t("verified.assisted.dualStep2NotExecutable")
                     : report.assisted_run.passed
                       ? t("verified.assisted.dualStep2Passed", {
-                          level: reachedLabel(report.assisted_run.level, t),
                           count: String(report.assisted_run.adjustments?.length ?? 1),
                         })
                       : report.assisted_run.gates?.runs

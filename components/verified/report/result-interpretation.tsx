@@ -51,12 +51,15 @@ function extractTerminalSignals(text: string): {
       : null;
 
   const mCouldNotFind = text.match(
-    /([^\s:'"`]+\.(?:fasta|fa|fna|bed|bam|cram|vcf|tsv|csv|json|txt|gz|groovy|py|jar|sh|config|yaml|yml))\s+could not be found/i,
+    /([^\s:'"`]+\.(?:fasta|fa|fna|bed|bam|cram|vcf|tsv|csv|json|txt|gz|groovy|py|jar|sh|config|yaml|yml))\s+(?:could not be found|does not exist)/i,
+  );
+  const mDirMissing = text.match(
+    /(?:Output directory|Input directory|Directory|File)\s+['"`]?([^\s'"`!]+)['"`]?\s+does not exist/i,
   );
   const mNoSuchFile = text.match(
     /(?:No such file or directory|cannot open(?:\s+file)?|FileNotFoundError)[^:\n]*:\s*['"`]?([^\s'"`\n]+)/i,
   );
-  const rawMissing = mCouldNotFind?.[1] ?? mNoSuchFile?.[1] ?? null;
+  const rawMissing = mCouldNotFind?.[1] ?? mDirMissing?.[1] ?? mNoSuchFile?.[1] ?? null;
   const missingFile =
     rawMissing && !rawMissing.startsWith("/etc/ssl/")
       ? cleanDetectedPath(rawMissing)

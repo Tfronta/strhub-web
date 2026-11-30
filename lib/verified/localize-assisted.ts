@@ -25,6 +25,14 @@ function localizeWhatFailed(text: string, lang: Lang): string {
       ? "El comando documentado escribe en un subdirectorio que puede no existir en una descarga limpia."
       : "O comando documentado grava em um subdiretório que pode não existir em um clone limpo.";
   }
+  if (
+    text ===
+    "The documented command reads paths from internal configuration files or custom arguments rather than a standard single-sample CLI flag."
+  ) {
+    return lang === "es"
+      ? "El comando documentado lee rutas desde archivos internos de configuración o argumentos propios en lugar de un parámetro estándar de muestra única."
+      : "O comando documentado lê caminhos a partir de arquivos internos de configuração ou argumentos próprios em vez de um parâmetro padrão de amostra única.";
+  }
 
   let m: RegExpMatchArray | null;
 
@@ -103,10 +111,18 @@ function localizeAdjustmentApplied(text: string, lang: Lang): string {
 
   let m: RegExpMatchArray | null;
 
-  if ((m = text.match(/^Built Conda environment directly from root (`[^`]+`) shipped in the commit\.$/))) {
+  if ((m = text.match(/^Built Conda environment directly from (?:root )?(`[^`]+`) shipped in the commit\.$/))) {
     return lang === "es"
-      ? `Se construyó el entorno Conda directamente desde el archivo raíz ${m[1]} incluido en el commit.`
-      : `O ambiente Conda foi construído diretamente a partir do arquivo raiz ${m[1]} incluído no commit.`;
+      ? `Se construyó el entorno Conda directamente desde el archivo ${m[1]} incluido en el commit.`
+      : `O ambiente Conda foi construído diretamente a partir do arquivo ${m[1]} incluído no commit.`;
+  }
+  if (
+    text ===
+    "Executed the documented command as written in a read-only checkout to surface the exact installation or runtime error without modifying repository files."
+  ) {
+    return lang === "es"
+      ? "Se ejecutó el comando documentado tal cual sobre el repositorio en solo lectura para mostrar el error exacto de instalación o ejecución sin modificar archivos."
+      : "O comando documentado foi executado tal como escrito sobre o repositório em somente leitura para exibir o erro exato de instalação ou execução sem modificar arquivos.";
   }
   if ((m = text.match(/^Executed root `install\.sh` script shipped in the commit with standard Ubuntu 22\.04 build packages\.$/))) {
     return lang === "es"
@@ -247,6 +263,14 @@ function localizeAuthorFix(text: string, lang: Lang): string {
     return lang === "es"
       ? "Documentar `git clone --recursive <url-del-repositorio>` en `README.md`."
       : "Documentar `git clone --recursive <url-do-repositorio>` no `README.md`.";
+  }
+  if (
+    text ===
+    "Accept direct CLI file flags (e.g. `--bam sample.bam --out results/`) or ship working relative example paths in the repository configuration."
+  ) {
+    return lang === "es"
+      ? "Admitir parámetros directos por línea de comandos (por ejemplo `--bam sample.bam --out results/`) o incluir rutas relativas funcionales de ejemplo en la configuración del repositorio."
+      : "Aceitar parâmetros diretos por linha de comando (por exemplo `--bam sample.bam --out results/`) ou incluir caminhos relativos funcionais de exemplo na configuração do repositório.";
   }
 
   return text;

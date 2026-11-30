@@ -351,10 +351,10 @@ export default function NGSChart({
         <table className="w-full min-w-[38rem] text-sm">
           <thead className="bg-muted/40">
             <tr>
-              <th className="px-2.5 py-2 text-center w-20">
+              <th className="px-2.5 py-2 text-center w-20 whitespace-nowrap">
                 {t("mixProfiles.ngs.tableAllele")}
               </th>
-              <th className="px-2.5 py-2 text-center w-16">
+              <th className="px-2.5 py-2 text-center w-16 whitespace-nowrap">
                 <div className="inline-flex items-center justify-center gap-1">
                   {supportLabel}
                   <UITooltip>
@@ -385,7 +385,7 @@ export default function NGSChart({
                   </UITooltip>
                 </div>
               </th>
-              <th className="px-2.5 py-2 text-left">
+              <th className="px-2.5 py-2 text-left whitespace-nowrap">
                 <div className="flex items-center gap-1">
                   {t("mixProfiles.ngs.tableRepeatSequence")}
                   <UITooltip>
@@ -431,7 +431,7 @@ export default function NGSChart({
                   </UITooltip>
                 </div>
               </th>
-              <th className="px-2.5 py-2 text-left w-full">
+              <th className="px-2.5 py-2 text-left w-full whitespace-nowrap">
                 <div className="flex items-center gap-1">
                   {t("mixProfiles.ngs.fullSequenceColumnLabel")}
                   <UITooltip>
@@ -558,7 +558,10 @@ export default function NGSChart({
                       "—"
                     )}
                   </td>
-                  <td className="px-2.5 py-2 text-left font-mono text-xs align-top">
+                  {/* max-w-0 + w-full: the sequence column takes the width the
+                      other columns leave and scrolls inside its own cell, so a
+                      long amplicon never widens the table past the card. */}
+                  <td className="px-2.5 py-2 text-left font-mono text-xs align-top w-full max-w-0">
                     {(() => {
                       const raw = String(r.fullSequence ?? "").trim();
                       const segs = r.fullSequenceSegments;

@@ -234,6 +234,7 @@ export function ManualLevelBody({
           logs={manualLogs}
           preferredLeg={preferredManualLog}
           preflight={false}
+          scrollToEnd={patched}
         />
       )}
 

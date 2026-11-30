@@ -191,11 +191,11 @@ export function Cover({
             ? t("verified.mode.autoLevelsDetail")
             : t("verified.mode.autoDetail"),
     },
-    ...(!report.assisted_run?.attempted && !report.assisted_run?.evaluated
+    ...(!report.assisted_run?.attempted && !report.assisted_run?.evaluated && !manualCompanion
       ? [{ label: t("verified.certificate.cover.reached"), value: certificate.summary.reached }]
       : []),
     ...(() => {
-      if (report.assisted_run?.attempted || report.assisted_run?.evaluated) return [];
+      if (report.assisted_run?.attempted || report.assisted_run?.evaluated || Boolean(manualCompanion)) return [];
       const loc = manualLocale(report, language);
       const whyText = isManual
         ? (loc?.plain_why ||

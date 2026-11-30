@@ -91,9 +91,9 @@ export function trialSlug(repoSlug: string, ref: string): string {
 }
 
 /**
- * Resolve what to verify when the submitter did not say. The latest release is
- * what a paper cites and what a user installs; failing that the newest tag;
- * failing that the head of the default branch, which is at least a commit.
+ * Resolve what to verify when the submitter did not say: always the latest
+ * commit at the head of the default branch (matching `git clone <url>`),
+ * unless an explicit tag, branch, or commit SHA was typed.
  * Always returns a SHA, so the trial is pinned however it was asked for.
  */
 export async function resolveRef(
@@ -109,20 +109,6 @@ export async function resolveRef(
     if (ref && ref.trim()) {
       const sha = await commitOf(ref.trim());
       return sha ? { sha, label: ref.trim(), how: "given" } : null;
-    }
-    const release = await ghPublic<{ tag_name: string }>(`/repos/${repoSlug}/releases/latest`);
-    if (release?.tag_name) {
-      const sha = await commitOf(release.tag_name);
-      if (sha) return { sha, label: release.tag_name, how: "release" };
-    }
-    // Forks inherit historical tags from the upstream repository; on a fork with
-    // no release, the fork's own current work is on default_branch, not an old tag.
-    if (!repo.fork) {
-      const tags = await ghPublic<{ name: string }[]>(`/repos/${repoSlug}/tags?per_page=1`);
-      if (tags?.[0]?.name) {
-        const sha = await commitOf(tags[0].name);
-        if (sha) return { sha, label: tags[0].name, how: "tag" };
-      }
     }
     const sha = await commitOf(repo.default_branch);
     return sha ? { sha, label: repo.default_branch, how: "head" } : null;

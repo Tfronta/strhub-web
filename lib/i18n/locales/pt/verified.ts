@@ -1002,8 +1002,8 @@ export default {
       repoPlaceholder: "https://github.com/owner/tool",
       refLabel: "Versão, tag ou commit (STRhub carrega automaticamente o último commit)",
       refPlaceholder: "Deixe em branco para o último commit automático ou digite v1.0, main, sha...",
-      refHint: "Opcional. Ao inserir o repositório, o STRhub busca e fixa automaticamente a versão ou release mais recente publicado. Se desejar avaliar uma versão anterior ou commit específico, você pode informá-lo aqui.",
-      refResolving: "Detectando automaticamente a versão mais recente…",
+      refHint: "Opcional. Ao inserir o repositório, o STRhub busca e fixa automaticamente o último commit do branch principal. Se desejar avaliar uma tag, branch ou commit anterior específico, você pode informá-lo aqui.",
+      refResolving: "Detectando automaticamente o último commit…",
       refPinnedLabel: "Commit fixo:",
       refResolved: "{label} ({how})",
       refHow: {

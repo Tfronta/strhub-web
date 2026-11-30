@@ -107,7 +107,7 @@ export function RecordedTerminal({
               id={picker}
               value={selected.leg}
               onChange={(event) => setLeg(event.target.value)}
-              className="max-w-56 rounded border border-slate-600 bg-slate-900 px-2 py-1 text-xs"
+              className="max-w-72 rounded border border-slate-600 bg-slate-900 px-2 py-1 text-xs"
             >
               {logs.map((log) => <option key={log.leg} value={log.leg}>{log.label}</option>)}
             </select>

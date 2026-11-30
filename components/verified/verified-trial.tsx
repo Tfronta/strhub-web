@@ -557,6 +557,14 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
                     pdfUrl: status.existing.manual.pdfPath
                       ? `https://raw.githubusercontent.com/Tfronta/strhub-verified-next/gh-pages/${status.existing.manual.pdfPath.replace(/^\/+/, "")}`
                       : undefined,
+                    baseUrl: status.existing.manual.reportPath
+                      ? (() => {
+                          const p = status.existing.manual.reportPath.replace(/^\/+/, "");
+                          return p.includes("/")
+                            ? `https://raw.githubusercontent.com/Tfronta/strhub-verified-next/gh-pages/${p.replace(/\/[^/]+$/, "")}`
+                            : "https://raw.githubusercontent.com/Tfronta/strhub-verified-next/gh-pages";
+                        })()
+                      : undefined,
                   }
                 : null
             }

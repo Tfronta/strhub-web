@@ -3,12 +3,15 @@
 import type { ReactNode } from "react";
 import { ChevronDown, ShieldCheck, Wrench } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
-import type { VerifiedReport } from "@/types/verified";
+import type { VerifiedLevel, VerifiedReport } from "@/types/verified";
+import { LOG_LEGS } from "@/lib/verified/log-files";
 import { classifyManual } from "@/lib/verified/status-summary";
 import { cn } from "@/lib/utils";
 import { HeadedProvider } from "./certificate";
+import { GatesLadder } from "./gates";
 import { ManualExecutionContext, ManualReproSteps, ManualSuggestions } from "./instrument";
 import { OutputContent } from "./output";
+import { RecordedTerminal, type ReportLog } from "./terminal";
 
 export type VerificationLevelNumber = 1 | 2 | 3;
 
@@ -16,6 +19,7 @@ export interface ManualCompanionData {
   report: VerifiedReport;
   href: string;
   pdfUrl?: string;
+  baseUrl?: string;
 }
 
 export function openVerificationLevel(level: VerificationLevelNumber) {
@@ -173,6 +177,26 @@ export function ManualLevelBody({
       run.io_detail?.outputs?.[0] ||
       run.output_preview,
   );
+  const manualLogs: ReportLog[] = companion.baseUrl
+    ? LOG_LEGS.flatMap((leg) => {
+        const terminal = run.terminals?.[leg];
+        const filename = terminal ?? run.logs?.[leg];
+        if (!filename || !/^[A-Za-z0-9_][A-Za-z0-9._-]*\.txt$/.test(filename)) return [];
+        const fixture = run.datasets?.find((dataset) => dataset.leg === leg)?.fixture_source;
+        return [{
+          leg,
+          label: t(`verified.trial.log.${fixture === "strhub" && leg === "own" ? "external" : leg}`),
+          href: `${companion.baseUrl}/${filename}`,
+          hasInvocation: Boolean(terminal),
+        }];
+      })
+    : [];
+  const preferredManualLog =
+    run.gates?.installs === false
+      ? "build"
+      : run.datasets?.some((d) => d.leg === "own" && d.available)
+        ? "own"
+        : "external";
 
   return (
     <div className="space-y-5">
@@ -204,6 +228,18 @@ export function ManualLevelBody({
       </div>
 
       <ManualExecutionContext run={run} />
+
+      {manualLogs.length > 0 && (
+        <RecordedTerminal
+          logs={manualLogs}
+          preferredLeg={preferredManualLog}
+          preflight={false}
+        />
+      )}
+
+      {run.gates && (
+        <GatesLadder gates={run.gates as Record<VerifiedLevel, boolean>} hideHowToRead />
+      )}
 
       <ManualReproSteps run={run} />
 

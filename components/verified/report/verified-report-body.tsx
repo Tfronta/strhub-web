@@ -238,6 +238,14 @@ export function VerifiedReportBody({
           pdfUrl: note.row.pdf
             ? `https://raw.githubusercontent.com/Tfronta/strhub-verified-next/gh-pages/${note.row.pdf.replace(/^\/+/, "")}`
             : undefined,
+          baseUrl: note.row.report
+            ? (() => {
+                const p = note.row.report.replace(/^\/+/, "");
+                return p.includes("/")
+                  ? `https://raw.githubusercontent.com/Tfronta/strhub-verified-next/gh-pages/${p.replace(/\/[^/]+$/, "")}`
+                  : "https://raw.githubusercontent.com/Tfronta/strhub-verified-next/gh-pages";
+              })()
+            : undefined,
         }
       : null);
   const coverBadge = unifiedReportBadge(
@@ -260,7 +268,7 @@ export function VerifiedReportBody({
       ? 2
       : effectiveManualCompanion
         ? 3
-        : report.assisted_run?.attempted || report.assisted_run?.evaluated
+        : report.assisted_run?.attempted
           ? 2
           : 1;
 

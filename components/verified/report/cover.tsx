@@ -251,42 +251,61 @@ export function Cover({
     });
   }
 
+  const headerTheme: "teal" | "amber" | "red" | "slate" = isManual
+    ? selfManual?.kind === "fail"
+      ? "red"
+      : "teal"
+    : level.tone === "green" || level.tone === "tealSoft"
+      ? "teal"
+      : level.tone === "amber"
+        ? "amber"
+        : level.tone === "red"
+          ? "red"
+          : "slate";
+
   return (
     <div
       className={cn(
         "mt-6 overflow-hidden rounded-lg border border-t-4 bg-card",
-        isManual
-          ? selfManual?.kind === "fail"
-            ? "border-t-red-500"
-            : "border-t-teal-600"
-          : report.assisted_run?.passed
-            ? "border-t-amber-500"
-            : "border-t-teal-600",
+        headerTheme === "teal" && "border-t-teal-600",
+        headerTheme === "amber" && "border-t-amber-500",
+        headerTheme === "red" && "border-t-red-500",
+        headerTheme === "slate" && "border-t-slate-400 dark:border-t-slate-500",
       )}
     >
       {/* Top prominent institutional banner + document actions */}
       <div
         className={cn(
           "flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3.5 sm:px-6",
-          isManual
-            ? selfManual?.kind === "fail"
-              ? "border-red-200/80 bg-red-50/90 text-red-950 dark:border-red-800/50 dark:bg-red-950/40 dark:text-red-200"
-              : "border-teal-200/80 bg-teal-50/90 text-teal-950 dark:border-teal-800/50 dark:bg-teal-950/40 dark:text-teal-200"
-            : report.assisted_run?.passed
-              ? "border-amber-200/80 bg-amber-50/70 text-amber-950 dark:border-amber-800/50 dark:bg-amber-950/30 dark:text-amber-100"
-              : "border-teal-200/70 bg-teal-50/60 text-teal-950 dark:border-teal-800/50 dark:bg-teal-950/30 dark:text-teal-100",
+          headerTheme === "teal" &&
+            "border-teal-200/70 bg-teal-50/60 text-teal-950 dark:border-teal-800/50 dark:bg-teal-950/30 dark:text-teal-100",
+          headerTheme === "amber" &&
+            "border-amber-200/80 bg-amber-50/70 text-amber-950 dark:border-amber-800/50 dark:bg-amber-950/30 dark:text-amber-100",
+          headerTheme === "red" &&
+            "border-red-200/80 bg-red-50/80 text-red-950 dark:border-red-800/50 dark:bg-red-950/35 dark:text-red-200",
+          headerTheme === "slate" &&
+            "border-border bg-muted/55 text-foreground dark:bg-slate-900/60",
         )}
       >
         <div className="inline-flex items-center gap-2.5">
           {isManual ? (
-            <ClipboardCheck className="h-5 w-5 shrink-0 text-teal-700 dark:text-teal-400" aria-hidden />
+            <ClipboardCheck
+              className={cn(
+                "h-5 w-5 shrink-0",
+                headerTheme === "red"
+                  ? "text-red-700 dark:text-red-400"
+                  : "text-teal-700 dark:text-teal-400",
+              )}
+              aria-hidden
+            />
           ) : (
             <ShieldCheck
               className={cn(
                 "h-5 w-5 shrink-0",
-                report.assisted_run?.passed
-                  ? "text-amber-700 dark:text-amber-400"
-                  : "text-teal-700 dark:text-teal-400",
+                headerTheme === "teal" && "text-teal-700 dark:text-teal-400",
+                headerTheme === "amber" && "text-amber-700 dark:text-amber-400",
+                headerTheme === "red" && "text-red-700 dark:text-red-400",
+                headerTheme === "slate" && "text-muted-foreground",
               )}
               aria-hidden
             />
@@ -309,7 +328,14 @@ export function Cover({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-md border bg-background/90 px-3 py-1.5 text-xs sm:text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-background"
               >
-                <Play className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+                <Play
+                  className={cn(
+                    "h-3.5 w-3.5",
+                    headerTheme === "teal"
+                      ? "text-teal-600 dark:text-teal-400"
+                      : "text-muted-foreground",
+                  )}
+                />
                 {t("verified.trial.runLink")}
                 <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
               </a>
@@ -318,7 +344,12 @@ export function Cover({
               <a
                 href={pdfUrl}
                 download
-                className="inline-flex items-center gap-1.5 rounded-md border border-teal-600/55 bg-background/95 px-3 py-1.5 text-xs sm:text-sm font-semibold text-teal-800 shadow-sm transition-colors hover:bg-teal-50 dark:text-teal-300 dark:hover:bg-teal-950/60"
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-md border bg-background/95 px-3 py-1.5 text-xs sm:text-sm font-semibold shadow-sm transition-colors",
+                  headerTheme === "teal"
+                    ? "border-teal-600/55 text-teal-800 hover:bg-teal-50 dark:text-teal-300 dark:hover:bg-teal-950/60"
+                    : "border-border text-foreground hover:bg-muted",
+                )}
               >
                 <FileDown className="h-4 w-4" />
                 {t("verified.files.pdf")}

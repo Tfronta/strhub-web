@@ -1,7 +1,7 @@
 // Enhanced marker data with NIST STRBase integration
 import { markerFrequenciesCE, type CEPop, type AlleleEntry } from "@/app/marker/[id]/markerFrequencies"
 
-// === NUEVO: helpers para mapear el id del marcador a la clave del objeto ===
+// Helpers para mapear el id del marcador a la clave del objeto
 const key = (s: string) => s.toLowerCase().replace(/\s+/g, "_").replace(/-/g, "_")
 
 const pf = (markerId: string): Record<CEPop, AlleleEntry[]> => ({

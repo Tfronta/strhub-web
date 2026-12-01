@@ -235,7 +235,7 @@ export default function AdminDashboard() {
     setEditingEntry(null);
   };
 
-  // ✅ Corregido: regex correcta + leer respuesta solo 1 vez
+  // La respuesta se lee una sola vez
   async function handleCreate() {
     if (!title.trim() || !content.trim()) return;
     try {

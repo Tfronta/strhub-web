@@ -78,7 +78,7 @@ export function generateContent(
     const { sequence } = buildFastaPlusStrand(m, { flankBp, alleleRepeats: r });
 
     if (type === "standard") {
-      // 1 alelo por bloque; si luego quieres 1 archivo por alelo, haces split por "\n\n"
+      // Un alelo por bloque, separados por una línea en blanco
       blocks.push(`>${m.name}_${m.chromosome}_allele_${r}\n${sequence}`);
     } else if (type === "reference") {
       // Reference-style: header con motivo + rango [n]_m

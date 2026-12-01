@@ -285,7 +285,7 @@ export function MarkerView({
           if (first) setSelectedPopulation(first);
         })
         .catch((err) =>
-          console.error("[v0] Failed to load X-STR frequencies:", err),
+          console.error("Failed to load X-STR frequencies:", err),
         );
     }
   }, [markerId, marker]);

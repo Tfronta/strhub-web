@@ -78,7 +78,7 @@ export function buildMarkerRefsFromMarkerData() {
     const repeatLen    = run.end - run.start;
     const refAlleleRepeats = Math.max(1, Math.round(repeatLen / canonicalMotif.length));
 
-    // 5) Guardar con clave en MAYÚSCULAS (para machar fácil con tus ids/names)
+    // 5) Guardar con clave en MAYÚSCULAS (así coincide con los ids y nombres de los marcadores)
     const keyUpper = (entry.name ?? id).toString().toUpperCase();
     out[keyUpper] = { motif: canonicalMotif, refAlleleRepeats, leftRefPlus, rightRefPlus };
   }

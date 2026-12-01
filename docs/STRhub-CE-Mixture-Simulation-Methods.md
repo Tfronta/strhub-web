@@ -88,7 +88,7 @@ La posición del producto de stutter puede ser decimal si el padre es microvaria
 
 ### 5.2 Tasas por locus
 
-- Las **tasas base** (minus1, minus2, plus1) pueden ser **específicas por locus**. Cuando existen, provienen de datos publicados (en el código se cita "Luciellen" como fuente de tasas por locus para CE). Para loci sin preset se usa un valor por defecto (p. ej. minus1 ≈ 0,06–0,10, plus1 ≈ 0,02).
+- Las **tasas base** (minus1, minus2, plus1) pueden ser **específicas por locus**. Cuando existen, provienen de datos publicados y están en la tabla `STUTTER_CE` del código. Para loci sin preset se usa un valor por defecto (p. ej. minus1 ≈ 0,06–0,10, plus1 ≈ 0,02).
 - Un **factor de escala de stutter** (por defecto 1,0) multiplica todas las tasas; puede subir hasta ~1,5–2,0 en la interfaz para simular condiciones con más stutter.
 - La tasa efectiva usada en cada realización se obtiene añadiendo una perturbación gaussiana pequeña (desviación típica ≈ 0,01–0,02) y se limita a un máximo (p. ej. 0,22 o 0,30 si el factor de escala es alto) para evitar tasas no realistas.
 
@@ -172,7 +172,7 @@ Cuando en una misma posición hay tanto un pico verdadero como stutter:
 | κ_RFU (escala CE) | 8000 |
 | Eficiencia locus CE | 0,95 |
 | σ lognormal (altura base) | 0,12–0,25 |
-| Stutter minus1 (por locus) | ~0,05–0,17 (Luciellen); default ~0,06–0,10 |
+| Stutter minus1 (por locus) | ~0,05–0,17 (tabla por locus); default ~0,06–0,10 |
 | Stutter plus1 | ~0,01–0,04; default ~0,02 |
 | Stutter minus2 | ~0,01 (cuando existe) |
 | σ lognormal stutter | 0,12 |
@@ -189,7 +189,7 @@ Cuando en una misma posición hay tanto un pico verdadero como stutter:
 
 ## 13. Referencias y fuentes de datos
 
-- **Tasas de stutter por locus (CE):** cuando se usan valores específicos, se citan como "de Luciellen" en el código (referencia a datos de tasas por locus para CE).
+- **Tasas de stutter por locus (CE):** los valores específicos están en la tabla `STUTTER_CE` del código.
 - **Relación área/altura en CE:** rango 3,5–5,0 para condiciones típicas (Butler, 2015).
 - **Catálogo de alelos:** derivado del catálogo del proyecto (CODIS Core) para definir alelos válidos y microvariantes.
 - **Genotipos de muestra:** base de datos interna (p. ej. muestras 1000 Genomes u otras) para definir contribuyentes y sus alelos por locus.

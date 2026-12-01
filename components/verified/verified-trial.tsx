@@ -526,6 +526,22 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
             backLink={false}
             afterHeader={verdictBlock}
             afterAssisted={actionOptionsBlock}
+            existingManualSummary={
+              status?.existing?.manual
+                ? (() => {
+                    const mSum = classifyManual({
+                      level: status.existing.manual.level,
+                      verdict: status.existing.manual.verdict,
+                      instrument: "curated",
+                    });
+                    return {
+                      passed: mSum?.kind === "pass" || mSum?.kind === "pass_errors",
+                      sha: report.source.ref_resolved ?? report.source.ref ?? "",
+                      href: status.existing.href,
+                    };
+                  })()
+                : null
+            }
             strictDockerfile={status?.recipe?.dockerfile}
             repoDockerfile={repoDockerfile}
           />

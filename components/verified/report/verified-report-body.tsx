@@ -38,7 +38,7 @@ import { summarizeDatasets } from "@/lib/verified/dataset-provenance";
 import { terminalOutputSummary } from "@/lib/verified/output-evidence";
 import { Cover, describeStep1Outcome } from "./cover";
 import { Section, BoxedList, ConclusionBox, HeadedProvider, sectionCounter } from "./certificate";
-import { HumanConclusionCard } from "./human-conclusion";
+import { HumanConclusionCard, type ExistingManualSummary } from "./human-conclusion";
 import { ResultInterpretationCard } from "./result-interpretation";
 import { GatesLadder, type ExtraGateRow } from "./gates";
 import { RecordedTerminal, type ReportLog } from "./terminal";
@@ -99,8 +99,8 @@ export function VerifiedReportBody({
   backLink = true,
   afterHeader,
   afterAssisted,
-  hasExistingManual = false,
   manualCompanion,
+  existingManualSummary,
   afterSource,
   strictDockerfile,
   repoDockerfile,
@@ -126,10 +126,10 @@ export function VerifiedReportBody({
   afterHeader?: ReactNode;
   /** Follow-up options rendered after both automatic tracks complete. */
   afterAssisted?: ReactNode;
-  /** Whether a published manual verification already exists for this commit/tool. */
-  hasExistingManual?: boolean;
   /** Full manual verification companion report for inline Level 3 presentation. */
   manualCompanion?: ManualCompanionData | null;
+  /** Separate summary of an existing published manual verification on this exact commit (shown only in Conclusion on trials). */
+  existingManualSummary?: ExistingManualSummary | null;
   /** Legacy optional slot after metadata (omitted when installBlocked). */
   afterSource?: ReactNode;
   /** Evaluator Dockerfile for Run 1, shown in the Technical Annex. */
@@ -732,6 +732,7 @@ export function VerifiedReportBody({
               <HumanConclusionCard
                 report={report}
                 manualReport={effectiveManualCompanion?.report}
+                existingManual={existingManualSummary}
               />
             </Section>
 

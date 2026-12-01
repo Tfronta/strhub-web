@@ -1,14 +1,25 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
+import { shortSha } from "@/lib/verified/history";
 import { classifyManual } from "@/lib/verified/status-summary";
 import { blockedBeforeInstall, blockedGateOf } from "@/lib/verified/gate-state";
 import type { VerifiedReport } from "@/types/verified";
 
+export interface ExistingManualSummary {
+  passed: boolean;
+  sha: string;
+  href: string;
+}
+
 export interface HumanConclusionItem {
   title: string;
   body: string;
+  linkHref?: string;
+  linkLabel?: string;
 }
 
 export function buildHumanConclusion(
@@ -16,6 +27,7 @@ export function buildHumanConclusion(
   isManualRun: boolean,
   t: (key: string, vars?: Record<string, string>) => string,
   manualReport?: VerifiedReport | null,
+  existingManual?: ExistingManualSummary | null,
 ): { items: HumanConclusionItem[] } {
   const gates = report.gates ?? {};
   const v = report.verdict;
@@ -114,30 +126,53 @@ export function buildHumanConclusion(
     dataBody = t("verified.humanConclusion.dataNone");
   }
 
-  return {
-    items: [
-      { title: t("verified.humanConclusion.qWork"), body: workBody },
-      { title: t("verified.humanConclusion.qDocs"), body: docsBody },
-      { title: t("verified.humanConclusion.qData"), body: dataBody },
-      {
-        title: t("verified.humanConclusion.qScope"),
-        body: t("verified.humanConclusion.scopeBody"),
-      },
-    ],
-  };
+  const items: HumanConclusionItem[] = [
+    { title: t("verified.humanConclusion.qWork"), body: workBody },
+  ];
+
+  if (!isManualRun && !manualReport && existingManual) {
+    const verLabel = shortSha(existingManual.sha || report.source?.ref_resolved || report.source?.ref);
+    items.push({
+      title: t("verified.humanConclusion.qExistingManual", { ver: verLabel }),
+      body: existingManual.passed
+        ? t("verified.humanConclusion.existingManualPassBody", { ver: verLabel })
+        : t("verified.humanConclusion.existingManualFailBody", { ver: verLabel }),
+      linkHref: existingManual.href,
+      linkLabel: t("verified.humanConclusion.existingManualLink"),
+    });
+  }
+
+  items.push(
+    { title: t("verified.humanConclusion.qDocs"), body: docsBody },
+    { title: t("verified.humanConclusion.qData"), body: dataBody },
+    {
+      title: t("verified.humanConclusion.qScope"),
+      body: t("verified.humanConclusion.scopeBody"),
+    },
+  );
+
+  return { items };
 }
 
 export function HumanConclusionCard({
   report,
   isManualRun = false,
   manualReport,
+  existingManual,
 }: {
   report: VerifiedReport;
   isManualRun?: boolean;
   manualReport?: VerifiedReport | null;
+  existingManual?: ExistingManualSummary | null;
 }) {
   const { t } = useLanguage();
-  const { items } = buildHumanConclusion(report, isManualRun, t, manualReport);
+  const { items } = buildHumanConclusion(
+    report,
+    isManualRun,
+    t,
+    manualReport,
+    existingManual,
+  );
 
   return (
     <div className="mt-4 rounded-lg border border-teal-600/50 bg-teal-50/60 p-5 text-base leading-relaxed dark:bg-teal-950/20">
@@ -153,6 +188,18 @@ export function HumanConclusionCard({
             <p className="leading-relaxed">
               <strong className="font-semibold text-foreground">{item.title}</strong>{" "}
               <span className="text-foreground/90">{item.body}</span>
+              {item.linkHref && item.linkLabel && (
+                <>
+                  {" "}
+                  <Link
+                    href={item.linkHref}
+                    className="inline-flex items-center gap-1 font-semibold text-teal-800 underline underline-offset-2 hover:text-teal-950 dark:text-teal-300 dark:hover:text-teal-200"
+                  >
+                    <span>{item.linkLabel}</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                  </Link>
+                </>
+              )}
             </p>
           </li>
         ))}

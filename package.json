@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "indexnow": "tsx scripts/indexnow.ts"
+    "indexnow": "tsx scripts/indexnow.ts",
+    "check:comments": "node scripts/check-comments.mjs"
   },
   "dependencies": {
     "@contentful/rich-text-react-renderer": "^16.1.5",

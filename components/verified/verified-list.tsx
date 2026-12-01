@@ -523,8 +523,8 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
                       </CardHeader>
 
                       {singleItem ? (
-                        <CardContent className="pt-0">
-                          <div className="flex items-center justify-between gap-2 border-t pt-3 flex-wrap">
+                        <CardContent className="pt-3.5">
+                          <div className="flex items-center justify-between gap-2 border-t pt-3.5 flex-wrap">
                             {singleGenerated ? (
                               <p className="text-[11px] text-muted-foreground">
                                 {t("verified.history.verifiedOn", {
@@ -548,8 +548,8 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
                         </CardContent>
                       ) : (
                         isOpen && (
-                          <CardContent className="pt-0">
-                            <div className="space-y-2.5 border-t pt-3 max-h-[340px] overflow-y-auto">
+                          <CardContent className="pt-3.5">
+                            <div className="space-y-2.5 border-t pt-3.5 max-h-[340px] overflow-y-auto">
                               {group.foldedRows.map((item) => (
                                 <VerificationRowCard
                                   key={`${item.row.slug}-${item.row.sha}`}

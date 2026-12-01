@@ -127,11 +127,6 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
       aria-labelledby="trial-step1"
     >
       <div className="flex flex-wrap items-center gap-2.5">
-        {verdict && (
-          <Badge className={`${VERDICT_TONE[verdict.code]} border-transparent text-xs sm:text-sm`}>
-            {t(`verified.trial.verdict.${verdict.code}`)}
-          </Badge>
-        )}
         <p className="text-xs sm:text-sm font-medium uppercase tracking-wide text-muted-foreground">
           {t("verified.trial.step1.heading")}
         </p>
@@ -256,6 +251,27 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
   const actionOptionsBlock =
     step1 && step1.code !== "runs" && report && !assistedPassed ? (
       <div className="space-y-4">
+        {status?.existing && !status.existing.manual && (
+          <div className="rounded-lg border border-sky-500/40 bg-sky-50/70 p-4 text-sm dark:border-sky-500/35 dark:bg-sky-950/30">
+            <p className="text-xs font-semibold uppercase tracking-wide text-sky-800 dark:text-sky-300">
+              {t("verified.trial.existingAuto.tag")}
+            </p>
+            <p className="mt-1 font-semibold text-foreground">
+              {t("verified.trial.existingAuto.title")}
+            </p>
+            <p className="mt-1 leading-relaxed text-muted-foreground">
+              {t("verified.trial.existingAuto.body")}
+            </p>
+            <div className="mt-3">
+              <Button asChild size="sm" variant="outline">
+                <Link href={status.existing.href}>
+                  {t("verified.trial.existingAuto.cta")}
+                  <ArrowRight className="ml-1.5 h-3.5 w-3.5" aria-hidden />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        )}
         <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
           {t("verified.trial.manualReview.nextStepsLead")}
         </p>

@@ -46,7 +46,7 @@ export const TONE: Record<BadgeTone, string> = {
 export const VERDICT_TONE: Record<VerifiedVerdictCode, string> = {
   runs: "bg-teal-600 text-white",
   fails: "bg-red-600 text-white",
-  undetermined: "bg-slate-500 text-white",
+  undetermined: "bg-red-600 text-white",
   out_of_scope: "bg-slate-500 text-white",
 };
 
@@ -74,7 +74,7 @@ export function badgeFor(run: BadgeInput, t: Translate): BadgeDisplay {
   if (run.assisted_runs) {
     return { label: t("verified.headline.runsAdjusted"), tone: "amber" };
   }
-  if (run.verdict === "undetermined") return { label: t("verified.headline.undetermined"), tone: "grey" };
+  if (run.verdict === "undetermined") return { label: t("verified.headline.undetermined"), tone: "red" };
   if (run.verdict === "out_of_scope") return { label: t("verified.headline.outOfScope"), tone: "grey" };
   return { label: t("verified.headline.notRun", { where: t(`verified.headline.stopsAt.${run.level}`) }), tone: "red" };
 }
@@ -83,8 +83,7 @@ export function badgeFor(run: BadgeInput, t: Translate): BadgeDisplay {
  * Primary outcome badge for the unified 3-level report header (`Cover`).
  * Reflects the highest verified outcome reached across Level 1 (literal),
  * Level 2 (automated standard adjustments), and Level 3 (STRhub manual review),
- * eliminating ambiguous "Could not be determined" headers when a conclusion
- * was established or when specific documentation/setup blockers were identified.
+ * using the same red stage-specific labels across catalog cards and report headers.
  */
 export function unifiedReportBadge(
   report: VerifiedReport,
@@ -129,6 +128,9 @@ export function unifiedReportBadge(
     const effGates = report.assisted_run?.attempted
       ? (report.assisted_run.gates ?? {})
       : (report.gates ?? {});
+    if (effGates.runs && !effGates.io) {
+      return { label: t("verified.statusTag.stoppedOutput"), tone: "red" };
+    }
     return effGates.installs
       ? { label: t("verified.unifiedHeadline.autoRunFailed"), tone: "red" }
       : { label: t("verified.unifiedHeadline.autoSetupFailed"), tone: "red" };
@@ -144,7 +146,7 @@ export function unifiedReportBadge(
     return { label: t("verified.unifiedHeadline.outOfScope"), tone: "grey" };
   }
 
-  return { label: t("verified.unifiedHeadline.incompleteDocs"), tone: "grey" };
+  return { label: t("verified.unifiedHeadline.incompleteDocs"), tone: "red" };
 }
 
 /** The rung reached, for the line under the label. */

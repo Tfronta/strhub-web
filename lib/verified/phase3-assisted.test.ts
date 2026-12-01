@@ -419,11 +419,11 @@ describe("Phase 3 — Assisted track ('Corre con ajustes') & canonical report", 
       tone: "red",
     });
     expect(unifiedReportBadge(stoppedInstallReport, null, false, tEn)).toEqual({
-      label: "Automated setup failed",
+      label: "Stopped during setup",
       tone: "red",
     });
     expect(unifiedReportBadge(stoppedRun2Report, null, false, tEn)).toEqual({
-      label: "Automated execution failed",
+      label: "Stopped while running",
       tone: "red",
     });
     expect(
@@ -442,8 +442,8 @@ describe("Phase 3 — Assisted track ('Corre con ajustes') & canonical report", 
         tEn,
       ),
     ).toEqual({
-      label: "Incomplete documentation",
-      tone: "grey",
+      label: "Could not start (missing steps)",
+      tone: "red",
     });
     const interpWithManual = buildResultInterpretation(
       stoppedInstallReport,
@@ -489,5 +489,29 @@ describe("Phase 3 — Assisted track ('Corre con ajustes') & canonical report", 
         "es",
       ),
     ).toContain("Se clonó");
+  });
+
+  it("never exposes legacy 'Could not be determined' or 'Incomplete documentation' labels in any locale", () => {
+    const retiredLabels = [
+      "could not be determined",
+      "no se pudo determinar",
+      "não foi possível determinar",
+      "incomplete documentation",
+      "documentación incompleta",
+      "documentação incompleta",
+    ];
+    for (const [lang, dict] of [
+      ["en", en],
+      ["es", es],
+      ["pt", pt],
+    ] as const) {
+      const serialized = JSON.stringify(dict).toLowerCase();
+      for (const phrase of retiredLabels) {
+        expect(
+          serialized.includes(phrase),
+          `Locale ${lang} still contains retired status phrase "${phrase}"`,
+        ).toBe(false);
+      }
+    }
   });
 });

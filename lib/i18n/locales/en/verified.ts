@@ -209,7 +209,7 @@ export default {
       chaptersBody:
         "Every report opens with the tool as it is in its repository: STRhub read the repository's own instructions (the README, a Dockerfile or environment file, the image the README points at) and ran exactly those. The label is that result, in words: \"Runs as documented\", or \"Does not run as documented\" with where it stopped. That is what a first-time user meets. A maintainer's recipe counts the same, because it is documentation in another format.",
       chaptersBody2:
-        "When STRhub wrote a recipe of its own to see how far the tool could be made to run, that comes second, under the heading \"What STRhub had to do to run this tool\": each thing the recipe had to do differently, as a recommendation to the author, and how far it got. It never changes the label. A tool with no run of its own instructions yet is marked \"Not verified as documented\"; one whose README does not say enough to attempt a run is \"Could not be determined\", a finding about the documentation, not the software.",
+        "When STRhub wrote a recipe of its own to see how far the tool could be made to run, that comes second, under the heading \"What STRhub had to do to run this tool\": each thing the recipe had to do differently, as a recommendation to the author, and how far it got. It never changes the label. A tool with no run of its own instructions yet is marked \"Not verified as documented\"; one whose README does not say enough to attempt a run is \"Could not start (missing steps)\", a finding about the documentation, not the software.",
       manualHeading: "Manual verification",
       manualLead:
         "When automated verification cannot execute a repository's instructions literally (for example, an interactive installer, missing environment file, or GPU requirement), the STRhub team can evaluate the exact same pinned commit manually in a prepared environment and publish an independent manual report.",
@@ -384,7 +384,7 @@ export default {
         io: "output not plausible",
         content: "",
       },
-      undetermined: "Could not be determined",
+      undetermined: "Could not start (missing steps)",
       outOfScope: "Out of scope",
       notDocumented: "Not verified as documented",
     },
@@ -394,10 +394,10 @@ export default {
       runsAdjusted: "Runs with standard adjustments",
       runsManual: "Runs with manual setup",
       requiresCodeFix: "Requires code fix",
-      autoSetupFailed: "Automated setup failed",
-      autoRunFailed: "Automated execution failed",
+      autoSetupFailed: "Stopped during setup",
+      autoRunFailed: "Stopped while running",
       outOfScope: "Outside automated scope",
-      incompleteDocs: "Incomplete documentation",
+      incompleteDocs: "Could not start (missing steps)",
     },
     asIs: {
       heading: "As it is in the repository",
@@ -1091,6 +1091,12 @@ export default {
         ctaFailed: "View manual report and workaround",
         viewPublished: "View published report",
       },
+      existingAuto: {
+        tag: "Already in the STRhub catalog",
+        title: "This exact commit already has an automated report in the catalog",
+        body: "STRhub already evaluated this commit automatically (manual verification has not been performed yet). This test run stays private to your link and does not duplicate the catalog.",
+        cta: "View catalog report",
+      },
       manualReview: {
         nextStepsHeading: "What can you do now?",
         nextStepsLead: "We offer two options to facilitate or complete verification for this tool:",
@@ -1141,8 +1147,8 @@ export default {
       elapsed: "Elapsed: {minutes} min",
       verdict: {
         runs: "Runs",
-        fails: "Fails",
-        undetermined: "Could not be determined",
+        fails: "Stopped with error",
+        undetermined: "Could not start (missing steps)",
         out_of_scope: "Out of scope for automated verification",
       },
       verdictMeaning: {

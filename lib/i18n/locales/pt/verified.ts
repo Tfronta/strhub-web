@@ -209,7 +209,7 @@ export default {
       chaptersBody:
         "Cada relatório abre com a ferramenta tal como está no seu repositório: o STRhub leu as instruções do próprio repositório (o README, um Dockerfile ou arquivo de ambiente, a imagem que o README indica) e rodou exatamente isso. O rótulo é esse resultado, em palavras: \"Roda conforme a documentação\", ou \"Não roda conforme a documentação\" com onde parou. É o que quem usa a ferramenta pela primeira vez encontra. Uma receita do mantenedor conta igual, porque é documentação em outro formato.",
       chaptersBody2:
-        "Quando o STRhub escreveu uma receita própria para ver até onde a ferramenta poderia ser levada a rodar, isso vem em segundo lugar, sob o título \"O que o STRhub teve de fazer para rodar esta ferramenta\": cada coisa que a receita teve de fazer diferente, como recomendação ao autor, e até onde chegou. Nunca muda o rótulo. Uma ferramenta ainda sem execução das próprias instruções é marcada \"Não verificada conforme a documentação\"; uma cujo README não diz o suficiente para tentar rodá-la fica como \"Não foi possível determinar\", um achado sobre a documentação, não sobre o software.",
+        "Quando o STRhub escreveu uma receita própria para ver até onde a ferramenta poderia ser levada a rodar, isso vem em segundo lugar, sob o título \"O que o STRhub teve de fazer para rodar esta ferramenta\": cada coisa que a receita teve de fazer diferente, como recomendação ao autor, e até onde chegou. Nunca muda o rótulo. Uma ferramenta ainda sem execução das próprias instruções é marcada \"Não verificada conforme a documentação\"; uma cujo README não diz o suficiente para tentar rodá-la fica como \"Não iniciou (faltam passos)\", um achado sobre a documentação, não sobre o software.",
       manualHeading: "Verificação manual",
       manualLead:
         "Quando a verificação automática não consegue executar literalmente as instruções do repositório (por exemplo, devido a um instalador interativo, arquivo de ambiente ausente ou requisito de GPU), a equipe do STRhub pode avaliar manualmente o mesmo commit fixado em um ambiente preparado e publicar um relatório manual independente.",
@@ -384,7 +384,7 @@ export default {
         io: "saída não plausível",
         content: "",
       },
-      undetermined: "Não foi possível determinar",
+      undetermined: "Não iniciou (faltam passos)",
       outOfScope: "Fora do escopo",
       notDocumented: "Não verificada conforme a documentação",
     },
@@ -394,10 +394,10 @@ export default {
       runsAdjusted: "Executa com ajustes padrão",
       runsManual: "Executa com configuração manual",
       requiresCodeFix: "Requer correção de código",
-      autoSetupFailed: "Falhou na instalação automática",
-      autoRunFailed: "Falhou na execução automática",
+      autoSetupFailed: "Parou na instalação",
+      autoRunFailed: "Parou ao executar",
       outOfScope: "Fora do escopo automático",
-      incompleteDocs: "Documentação incompleta",
+      incompleteDocs: "Não iniciou (faltam passos)",
     },
     asIs: {
       heading: "Tal como está no repositório",
@@ -1091,6 +1091,12 @@ export default {
         ctaFailed: "Ver relatório manual e solução",
         viewPublished: "Ver relatório publicado",
       },
+      existingAuto: {
+        tag: "Já consta no catálogo do STRhub",
+        title: "Este mesmo commit já possui um relatório automático no catálogo",
+        body: "O STRhub já avaliou este commit automaticamente (ainda sem verificação manual). Esta execução de teste permanece privada no seu link e não duplica o catálogo.",
+        cta: "Ver relatório do catálogo",
+      },
       manualReview: {
         nextStepsHeading: "O que você pode fazer agora?",
         nextStepsLead: "Propomos duas opções para facilitar ou concluir a verificação desta ferramenta:",
@@ -1141,8 +1147,8 @@ export default {
       elapsed: "Decorrido: {minutes} min",
       verdict: {
         runs: "Roda",
-        fails: "Falha",
-        undetermined: "Não foi possível determinar",
+        fails: "Parou com erro",
+        undetermined: "Não iniciou (faltam passos)",
         out_of_scope: "Fora do escopo da verificação automática",
       },
       verdictMeaning: {

@@ -10,7 +10,7 @@ const t = (k: string, p?: Record<string, string>) => {
     "verified.headline.stopsAt.available": "stops at install",
     "verified.headline.stopsAt.installs": "stops at run",
     "verified.headline.stopsAt.runs": "no output",
-    "verified.headline.undetermined": "Could not be determined",
+    "verified.headline.undetermined": "Could not start (missing steps)",
     "verified.headline.outOfScope": "Out of scope",
     "verified.headline.notDocumented": "Not verified as documented",
   };
@@ -36,7 +36,7 @@ describe("the label", () => {
   });
 
   it("leads with the verdict when nobody knew how to attempt the run", () => {
-    expect(badgeFor({ level: "installs", verdict: "undetermined" }, t)).toEqual({ label: "Could not be determined", tone: "grey" });
+    expect(badgeFor({ level: "installs", verdict: "undetermined" }, t)).toEqual({ label: "Could not start (missing steps)", tone: "red" });
     expect(badgeFor({ level: "runs", verdict: "out_of_scope" }, t).tone).toBe("grey");
   });
 

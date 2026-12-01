@@ -36,14 +36,14 @@ export default {
     },
     title: "STRhub Verified",
     description:
-      "Independent, automated attestations of documented execution. Automated verification runs when the public repository's documentation meets the minimum configuration requirements, testing installation and end-to-end execution in a clean, reproducible environment. If the test stops or returns \"could not be determined\", it reflects documentation gaps or environment limits; it does not mean the tool does not work. If automated verification is not possible, you can submit the tool for manual verification by the STRhub team (response time: 3 to 5 business days). Does not evaluate genotype concordance nor constitute evidence of forensic casework fitness.",
+      "Independent, automated attestations of documented execution. Automated verification runs when the public repository's documentation meets the minimum configuration requirements, testing installation and end-to-end execution in a clean, reproducible environment. If the test stops or cannot start automatically, it reflects documentation gaps or environment limits; it does not mean the tool does not work. If automated verification is not possible, you can submit the tool for manual verification by the STRhub team (response time: 3 to 5 business days). Does not evaluate genotype concordance nor constitute evidence of forensic casework fitness.",
     descriptionBeforeLink:
       "Independent, automated attestations of documented execution. Automated verification runs when the public repository's documentation meets the ",
     descriptionLinkLabel: "minimum configuration requirements",
     descriptionMiddle:
       ", testing installation and end-to-end execution in a clean, reproducible environment. ",
     descriptionBold:
-      "If the test stops or returns \"could not be determined\", it reflects documentation gaps or environment limits; it does not mean the tool does not work.",
+      "If the test stops or cannot start automatically, it reflects documentation gaps or environment limits; it does not mean the tool does not work.",
     descriptionAfterBold:
       " If automated verification is not possible, you can submit the tool for manual verification by the STRhub team (response time: 3 to 5 business days). Does not evaluate genotype concordance nor constitute evidence of forensic casework fitness.",
     requirementsHint:
@@ -1040,7 +1040,7 @@ export default {
       introBeforeLink: "Automated verification runs when the repository's documentation meets the ",
       introLinkLabel: "minimum README requirements",
       introMiddle: ". ",
-      introBold: "If it stops or returns \"could not be determined\", it does not mean the tool does not work;",
+      introBold: "If it stops or cannot start automatically, it does not mean the tool does not work;",
       introAfterBold: " you can adjust it or request manual verification (3 to 5 business days).",
       roleLabel: "I am",
       role: {
@@ -1422,7 +1422,7 @@ export default {
     requirements: {
       title: "Documentation requirements for automated verification",
       lede: "STRhub Verified checks first whether a third party can install and run the tool end to end by following only what the repository documents at that commit.",
-      denialBold: "If verification stops or returns \"could not be determined\", it does not mean the tool does not work.",
+      denialBold: "If verification stops or cannot start automatically, it does not mean the tool does not work.",
       denialRest: " It only means copyable steps for an automated clean-environment run are missing.",
       checklistTitle: "Quick checklist (4 blocks)",
       check1: "Copyable installation commands in a code block.",

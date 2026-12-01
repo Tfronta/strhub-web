@@ -36,14 +36,14 @@ export default {
     },
     title: "STRhub Verified",
     description:
-      "Atestaciones independientes y automatizadas de ejecución documentada. La verificación automática se ejecuta cuando la documentación del repositorio público cumple con los requisitos mínimos de configuración, probando instalación y ejecución de principio a fin en un entorno limpio y reproducible. Si el test se detiene o resulta en \"no se puede determinar\", refleja vacíos en la documentación o límites del entorno; no significa que la herramienta no funcione. En caso de que la verificación automática no sea posible, podrás enviarla a verificación manual por el equipo de STRhub (plazo de respuesta de 3 a 5 días hábiles). No evalúa concordancia de genotipos ni constituye evidencia de aptitud pericial forense.",
+      "Atestaciones independientes y automatizadas de ejecución documentada. La verificación automática se ejecuta cuando la documentación del repositorio público cumple con los requisitos mínimos de configuración, probando instalación y ejecución de principio a fin en un entorno limpio y reproducible. Si el test se detiene o no puede iniciarse automáticamente, refleja vacíos en la documentación o límites del entorno; no significa que la herramienta no funcione. En caso de que la verificación automática no sea posible, podrás enviarla a verificación manual por el equipo de STRhub (plazo de respuesta de 3 a 5 días hábiles). No evalúa concordancia de genotipos ni constituye evidencia de aptitud pericial forense.",
     descriptionBeforeLink:
       "Atestaciones independientes y automatizadas de ejecución documentada. La verificación automática se ejecuta cuando la documentación del repositorio público cumple con los ",
     descriptionLinkLabel: "requisitos mínimos de configuración",
     descriptionMiddle:
       ", probando instalación y ejecución de principio a fin en un entorno limpio y reproducible. ",
     descriptionBold:
-      "Si el test se detiene o resulta en \"no se puede determinar\", refleja vacíos en la documentación o límites del entorno; no significa que la herramienta no funcione.",
+      "Si el test se detiene o no puede iniciarse automáticamente, refleja vacíos en la documentación o límites del entorno; no significa que la herramienta no funcione.",
     descriptionAfterBold:
       " En caso de que la verificación automática no sea posible, podrás enviarla a verificación manual por el equipo de STRhub (plazo de respuesta de 3 a 5 días hábiles). No evalúa concordancia de genotipos ni constituye evidencia de aptitud pericial forense.",
     requirementsHint:
@@ -1040,7 +1040,7 @@ export default {
       introBeforeLink: "La verificación automática se ejecuta cuando la documentación del repositorio cumple con los ",
       introLinkLabel: "requisitos mínimos del README",
       introMiddle: ". ",
-      introBold: "Si se detiene o devuelve \"no se puede determinar\", no significa que la herramienta no funcione;",
+      introBold: "Si se detiene o no puede iniciarse automáticamente, no significa que la herramienta no funcione;",
       introAfterBold: " podrás ajustarlo o solicitar verificación manual (3 a 5 días hábiles).",
       roleLabel: "Soy",
       role: {
@@ -1422,7 +1422,7 @@ export default {
     requirements: {
       title: "Requisitos de documentación para verificación automática",
       lede: "STRhub Verified comprueba primero si un tercero puede instalar y ejecutar la herramienta de principio a fin siguiendo únicamente lo que el repositorio documenta en ese commit.",
-      denialBold: "Si la verificación se detiene o devuelve \"no se puede determinar\", no significa que la herramienta no funcione.",
+      denialBold: "Si la verificación se detiene o no puede iniciarse automáticamente, no significa que la herramienta no funcione.",
       denialRest: " Solo indica que faltan pasos copiables para una ejecución automática en un entorno limpio.",
       checklistTitle: "Checklist rápido (4 bloques)",
       check1: "Comandos de instalación copiables dentro de un bloque de código.",

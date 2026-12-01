@@ -97,8 +97,8 @@ export default {
       mailSubject: "Sobre a atestação do STRhub Verified",
     },
     group: {
-      commits: "{n} verificações",
-      commitSingular: "1 verificação",
+      commits: "{n} commits avaliados",
+      commitSingular: "1 commit avaliado",
     },
     history: {
       heading: "Verificada nestas versões",
@@ -427,7 +427,7 @@ export default {
         passErrors: "Roda com erros ({passed}/{total})",
         passAdjusted: "Executa com ajustes ({passed}/{total})",
         fail: "Falha ({passed}/{total})",
-        undetermined: "Indeterminado",
+        undetermined: "Documentação incompleta",
         outOfScope: "Fora do escopo",
         none: "Sem teste",
       },
@@ -450,7 +450,7 @@ export default {
         assisted: "Com ajustes",
         manual: "Manual",
         fail: "Falha",
-        undetermined: "Indeterminado",
+        undetermined: "Documentação incompleta",
       },
     },
     levels: {

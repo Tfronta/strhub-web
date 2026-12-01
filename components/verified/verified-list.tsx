@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, ChevronDown, ExternalLink, Minus, Search, X } from "lucide-react";
+import { ArrowRight, ChevronDown, ExternalLink, Search, X } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -20,6 +20,7 @@ import {
   rowHref,
   shortSha,
   versionLabel,
+  type DisplayRow,
   type HistoryRow,
 } from "@/lib/verified/history";
 import { mayStandBehindBadge } from "@/lib/verified/instrument";
@@ -50,6 +51,14 @@ interface ToolGroup {
   autoRow: HistoryRow | undefined;
   manualRow: HistoryRow | undefined;
   rows: HistoryRow[];
+  foldedRows: DisplayRow[];
+}
+
+function latestGeneratedOf(item: DisplayRow): string | null {
+  const g1 = item.row.generated ?? null;
+  const g2 = item.strhub?.generated ?? null;
+  if (g1 && g2) return g2 > g1 ? g2 : g1;
+  return g2 ?? g1;
 }
 
 function groupTools(entries: VerifiedIndexEntry[]): ToolGroup[] {
@@ -70,6 +79,7 @@ function groupTools(entries: VerifiedIndexEntry[]): ToolGroup[] {
     const live = rows.filter((r) => !r.retired);
     const autoRow = live.find((r) => mayStandBehindBadge(r.instrument));
     const manualRow = curatedNoteOf(rows);
+    const foldedRows = foldStrhubRuns(rows);
     groups.push({
       name: repo.split("/").pop() || tools[0].name,
       repo,
@@ -77,6 +87,7 @@ function groupTools(entries: VerifiedIndexEntry[]): ToolGroup[] {
       autoRow,
       manualRow,
       rows,
+      foldedRows,
     });
   }
 
@@ -89,134 +100,66 @@ function groupTools(entries: VerifiedIndexEntry[]): ToolGroup[] {
   return groups;
 }
 
+function rowToneClasses(
+  autoRow: HistoryRow | null | undefined,
+  manualRow: HistoryRow | null | undefined,
+): { cardBorder: string; ctaStyle: string } {
+  const auto = classifyAuto(autoRow);
+  const manual = classifyManual(manualRow);
+  const anyPass =
+    auto.kind === "pass" ||
+    auto.kind === "pass_errors" ||
+    manual?.kind === "pass" ||
+    manual?.kind === "pass_errors";
+  if (anyPass) {
+    return {
+      cardBorder:
+        "border-teal-600/30 bg-teal-50/20 hover:border-teal-600/65 dark:border-teal-600/35 dark:bg-teal-950/20",
+      ctaStyle:
+        "border-teal-600/35 text-teal-800 hover:bg-teal-100/70 dark:text-teal-200 dark:hover:bg-teal-950/60",
+    };
+  }
+  if (auto.kind === "pass_adjusted") {
+    return {
+      cardBorder:
+        "border-amber-500/40 bg-amber-50/25 hover:border-amber-600/65 dark:border-amber-500/40 dark:bg-amber-950/20",
+      ctaStyle:
+        "border-amber-600/40 text-amber-900 hover:bg-amber-100/70 dark:text-amber-200 dark:hover:bg-amber-950/60",
+    };
+  }
+  if (auto.kind === "fail" || manual?.kind === "fail") {
+    return {
+      cardBorder:
+        "border-red-500/30 bg-red-50/20 hover:border-red-500/65 dark:border-red-500/35 dark:bg-red-950/20",
+      ctaStyle:
+        "border-red-500/35 text-red-800 hover:bg-red-100/70 dark:text-red-200 dark:hover:bg-red-950/60",
+    };
+  }
+  return {
+    cardBorder: "border-border bg-muted/20 hover:border-foreground/40",
+    ctaStyle: "border-border text-foreground hover:bg-muted",
+  };
+}
+
 function VerificationRowCard({
-  row,
+  item,
   language,
   t,
 }: {
-  row: HistoryRow;
+  item: DisplayRow;
   language: "es" | "en" | "pt";
   t: (k: string, params?: Record<string, string>) => string;
 }) {
-  const isManual = row.instrument === "curated";
+  const { row, strhub } = item;
+  const autoRow = row.instrument === "curated" ? null : row;
+  const manualRow = row.instrument === "curated" ? row : (strhub ?? null);
   const panelLabel = getPanelLabel(t, row.dataset_types);
-
-  const badge = (() => {
-    if (isManual) {
-      const m = classifyManual(row);
-      const kind = m?.kind ?? "fail";
-      const passed = String(m?.gatesPassed ?? 0);
-      if (kind === "pass") {
-        return {
-          icon: "pass" as const,
-          mode: t("verified.statusTag.manualLabel"),
-          outcome: t("verified.statusTag.manual.pass", { passed, total: "5" }),
-          cardBorder: "border-teal-600/30 bg-teal-50/25 hover:border-teal-600/65 dark:border-teal-600/35 dark:bg-teal-950/20",
-          pillStyle: "border-teal-600/35 bg-teal-50 text-teal-900 dark:border-teal-500/40 dark:bg-teal-950/60 dark:text-teal-200",
-          ctaStyle: "border-teal-600/35 text-teal-800 hover:bg-teal-100/70 dark:text-teal-200 dark:hover:bg-teal-950/60",
-        };
-      }
-      if (kind === "pass_errors") {
-        return {
-          icon: "pass" as const,
-          mode: t("verified.statusTag.manualLabel"),
-          outcome: t("verified.statusTag.manual.passErrors", { passed, total: "5" }),
-          cardBorder: "border-teal-600/30 bg-teal-50/20 hover:border-teal-600/65 dark:border-teal-600/35 dark:bg-teal-950/20",
-          pillStyle: "border-teal-500/35 bg-teal-50/80 text-teal-900 dark:border-teal-400/40 dark:bg-teal-950/50 dark:text-teal-200",
-          ctaStyle: "border-teal-600/35 text-teal-800 hover:bg-teal-100/70 dark:text-teal-200 dark:hover:bg-teal-950/60",
-        };
-      }
-      return {
-        icon: "fail" as const,
-        mode: t("verified.statusTag.manualLabel"),
-        outcome: t("verified.statusTag.manual.fail", { passed, total: "5" }),
-        cardBorder: "border-red-500/30 bg-red-50/25 hover:border-red-500/65 dark:border-red-500/35 dark:bg-red-950/20",
-        pillStyle: "border-red-600/35 bg-red-50 text-red-900 dark:border-red-500/40 dark:bg-red-950/60 dark:text-red-200",
-        ctaStyle: "border-red-500/35 text-red-800 hover:bg-red-100/70 dark:text-red-200 dark:hover:bg-red-950/60",
-      };
-    }
-
-    const a = classifyAuto(row);
-    const passed = String(a.gatesPassed);
-    if (a.kind === "pass") {
-      return {
-        icon: "pass" as const,
-        mode: t("verified.statusTag.autoLabel"),
-        outcome: t("verified.statusTag.auto.pass", { passed, total: "5" }),
-        cardBorder: "border-teal-600/30 bg-teal-50/25 hover:border-teal-600/65 dark:border-teal-600/35 dark:bg-teal-950/20",
-        pillStyle: "border-teal-600/35 bg-teal-50 text-teal-900 dark:border-teal-500/40 dark:bg-teal-950/60 dark:text-teal-200",
-        ctaStyle: "border-teal-600/35 text-teal-800 hover:bg-teal-100/70 dark:text-teal-200 dark:hover:bg-teal-950/60",
-      };
-    }
-    if (a.kind === "pass_errors") {
-      return {
-        icon: "pass" as const,
-        mode: t("verified.statusTag.autoLabel"),
-        outcome: t("verified.statusTag.auto.passErrors", { passed, total: "5" }),
-        cardBorder: "border-amber-500/35 bg-amber-50/25 hover:border-amber-600/65 dark:border-amber-500/35 dark:bg-amber-950/20",
-        pillStyle: "border-amber-600/35 bg-amber-50 text-amber-900 dark:border-amber-500/40 dark:bg-amber-950/60 dark:text-amber-200",
-        ctaStyle: "border-amber-600/35 text-amber-900 hover:bg-amber-100/70 dark:text-amber-200 dark:hover:bg-amber-950/60",
-      };
-    }
-    if (a.kind === "pass_adjusted") {
-      return {
-        icon: "pass" as const,
-        mode: t("verified.statusTag.autoLabel"),
-        outcome: t("verified.statusTag.auto.passAdjusted", { passed, total: "5" }),
-        cardBorder: "border-amber-500/40 bg-amber-50/30 hover:border-amber-600/65 dark:border-amber-500/40 dark:bg-amber-950/20",
-        pillStyle: "border-amber-600/40 bg-amber-50 text-amber-950 dark:border-amber-500/45 dark:bg-amber-950/60 dark:text-amber-200",
-        ctaStyle: "border-amber-600/40 text-amber-900 hover:bg-amber-100/70 dark:text-amber-200 dark:hover:bg-amber-950/60",
-      };
-    }
-    if (a.kind === "fail") {
-      return {
-        icon: "fail" as const,
-        mode: t("verified.statusTag.autoLabel"),
-        outcome: t("verified.statusTag.auto.fail", { passed, total: "5" }),
-        cardBorder: "border-red-500/30 bg-red-50/25 hover:border-red-500/65 dark:border-red-500/35 dark:bg-red-950/20",
-        pillStyle: "border-red-600/35 bg-red-50 text-red-900 dark:border-red-500/40 dark:bg-red-950/60 dark:text-red-200",
-        ctaStyle: "border-red-500/35 text-red-800 hover:bg-red-100/70 dark:text-red-200 dark:hover:bg-red-950/60",
-      };
-    }
-    const outcome =
-      a.kind === "out_of_scope"
-        ? t("verified.statusTag.auto.outOfScope")
-        : a.kind === "none"
-          ? t("verified.statusTag.auto.none")
-          : t("verified.statusTag.auto.undetermined");
-    return {
-      icon: "neutral" as const,
-      mode: t("verified.statusTag.autoLabel"),
-      outcome,
-      cardBorder: "border-border bg-muted/20 hover:border-foreground/40",
-      pillStyle: "border-slate-400/40 bg-slate-100/80 text-slate-700 dark:border-slate-600/50 dark:bg-slate-800/60 dark:text-slate-300",
-      ctaStyle: "border-border text-foreground hover:bg-muted",
-    };
-  })();
+  const generated = latestGeneratedOf(item);
+  const tone = rowToneClasses(autoRow, manualRow);
 
   return (
-    <div className={cn("rounded-lg border p-3 transition-colors space-y-2", badge.cardBorder)}>
-      <div className="flex items-center justify-between gap-2 flex-wrap">
-        <span
-          className={cn(
-            "inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-medium tabular-nums max-w-full",
-            badge.pillStyle,
-          )}
-        >
-          {badge.icon === "pass" ? (
-            <Check className="h-3 w-3 shrink-0 stroke-[2.5]" aria-hidden />
-          ) : badge.icon === "fail" ? (
-            <X className="h-3 w-3 shrink-0 stroke-[2.5]" aria-hidden />
-          ) : (
-            <Minus className="h-3 w-3 shrink-0 stroke-[2.5]" aria-hidden />
-          )}
-          <span className="truncate">
-            <span className="font-semibold">{badge.mode}</span>
-            <span className="mx-1 opacity-55">·</span>
-            <span>{badge.outcome}</span>
-          </span>
-        </span>
-      </div>
+    <div className={cn("rounded-lg border p-3 transition-colors space-y-2", tone.cardBorder)}>
+      <VerificationStatusTags autoRow={autoRow} manualRow={manualRow} size="sm" />
 
       <div className="flex items-center gap-2 flex-wrap text-xs">
         <span className="font-medium text-foreground">{versionLabel(row)}</span>
@@ -231,10 +174,10 @@ function VerificationRowCard({
       </div>
 
       <div className="flex items-center justify-between gap-2 pt-0.5 flex-wrap">
-        {row.generated ? (
+        {generated ? (
           <p className="text-[11px] text-muted-foreground">
             {t("verified.history.verifiedOn", {
-              date: formatDate(row.generated, language),
+              date: formatDate(generated, language),
             })}
           </p>
         ) : (
@@ -244,7 +187,7 @@ function VerificationRowCard({
           href={rowHref(row)}
           className={cn(
             "inline-flex items-center gap-1 rounded-md border bg-background px-2.5 py-1 text-xs font-semibold transition-colors shrink-0",
-            badge.ctaStyle,
+            tone.ctaStyle,
           )}
         >
           <span>{t("verified.catalog.viewReport")}</span>
@@ -495,7 +438,18 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
                   </Card>
                 ))}
                 {filteredGroups.map((group) => {
-                  const isOpen = expanded.has(group.repo);
+                  const singleItem =
+                    group.foldedRows.length === 1 ? group.foldedRows[0] : null;
+                  const isOpen = !singleItem && expanded.has(group.repo);
+                  const singlePanelLabel = singleItem
+                    ? getPanelLabel(t, singleItem.row.dataset_types)
+                    : null;
+                  const singleGenerated = singleItem
+                    ? latestGeneratedOf(singleItem)
+                    : null;
+                  const singleTone = singleItem
+                    ? rowToneClasses(group.autoRow, group.manualRow)
+                    : null;
 
                   return (
                     <Card
@@ -503,8 +457,11 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
                       className="flex flex-col justify-between h-full"
                     >
                       <CardHeader
-                        className="flex-1 flex flex-col justify-between cursor-pointer select-none space-y-3"
-                        onClick={() => toggle(group.repo)}
+                        className={cn(
+                          "flex-1 flex flex-col justify-between space-y-3",
+                          !singleItem && "cursor-pointer select-none",
+                        )}
+                        onClick={!singleItem ? () => toggle(group.repo) : undefined}
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="space-y-2 min-w-0 flex-1">
@@ -519,14 +476,16 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
                               {group.name}
                             </CardTitle>
                           </div>
-                          <ChevronDown
-                            className={cn(
-                              "h-4 w-4 shrink-0 text-muted-foreground transition-transform mt-1",
-                              isOpen && "rotate-180",
-                            )}
-                          />
+                          {!singleItem && (
+                            <ChevronDown
+                              className={cn(
+                                "h-4 w-4 shrink-0 text-muted-foreground transition-transform mt-1",
+                                isOpen && "rotate-180",
+                              )}
+                            />
+                          )}
                         </div>
-                        <div className="flex items-center gap-3 text-xs text-muted-foreground pt-1">
+                        <div className="flex items-center gap-3 text-xs text-muted-foreground pt-1 flex-wrap">
                           <a
                             href={group.repo}
                             target="_blank"
@@ -539,33 +498,69 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
                             </span>
                             <ExternalLink className="h-3 w-3 shrink-0" />
                           </a>
-                          <span className="text-muted-foreground/60 shrink-0">
-                            {group.rows.length === 1
-                              ? t("verified.group.commitSingular")
-                              : t("verified.group.commits", {
-                                  n: String(group.rows.length),
-                                })}
-                          </span>
+                          {singleItem ? (
+                            <div className="flex items-center gap-1.5 flex-wrap text-xs">
+                              <span className="font-medium text-foreground">
+                                {versionLabel(singleItem.row)}
+                              </span>
+                              <code className="rounded bg-muted/70 border px-1.5 py-0 text-[10px] text-muted-foreground">
+                                {shortSha(singleItem.row.sha)}
+                              </code>
+                              {singlePanelLabel && (
+                                <span className="text-[10px] border rounded bg-muted/50 px-1.5 py-0 text-muted-foreground shrink-0">
+                                  {singlePanelLabel}
+                                </span>
+                              )}
+                            </div>
+                          ) : (
+                            <span className="text-muted-foreground/60 shrink-0">
+                              {t("verified.group.commits", {
+                                n: String(group.foldedRows.length),
+                              })}
+                            </span>
+                          )}
                         </div>
                       </CardHeader>
 
-                      {isOpen && (
+                      {singleItem ? (
                         <CardContent className="pt-0">
-                          <div className="space-y-2.5 border-t pt-3 max-h-[340px] overflow-y-auto">
-                            {foldStrhubRuns(group.rows).flatMap(({ row, strhub }) => {
-                              const items: HistoryRow[] = [row];
-                              if (strhub) items.push(strhub);
-                              return items.map((item) => (
+                          <div className="flex items-center justify-between gap-2 border-t pt-3 flex-wrap">
+                            {singleGenerated ? (
+                              <p className="text-[11px] text-muted-foreground">
+                                {t("verified.history.verifiedOn", {
+                                  date: formatDate(singleGenerated, language),
+                                })}
+                              </p>
+                            ) : (
+                              <span />
+                            )}
+                            <Link
+                              href={rowHref(singleItem.row)}
+                              className={cn(
+                                "inline-flex items-center gap-1 rounded-md border bg-background px-2.5 py-1 text-xs font-semibold transition-colors shrink-0",
+                                singleTone?.ctaStyle,
+                              )}
+                            >
+                              <span>{t("verified.catalog.viewReport")}</span>
+                              <ArrowRight className="h-3 w-3" aria-hidden />
+                            </Link>
+                          </div>
+                        </CardContent>
+                      ) : (
+                        isOpen && (
+                          <CardContent className="pt-0">
+                            <div className="space-y-2.5 border-t pt-3 max-h-[340px] overflow-y-auto">
+                              {group.foldedRows.map((item) => (
                                 <VerificationRowCard
-                                  key={`${item.slug}-${item.sha}-${item.instrument ?? ""}`}
-                                  row={item}
+                                  key={`${item.row.slug}-${item.row.sha}`}
+                                  item={item}
                                   language={language}
                                   t={t}
                                 />
-                              ));
-                            })}
-                          </div>
-                        </CardContent>
+                              ))}
+                            </div>
+                          </CardContent>
+                        )
                       )}
                     </Card>
                   );

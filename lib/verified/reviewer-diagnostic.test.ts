@@ -7,6 +7,8 @@ describe("buildReviewerDiagnostic", () => {
     const assisted: VerifiedAssistedRun = {
       attempted: true,
       passed: false,
+      level: "available",
+      adjustments: [],
       gates: { available: true, installs: false, runs: false, io: false, content: false },
       verified_commands: {
         install: ["conda env create --name strhub_assisted --file=environment.yml"],
@@ -28,6 +30,8 @@ describe("buildReviewerDiagnostic", () => {
     const assisted: VerifiedAssistedRun = {
       attempted: true,
       passed: false,
+      level: "installs",
+      adjustments: [],
       gates: { available: true, installs: true, runs: false, io: false, content: false },
       verified_commands: {
         install: ["bash install.sh"],
@@ -52,6 +56,7 @@ describe("buildReviewerDiagnostic", () => {
     const assisted: VerifiedAssistedRun = {
       attempted: true,
       passed: false,
+      level: "installs",
       gates: { available: true, installs: true, runs: false, io: false, content: false },
       adjustments: [
         {
@@ -83,6 +88,8 @@ describe("buildReviewerDiagnostic", () => {
     const assisted: VerifiedAssistedRun = {
       attempted: true,
       passed: false,
+      level: "installs",
+      adjustments: [],
       gates: { available: true, installs: true, runs: false, io: false, content: false },
       verified_commands: {
         install: ["make"],

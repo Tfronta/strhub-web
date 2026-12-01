@@ -286,7 +286,7 @@ export function buildResultInterpretation(
     }
 
     const firstItem: InterpretationItem =
-      (effectiveRuns && !effectiveIo) || signals.exitCode === "0"
+      (effectiveRuns && !effectiveIo) || signals.exitCode === 0
         ? {
             title: t("verified.interp.noOutputExitTitle"),
             body: t("verified.interp.noOutputExitBody"),

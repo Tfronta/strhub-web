@@ -15,11 +15,39 @@ const securityHeaders = [
     value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
   },
   { key: 'X-DNS-Prefetch-Control', value: 'on' },
+  // Full policy in report-only mode first: violations show in the browser
+  // console without blocking anything. Once a week of browsing (home, marker
+  // pages, Motif Explorer, Mix Profiles, IGV viewer, FASTA generator, articles,
+  // tutorials, Verified) is clean, rename the key to Content-Security-Policy
+  // and drop the short policy above. 'unsafe-inline' in script-src is needed
+  // by Next 14's inline bootstrap until nonces arrive with the Next 15 move.
+  {
+    key: 'Content-Security-Policy-Report-Only',
+    value: [
+      "default-src 'self'",
+      `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''} https://www.googletagmanager.com`,
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob: https://images.ctfassets.net https://*.google-analytics.com https://*.googletagmanager.com https://i.ytimg.com",
+      "font-src 'self' data:",
+      "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://igv.org https://hgdownload.soe.ucsc.edu https://raw.githubusercontent.com",
+      "frame-src https://www.youtube-nocookie.com",
+      "worker-src 'self' blob:",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-ancestors 'self'",
+    ].join('; '),
+  },
 ]
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // The commit a deployment was built from, written into exported files so a
+  // download can be traced to the exact data it came from. Empty off Vercel.
+  env: {
+    NEXT_PUBLIC_BUILD_COMMIT: process.env.VERCEL_GIT_COMMIT_SHA ?? '',
+  },
   typescript: {
     ignoreBuildErrors: false,
   },

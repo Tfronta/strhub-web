@@ -118,6 +118,9 @@ export default function IgvViewerPage() {
       locus,
       showNavigation: true,
       showRuler: true,
+      // igv.js sends any name typed in its search box that it cannot resolve
+      // locally to igv.org/genomes/locus.php. Coordinates still work offline.
+      search: false,
       tracks: [
         {
           name: `${label} — STRhub demo`,
@@ -144,7 +147,6 @@ export default function IgvViewerPage() {
 
       const sample = SAMPLES[selectedSample];
       const options = buildTrackOptions(sample.bam, sample.bai, sample.label);
-      console.log("[IGV] options", options);
 
       await igv.createBrowser(igvContainerRef.current, options);
       setIgvLoaded(true);

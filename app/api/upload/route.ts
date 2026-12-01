@@ -13,17 +13,28 @@ async function ensureUploadDirectory() {
   }
 }
 
-function generateFileName(originalName: string): string {
+// The extension comes from the checked MIME type, never from the client's
+// file name: "x.html" sent as image/png must not land as an .html file.
+const EXTENSION_BY_TYPE: Record<string, string> = {
+  "image/jpeg": ".jpg",
+  "image/jpg": ".jpg",
+  "image/png": ".png",
+  "image/gif": ".gif",
+  "image/webp": ".webp",
+}
+
+function generateFileName(originalName: string, type: string): string {
   const timestamp = Date.now()
   const randomString = Math.random().toString(36).substring(2, 8)
-  const extension = path.extname(originalName)
-  const baseName = path.basename(originalName, extension).replace(/[^a-zA-Z0-9]/g, "-")
-  return `${timestamp}-${randomString}-${baseName}${extension}`
+  const baseName = path
+    .basename(originalName, path.extname(originalName))
+    .replace(/[^a-zA-Z0-9]/g, "-")
+    .slice(0, 80)
+  return `${timestamp}-${randomString}-${baseName}${EXTENSION_BY_TYPE[type]}`
 }
 
 function isValidImageType(file: File): boolean {
-  const validTypes = ["image/jpeg", "image/jpg", "image/png", "image/gif", "image/webp"]
-  return validTypes.includes(file.type)
+  return Object.hasOwn(EXTENSION_BY_TYPE, file.type)
 }
 
 export async function POST(request: NextRequest) {
@@ -50,7 +61,7 @@ export async function POST(request: NextRequest) {
 
     await ensureUploadDirectory()
 
-    const fileName = generateFileName(file.name)
+    const fileName = generateFileName(file.name, file.type)
     const filePath = path.join(UPLOAD_DIR, fileName)
 
     const arrayBuffer = await file.arrayBuffer()

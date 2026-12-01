@@ -3,6 +3,20 @@ import { useState, useEffect, useCallback } from "react"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import rehypeRaw from "rehype-raw"
+import rehypeSanitize, { defaultSchema } from "rehype-sanitize"
+
+// Article bodies come from Contentful and may hold raw HTML (rehype-raw).
+// Sanitize after parsing it: GitHub's allowlist, plus the tags the articles
+// use. Drops <script>, <iframe srcdoc>, <form>, <style>, on* handlers and
+// javascript: URLs, which would otherwise run on the strhub.app origin.
+const ARTICLE_SCHEMA = {
+  ...defaultSchema,
+  tagNames: [...(defaultSchema.tagNames ?? []), "figure", "figcaption"],
+  attributes: {
+    ...defaultSchema.attributes,
+    img: [...(defaultSchema.attributes?.img ?? []), "width", "height", "loading"],
+  },
+}
 
 function ImageLightbox({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
   useEffect(() => {
@@ -49,7 +63,7 @@ export default function MarkdownArticle({ markdown }: { markdown: string }) {
       <div id="cms-body" className="prose max-w-none">
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
-          rehypePlugins={[rehypeRaw]}
+          rehypePlugins={[rehypeRaw, [rehypeSanitize, ARTICLE_SCHEMA]]}
           components={{
             img: ({ src, alt }) => (
               <figure className="my-6" style={{ maxWidth: "min(100%, 760px)" }}>

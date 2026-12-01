@@ -11,14 +11,17 @@ import {
   type StatusRowInput,
 } from "@/lib/verified/status-summary";
 
+const NON_RUNNING_STYLE =
+  "border-red-600/35 bg-red-50/90 text-red-900 dark:border-red-500/40 dark:bg-red-950/50 dark:text-red-200";
+
 const AUTO_STYLE: Record<AutoStatusSummary["kind"], string> = {
   pass: "border-teal-600/35 bg-teal-50/90 text-teal-900 dark:border-teal-500/40 dark:bg-teal-950/50 dark:text-teal-200",
   pass_errors: "border-amber-600/35 bg-amber-50/90 text-amber-900 dark:border-amber-500/40 dark:bg-amber-950/50 dark:text-amber-200",
   pass_adjusted: "border-amber-600/40 bg-amber-50/90 text-amber-950 dark:border-amber-500/45 dark:bg-amber-950/50 dark:text-amber-200",
-  fail: "border-red-600/35 bg-red-50/90 text-red-900 dark:border-red-500/40 dark:bg-red-950/50 dark:text-red-200",
-  undetermined: "border-slate-400/40 bg-slate-100/80 text-slate-700 dark:border-slate-600/50 dark:bg-slate-800/60 dark:text-slate-300",
-  out_of_scope: "border-slate-400/40 bg-slate-100/80 text-slate-700 dark:border-slate-600/50 dark:bg-slate-800/60 dark:text-slate-300",
-  none: "border-slate-400/40 bg-slate-100/80 text-slate-700 dark:border-slate-600/50 dark:bg-slate-800/60 dark:text-slate-300",
+  fail: NON_RUNNING_STYLE,
+  undetermined: NON_RUNNING_STYLE,
+  out_of_scope: NON_RUNNING_STYLE,
+  none: NON_RUNNING_STYLE,
 };
 
 const MANUAL_STYLE: Record<ManualStatusSummary["kind"], string> = {
@@ -67,9 +70,13 @@ export function VerificationStatusTags({
   const autoIconState =
     auto.kind === "pass" || auto.kind === "pass_errors" || auto.kind === "pass_adjusted"
       ? "pass"
-      : auto.kind === "fail"
-        ? "fail"
-        : "neutral";
+      : "fail";
+
+  const stoppedStageOutcome = (gatesPassed: number) => {
+    if (gatesPassed <= 1) return t("verified.statusTag.stoppedSetup");
+    if (gatesPassed === 2) return t("verified.statusTag.stoppedRun");
+    return t("verified.statusTag.stoppedOutput");
+  };
 
   const autoOutcome = (() => {
     switch (auto.kind) {
@@ -80,7 +87,7 @@ export function VerificationStatusTags({
       case "pass_adjusted":
         return t("verified.statusTag.auto.passAdjusted", { passed: String(auto.gatesPassed), total: "5" });
       case "fail":
-        return t("verified.statusTag.auto.fail", { passed: String(auto.gatesPassed), total: "5" });
+        return stoppedStageOutcome(auto.gatesPassed);
       case "undetermined":
         return t("verified.statusTag.auto.undetermined");
       case "out_of_scope":
@@ -98,7 +105,7 @@ export function VerificationStatusTags({
           case "pass_errors":
             return t("verified.statusTag.manual.passErrors", { passed: String(manual.gatesPassed), total: "5" });
           case "fail":
-            return t("verified.statusTag.manual.fail", { passed: String(manual.gatesPassed), total: "5" });
+            return stoppedStageOutcome(manual.gatesPassed);
         }
       })()
     : null;

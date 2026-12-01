@@ -422,19 +422,22 @@ export default {
     statusTag: {
       autoLabel: "Automático",
       manualLabel: "Manual",
+      stoppedSetup: "Se detuvo al instalar",
+      stoppedRun: "Se detuvo al ejecutar",
+      stoppedOutput: "Sin salida válida",
       auto: {
         pass: "Corre ({passed}/{total})",
         passErrors: "Corre con errores ({passed}/{total})",
         passAdjusted: "Corre con ajustes ({passed}/{total})",
-        fail: "Falla ({passed}/{total})",
-        undetermined: "Documentación incompleta",
-        outOfScope: "Fuera de alcance",
+        fail: "Se detuvo al instalar",
+        undetermined: "No pudo iniciar (faltan pasos)",
+        outOfScope: "No pudo iniciar (fuera del entorno)",
         none: "Sin prueba",
       },
       manual: {
         pass: "Verificado ({passed}/{total})",
         passErrors: "Con errores ({passed}/{total})",
-        fail: "Falla ({passed}/{total})",
+        fail: "Se detuvo al ejecutar",
       },
     },
     catalog: {
@@ -449,8 +452,8 @@ export default {
         auto: "Automático",
         assisted: "Con ajustes",
         manual: "Manual",
-        fail: "Falla",
-        undetermined: "Documentación incompleta",
+        fail: "Se detuvo con error",
+        undetermined: "Faltan pasos",
       },
     },
     levels: {

@@ -422,19 +422,22 @@ export default {
     statusTag: {
       autoLabel: "Automated",
       manualLabel: "Manual",
+      stoppedSetup: "Stopped during setup",
+      stoppedRun: "Stopped while running",
+      stoppedOutput: "No valid output",
       auto: {
         pass: "Runs ({passed}/{total})",
         passErrors: "Runs with errors ({passed}/{total})",
         passAdjusted: "Runs with adjustments ({passed}/{total})",
-        fail: "Fails ({passed}/{total})",
-        undetermined: "Incomplete documentation",
-        outOfScope: "Out of scope",
+        fail: "Stopped during setup",
+        undetermined: "Could not start (missing steps)",
+        outOfScope: "Could not start (outside runner)",
         none: "Not run",
       },
       manual: {
         pass: "Verified ({passed}/{total})",
         passErrors: "With errors ({passed}/{total})",
-        fail: "Fails ({passed}/{total})",
+        fail: "Stopped while running",
       },
     },
     catalog: {
@@ -449,8 +452,8 @@ export default {
         auto: "Automated",
         assisted: "With adjustments",
         manual: "Manual",
-        fail: "Failing",
-        undetermined: "Incomplete documentation",
+        fail: "Stopped with error",
+        undetermined: "Missing steps",
       },
     },
     levels: {

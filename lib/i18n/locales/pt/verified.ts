@@ -564,6 +564,7 @@ export default {
       trialStoppedCta: "Ver ajustes e erro no terminal (Seção 2)",
       reviewerGuideHeading: "Orientação para revisores e testes manuais",
       reviewerGuideBadge: "Diagnóstico orientativo · Ainda não verificado no Nível 3",
+      reviewerGuideBadgeWithManual: "Diagnóstico orientativo · Testado no Nível 3 abaixo",
       reviewerInstallReadyTitle: "Ambiente de instalação já validado (ponto de partida pronto)",
       reviewerInstallReadyBody: "Estes comandos instalaram todas as dependências sem erros no Ubuntu 22.04 limpo. Você pode reutilizá-los para pular a montagem do ambiente e focar apenas no bloqueio de execução:",
       reviewerDiagnosisTitle: "Possível origem da falha e o que você pode testar manualmente",

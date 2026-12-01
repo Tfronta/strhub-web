@@ -564,6 +564,7 @@ export default {
       trialStoppedCta: "View adjustments and terminal error (Section 2)",
       reviewerGuideHeading: "Guidance for reviewers and manual testing",
       reviewerGuideBadge: "Orientative diagnosis · Not yet verified in Level 3",
+      reviewerGuideBadgeWithManual: "Orientative diagnosis · Tested in Level 3 below",
       reviewerInstallReadyTitle: "Validated environment setup (ready starting point)",
       reviewerInstallReadyBody: "These commands installed all dependencies cleanly on Ubuntu 22.04. You can reuse them to skip environment setup and focus only on the runtime blocker shown below:",
       reviewerDiagnosisTitle: "Probable blocker and what you can try manually",

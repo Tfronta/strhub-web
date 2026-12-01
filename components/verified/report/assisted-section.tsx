@@ -396,7 +396,9 @@ export function AssistedVerificationSection({
               </h3>
             </div>
             <span className="inline-flex items-center rounded-full border border-sky-500/40 bg-sky-500/10 px-2.5 py-0.5 text-xs font-medium text-sky-800 dark:text-sky-300">
-              {t("verified.assisted.reviewerGuideBadge")}
+              {hasManualVerification
+                ? t("verified.assisted.reviewerGuideBadgeWithManual")
+                : t("verified.assisted.reviewerGuideBadge")}
             </span>
           </div>
 

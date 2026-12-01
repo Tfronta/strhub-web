@@ -1,15 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import { AlertTriangle, Check, CheckCircle2, Copy, Terminal } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AlertTriangle, ArrowRight, Check, CheckCircle2, Compass, Copy, Terminal } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import type {
   VerifiedAssistedRun,
   VerifiedLevel,
   VerifiedOutputVerification,
 } from "@/types/verified";
-import { reachedLabel } from "@/lib/verified/badge";
 import { localizeAssistedAdjustment } from "@/lib/verified/localize-assisted";
+import { buildReviewerDiagnostic } from "@/lib/verified/reviewer-diagnostic";
 import { cn } from "@/lib/utils";
 import { GatesLadder } from "./gates";
 import { InlineCodeText } from "./inline-code";
@@ -106,12 +106,43 @@ export function AssistedVerificationSection({
 }) {
   const { t, language } = useLanguage();
   const [showReadmeBlock, setShowReadmeBlock] = useState(false);
+  const [buildLogText, setBuildLogText] = useState("");
+  const [runLogText, setRunLogText] = useState("");
+
+  const buildLogHref = assistedLogs?.find((l) => l.leg === "assisted-build")?.href;
+  const runLogHref = assistedLogs?.find((l) => l.leg === "assisted-external")?.href;
+
+  useEffect(() => {
+    if (!assisted.attempted || assisted.passed) return;
+    const ctrl = new AbortController();
+    async function loadSnippet(href: string | undefined, setter: (v: string) => void) {
+      if (!href) {
+        setter("");
+        return;
+      }
+      try {
+        const res = await fetch(href, { signal: ctrl.signal });
+        if (!res.ok) return;
+        const txt = await res.text();
+        if (!ctrl.signal.aborted) setter(txt.slice(-32_000));
+      } catch {
+        // ignore abort / offline
+      }
+    }
+    void loadSnippet(buildLogHref, setBuildLogText);
+    void loadSnippet(runLogHref, setRunLogText);
+    return () => ctrl.abort();
+  }, [assisted.attempted, assisted.passed, buildLogHref, runLogHref]);
 
   const vc = assisted.verified_commands;
+  const installVerified = Boolean(assisted.passed || assisted.gates?.installs);
 
-  // Build clean, numbered step-by-step boxes for running on a local machine from git clone
+  // Build clean, numbered step-by-step boxes:
+  // - When `assisted.passed`: full setup + run steps.
+  // - When `installs` passed and `runs` stopped: validated setup steps only (so a reviewer doesn't start from scratch).
+  const installOnlySteps: { key: string; label: string; code: string; hint?: string }[] = [];
   const localSteps: { key: string; label: string; code: string; hint?: string }[] = [];
-  if (assisted.passed && vc) {
+  if (installVerified && vc) {
     const prereqLines: string[] = [];
     if (vc.extra_apt && vc.extra_apt.length > 0) {
       prereqLines.push(`sudo apt-get update && sudo apt-get install -y ${vc.extra_apt.join(" ")}`);
@@ -120,9 +151,9 @@ export function AssistedVerificationSection({
       prereqLines.push('git config --global url."https://github.com/".insteadOf "git@github.com:"');
     }
     if (prereqLines.length > 0) {
-      localSteps.push({
+      installOnlySteps.push({
         key: "prereq",
-        label: t("verified.assisted.stepPrereq", { n: String(localSteps.length + 1) }),
+        label: t("verified.assisted.stepPrereq", { n: String(installOnlySteps.length + 1) }),
         code: prereqLines.join("\n"),
       });
     }
@@ -140,26 +171,34 @@ export function AssistedVerificationSection({
     if (vc.install && vc.install.length > 0) {
       buildLines.push(...vc.install);
     }
-    localSteps.push({
+    installOnlySteps.push({
       key: "clone-build",
-      label: t("verified.assisted.stepCloneBuild", { n: String(localSteps.length + 1) }),
+      label: t("verified.assisted.stepCloneBuild", { n: String(installOnlySteps.length + 1) }),
       code: buildLines.join("\n"),
     });
 
-    if (vc.run) {
-      const runLines: string[] = [];
-      if (vc.mkdir_dirs && vc.mkdir_dirs.length > 0) {
-        for (const d of vc.mkdir_dirs) runLines.push(`mkdir -p ${d}`);
+    if (assisted.passed) {
+      localSteps.push(...installOnlySteps);
+      if (vc.run) {
+        const runLines: string[] = [];
+        if (vc.mkdir_dirs && vc.mkdir_dirs.length > 0) {
+          for (const d of vc.mkdir_dirs) runLines.push(`mkdir -p ${d}`);
+        }
+        runLines.push(toLocalUserCommand(vc.run));
+        localSteps.push({
+          key: "run",
+          label: t("verified.assisted.stepRunLocal", { n: String(localSteps.length + 1) }),
+          code: runLines.join("\n"),
+          hint: t("verified.assisted.stepRunHint"),
+        });
       }
-      runLines.push(toLocalUserCommand(vc.run));
-      localSteps.push({
-        key: "run",
-        label: t("verified.assisted.stepRunLocal", { n: String(localSteps.length + 1) }),
-        code: runLines.join("\n"),
-        hint: t("verified.assisted.stepRunHint"),
-      });
     }
   }
+
+  const reviewerDiag =
+    assisted.attempted && !assisted.passed
+      ? buildReviewerDiagnostic(assisted, buildLogText, runLogText, language)
+      : null;
 
   const assistedStats = assisted.content_detail?.outputs?.[0]?.stats;
   const assistedIo = assisted.io_detail?.outputs?.[0];
@@ -344,6 +383,91 @@ export function AssistedVerificationSection({
               hint={t("verified.assisted.readmeSuggestionHint")}
             />
           )}
+        </div>
+      )}
+
+      {assisted.attempted && !assisted.passed && reviewerDiag && (
+        <div className="rounded-lg border border-sky-500/35 bg-sky-50/40 p-4 sm:p-5 space-y-4 dark:border-sky-500/30 dark:bg-sky-950/20">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Compass className="h-4 w-4 shrink-0 text-sky-700 dark:text-sky-400" aria-hidden />
+              <h3 className="text-base font-semibold text-foreground">
+                {t("verified.assisted.reviewerGuideHeading")}
+              </h3>
+            </div>
+            <span className="inline-flex items-center rounded-full border border-sky-500/40 bg-sky-500/10 px-2.5 py-0.5 text-xs font-medium text-sky-800 dark:text-sky-300">
+              {t("verified.assisted.reviewerGuideBadge")}
+            </span>
+          </div>
+
+          {reviewerDiag.installPassed && installOnlySteps.length > 0 && (
+            <div className="space-y-2.5">
+              <div>
+                <p className="text-sm font-semibold text-foreground">
+                  {t("verified.assisted.reviewerInstallReadyTitle")}
+                </p>
+                <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
+                  {t("verified.assisted.reviewerInstallReadyBody")}
+                </p>
+              </div>
+              <div className="space-y-2.5">
+                {installOnlySteps.map((step) => (
+                  <CopyBlock
+                    key={`rev-${step.key}`}
+                    label={step.label}
+                    code={step.code}
+                    hint={step.hint}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="space-y-2">
+            <p className="text-sm font-semibold text-foreground">
+              {t("verified.assisted.reviewerDiagnosisTitle")}
+            </p>
+            {reviewerDiag.findings.length > 0 ? (
+              <ul className="space-y-2.5">
+                {reviewerDiag.findings.map((f) => (
+                  <li
+                    key={f.id}
+                    className="rounded-md border bg-card/85 p-3 text-sm leading-relaxed space-y-1"
+                  >
+                    <p className="font-medium text-foreground">
+                      <InlineCodeText text={f.where} />
+                    </p>
+                    <p className="text-muted-foreground">
+                      <InlineCodeText text={f.tryNext} />
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {t("verified.assisted.reviewerNoSignalBody")}
+              </p>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-sky-500/20 pt-3 text-xs sm:text-sm">
+            <p className="text-muted-foreground">
+              {hasManualVerification
+                ? t("verified.assisted.reviewerClosingWithManual")
+                : t("verified.assisted.reviewerClosingNoManual")}
+            </p>
+            <a
+              href={hasManualVerification ? "#verified-manual-run" : "#verified-next-steps"}
+              className="inline-flex shrink-0 items-center gap-1 font-semibold text-primary hover:underline"
+            >
+              <span>
+                {hasManualVerification
+                  ? t("verified.assisted.reviewerOpenManualCta")
+                  : t("verified.assisted.reviewerRequestManualCta")}
+              </span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            </a>
+          </div>
         </div>
       )}
 

@@ -1,0 +1,295 @@
+import type { VerifiedAssistedRun } from "@/types/verified";
+
+export interface ReviewerFinding {
+  id: string;
+  where: string;
+  tryNext: string;
+}
+
+export interface ReviewerDiagnosticResult {
+  installPassed: boolean;
+  findings: ReviewerFinding[];
+}
+
+type Lang = "en" | "es" | "pt";
+
+function normLang(lang?: string): Lang {
+  if (lang === "es" || lang === "pt") return lang;
+  return "en";
+}
+
+function uniqueStrings(items: string[], max = 4): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const raw of items) {
+    const clean = raw.trim();
+    if (!clean || seen.has(clean)) continue;
+    seen.add(clean);
+    out.push(clean);
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+function stripContainerPrefix(p: string): string {
+  return p
+    .replace(/^['"`]+|['"`,;:!]+$/g, "")
+    .replace(/^\/(?:opt\/tool|app)\//, "");
+}
+
+function extractManifestFile(installCmds?: string[]): string | null {
+  if (!installCmds) return null;
+  for (const cmd of installCmds) {
+    const m = cmd.match(/(?:--file[= ]|-f\s+|-r\s+)([^\s'"]+)/);
+    if (m?.[1]) return stripContainerPrefix(m[1]);
+  }
+  if (installCmds.some((c) => /\bbash\s+install\.sh\b/.test(c))) {
+    return "install.sh";
+  }
+  return null;
+}
+
+function extractConfigFiles(runCmd: string, buildLog: string, runLog: string): string[] {
+  const found: string[] = [];
+  // 1. Config files explicitly mentioned in logs under /opt/tool/... or relative paths
+  const logRe = /(?:\/opt\/tool\/|\/app\/|\b)((?:config|pipelines|conf|etc)\/[A-Za-z0-9_./-]+\.(?:groovy|config|cfg|ini|txt|ya?ml|json|toml))\b/g;
+  for (const src of [buildLog, runLog, runCmd]) {
+    let m: RegExpExecArray | null;
+    logRe.lastIndex = 0;
+    while ((m = logRe.exec(src)) !== null) {
+      if (m[1]) found.push(stripContainerPrefix(m[1]));
+    }
+  }
+  // 2. Any *Config*.txt / *.groovy / *.cfg token on the run command
+  const tokRe = /(?:^|\s)([A-Za-z0-9_./-]*(?:config|Config|conf)[A-Za-z0-9_./-]*\.(?:txt|groovy|cfg|ini|ya?ml|json|toml))(?=\s|$)/g;
+  let tm: RegExpExecArray | null;
+  while ((tm = tokRe.exec(runCmd)) !== null) {
+    if (tm[1]) found.push(stripContainerPrefix(tm[1]));
+  }
+  return uniqueStrings(found, 3);
+}
+
+function extractScriptLauncher(runCmd: string): string | null {
+  const m = runCmd.trim().match(/^(?:(?:bash|sh|python3?|perl)\s+)?(\.?\/?[A-Za-z0-9_./-]+\.(?:sh|py|pl))\b/);
+  return m?.[1] ?? null;
+}
+
+/**
+ * Pure, tool-agnostic diagnostic extractor for reviewers when Step 2 stops.
+ * Emits probable cause + actionable manual hint ONLY when concrete observable
+ * signals exist in the build/runtime terminal logs or command structure.
+ */
+export function buildReviewerDiagnostic(
+  assisted: VerifiedAssistedRun,
+  buildLogText: string,
+  runLogText: string,
+  language?: string,
+): ReviewerDiagnosticResult | null {
+  if (!assisted.attempted || assisted.passed) return null;
+
+  const lang = normLang(language);
+  const installPassed = Boolean(assisted.gates?.installs);
+  const vc = assisted.verified_commands;
+  const runCmd = vc?.run ?? "";
+  const findings: ReviewerFinding[] = [];
+
+  if (!installPassed) {
+    const manifestFile = extractManifestFile(vc?.install) ?? "environment.yml";
+
+    // Signal 1A: Conda / Mamba solver conflict
+    const isCondaConflict =
+      /UnsatisfiableError|LibMambaUnsatisfiableError|Could not solve for environment specs|conflicts with any installable versions/i.test(
+        buildLogText,
+      );
+    if (isCondaConflict) {
+      const pkgMatches: string[] = [];
+      const treeRe = /[├└]─\s+([A-Za-z0-9_.-]+)\s+(?:==|>=|<=|=|\[|\d)/g;
+      let m: RegExpExecArray | null;
+      while ((m = treeRe.exec(buildLogText)) !== null) {
+        if (m[1] && m[1] !== "python") pkgMatches.push(m[1]);
+      }
+      const pkgs = uniqueStrings(pkgMatches, 3);
+      const pkgNoteEn = pkgs.length > 0 ? ` (involving \`${pkgs.join("`, `")}\`)` : "";
+      const pkgNoteEs = pkgs.length > 0 ? ` (involucrando \`${pkgs.join("`, `")}\`)` : "";
+      const pkgNotePt = pkgs.length > 0 ? ` (envolvendo \`${pkgs.join("`, `")}\`)` : "";
+
+      findings.push({
+        id: "conda_pin_conflict",
+        where:
+          lang === "es"
+            ? `Probablemente el bloqueo está en versiones antiguas fijadas de forma estricta dentro de \`${manifestFile}\`${pkgNoteEs}, que chocan en los canales actuales de Conda.`
+            : lang === "pt"
+              ? `Provavelmente o bloqueio está em versões antigas fixadas de forma estrita dentro de \`${manifestFile}\`${pkgNotePt}, que conflitam nos canais atuais do Conda.`
+              : `The blocker is likely strict legacy version pins inside \`${manifestFile}\`${pkgNoteEn} that conflict on current Conda channels.`,
+        tryNext:
+          lang === "es"
+            ? `Podés probar editar \`${manifestFile}\` quitando los números de versión exactos (\`==\` o \`=\`) en dependencias secundarias para que Conda elija compilaciones compatibles actuales.`
+            : lang === "pt"
+              ? `Você pode tentar editar \`${manifestFile}\` removendo os números de versão exatos (\`==\` ou \`=\`) nas dependências secundárias para que o Conda resolva versões compatíveis atuais.`
+              : `Try editing \`${manifestFile}\` to relax exact version pins (\`==\` or \`=\`) on secondary packages so Conda can resolve compatible current builds.`,
+      });
+    }
+
+    // Signal 1B: Python / pip version incompatibility
+    const mPipNoMatch = buildLogText.match(/No matching distribution found for\s+([^\s\n]+)/i);
+    if (!isCondaConflict && (/Requires-Python/i.test(buildLogText) || mPipNoMatch)) {
+      const pkg = mPipNoMatch?.[1] ? stripContainerPrefix(mPipNoMatch[1]) : null;
+      findings.push({
+        id: "pip_version_conflict",
+        where:
+          lang === "es"
+            ? `Probablemente el bloqueo está en una incompatibilidad entre la versión de Python y los paquetes solicitados${pkg ? ` (\`${pkg}\`)` : ""}.`
+            : lang === "pt"
+              ? `Provavelmente o bloqueio está em uma incompatibilidade entre a versão do Python e os pacotes solicitados${pkg ? ` (\`${pkg}\`)` : ""}.`
+              : `The blocker is likely a compatibility mismatch between the active Python version and requested packages${pkg ? ` (\`${pkg}\`)` : ""}.`,
+        tryNext:
+          lang === "es"
+            ? "Podés probar crear un entorno Conda fijando una versión de Python compatible con la fecha de publicación del repositorio antes de instalar sus dependencias."
+            : lang === "pt"
+              ? "Você pode tentar criar um ambiente Conda fixando uma versão do Python compatível com a época de publicação do repositório antes de instalar as dependências."
+              : "Try creating a Conda environment pinned to a Python version matching the repository's release era before installing its dependencies.",
+      });
+    }
+
+    // Signal 1C: Missing C/C++ header or linker library
+    const mHeader = buildLogText.match(/fatal error:\s*([^\s:]+\.h(?:pp)?):\s*No such file/i);
+    const mLinker = buildLogText.match(/cannot find (-l[A-Za-z0-9_+-]+)/i);
+    const missingNative = mHeader?.[1] ?? mLinker?.[1] ?? null;
+    if (missingNative) {
+      findings.push({
+        id: "native_missing_dep",
+        where:
+          lang === "es"
+            ? `La compilación nativa se detuvo al no encontrar \`${missingNative}\`.`
+            : lang === "pt"
+              ? `A compilação nativa parou por não encontrar \`${missingNative}\`.`
+              : `Native compilation stopped because \`${missingNative}\` was not found.`,
+        tryNext:
+          lang === "es"
+            ? `Podés probar instalar el paquete de desarrollo (\`-dev\`) correspondiente a \`${missingNative}\` en tu sistema antes de compilar.`
+            : lang === "pt"
+              ? `Você pode tentar instalar o pacote de desenvolvimento (\`-dev\`) correspondente a \`${missingNative}\` no sistema antes de compilar.`
+              : `Try installing the system \`-dev\` library providing \`${missingNative}\` before running the compiler.`,
+      });
+    }
+
+    return { installPassed, findings: findings.slice(0, 2) };
+  }
+
+  // --- installPassed === true, stopped during execution (`runs: false` or `io: false`) ---
+  const configFiles = extractConfigFiles(runCmd, buildLogText, runLogText);
+  const configList = configFiles.map((f) => `\`${f}\``).join(", ");
+  const launcher = extractScriptLauncher(runCmd);
+
+  // Signal 2A: Unedited `path/to/...` placeholder surfaced in runtime log
+  const mPlaceholder = runLogText.match(/(path\/to\/[A-Za-z0-9_./-]+)/i);
+  if (mPlaceholder?.[1]) {
+    const ph = stripContainerPrefix(mPlaceholder[1]);
+    const cfgWhereEn = configList ? ` inside ${configList}` : " in an internal configuration file";
+    const cfgWhereEs = configList ? ` dentro de ${configList}` : " en un archivo de configuración interno";
+    const cfgWherePt = configList ? ` dentro de ${configList}` : " em um arquivo de configuração interno";
+    findings.push({
+      id: "unconfigured_placeholder_in_config",
+      where:
+        lang === "es"
+          ? `Probablemente el fallo está${cfgWhereEs}, que todavía conserva una ruta plantilla sin editar (\`${ph}\`).`
+          : lang === "pt"
+            ? `Provavelmente a falha está${cfgWherePt}, que ainda mantém um caminho modelo sem edição (\`${ph}\`).`
+            : `The failure is likely${cfgWhereEn}, which still contains an unedited placeholder path (\`${ph}\`).`,
+      tryNext:
+        lang === "es"
+          ? `Usando el entorno ya instalado arriba, editá ${configList || "el archivo de configuración interno"} para apuntar \`${ph}\` a tus archivos reales antes de correr.`
+          : lang === "pt"
+            ? `Usando o ambiente já instalado acima, edite ${configList || "o arquivo de configuração interno"} apontando \`${ph}\` para seus arquivos reais antes de executar.`
+            : `Starting from the validated environment above, edit ${configList || "the internal configuration file"} to point \`${ph}\` to your local files before running.`,
+    });
+  }
+
+  // Signal 2B: Missing helper binary reported in build warnings or exit 127 during run
+  const missingHelpers: string[] = [];
+  const warnBinRe = /WARNING:\s*([A-Za-z0-9_.-]+)\s+could not be found/gi;
+  let wm: RegExpExecArray | null;
+  while ((wm = warnBinRe.exec(buildLogText)) !== null) {
+    if (wm[1]) missingHelpers.push(wm[1]);
+  }
+  const exit127Re = /exit status\s*=\s*127\s*:\s*\n*\s*([^\s\n]+)/gi;
+  while ((wm = exit127Re.exec(runLogText)) !== null) {
+    if (wm[1]) {
+      const base = wm[1].split("/").pop();
+      if (base) missingHelpers.push(base);
+    }
+  }
+  const cmdNotFoundRe = /(?:line \d+:\s*|:\s*)([A-Za-z0-9_.-]+):\s*command not found/gi;
+  while ((wm = cmdNotFoundRe.exec(runLogText)) !== null) {
+    if (wm[1]) missingHelpers.push(wm[1]);
+  }
+  const helpers = uniqueStrings(missingHelpers, 4);
+  if (helpers.length > 0) {
+    const hList = helpers.map((h) => `\`${h}\``).join(", ");
+    findings.push({
+      id: "missing_helper_binary",
+      where:
+        lang === "es"
+          ? `El instalador del repositorio dejó el entorno principal listo, pero omitió ejecutables auxiliares requeridos en ejecución (${hList}).`
+          : lang === "pt"
+            ? `O instalador do repositório preparou o ambiente principal, mas omitiu executáveis auxiliares exigidos na execução (${hList}).`
+            : `The repository's installer prepared the base environment, yet omitted helper executables needed at runtime (${hList}).`,
+      tryNext:
+        lang === "es"
+          ? `Podés instalar ${hList} manualmente (por ejemplo vía \`conda install -c bioconda ${helpers.join(" ")}\`) y verificar sus rutas en \`$PATH\`${configList ? ` o en ${configList}` : ""}.`
+          : lang === "pt"
+            ? `Você pode instalar ${hList} manualmente (por exemplo com \`conda install -c bioconda ${helpers.join(" ")}\`) e conferir os caminhos no \`$PATH\`${configList ? ` ou em ${configList}` : ""}.`
+            : `Install ${hList} manually (for example via \`conda install -c bioconda ${helpers.join(" ")}\`) and verify their paths on \`$PATH\`${configList ? ` or in ${configList}` : ""}.`,
+    });
+  }
+
+  // Signal 2C: Explicit missing path/directory reported at runtime
+  const mMissingDir = runLogText.match(
+    /(?:Output directory|Input directory|Directory|File|InputConfig\s*=)\s*['"`]?([^\s'"`!\n]+)['"`]?\s+does not exist/i,
+  );
+  const mNoSuch = runLogText.match(/No such file or directory:\s*['"`]?([^\s'"`\n]+)/i);
+  const missingRuntimePath = mMissingDir?.[1] ?? mNoSuch?.[1] ?? null;
+  if (findings.length < 2 && missingRuntimePath && !missingRuntimePath.startsWith("/etc/")) {
+    const cleanMissing = stripContainerPrefix(missingRuntimePath);
+    findings.push({
+      id: "missing_runtime_path",
+      where:
+        lang === "es"
+          ? `El programa arrancó, pero se detuvo porque la ruta \`${cleanMissing}\` no existe en un clon limpio${configList ? ` (definida en ${configList})` : ""}.`
+          : lang === "pt"
+            ? `O programa iniciou, mas parou porque o caminho \`${cleanMissing}\` não existe em um clone limpo${configList ? ` (definido em ${configList})` : ""}.`
+            : `The program started, then stopped because path \`${cleanMissing}\` does not exist in a clean checkout${configList ? ` (referenced via ${configList})` : ""}.`,
+      tryNext:
+        lang === "es"
+          ? `Con el entorno de arriba ya activo, creá el directorio requerido (\`mkdir -p\`) o actualizá las rutas locales${configList ? ` en ${configList}` : ""} antes de ejecutar.`
+          : lang === "pt"
+            ? `Com o ambiente acima já ativo, crie o diretório necessário (\`mkdir -p\`) ou atualize os caminhos locais${configList ? ` em ${configList}` : ""} antes de executar.`
+            : `With the environment above active, pre-create the missing directory (\`mkdir -p\`) or update local paths${configList ? ` in ${configList}` : ""} before running.`,
+    });
+  }
+
+  // Signal 2D: Custom config files + wrapper script failure (e.g. missing CLI flags or broken internal relative check)
+  const hasCustomConfigRule = Boolean(
+    assisted.adjustments?.some((a) => a.rule_id === "custom_config_diagnostic_run"),
+  );
+  if (findings.length === 0 && (hasCustomConfigRule || configFiles.length > 0)) {
+    const scriptName = launcher ? `\`${launcher}\`` : (lang === "es" ? "el script principal" : lang === "pt" ? "o script principal" : "the main wrapper script");
+    findings.push({
+      id: "wrapper_or_config_validation",
+      where:
+        lang === "es"
+          ? `Las dependencias instalaron sin errores, pero ${scriptName} se detuvo al validar sus argumentos o las rutas internas${configList ? ` (${configList})` : ""} (o al buscar sub-scripts en una ruta relativa distinta).`
+          : lang === "pt"
+            ? `As dependências instalaram sem erros, mas ${scriptName} parou ao validar seus argumentos ou caminhos internos${configList ? ` (${configList})` : ""} (ou ao procurar sub-scripts em um caminho relativo diferente).`
+            : `Dependencies installed cleanly, then ${scriptName} stopped while validating its CLI flags or internal paths${configList ? ` (${configList})` : ""} (or when checking relative paths to sub-scripts).`,
+      tryNext:
+        lang === "es"
+          ? `Partiendo del entorno ya instalado arriba, consultá la ayuda de ${scriptName} (\`-h\`) para confirmar los flags requeridos, completá tus rutas locales${configList ? ` en ${configList}` : ""} y revisá las rutas relativas dentro de ${scriptName} si vuelve a frenar.`
+          : lang === "pt"
+            ? `Partindo do ambiente já instalado acima, consulte a ajuda de ${scriptName} (\`-h\`) para confirmar as flags exigidas, preencha seus caminhos locais${configList ? ` em ${configList}` : ""} e revise os caminhos relativos dentro de ${scriptName} se parar novamente.`
+            : `Starting from the environment installed above, check ${scriptName} \`-h\` for required flags, fill in your local paths${configList ? ` in ${configList}` : ""}, and inspect relative sub-script paths inside ${scriptName} if it stops again.`,
+    });
+  }
+
+  return { installPassed, findings: findings.slice(0, 2) };
+}

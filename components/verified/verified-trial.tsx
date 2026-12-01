@@ -33,7 +33,6 @@ import { ownerIssueUrl } from "@/lib/verified/trial-next-steps";
 import { LOG_LEGS } from "@/lib/verified/log-files";
 import { ManualReviewCard } from "./manual-review-card";
 import { actionableDiagnostics, getDiagnosticText } from "./report/findings";
-import { openVerificationLevel } from "./report/level-accordion";
 import { VerifiedReportBody, type ReportLog, type ExtraGateRow } from "./report/verified-report-body";
 
 const POLL_MS = 8000;
@@ -338,35 +337,14 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
                       : "bg-amber-600 text-white hover:bg-amber-700 dark:bg-amber-600 dark:hover:bg-amber-500"
                   }
                 >
-                  {status.manualReport ? (
-                    <a
-                      href="#verified-manual-run"
-                      onClick={() => openVerificationLevel(3)}
-                    >
-                      <BookOpen className="mr-1.5 h-3.5 w-3.5" aria-hidden />
-                      {manualPassed
-                        ? t("verified.trial.existingManual.cta")
-                        : t("verified.trial.existingManual.ctaFailed")}
-                      <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden />
-                    </a>
-                  ) : (
-                    <Link href={manual.href}>
-                      <BookOpen className="mr-1.5 h-3.5 w-3.5" aria-hidden />
-                      {manualPassed
-                        ? t("verified.trial.existingManual.cta")
-                        : t("verified.trial.existingManual.ctaFailed")}
-                      <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden />
-                    </Link>
-                  )}
-                </Button>
-                {status.existing.href !== manual.href && (
-                  <Link
-                    href={status.existing.href}
-                    className="text-xs font-medium text-primary hover:underline"
-                  >
-                    {t("verified.trial.existingManual.viewPublished")}
+                  <Link href={status.existing.href}>
+                    <BookOpen className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+                    {manualPassed
+                      ? t("verified.trial.existingManual.cta")
+                      : t("verified.trial.existingManual.ctaFailed")}
+                    <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden />
                   </Link>
-                )}
+                </Button>
               </div>
             </div>
           );
@@ -548,26 +526,6 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
             backLink={false}
             afterHeader={verdictBlock}
             afterAssisted={actionOptionsBlock}
-            hasExistingManual={Boolean(status?.existing?.manual)}
-            manualCompanion={
-              status?.manualReport && status?.existing?.manual
-                ? {
-                    report: status.manualReport,
-                    href: status.existing.manual.href,
-                    pdfUrl: status.existing.manual.pdfPath
-                      ? `https://raw.githubusercontent.com/Tfronta/strhub-verified-next/gh-pages/${status.existing.manual.pdfPath.replace(/^\/+/, "")}`
-                      : undefined,
-                    baseUrl: status.existing.manual.reportPath
-                      ? (() => {
-                          const p = status.existing.manual.reportPath.replace(/^\/+/, "");
-                          return p.includes("/")
-                            ? `https://raw.githubusercontent.com/Tfronta/strhub-verified-next/gh-pages/${p.replace(/\/[^/]+$/, "")}`
-                            : "https://raw.githubusercontent.com/Tfronta/strhub-verified-next/gh-pages";
-                        })()
-                      : undefined,
-                  }
-                : null
-            }
             strictDockerfile={status?.recipe?.dockerfile}
             repoDockerfile={repoDockerfile}
           />

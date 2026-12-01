@@ -11,7 +11,7 @@
  */
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { getVerifiedIndex, getVerifiedReportAt } from "@/lib/verified";
+import { getVerifiedIndex } from "@/lib/verified";
 import { findExistingCommitMatch } from "@/lib/verified/existing-match";
 import { repoSlugOf } from "@/lib/verified/repo-url";
 import { githubRepoUrl, SHA_OR_TAG } from "@/lib/verified/submission";
@@ -113,7 +113,6 @@ export async function GET(request: NextRequest) {
   try {
     const status = await getTrial(id);
     let existing = null;
-    let manualReport = null;
     if (status.state === "completed" && status.report?.source?.repo) {
       const slug = repoSlugOf(status.report.source.repo);
       const sha = status.report.source.ref_resolved ?? status.report.source.ref ?? "";
@@ -121,12 +120,6 @@ export async function GET(request: NextRequest) {
         try {
           const index = await getVerifiedIndex({ fresh: false });
           existing = findExistingCommitMatch(index, slug, sha);
-          if (existing?.manual?.reportPath) {
-            const loadedManual = await getVerifiedReportAt(existing.manual.reportPath);
-            if (loadedManual && loadedManual.record_type !== "editorial_review") {
-              manualReport = loadedManual;
-            }
-          }
         } catch {
           // Non-blocking lookup: never break trial polling if index fetch fails.
         }
@@ -136,7 +129,6 @@ export async function GET(request: NextRequest) {
       ok: true,
       ...status,
       ...(existing ? { existing } : {}),
-      ...(manualReport ? { manualReport } : {}),
     });
   } catch (e) {
     if (e instanceof GitHubConfigError) {

@@ -612,7 +612,7 @@ export function VerifiedReportBody({
                   sliceScopeNote={report.slice_scope_note}
                   recommendations={normalizedRecommendations}
                   assistedLogs={assistedLogs}
-                  hasManualVerification={Boolean(hasExistingManual || effectiveManualCompanion)}
+                  hasManualVerification={Boolean(effectiveManualCompanion)}
                 />
               </LevelAccordionItem>
             )}

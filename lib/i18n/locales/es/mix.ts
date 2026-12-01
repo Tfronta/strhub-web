@@ -7,6 +7,7 @@ mixProfiles: {
     "Este simulador muestra cómo dos o tres perfiles de ADN se comportan cuando se mezclan, tanto en electroforesis capilar (CE) como en NGS. Ayuda a comprender cómo cambian las alturas de los picos, cómo aparecen los artefactos de stutter y cómo los alelos minoritarios pueden quedar ocultos o confundidos con ruido, ilustrando la complejidad real de la interpretación de mezclas en genética forense. **Los perfiles se derivan de muestras de acceso abierto del Proyecto 1000 Genomes. Solo con fines educativos, no validado para la interpretación de casos forenses.**",
   controls: {
     locus: "Locus",
+    locusNotOffered: "{locus} no está disponible: no tiene genotipo para {samples}.",
     sampleA: "Muestra A",
     sampleB: "Muestra B",
     ratioA: "Proporción A",
@@ -138,6 +139,7 @@ mixProfiles: {
     degradationKTooltip: "Coeficiente de degradación k (por 100 pb): Simula la pérdida preferencial de señal en fragmentos largos por daño en el ADN. Valores típicos: 0.010 (buena calidad), 0.015–0.020 (muestras difíciles), >0.020 (muy degradadas). A mayor k, los alelos más largos pierden más altura de pico.",
     noiseBaseTooltip: "Ruido de baseline (RFU): Simula el ruido de fluorescencia de fondo en electroforesis capilar. Valores altos generan más picos pequeños y fluctuación de la línea base, similar a muestras reales con inhibidores o contaminación.",
     stutterLevelTooltip: "Tasa de stutter (×): Factor didáctico que multiplica o reduce la intensidad del stutter modelado para este marcador. 1.0 = tasa realista (según validación del kit). >1.0 = exagerado para enseñanza (ej: mostrar cómo el stutter puede confundirse con un alelo minoritario).",
+    inputWarning: "Revise los parámetros: el AT no debe ser mayor que el ST, k se usa entre 0 y 0,03, el ruido desde 0 y la tasa de stutter entre 0,5 y 2. Los valores fuera de estos rangos se ajustan para la simulación.",
   },
   quickGuide: {
     title: "Guía Rápida para Configuración de Mezclas de ADN",
@@ -159,7 +161,6 @@ mixProfiles: {
       description: "Los alelos más largos generalmente muestran stutter más notorio.",
       fga: "FGA",
       d18s51: "D18S51",
-      d21s11: "D21S11",
       d2s1338: "D2S1338",
     },
     simulation: {

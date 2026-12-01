@@ -57,9 +57,13 @@ const GROUP_LABEL: Record<string, string> = {
 export default function MotifExplorerPage() {
   const t = useStrings();
   const [selectedMarkerId, setSelectedMarkerId] = useState<string>("CSF1PO");
+  // A ?marker= value that is not in the list: say so instead of silently
+  // showing the default marker.
+  const [unknownMarker, setUnknownMarker] = useState<string | null>(null);
   const track = useTrackEvent();
   const selectMarker = (id: string, source: "selector" | "link") => {
     setSelectedMarkerId(id);
+    setUnknownMarker(null);
     track("motif_explorer_marker_select", {
       marker: id,
       marker_class: markerClass(id),
@@ -80,6 +84,7 @@ export default function MotifExplorerPage() {
     const strip = (name: string) => name.toLowerCase().replace(/[\s_-]/g, "");
     const match = DISPLAY_MARKERS.find((m) => strip(m) === strip(requested));
     if (match) selectMarker(match, "link");
+    else setUnknownMarker(requested.slice(0, 40));
     // Only on arrival: later choices come from the selector.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -194,6 +199,11 @@ export default function MotifExplorerPage() {
                       )}
                     </SelectContent>
                   </Select>
+                  {unknownMarker ? (
+                    <p role="status" className="text-sm text-muted-foreground">
+                      {t("configuration.unknownMarker").replace("{marker}", unknownMarker)}
+                    </p>
+                  ) : null}
                 </div>
 
                 <div className="border-t pt-4">

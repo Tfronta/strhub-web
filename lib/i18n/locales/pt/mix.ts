@@ -7,6 +7,7 @@ mixProfiles: {
     "Este simulador mostra como dois ou três perfis de DNA se comportam quando misturados, tanto na eletroforese capilar (CE) quanto em NGS. Ele ajuda a compreender como as alturas dos picos mudam, como surgem artefatos de stutter e como alelos minoritários podem ficar ocultos ou confundidos com ruído, ilustrando a real complexidade da interpretação de misturas em genética forense. **Os perfis são derivados de amostras de acesso aberto do Projeto 1000 Genomes. Apenas para fins educacionais, não validado para a interpretação de casos forenses.**",
   controls: {
     locus: "Locus",
+    locusNotOffered: "{locus} não está disponível: não tem genótipo para {samples}.",
     sampleA: "Amostra A",
     sampleB: "Amostra B",
     ratioA: "Proporção A",
@@ -138,6 +139,7 @@ mixProfiles: {
     degradationKTooltip: "Coeficiente de degradação k (por 100 pb): Simula a perda preferencial de sinal em fragmentos longos por dano no DNA. Valores típicos: 0.010 (boa qualidade), 0.015–0.020 (amostras difíceis), >0.020 (muito degradadas). Quanto maior o k, maior a perda de altura em alelos longos.",
     noiseBaseTooltip: "Ruído de baseline (RFU): Simula o ruído de fluorescência de fundo na eletroforese capilar. Valores altos geram mais picos pequenos e flutuação da linha de base, semelhante a amostras reais com inibidores ou contaminação.",
     stutterLevelTooltip: "Taxa de stutter (×): Fator didático que multiplica ou reduz a intensidade do stutter modelado para este marcador. 1.0 = taxa realista (conforme validação do kit). >1.0 = exagerado para ensino (ex: mostrar como o stutter pode ser confundido com alelo minoritário).",
+    inputWarning: "Revise os parâmetros: o AT não deve ser maior que o ST, k é usado entre 0 e 0,03, o ruído a partir de 0 e a taxa de stutter entre 0,5 e 2. Valores fora desses intervalos são ajustados para a simulação.",
   },
   quickGuide: {
     title: "Guia Rápida para Configuração de Misturas de DNA",
@@ -159,7 +161,6 @@ mixProfiles: {
       description: "Alelos mais longos geralmente apresentam stutter mais notável.",
       fga: "FGA",
       d18s51: "D18S51",
-      d21s11: "D21S11",
       d2s1338: "D2S1338",
     },
     simulation: {

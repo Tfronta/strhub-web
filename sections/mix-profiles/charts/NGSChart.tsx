@@ -24,12 +24,10 @@ import {
 } from "@/components/ui/tooltip";
 import { Check, Copy, Info } from "lucide-react";
 import {
-  formatMicrovariant,
-  getPrimaryMotifForLocus,
   getContinuousSequenceWithRepeat,
   shouldShowIsoBadgeOnMinorRow,
 } from "@/lib/strFormatting";
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 type Props = {
   bars: NGSChartBar[];
@@ -310,10 +308,6 @@ export default function NGSChart({
   interpretationThreshold = 80,
 }: Props) {
   const { t } = useLanguage();
-  const motif = useMemo(
-    () => (locusId ? getPrimaryMotifForLocus(locusId) : null),
-    [locusId],
-  );
 
   if (!bars?.length) return <div className="h-[320px]" />;
 
@@ -552,8 +546,6 @@ export default function NGSChart({
                           {renderRepeatBlocks(r.repeatSequence)}
                         </div>
                       </div>
-                    ) : motif ? (
-                      formatMicrovariant(String(r.allele), motif)
                     ) : (
                       "—"
                     )}

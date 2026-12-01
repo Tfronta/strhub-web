@@ -579,7 +579,7 @@ export default function CEChart(props: {
                       </p>,
                     );
                   }
-                  if (rfuMax >= (interpretationThreshold ?? 0)) {
+                  if (rfuMax >= (analyticalThreshold ?? 0) && rfuMax >= (interpretationThreshold ?? 0)) {
                     lines.push(
                       <p key="status" style={{ color: "#15803d" }}>
                         {t("mixProfiles.ceChart.tooltipCalled")}
@@ -740,7 +740,7 @@ export default function CEChart(props: {
                 }
 
                 // Status (called / dropout)
-                if (rfuMax >= (interpretationThreshold ?? 0)) {
+                if (rfuMax >= (analyticalThreshold ?? 0) && rfuMax >= (interpretationThreshold ?? 0)) {
                   lines.push(
                     <p key="status" style={{ color: "#15803d" }}>
                       {t("mixProfiles.ceChart.tooltipCalled")}

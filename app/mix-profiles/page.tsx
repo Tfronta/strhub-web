@@ -68,7 +68,6 @@ export default function Page() {
                     <ul className="list-disc pl-4 space-y-1">
                       <li>{t("mixProfiles.quickGuide.markers.fga")}</li>
                       <li>{t("mixProfiles.quickGuide.markers.d18s51")}</li>
-                      <li>{t("mixProfiles.quickGuide.markers.d21s11")}</li>
                       <li>{t("mixProfiles.quickGuide.markers.d2s1338")}</li>
                     </ul>
                     <p className="mt-1">

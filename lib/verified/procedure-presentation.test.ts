@@ -56,7 +56,7 @@ describe("procedure blocked before installation", () => {
 
   it("localizes the blocked conclusion", () => {
     const certificate = certificateOf(report, "No se pudo determinar", (key, vars) => translate("es", key, vars));
-    expect(certificate.conclusion.map((item) => item.title)).toEqual(["La instalación no se intentó"]);
+    expect(certificate.conclusion.map((item) => item.title)).toEqual(["Instalación bloqueada antes de iniciar el contenedor"]);
   });
 
   it("requires explicit procedure evidence and leaves observed execution outside the pre-install case", () => {

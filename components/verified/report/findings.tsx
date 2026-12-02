@@ -308,26 +308,77 @@ export function ManualOffer({ report, slug }: { report: VerifiedReport; slug: st
   );
 }
 
+export function deriveReadmeCheck(report: VerifiedReport): VerifiedReadmeCheck | null {
+  if (report.readme_check) return report.readme_check;
+  const ev = report.evidence ?? [];
+  if (ev.length === 0) return null;
+
+  const missingSet = new Set<string>([
+    ...(report.step1?.missing ?? []),
+    ...((report.verdict?.readme_gaps ?? []).map((g) => g.item)),
+  ]);
+  const claims = new Set(ev.map((e) => e.claim));
+
+  const installOk =
+    Boolean(report.gates?.installs) ||
+    (claims.has("install_method") && !missingSet.has("install"));
+  const commandOk =
+    claims.has("run_command") ||
+    (Boolean(report.run?.cmd && !report.run.cmd.startsWith("true")) && !missingSet.has("command"));
+  const inputOk = claims.has("documented_input") || !missingSet.has("input");
+  const outputOk = !missingSet.has("output");
+  const exampleOk = claims.has("example_data") && !missingSet.has("example_data");
+
+  const checks: VerifiedReadmeCheck["checks"] = {
+    install: { present: installOk },
+    command: { present: commandOk },
+    input: { present: inputOk },
+    output: { present: outputOk },
+    example_data: { present: exampleOk },
+  };
+  const presentCount = Object.values(checks).filter((c) => c.present).length;
+  return {
+    gate: "readme",
+    advisory: true,
+    score: presentCount,
+    max: 5,
+    checks,
+  };
+}
+
 /** The advisory README presence checklist. Never gates the badge. */
 export function ReadmeCheck({ check }: { check: VerifiedReadmeCheck | null | undefined }) {
   const { t } = useLanguage();
   if (!check) return null;
+  const hasExampleKey = Boolean(check.checks && "example_data" in check.checks);
+  const rows = hasExampleKey
+    ? ([
+        ["install", "verified.readme.install"],
+        ["command", "verified.readme.command"],
+        ["input", "verified.readme.input"],
+        ["output", "verified.readme.output"],
+        ["example_data", "verified.readme.exampleData"],
+      ] as const)
+    : ([
+        ["install", "verified.readme.install"],
+        ["command", "verified.readme.command"],
+        ["input", "verified.readme.input"],
+        ["output", "verified.readme.output"],
+        ["dependencies", "verified.readme.deps"],
+      ] as const);
   return (
-    <>
-      {!useHeaded() && (<h2 className="mt-10 text-xl font-semibold">{t("verified.readme.heading")}</h2>)}
-      <p className="mt-1 text-sm text-muted-foreground">
-        {t("verified.readme.note")} ({check.score}/{check.max})
+    <div className="mt-5 rounded-lg border bg-muted/25 p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <p className="text-sm font-semibold text-foreground">{t("verified.readme.heading")}</p>
+        <span className="text-xs font-medium text-muted-foreground">
+          {check.score}/{check.max}
+        </span>
+      </div>
+      <p className="mt-1 text-xs sm:text-sm text-muted-foreground">
+        {t("verified.readme.note")}
       </p>
-      <ul className="mt-3 space-y-1 text-sm">
-        {(
-          [
-            ["install", "verified.readme.install"],
-            ["command", "verified.readme.command"],
-            ["input", "verified.readme.input"],
-            ["output", "verified.readme.output"],
-            ["dependencies", "verified.readme.deps"],
-          ] as const
-        ).map(([key, labelKey]) => {
+      <ul className="mt-3 grid gap-1.5 sm:grid-cols-2 text-sm">
+        {rows.map(([key, labelKey]) => {
           const present = check.checks?.[key]?.present;
           return (
             <li key={key} className="flex items-center gap-2">
@@ -339,12 +390,14 @@ export function ReadmeCheck({ check }: { check: VerifiedReadmeCheck | null | und
               >
                 {present ? <Check className="h-2.5 w-2.5" /> : <Minus className="h-2.5 w-2.5" />}
               </span>
-              {t(labelKey)}
+              <span className={present ? "text-foreground" : "text-muted-foreground"}>
+                {t(labelKey)}
+              </span>
             </li>
           );
         })}
       </ul>
-    </>
+    </div>
   );
 }
 

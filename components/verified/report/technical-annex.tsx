@@ -6,7 +6,7 @@ import { useLanguage } from "@/contexts/language-context";
 import type { VerifiedReport } from "@/types/verified";
 import type { TerminalOutputSummary } from "@/lib/verified/output-evidence";
 import { cn } from "@/lib/utils";
-import { ConclusionBox, HeadedProvider } from "./certificate";
+import { HeadedProvider } from "./certificate";
 import { EvidenceList } from "./findings";
 import { RecordedTerminal, type ReportLog } from "./terminal";
 
@@ -303,7 +303,14 @@ export function TechnicalAnnex({
             <h3 className="text-base font-semibold text-foreground">
               {t("verified.annex.gateFindingsHeading")}
             </h3>
-            <ConclusionBox items={conclusionItems} />
+            <div className="mt-3 rounded-lg border bg-muted/30 p-4 space-y-2.5 text-sm leading-relaxed">
+              {conclusionItems.map((item) => (
+                <div key={item.title} className="space-y-0.5">
+                  <p className="font-semibold text-foreground">{item.title}</p>
+                  <p className="text-muted-foreground">{item.body}</p>
+                </div>
+              ))}
+            </div>
           </div>
         )}
       </div>

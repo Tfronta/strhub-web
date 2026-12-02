@@ -49,6 +49,8 @@ import {
   AutoDiagnostics,
   actionableDiagnostics,
   ManualOffer,
+  ReadmeCheck,
+  deriveReadmeCheck,
   BulletCard,
   AuthorKnownIssues,
 } from "./findings";
@@ -194,10 +196,30 @@ export function VerifiedReportBody({
       report.output_preview ||
       contentUnverifiedRun,
   );
+  const hasShippedRegionsEvidence = Boolean(
+    report.evidence?.some(
+      (ev) =>
+        ev.claim === "example_data" &&
+        /\.(?:bed|bed\.gz|config|json)$/i.test(ev.path ?? ""),
+    ),
+  );
   const normalizedRecommendations = (report.recommendations ?? [])
+    .filter((rec) => {
+      if (!hasShippedRegionsEvidence) return true;
+      const code =
+        typeof rec === "object" && rec !== null && "code" in rec
+          ? String((rec as { code?: string }).code ?? "")
+          : "";
+      const rawTxt = normalizeRecommendationText(rec).toLowerCase();
+      return (
+        code !== "ship_regions_catalog" &&
+        !rawTxt.includes("target-regions or variant-catalog file")
+      );
+    })
     .map(normalizeRecommendationText)
     .filter(Boolean)
     .map((item) => localizeRecommendationItem(item, t));
+  const effectiveReadmeCheck = deriveReadmeCheck(report);
   const terminalOutput =
     passedRun || isStrhubRun
       ? terminalOutputSummary(
@@ -553,7 +575,9 @@ export function VerifiedReportBody({
                   </div>
                 )}
 
-                {!(report.assisted_run?.attempted || report.assisted_run?.evaluated) && normalizedRecommendations.length > 0 && (
+                {effectiveReadmeCheck && <ReadmeCheck check={effectiveReadmeCheck} />}
+
+                {!report.assisted_run?.attempted && normalizedRecommendations.length > 0 && (
                   <div className="mt-5 rounded-lg border bg-muted/35 p-4 space-y-2">
                     <p className="text-sm font-semibold text-foreground">
                       {t("verified.recommendations.heading")}
@@ -610,7 +634,7 @@ export function VerifiedReportBody({
                   sha={report.source.ref_resolved ?? report.source.ref}
                   panelLoci={data.provenance.length === 1 ? data.provenance[0].loci : undefined}
                   sliceScopeNote={report.slice_scope_note}
-                  recommendations={normalizedRecommendations}
+                  recommendations={report.assisted_run.attempted ? normalizedRecommendations : undefined}
                   assistedLogs={assistedLogs}
                   hasManualVerification={Boolean(effectiveManualCompanion)}
                 />

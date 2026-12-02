@@ -207,9 +207,9 @@ export function VerifiedStart({
               </p>
               <p className="text-muted-foreground">{t("verified.start.refHint")}</p>
               {resolved.existing && (
-                <div className="mt-2.5 rounded-lg border border-sky-500/40 bg-sky-50/70 p-3.5 text-xs dark:border-sky-500/35 dark:bg-sky-950/30">
+                <div className="mt-2.5 rounded-lg border border-border bg-muted/35 p-3.5 text-xs">
                   <div className="flex items-start gap-2">
-                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-700 dark:text-sky-400" aria-hidden />
+                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400" aria-hidden />
                     <div className="min-w-0 flex-1 space-y-2">
                       <div>
                         <p className="font-semibold text-foreground">

@@ -349,7 +349,7 @@ describe("Phase 3 — Assisted track ('Corre con ajustes') & canonical report", 
     expect(interpEs[0].body).toContain("exit 0");
     expect(interpEs[1].body).toContain("reference-data/hg19.STRdecoys.sorted.fasta");
     expect(interpEs[1].body).toContain("pipelines/pipeline_config.groovy");
-    expect(interpEs[2].body).toContain("NO demuestra que el método científico");
+    expect(interpEs[2].body).toContain("no evalúa la validez científica del método");
 
     // Conda LibMambaUnsatisfiableError during Step 2 install explains environment.yml pin conflict instead of generic runtime exception
     const stoppedInstallReport: VerifiedReport = {
@@ -499,6 +499,13 @@ describe("Phase 3 — Assisted track ('Corre con ajustes') & canonical report", 
       "incomplete documentation",
       "documentación incompleta",
       "documentação incompleta",
+      "no programming background",
+      "sin requerir experiencia en programación",
+      "sem exigir experiência em programação",
+      "software is broken",
+      "no está roto",
+      "esteja quebrado",
+      "não está quebrado",
     ];
     for (const [lang, dict] of [
       ["en", en],

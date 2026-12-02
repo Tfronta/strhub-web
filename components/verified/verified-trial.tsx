@@ -252,8 +252,8 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
     step1 && step1.code !== "runs" && report && !assistedPassed ? (
       <div className="space-y-4">
         {status?.existing && !status.existing.manual && (
-          <div className="rounded-lg border border-sky-500/40 bg-sky-50/70 p-4 text-sm dark:border-sky-500/35 dark:bg-sky-950/30">
-            <p className="text-xs font-semibold uppercase tracking-wide text-sky-800 dark:text-sky-300">
+          <div className="rounded-lg border border-border bg-muted/35 p-4 text-sm">
+            <p className="text-xs font-semibold uppercase tracking-wide text-teal-700 dark:text-teal-400">
               {t("verified.trial.existingAuto.tag")}
             </p>
             <p className="mt-1 font-semibold text-foreground">

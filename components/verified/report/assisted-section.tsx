@@ -387,15 +387,15 @@ export function AssistedVerificationSection({
       )}
 
       {assisted.attempted && !assisted.passed && reviewerDiag && (
-        <div className="rounded-lg border border-sky-500/35 bg-sky-50/40 p-4 sm:p-5 space-y-4 dark:border-sky-500/30 dark:bg-sky-950/20">
+        <div className="rounded-lg border border-border bg-muted/30 p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Compass className="h-4 w-4 shrink-0 text-sky-700 dark:text-sky-400" aria-hidden />
+              <Compass className="h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400" aria-hidden />
               <h3 className="text-base font-semibold text-foreground">
                 {t("verified.assisted.reviewerGuideHeading")}
               </h3>
             </div>
-            <span className="inline-flex items-center rounded-full border border-sky-500/40 bg-sky-500/10 px-2.5 py-0.5 text-xs font-medium text-sky-800 dark:text-sky-300">
+            <span className="inline-flex items-center rounded-full border border-teal-600/35 bg-teal-500/10 px-2.5 py-0.5 text-xs font-medium text-teal-800 dark:text-teal-300">
               {hasManualVerification
                 ? t("verified.assisted.reviewerGuideBadgeWithManual")
                 : t("verified.assisted.reviewerGuideBadge")}
@@ -452,7 +452,7 @@ export function AssistedVerificationSection({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-sky-500/20 pt-3 text-xs sm:text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-3 text-xs sm:text-sm">
             <p className="text-muted-foreground">
               {hasManualVerification
                 ? t("verified.assisted.reviewerClosingWithManual")

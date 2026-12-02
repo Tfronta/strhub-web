@@ -247,7 +247,7 @@ export function AssistedVerificationSection({
           ) : (
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
           )}
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <p className="text-base font-semibold text-foreground">
               {!assisted.attempted
                 ? t("verified.assisted.notExecutableTitle")
@@ -259,18 +259,23 @@ export function AssistedVerificationSection({
                       ? t("verified.assisted.stoppedRunTitle")
                       : t("verified.assisted.stoppedInstallTitle")}
             </p>
-            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
-              {!assisted.attempted ? (
-                <InlineCodeText text={localizedSkipReason} />
-              ) : assisted.passed ? (
-                t("verified.assisted.passedBody")
-              ) : hasManualVerification ? (
-                t("verified.assisted.stoppedBodyWithManual")
-              ) : (
-                t("verified.assisted.stoppedBody")
-              )}
-            </p>
-            <p className="text-xs font-medium text-muted-foreground">
+            {!assisted.attempted ? (
+              <div className="space-y-2 text-sm sm:text-base leading-relaxed text-muted-foreground">
+                <p>{t("verified.assisted.step2DiffFromStep1")}</p>
+                <p className="font-medium text-foreground/90">
+                  <InlineCodeText text={localizedSkipReason} />
+                </p>
+              </div>
+            ) : (
+              <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+                {assisted.passed
+                  ? t("verified.assisted.passedBody")
+                  : hasManualVerification
+                    ? t("verified.assisted.stoppedBodyWithManual")
+                    : t("verified.assisted.stoppedBody")}
+              </p>
+            )}
+            <p className="text-xs font-medium text-muted-foreground pt-0.5">
               {t("verified.assisted.readOnlyGuarantee")}
             </p>
           </div>

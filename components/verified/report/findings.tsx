@@ -322,6 +322,15 @@ export function deriveReadmeCheck(report: VerifiedReport): VerifiedReadmeCheck |
   const installOk =
     Boolean(report.gates?.installs) ||
     (claims.has("install_method") && !missingSet.has("install"));
+  const installPartial =
+    !installOk &&
+    (claims.has("published_image") ||
+      claims.has("bioconda_package") ||
+      claims.has("fallback_environment") ||
+      Boolean(
+        report.verdict?.reason &&
+          /outside this profile|non-Debian|multiple/i.test(report.verdict.reason),
+      ));
   const commandOk =
     claims.has("run_command") ||
     (Boolean(report.run?.cmd && !report.run.cmd.startsWith("true")) && !missingSet.has("command"));
@@ -330,18 +339,20 @@ export function deriveReadmeCheck(report: VerifiedReport): VerifiedReadmeCheck |
   const exampleOk = claims.has("example_data") && !missingSet.has("example_data");
 
   const checks: VerifiedReadmeCheck["checks"] = {
-    install: { present: installOk },
+    install: { present: installOk, partial: installPartial },
     command: { present: commandOk },
     input: { present: inputOk },
     output: { present: outputOk },
     example_data: { present: exampleOk },
   };
   const presentCount = Object.values(checks).filter((c) => c.present).length;
+  const partialCount = Object.values(checks).filter((c) => !c.present && c.partial).length;
   return {
     gate: "readme",
     advisory: true,
     score: presentCount,
     max: 5,
+    ...(partialCount > 0 ? { partialCount } : {}),
     checks,
   };
 }
@@ -371,7 +382,13 @@ export function ReadmeCheck({ check }: { check: VerifiedReadmeCheck | null | und
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="text-sm font-semibold text-foreground">{t("verified.readme.heading")}</p>
         <span className="text-xs font-medium text-muted-foreground">
-          {check.score}/{check.max}
+          {check.partialCount
+            ? t("verified.readme.scoreWithPartial", {
+                score: String(check.score),
+                max: String(check.max),
+                partial: String(check.partialCount),
+              })
+            : `${check.score}/${check.max}`}
         </span>
       </div>
       <p className="mt-1 text-xs sm:text-sm text-muted-foreground">
@@ -379,19 +396,40 @@ export function ReadmeCheck({ check }: { check: VerifiedReadmeCheck | null | und
       </p>
       <ul className="mt-3 grid gap-1.5 sm:grid-cols-2 text-sm">
         {rows.map(([key, labelKey]) => {
-          const present = check.checks?.[key]?.present;
+          const item = check.checks?.[key];
+          const present = item?.present;
+          const partial = !present && item?.partial;
           return (
             <li key={key} className="flex items-center gap-2">
               <span
                 className={cn(
-                  "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full",
-                  present ? "bg-teal-600 text-white" : "bg-muted text-muted-foreground",
+                  "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[11px] font-bold leading-none",
+                  present
+                    ? "bg-teal-600 text-white"
+                    : partial
+                      ? "bg-amber-500 text-white"
+                      : "bg-muted text-muted-foreground",
                 )}
               >
-                {present ? <Check className="h-2.5 w-2.5" /> : <Minus className="h-2.5 w-2.5" />}
+                {present ? (
+                  <Check className="h-2.5 w-2.5" />
+                ) : partial ? (
+                  "~"
+                ) : (
+                  <Minus className="h-2.5 w-2.5" />
+                )}
               </span>
-              <span className={present ? "text-foreground" : "text-muted-foreground"}>
+              <span
+                className={
+                  present
+                    ? "text-foreground"
+                    : partial
+                      ? "text-amber-900 dark:text-amber-200"
+                      : "text-muted-foreground"
+                }
+              >
                 {t(labelKey)}
+                {partial ? ` (${t("verified.readme.partialSuffix")})` : ""}
               </span>
             </li>
           );

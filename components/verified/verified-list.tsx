@@ -292,6 +292,9 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
             title={t("verified.title")}
             description={
               <>
+                <strong className="font-semibold text-foreground">
+                  {t("verified.descriptionLeadBold")}
+                </strong>
                 {t("verified.descriptionBeforeLink")}
                 <Link
                   href={GUIDE_URL}

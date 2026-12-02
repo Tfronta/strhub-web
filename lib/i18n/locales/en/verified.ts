@@ -36,16 +36,17 @@ export default {
     },
     title: "STRhub Verified",
     description:
-      "Independent, automated attestations of documented execution. Automated verification runs when the public repository's documentation meets the minimum configuration requirements, testing installation and end-to-end execution in a clean, reproducible environment. If the test stops or cannot start automatically, it reflects documentation gaps or environment limits; it does not mean the tool does not work. If automated verification is not possible, you can submit the tool for manual verification by the STRhub team (response time: 3 to 5 business days). Does not evaluate genotype concordance nor constitute evidence of forensic casework fitness.",
+      "This feature follows a constructive, non-punitive approach. It is designed primarily to help new tools and manuscripts under review publish repositories with clean, reproducible documentation and setup. Automated verification tests installation and end-to-end execution when the repository meets the minimum configuration requirements. If an automated check stops or cannot start, it does not mean the tool does not work. Many widely used tools (including projects no longer actively maintained) run properly with manual setup adjustments. When automated verification is not possible, you can request manual verification from the STRhub team (response time of 3 to 5 business days). Verified does not evaluate genotype concordance nor constitute evidence of forensic casework fitness.",
+    descriptionLeadBold:
+      "This feature follows a constructive, non-punitive approach.",
     descriptionBeforeLink:
-      "Independent, automated attestations of documented execution. Automated verification runs when the public repository's documentation meets the ",
+      " It is designed primarily to help new tools and manuscripts under review publish repositories with clean, reproducible documentation and setup. Automated verification tests installation and end-to-end execution when the repository meets the ",
     descriptionLinkLabel: "minimum configuration requirements",
-    descriptionMiddle:
-      ", testing installation and end-to-end execution in a clean, reproducible environment. ",
+    descriptionMiddle: ". ",
     descriptionBold:
-      "If the test stops or cannot start automatically, it reflects documentation gaps or environment limits; it does not mean the tool does not work.",
+      "If an automated check stops or cannot start, it does not mean the tool does not work. Many widely used tools (including projects no longer actively maintained) run properly with manual setup adjustments.",
     descriptionAfterBold:
-      " If automated verification is not possible, you can submit the tool for manual verification by the STRhub team (response time: 3 to 5 business days). Does not evaluate genotype concordance nor constitute evidence of forensic casework fitness.",
+      " When automated verification is not possible, you can request manual verification from the STRhub team (response time of 3 to 5 business days). Verified does not evaluate genotype concordance nor constitute evidence of forensic casework fitness.",
     requirementsHint:
       "Before verifying a tool, make sure its documentation meets the required parameters.",
     requirementsCta: "Documentation requirements",
@@ -527,12 +528,13 @@ export default {
       stoppedBodyWithManual: "STRhub automatically executed this second pass with the standard adjustments listed below (without touching source code), which still stopped before completing. Inspect the exact error terminal right below or open the manual verification guide in the options below.",
       errorTerminalHeading: "Recorded terminal where Step 2 stopped",
       errorTerminalHint: "Exact console output from our adjusted automated run showing the error that stopped execution.",
-      notExecutableTitle: "Evaluated automatically: container run could not be launched without manual setup",
-      skip_hardware_or_license: "STRhub automatically evaluated Step 2, and the software requires special hardware (GPU), a graphical display, or a proprietary license outside the CPU-only automated runner.",
-      skip_dockerignore_present: "STRhub automatically evaluated Step 2, and `.dockerignore` excludes required paths from the container build context.",
-      skip_no_run_command: "STRhub automatically evaluated Step 2, and no concrete command-line invocation was found in the public documentation to run without inventing commands.",
-      skip_unsupported_input_type: "STRhub automatically evaluated Step 2, and no public reference sample is registered for the input format expected by this procedure.",
-      skip_no_standard_installer: "STRhub automatically evaluated Step 2, and neither copyable installation steps nor a standard root build manifest was found to build the environment without human preparation.",
+      notExecutableTitle: "Step 2 automated check could not launch a container",
+      step2DiffFromStep1: "While Step 1 executes only the literal command blocks written in the README, in Step 2 STRhub inspected the full repository file tree for standard build manifests (`environment.yml`, `pyproject.toml`, `setup.py`, `Makefile`, `CMakeLists.txt`, or `install.sh`) and attempted to bind public test inputs automatically without modifying files.",
+      skip_hardware_or_license: "At this commit the software requires special hardware (GPU), a graphical display, or a proprietary license outside the automated CPU environment.",
+      skip_dockerignore_present: "At this commit `.dockerignore` excludes required paths from the container build context.",
+      skip_no_run_command: "No concrete command-line invocation was found in the public documentation at this commit.",
+      skip_unsupported_input_type: "No public reference sample is registered for the input format expected by this procedure.",
+      skip_no_standard_installer: "At this commit none of those standard root manifests or copyable installation steps were present to build the environment without manual preparation.",
       skip_unrecognized_build_failure: "STRhub automatically inspected the Step 1 build log, and the compilation failure did not match a standard Ubuntu package, submodule, or Python version adjustment.",
       skip_unresolved_placeholders: "STRhub automatically evaluated Step 2, and the documented command retains generic placeholders (`path/to/...` or `<...>`) that cannot be filled without inventing paths or parameters.",
       skip_assembly_mismatch: "STRhub automatically evaluated Step 2, and the documented command targets GRCh37/hg19 files while the automated public reference sample is aligned to GRCh38/hg38.",
@@ -943,6 +945,8 @@ export default {
       output: "Produced output",
       deps: "Dependencies / versions",
       exampleData: "Example data in the repository",
+      partialSuffix: "descriptive, lacks copyable commands",
+      scoreWithPartial: "{score}/{max} complete · {partial} partial",
     },
     manual: {
       heading: "Manual verification available",

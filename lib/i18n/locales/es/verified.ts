@@ -36,16 +36,17 @@ export default {
     },
     title: "STRhub Verified",
     description:
-      "Atestaciones independientes y automatizadas de ejecución documentada. La verificación automática se ejecuta cuando la documentación del repositorio público cumple con los requisitos mínimos de configuración, probando instalación y ejecución de principio a fin en un entorno limpio y reproducible. Si el test se detiene o no puede iniciarse automáticamente, refleja vacíos en la documentación o límites del entorno; no significa que la herramienta no funcione. En caso de que la verificación automática no sea posible, podrás enviarla a verificación manual por el equipo de STRhub (plazo de respuesta de 3 a 5 días hábiles). No evalúa concordancia de genotipos ni constituye evidencia de aptitud pericial forense.",
+      "Esta funcionalidad tiene un enfoque constructivo, no punitivo. Está pensada especialmente para acompañar a nuevas herramientas y manuscritos en revisión a publicar repositorios con documentación e instalación limpias y reproducibles. La verificación automática prueba la instalación y ejecución de principio a fin cuando el repositorio cumple los requisitos mínimos de configuración. Si la prueba automática se detiene o no puede iniciar, no significa que la herramienta no funcione. Muchas herramientas consolidadas (incluidas las que ya no reciben mantenimiento activo) funcionan correctamente aplicando ajustes manuales. Cuando no sea posible en automático, podés solicitar verificación manual al equipo de STRhub (plazo de respuesta de 3 a 5 días hábiles). Verified no evalúa concordancia de genotipos ni constituye evidencia de aptitud pericial.",
+    descriptionLeadBold:
+      "Esta funcionalidad tiene un enfoque constructivo, no punitivo.",
     descriptionBeforeLink:
-      "Atestaciones independientes y automatizadas de ejecución documentada. La verificación automática se ejecuta cuando la documentación del repositorio público cumple con los ",
+      " Está pensada especialmente para acompañar a nuevas herramientas y manuscritos en revisión a publicar repositorios con documentación e instalación limpias y reproducibles. La verificación automática prueba la instalación y ejecución de principio a fin cuando el repositorio cumple los ",
     descriptionLinkLabel: "requisitos mínimos de configuración",
-    descriptionMiddle:
-      ", probando instalación y ejecución de principio a fin en un entorno limpio y reproducible. ",
+    descriptionMiddle: ". ",
     descriptionBold:
-      "Si el test se detiene o no puede iniciarse automáticamente, refleja vacíos en la documentación o límites del entorno; no significa que la herramienta no funcione.",
+      "Si la prueba automática se detiene o no puede iniciar, no significa que la herramienta no funcione. Muchas herramientas consolidadas (incluidas las que ya no reciben mantenimiento activo) funcionan correctamente aplicando ajustes manuales.",
     descriptionAfterBold:
-      " En caso de que la verificación automática no sea posible, podrás enviarla a verificación manual por el equipo de STRhub (plazo de respuesta de 3 a 5 días hábiles). No evalúa concordancia de genotipos ni constituye evidencia de aptitud pericial forense.",
+      " Cuando no sea posible en automático, podés solicitar verificación manual al equipo de STRhub (plazo de respuesta de 3 a 5 días hábiles). Verified no evalúa concordancia de genotipos ni constituye evidencia de aptitud pericial.",
     requirementsHint:
       "Antes de verificar una herramienta, revisa que su documentación cumpla con los parámetros requeridos.",
     requirementsCta: "Requisitos de documentación",
@@ -527,12 +528,13 @@ export default {
       stoppedBodyWithManual: "STRhub ejecutó automáticamente este segundo paso aplicando los ajustes estándar listados abajo (sin tocar código fuente), pero la corrida volvió a detenerse. Revisá justo abajo la terminal exacta con el error o consultá la verificación manual disponible en las opciones más abajo.",
       errorTerminalHeading: "Terminal grabada donde se detuvo el Paso 2",
       errorTerminalHint: "Salida exacta de consola de nuestra corrida automática con ajustes mostrando el error real que detuvo la ejecución.",
-      notExecutableTitle: "Evaluado automáticamente: no se pudo iniciar un contenedor sin preparación manual",
-      skip_hardware_or_license: "STRhub evaluó automáticamente el Paso 2, pero la herramienta requiere hardware especial (GPU), interfaz gráfica o una licencia propietaria fuera del entorno automático de CPU.",
-      skip_dockerignore_present: "STRhub evaluó automáticamente el Paso 2, pero el archivo `.dockerignore` excluye rutas necesarias del contexto de compilación.",
-      skip_no_run_command: "STRhub evaluó automáticamente el Paso 2, pero en la documentación pública no figura un comando concreto de ejecución y el motor automático nunca inventa comandos.",
-      skip_unsupported_input_type: "STRhub evaluó automáticamente el Paso 2, pero no hay una muestra pública registrada compatible con el formato de entrada que espera este procedimiento.",
-      skip_no_standard_installer: "STRhub evaluó automáticamente el Paso 2, pero el repositorio no incluye ni pasos copiables de instalación ni un manifiesto estándar en la raíz para construir el entorno sin intervención humana.",
+      notExecutableTitle: "Evaluación automática del Paso 2 sin inicio de contenedor",
+      step2DiffFromStep1: "Mientras el Paso 1 ejecuta únicamente los bloques literales de comandos escritos en el README, en el Paso 2 STRhub inspeccionó todos los archivos del repositorio buscando manifiestos estándar de construcción (`environment.yml`, `pyproject.toml`, `setup.py`, `Makefile`, `CMakeLists.txt` o `install.sh`) y probó vincular automáticamente los datos públicos de prueba sin modificar archivos.",
+      skip_hardware_or_license: "En este commit la herramienta requiere hardware especial (GPU), interfaz gráfica o una licencia propietaria fuera del entorno automático de CPU.",
+      skip_dockerignore_present: "En este commit el archivo `.dockerignore` excluye rutas necesarias del contexto de compilación.",
+      skip_no_run_command: "En la documentación pública de este commit no figura un comando concreto de ejecución por consola.",
+      skip_unsupported_input_type: "No hay una muestra pública registrada compatible con el formato de entrada que espera este procedimiento.",
+      skip_no_standard_installer: "En este commit no se encontró ninguno de esos manifiestos estándar en la raíz ni pasos copiables de instalación para construir el entorno sin preparación manual.",
       skip_unrecognized_build_failure: "STRhub analizó automáticamente el log de compilación del Paso 1, pero el fallo no corresponde a un paquete estándar de Ubuntu, submódulo ni versión de Python reparable sin tocar archivos.",
       skip_unresolved_placeholders: "STRhub evaluó automáticamente el Paso 2, pero el comando documentado conserva marcadores genéricos (`path/to/...` o `<...>`) que no pueden completarse sin inventar rutas o parámetros.",
       skip_assembly_mismatch: "STRhub evaluó automáticamente el Paso 2, pero el comando documentado exige archivos de referencia GRCh37/hg19 mientras que el panel público automático está alineado a GRCh38/hg38.",
@@ -943,6 +945,8 @@ export default {
       output: "Output producido",
       deps: "Dependencias / versiones",
       exampleData: "Datos de ejemplo incluidos en el repositorio",
+      partialSuffix: "descriptivo, sin comandos copiables",
+      scoreWithPartial: "{score}/{max} completos · {partial} parcial",
     },
     manual: {
       heading: "Verificación manual disponible",

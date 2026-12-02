@@ -319,8 +319,9 @@ export interface VerifiedReadmeCheck {
   advisory: true;
   score: number;
   max: number;
+  partialCount?: number;
   empty?: boolean;
-  checks: Record<string, { present: boolean; matched?: string | null }>;
+  checks: Record<string, { present: boolean; partial?: boolean; matched?: string | null }>;
 }
 
 /** How a run became eligible for manual (level 2) verification. */

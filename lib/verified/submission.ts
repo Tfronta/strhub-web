@@ -70,7 +70,7 @@ export const INPUT_TYPES = [
     externalDataset: {
       name: "NIST mds2-2157",
       sourceUrl: "https://data.nist.gov/od/id/mds2-2157",
-      detail: "Verogen ForenSeq & Promega PowerSeq 46GY (donor NTD01)",
+      detail: "Verogen ForenSeq and Promega PowerSeq 46GY (donor NTD01)",
     },
     canonicalPaths: ["/data/in/sample.fastq"],
   },

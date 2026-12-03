@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Info } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
+import { localizeVerdictReason } from "@/lib/verified/certificate";
 import { classifyManual } from "@/lib/verified/status-summary";
 import { blockedBeforeInstall, blockedGateOf } from "@/lib/verified/gate-state";
 import type { VerifiedDiagnostic, VerifiedReport } from "@/types/verified";
@@ -344,10 +345,22 @@ export function buildResultInterpretation(
     ];
   }
 
+  const skipCode = assisted?.skip_reason_code ?? "";
+  const skipReason = (assisted?.skip_reason ?? "").trim();
+  const hasHardcodedPaths =
+    skipCode === "hardcoded_script_paths" ||
+    /edit paths inside|hardcoded/i.test(skipReason);
+  const detectedCause =
+    (localizeVerdictReason(v?.reason, t) ?? v?.reason ?? "").trim() || skipReason;
+
   return [
     {
       title: t("verified.interp.notExecutedTitle"),
-      body: t("verified.interp.notExecutedDocsBody"),
+      body: hasHardcodedPaths
+        ? t("verified.interp.notExecutedHardcodedPathsBody")
+        : detectedCause
+          ? t("verified.interp.notExecutedDetectedBody", { cause: detectedCause })
+          : t("verified.interp.notExecutedDocsBody"),
     },
     {
       title: t("verified.interp.reviewerTitle"),

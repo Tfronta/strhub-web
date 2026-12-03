@@ -9,13 +9,15 @@
  * place on both.
  */
 import { useState } from "react";
-import { AlertTriangle, Check, ClipboardCheck, Copy, ExternalLink, FileDown, FileJson, Flag, Play, ShieldCheck, X } from "lucide-react";
+import Link from "next/link";
+import { AlertTriangle, ArrowRight, Check, ClipboardCheck, Copy, ExternalLink, FileDown, ShieldCheck, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/language-context";
 import type { VerifiedCertificate, VerifiedReport } from "@/types/verified";
 import { TONE, type BadgeDisplay } from "@/lib/verified/badge";
 import { classifyManual } from "@/lib/verified/status-summary";
 import { formatDate } from "@/lib/verified/format-date";
+import { GUIDE_URL } from "@/lib/verified/step1";
 import { cn } from "@/lib/utils";
 import type { PanelKind } from "@/lib/verified/dataset-provenance";
 import { KvTable, type KvRow } from "./certificate";
@@ -102,7 +104,6 @@ export function Cover({
   const sha = report.source.ref_resolved ?? report.source.ref ?? "";
   const repo = report.source.repo.replace(/\/+$/, "");
   const commitUrl = /^https:\/\/github\.com\//.test(repo) && /^[0-9a-f]{7,40}$/i.test(sha) ? `${repo}/commit/${sha}` : null;
-  const effectiveCiRun = ciRunUrl ?? report.ci_run ?? undefined;
   const isManual =
     Boolean(isManualRun) ||
     report.instrument === "curated" ||
@@ -235,18 +236,17 @@ export function Cover({
         }]
       : []),
   ];
-  if (pdfUrl || staticPageUrl || jsonUrl) {
+  if (pdfUrl) {
     rows.push({
       label: t("verified.files.heading"),
       value: (
-        <span className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-          {pdfUrl && <a href={pdfUrl} download className="inline-flex items-center gap-1 font-medium text-primary hover:underline"><FileDown className="h-4 w-4" /> {t("verified.files.pdf")}</a>}
-          {staticPageUrl && <a href={staticPageUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-primary hover:underline">{t("verified.files.html")} <ExternalLink className="h-3.5 w-3.5" /></a>}
-          {jsonUrl && <a href={jsonUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-primary hover:underline"><FileJson className="h-4 w-4" /> {t("verified.files.json")}</a>}
-          <a href="#dispute" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground hover:underline">
-            <Flag className="h-3.5 w-3.5" /> {t("verified.dispute.cta")}
-          </a>
-        </span>
+        <a
+          href={pdfUrl}
+          download
+          className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+        >
+          <FileDown className="h-4 w-4" /> {t("verified.files.pdf")}
+        </a>
       ),
     });
   }
@@ -319,42 +319,21 @@ export function Cover({
           </span>
         </div>
 
-        {(effectiveCiRun || pdfUrl) && (
+        {pdfUrl && (
           <div className="flex flex-wrap items-center gap-2">
-            {effectiveCiRun && (
-              <a
-                href={effectiveCiRun}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border bg-background/90 px-3 py-1.5 text-xs sm:text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-background"
-              >
-                <Play
-                  className={cn(
-                    "h-3.5 w-3.5",
-                    headerTheme === "teal"
-                      ? "text-teal-600 dark:text-teal-400"
-                      : "text-muted-foreground",
-                  )}
-                />
-                {t("verified.trial.runLink")}
-                <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
-              </a>
-            )}
-            {pdfUrl && (
-              <a
-                href={pdfUrl}
-                download
-                className={cn(
-                  "inline-flex items-center gap-1.5 rounded-md border bg-background/95 px-3 py-1.5 text-xs sm:text-sm font-semibold shadow-sm transition-colors",
-                  headerTheme === "teal"
-                    ? "border-teal-600/55 text-teal-800 hover:bg-teal-50 dark:text-teal-300 dark:hover:bg-teal-950/60"
-                    : "border-border text-foreground hover:bg-muted",
-                )}
-              >
-                <FileDown className="h-4 w-4" />
-                {t("verified.files.pdf")}
-              </a>
-            )}
+            <a
+              href={pdfUrl}
+              download
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-md border bg-background/95 px-3 py-1.5 text-xs sm:text-sm font-semibold shadow-sm transition-colors",
+                headerTheme === "teal"
+                  ? "border-teal-600/55 text-teal-800 hover:bg-teal-50 dark:text-teal-300 dark:hover:bg-teal-950/60"
+                  : "border-border text-foreground hover:bg-muted",
+              )}
+            >
+              <FileDown className="h-4 w-4" />
+              {t("verified.files.pdf")}
+            </a>
           </div>
         )}
       </div>
@@ -596,6 +575,16 @@ export function Cover({
             </div>
           );
         })()}
+
+        <div className="mt-4 border-t pt-3">
+          <Link
+            href={GUIDE_URL}
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-primary hover:underline"
+          >
+            <span>{t("verified.levels.requirementsLink")}</span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+          </Link>
+        </div>
       </div>
     </div>
   );

@@ -74,6 +74,7 @@ import {
 } from "./level-accordion";
 import { TechnicalAnnex } from "./technical-annex";
 import { documentedOf, newestOfKind, type HistoryRow } from "@/lib/verified/history";
+import { GUIDE_URL } from "@/lib/verified/step1";
 
 export type { ReportLog, ExtraGateRow };
 
@@ -375,11 +376,8 @@ export function VerifiedReportBody({
           slug={slug}
           datasetsLabel={datasetsLabel}
           permalink={permalink}
-          ciRunUrl={ciRunUrl}
           trialUrl={trialUrl}
-          staticPageUrl={staticPageUrl}
           pdfUrl={pdfUrl}
-          jsonUrl={jsonUrl}
           isManualRun={isStrhubRun}
           manualCompanion={effectiveManualCompanion}
           hasNextSteps={hasNextSteps}
@@ -498,7 +496,7 @@ export function VerifiedReportBody({
               )}
             </Section>
 
-            {staticPageUrl && <DisputeCard report={report} slug={slug} staticPageUrl={staticPageUrl} />}
+            {permalink && staticPageUrl && <DisputeCard report={report} slug={slug} staticPageUrl={staticPageUrl} />}
           </>
         ) : (
           <>
@@ -763,14 +761,22 @@ export function VerifiedReportBody({
             {/* Section 7: STRhub Scope and Methodological Disclaimer (below Conclusion) */}
             <Section n={next()} title={t("verified.certificate.section.scopeDisclaimer")}>
               <BoxedList lead={t("verified.certificate.text.scopeExec")} items={certificate.limitations} />
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
+              <div className="mt-3 space-y-2 text-sm text-muted-foreground">
                 <p className="leading-relaxed">{certificate.scope.disclaimer}</p>
-                <Link
-                  href="/verified/how-to-read"
-                  className="font-medium text-primary hover:underline"
-                >
-                  {t("verified.gate.howToReadOpenFull")}
-                </Link>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+                  <Link
+                    href={GUIDE_URL}
+                    className="font-medium text-primary hover:underline"
+                  >
+                    {t("verified.levels.requirementsLink")}
+                  </Link>
+                  <Link
+                    href="/verified/how-to-read"
+                    className="font-medium text-primary hover:underline"
+                  >
+                    {t("verified.gate.howToReadOpenFull")}
+                  </Link>
+                </div>
               </div>
             </Section>
 
@@ -797,7 +803,7 @@ export function VerifiedReportBody({
               }
             />
 
-            {staticPageUrl && <DisputeCard report={report} slug={slug} staticPageUrl={staticPageUrl} />}
+            {permalink && staticPageUrl && <DisputeCard report={report} slug={slug} staticPageUrl={staticPageUrl} />}
           </>
         )}
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, FileDown, FileJson } from "lucide-react";
+import { ExternalLink, FileDown } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import { useHeaded } from "./certificate";
 import { cn } from "@/lib/utils";
@@ -146,41 +146,17 @@ export function SourceCard({
             "Full report", which promised more than this page — it is the
             engine's plain copy, with less on it — so the row now says what
             each file is for instead. */}
-        {(staticPageUrl || pdfUrl || jsonUrl) && (
+        {pdfUrl && (
           <>
             <dt className="text-muted-foreground">{t("verified.files.heading")}</dt>
             <dd>
-              <div className="flex flex-wrap gap-x-4 gap-y-1">
-                {pdfUrl && (
-                  <a
-                    href={pdfUrl}
-                    className="inline-flex items-center gap-1 text-primary hover:underline font-medium"
-                  >
-                    <FileDown className="h-3.5 w-3.5" /> {t("verified.files.pdf")}
-                  </a>
-                )}
-                {staticPageUrl && (
-                  <a
-                    href={staticPageUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-primary hover:underline font-medium"
-                  >
-                    {t("verified.files.html")} <ExternalLink className="h-3 w-3" />
-                  </a>
-                )}
-                {jsonUrl && (
-                  <a
-                    href={jsonUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-primary hover:underline font-medium"
-                  >
-                    <FileJson className="h-3.5 w-3.5" /> {t("verified.files.json")}
-                  </a>
-                )}
-              </div>
-              <span className="mt-1 block text-sm text-muted-foreground">{t("verified.files.note")}</span>
+              <a
+                href={pdfUrl}
+                download
+                className="inline-flex items-center gap-1 text-primary hover:underline font-medium"
+              >
+                <FileDown className="h-3.5 w-3.5" /> {t("verified.files.pdf")}
+              </a>
             </dd>
           </>
         )}

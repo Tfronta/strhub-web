@@ -532,7 +532,6 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
           <VerifiedReportBody
             report={report}
             slug={status?.slug ?? id}
-            staticPageUrl={status?.files?.html}
             pdfUrl={status?.files?.pdf}
             ciRunUrl={status?.runUrl ?? report.ci_run ?? undefined}
             trialUrl={`/verified/trial/${id}`}

@@ -93,7 +93,7 @@ export const DATASET_PROVENANCE: Record<string, DatasetProvenance> = {
     referenceGenome: { assembly: "GRCh38 / hg38", mountPath: "/data/ref/hg38.fa" },
   },
   "illumina-bam-hg38": {
-    name: "GIAB NA12878 300x, hg38 autosomal forensic slice",
+    name: "GIAB NA12878 (HG001) NIST RM 8398 Illumina WGS 300x, hg38 forensic STR slice, 24 autosomal loci",
     source:
       "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/NA12878/NIST_NA12878_HG001_HiSeq_300x/",
     license: "Open access (GIAB / NIST). Research use.",
@@ -181,6 +181,9 @@ export function summarizeDatasets(report: VerifiedReport, slug: string): Dataset
     }
   } else if (LEGACY_SLUG_DATASETS[slug]) {
     types.push(...LEGACY_SLUG_DATASETS[slug]);
+  }
+  if (types.length === 0 && report.input_contract?.type) {
+    types.push(report.input_contract.type);
   }
 
   const panel = panelKind(types);

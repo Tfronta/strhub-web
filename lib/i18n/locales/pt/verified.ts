@@ -319,7 +319,9 @@ export default {
       },
       cover: {
         date: "Data da verificação",
+        repository: "Repositório",
         commit: "Commit do repositório",
+        envAndData: "Ambiente e dados de teste",
         viewCommit: "Ver commit no GitHub",
         ciRun: "Execução no GitHub Actions",
         ciRunCta: "Abrir execução no Actions",
@@ -673,8 +675,11 @@ export default {
       docsStoppedInstall: "Hoje não são suficientes como estão escritas: uma pessoa externa seguindo apenas as instruções atuais encontra um erro durante a instalação (veja a Seção 1).",
       dataExample: "Com os dados de exemplo fornecidos diretamente pelos autores.",
       dataPublic: "Com uma amostra pública independente que não foi escolhida pelos autores.",
+      dataPublicNamed: "Com o dataset público de referência: {dataset}.",
       dataManualCompanionPublic: "Na verificação manual do Nível 3, foi testado com uma amostra pública independente que não foi escolhida pelos autores.",
+      dataManualCompanionNamed: "Na verificação manual do Nível 3, foi testado com o dataset público de referência: {dataset}.",
       dataAttempted: "Tentou-se executar com uma amostra pública independente, parando antes de gerar um arquivo final de resultados.",
+      dataAttemptedNamed: "Tentou-se executar com o dataset público de referência ({dataset}), parando antes de gerar um arquivo final de resultados.",
       dataNone: "Nenhuma amostra biológica chegou a ser processada neste teste automático.",
       scopeBody: "Apenas verifica se o programa pode ser instalado e usado. Não avalia se os resultados genéticos são exatos, sua concordância nem sua validade pericial ou clínica.",
     },
@@ -903,7 +908,7 @@ export default {
           license: "Acesso aberto do NIST GIAB (domínio público / CC0)",
         },
         "illumina-bam-hg38": {
-          name: "GIAB NA12878 (HG001) NIST RM 8398 Illumina WGS 300x (recorte STR forense em hg38, 24 loci autossômicos)",
+          name: "GIAB NA12878 (HG001) NIST RM 8398 Illumina WGS 300x, recorte STR forense em hg38, 24 loci autossômicos",
           license: "Acesso aberto do NIST GIAB (domínio público / CC0)",
         },
         "illumina-bam-hg38-y": {

@@ -469,6 +469,7 @@ export interface VerifiedReport {
    * this field, and then the page falls back to the verdict alone.
    */
   step1?: VerifiedStep1 | null;
+  input_contract?: { type?: string | null; regions?: string | null } | null;
   procedure_validation?: { schema: string; valid: boolean; reason: string } | null;
   procedure_review?: { install_ready?: boolean; may_say_runs?: boolean } | null;
   certificate?: VerifiedCertificate | null;

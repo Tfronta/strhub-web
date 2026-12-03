@@ -319,7 +319,9 @@ export default {
       },
       cover: {
         date: "Verification date",
+        repository: "Repository",
         commit: "Repository commit",
+        envAndData: "Test environment and data",
         viewCommit: "View commit on GitHub",
         ciRun: "GitHub Actions run",
         ciRunCta: "Open workflow run",
@@ -673,8 +675,11 @@ export default {
       docsStoppedInstall: "Not as written today: an outside user following only the current public instructions encounters an error during installation (see Section 1).",
       dataExample: "Tested on the example data provided directly by the authors.",
       dataPublic: "Tested on an independent public reference sample not chosen by the authors.",
+      dataPublicNamed: "Tested on public reference dataset: {dataset}.",
       dataManualCompanionPublic: "In the Level 3 manual verification, it was tested on an independent public reference sample not chosen by the authors.",
+      dataManualCompanionNamed: "In the Level 3 manual verification, tested on public reference dataset: {dataset}.",
       dataAttempted: "Attempted on an independent public reference sample, stopping before a final result file was produced.",
+      dataAttemptedNamed: "Attempted on public reference dataset ({dataset}), stopping before a final result file was produced.",
       dataNone: "No biological samples were processed during this automated check.",
       scopeBody: "Checks only whether the software can be installed and run. Does not evaluate biological genotype accuracy, concordance, or forensic/clinical validity.",
     },
@@ -903,7 +908,7 @@ export default {
           license: "NIST GIAB open access (public domain / CC0)",
         },
         "illumina-bam-hg38": {
-          name: "GIAB NA12878 (HG001) NIST RM 8398 Illumina WGS 300x (hg38 forensic STR slice, 24 autosomal loci)",
+          name: "GIAB NA12878 (HG001) NIST RM 8398 Illumina WGS 300x, hg38 forensic STR slice, 24 autosomal loci",
           license: "NIST GIAB open access (public domain / CC0)",
         },
         "illumina-bam-hg38-y": {

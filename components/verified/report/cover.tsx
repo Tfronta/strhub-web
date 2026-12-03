@@ -146,16 +146,30 @@ export function Cover({
           : "";
   const refIsFinding = up?.ref_exists === false || up?.repo_exists === false;
 
+  const envAndDataValue = [report.environment?.os?.join(", "), datasetsLabel]
+    .filter(Boolean)
+    .join(" · ");
+
   const rows: KvRow[] = [
     { label: t("verified.certificate.cover.date"), value: formatDate(report.generated, language) },
-    {
-      label: t("verified.repository"),
-      value: (
-        <a href={repo} target="_blank" rel="noopener noreferrer" className="break-all font-medium text-primary hover:underline">
-          {repo}
-        </a>
-      ),
-    },
+    ...(repo
+      ? [
+          {
+            label: t("verified.certificate.cover.repository"),
+            value: (
+              <a
+                href={repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 break-all font-medium text-primary hover:underline"
+              >
+                <span>{repo}</span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+              </a>
+            ),
+          },
+        ]
+      : []),
     {
       label: t("verified.certificate.cover.commit"),
       value: (
@@ -179,8 +193,15 @@ export function Cover({
         </div>
       ),
     },
-    ...(report.environment?.os?.length
-      ? [{ label: t("verified.environment"), value: report.environment.os.join(", ") }]
+    ...(envAndDataValue
+      ? [
+          {
+            label: datasetsLabel
+              ? t("verified.certificate.cover.envAndData")
+              : t("verified.environment"),
+            value: envAndDataValue,
+          },
+        ]
       : []),
     {
       label: t("verified.mode.tableLabel"),
@@ -212,9 +233,6 @@ export function Cover({
           }]
         : [];
     })(),
-    ...(datasetsLabel
-      ? [{ label: t("verified.certificate.summary.datasets"), value: datasetsLabel }]
-      : []),
     ...(!permalink
       ? [{
           label: t("verified.certificate.cover.permalink"),

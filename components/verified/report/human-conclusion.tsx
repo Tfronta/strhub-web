@@ -7,7 +7,32 @@ import { hasReportedErrors } from "@/lib/verified/diagnostics";
 import { shortSha } from "@/lib/verified/history";
 import { classifyManual } from "@/lib/verified/status-summary";
 import { blockedBeforeInstall, blockedGateOf } from "@/lib/verified/gate-state";
+import { DATASET_PROVENANCE } from "@/lib/verified/dataset-provenance";
 import type { VerifiedReport } from "@/types/verified";
+
+function resolveDatasetDescription(
+  report: VerifiedReport | null | undefined,
+  t: (key: string, vars?: Record<string, string>) => string,
+): string {
+  if (!report) return "";
+  const types: string[] = [];
+  for (const leg of report.datasets ?? []) {
+    if (leg.type && !types.includes(leg.type)) types.push(leg.type);
+  }
+  if (types.length === 0 && report.input_contract?.type) {
+    types.push(report.input_contract.type);
+  }
+  const labels = types
+    .map((type) => {
+      const k = `verified.data.provenance.${type}.name`;
+      const localized = t(k);
+      if (localized && localized !== k) return localized;
+      return DATASET_PROVENANCE[type]?.name ?? "";
+    })
+    .filter(Boolean);
+  if (labels.length > 0) return labels.join("; ");
+  return report.datasets?.find((d) => d.leg === "external" && d.dataset)?.dataset ?? "";
+}
 
 export interface ExistingManualSummary {
   passed: boolean;
@@ -109,19 +134,28 @@ export function buildHumanConclusion(
     docsBody = t("verified.humanConclusion.docsStoppedInstall");
   }
 
+  const datasetDesc = resolveDatasetDescription(report, t);
+  const manualDatasetDesc = resolveDatasetDescription(manualReport, t) || datasetDesc;
+
   let dataBody: string;
   if (v?.basis === "example" && gates.installs) {
     dataBody = t("verified.humanConclusion.dataExample");
   } else if (strictRuns || assistedPassed || (isManualRun && gates.installs)) {
-    dataBody = t("verified.humanConclusion.dataPublic");
+    dataBody = datasetDesc
+      ? t("verified.humanConclusion.dataPublicNamed", { dataset: datasetDesc })
+      : t("verified.humanConclusion.dataPublic");
   } else if (manualCompanionPassed) {
-    dataBody = t("verified.humanConclusion.dataManualCompanionPublic");
+    dataBody = manualDatasetDesc
+      ? t("verified.humanConclusion.dataManualCompanionNamed", { dataset: manualDatasetDesc })
+      : t("verified.humanConclusion.dataManualCompanionPublic");
   } else if (
     (gates.installs && code === "fails") ||
     (assistedAttempted && assistedInstalls) ||
     (!isManualRun && manualSum?.kind === "fail" && Boolean(manualReport?.gates?.installs))
   ) {
-    dataBody = t("verified.humanConclusion.dataAttempted");
+    dataBody = datasetDesc
+      ? t("verified.humanConclusion.dataAttemptedNamed", { dataset: datasetDesc })
+      : t("verified.humanConclusion.dataAttempted");
   } else {
     dataBody = t("verified.humanConclusion.dataNone");
   }

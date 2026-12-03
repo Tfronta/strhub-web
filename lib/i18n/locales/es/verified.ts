@@ -1396,9 +1396,10 @@ export default {
         regionsCatalogSupplied: "Catálogo de regiones: STRhub provisto su catálogo compartido de loci '{layout}' (/data/in/regions.*) acorde al esquema documentado en el repositorio.",
       },
       recommendations: {
-        externalCatalog: "El comando documentado lee un archivo externo de regiones o catálogo de variantes (esquema {schema}). Incluir un pequeño catálogo predeterminado o de ejemplo junto al código haría que el comando documentado sea autocontenido.",
-        noExampleInput: "El repositorio no incluye datos de entrada de ejemplo. Incluir un pequeño archivo de muestra que el comando documentado pueda leer, junto con la salida esperada, permitiría a cualquier usuario reproducir la corrida sin datos externos.",
-        noRefAssembly: "El comando documentado lee un genoma de referencia y el README no indica qué ensamblaje requiere; en esta corrida se utilizó {assembly}. Indicar el ensamblaje esperado en el README evita discrepancias.",
+        externalCatalog: "Incluir un pequeño catálogo de regiones o variantes de ejemplo (esquema {schema}) junto al código facilita que el comando documentado sea autocontenido desde el primer uso.",
+        noExampleInput: "El repositorio no incluye datos de entrada de ejemplo. Incluir un pequeño archivo de muestra que el comando documentado pueda leer, junto con su salida esperada, facilita que otros usuarios verifiquen su instalación local sin datos externos.",
+        noExampleInputPassed: "La herramienta ejecutó correctamente de principio a fin sobre el dataset público de referencia de STRhub. Incluir un pequeño archivo de ejemplo junto con su salida esperada en el repositorio facilitaría a otros usuarios verificar rápidamente su instalación local sin descargar paneles completos.",
+        noRefAssembly: "Indicar explícitamente el ensamblaje del genoma de referencia esperado (por ejemplo {assembly}) junto al comando de ejemplo en README.md ayuda a vincular directamente alineamientos y catálogos de regiones compatibles.",
       },
       readmeGaps: {
         readme: "No se encontró un archivo README en el repositorio.",

@@ -1396,9 +1396,10 @@ export default {
         regionsCatalogSupplied: "Catálogo de regiões: o STRhub forneceu seu catálogo compartilhado de loci '{layout}' (/data/in/regions.*) correspondente ao esquema documentado no repositório.",
       },
       recommendations: {
-        externalCatalog: "O comando documentado lê um arquivo externo de regiões ou catálogo de variantes (esquema {schema}). Incluir um pequeno catálogo padrão ou de exemplo junto ao código tornaria o comando documentado autocontido.",
-        noExampleInput: "O repositório não inclui dados de entrada de exemplo. Incluir um pequeno arquivo de amostra que o comando documentado possa ler, junto com a saída esperada, permitiria a qualquer usuário reproduzir a execução sem dados externos.",
-        noRefAssembly: "O comando documentado lê um genoma de referência e o README não informa qual montagem requer; nesta execução foi utilizado {assembly}. Indicar a montagem esperada no README evita incompatibilidades.",
+        externalCatalog: "Incluir um pequeno catálogo de regiões ou variantes de exemplo (esquema {schema}) junto ao código ajuda a tornar o comando documentado autocontido desde o primeiro uso.",
+        noExampleInput: "O repositório não inclui dados de entrada de exemplo. Incluir um pequeno arquivo de amostra que o comando documentado possa ler, junto com a saída esperada, facilita que outros usuários verifiquem sua instalação local sem dados externos.",
+        noExampleInputPassed: "A ferramenta executou de ponta a ponta com sucesso sobre o dataset público de referência do STRhub. Incluir um pequeno arquivo de exemplo junto com a saída esperada no repositório facilitaria que outros usuários verificassem rapidamente sua instalação local sem baixar painéis completos.",
+        noRefAssembly: "Indicar explicitamente a montagem do genoma de referência esperada (por exemplo {assembly}) junto ao comando de exemplo no README.md ajuda a parear alinhamentos e catálogos de regiões compatíveis.",
       },
       readmeGaps: {
         readme: "Nenhum arquivo README foi encontrado no repositório.",

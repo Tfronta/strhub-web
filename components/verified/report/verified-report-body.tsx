@@ -204,7 +204,7 @@ export function VerifiedReportBody({
         /\.(?:bed|bed\.gz|config|json)$/i.test(ev.path ?? ""),
     ),
   );
-  const normalizedRecommendations = (report.recommendations ?? [])
+  const baseRecommendations = (report.recommendations ?? [])
     .filter((rec) => {
       if (!hasShippedRegionsEvidence) return true;
       const code =
@@ -218,8 +218,27 @@ export function VerifiedReportBody({
       );
     })
     .map(normalizeRecommendationText)
-    .filter(Boolean)
-    .map((item) => localizeRecommendationItem(item, t));
+    .filter(Boolean);
+  const hasOwnRunnableExample = Boolean(
+    report.datasets?.some((d) => (d.leg === "example" || d.leg === "own") && d.available),
+  );
+  const usedExternalSample = Boolean(
+    report.needed_beyond_repo?.some((n) =>
+      n.toLowerCase().includes("no sample from the repository was used"),
+    ),
+  );
+  const hasExampleTipRaw = baseRecommendations.some(
+    (r) => r.toLowerCase().includes("example input") || r.toLowerCase().includes("sample input"),
+  );
+  const normalizedRecommendations = [
+    ...baseRecommendations.map((item) => localizeRecommendationItem(item, t)),
+    ...(passedRun &&
+    report.verdict?.basis !== "example" &&
+    !hasExampleTipRaw &&
+    (!hasOwnRunnableExample || usedExternalSample || report.repo_test_data?.present === false)
+      ? [t("verified.engineText.recommendations.noExampleInputPassed")]
+      : []),
+  ];
   const effectiveReadmeCheck = deriveReadmeCheck(report);
   const terminalOutput =
     passedRun || isStrhubRun
@@ -583,7 +602,7 @@ export function VerifiedReportBody({
                     <ul className="space-y-1.5 text-sm text-muted-foreground">
                       {normalizedRecommendations.map((rec, idx) => (
                         <li key={`${idx}-${rec.slice(0, 48)}`} className="flex gap-2 leading-relaxed">
-                          <span aria-hidden="true">&bull;</span>
+                          <span className="mt-0.5 shrink-0 text-xs text-teal-600 dark:text-teal-400" aria-hidden="true">&#9670;</span>
                           <span><InlineCodeText text={rec} /></span>
                         </li>
                       ))}

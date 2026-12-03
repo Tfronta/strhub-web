@@ -1396,9 +1396,10 @@ export default {
         regionsCatalogSupplied: "Regions catalog: STRhub supplied its shared '{layout}' locus catalog (/data/in/regions.*) matching the schema documented by upstream.",
       },
       recommendations: {
-        externalCatalog: "The documented command reads an external target-regions or variant-catalog file ({schema} schema). Shipping a small default or example catalog alongside the code would make the documented command self-contained.",
-        noExampleInput: "The repository ships no example input. Including a small sample file that the documented command can read, along with its expected output, would let any user reproduce the run without external data.",
-        noRefAssembly: "The documented command reads a reference genome and the README does not state which assembly; this run supplied {assembly}. Naming the expected assembly in the README avoids mismatches.",
+        externalCatalog: "Including a small example target-regions or locus-catalog file ({schema} schema) alongside the code helps make the documented command self-contained out of the box.",
+        noExampleInput: "Including a small sample input file that the documented command can read, along with its expected output, makes it easier for users to test their local installation directly without external data.",
+        noExampleInputPassed: "Verification succeeded end-to-end on STRhub's public reference dataset. Including a small sample input file and its expected output in the repository would help users quickly verify their local installation without downloading full reference panels.",
+        noRefAssembly: "Explicitly noting the expected reference genome assembly (such as {assembly}) alongside the example command in README.md helps users pair compatible alignments and region catalogs directly.",
       },
       readmeGaps: {
         readme: "No README was found in the repository.",

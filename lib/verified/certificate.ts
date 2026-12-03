@@ -262,9 +262,13 @@ export function localizeRecommendationItem(item: string, t: Translate): string {
     const val = t("verified.engineText.recommendations.noExampleInput");
     if (val !== "verified.engineText.recommendations.noExampleInput") return val;
   }
-  const mRefAsm = item.match(
-    /^The documented command reads a reference genome and the README does not say which assembly; this run supplied (.+)\. Naming the expected assembly in the README avoids mismatches\.$/,
-  );
+  const mRefAsm =
+    item.match(
+      /^The documented command reads a reference genome and the README does not say which assembly; this run supplied (.+)\. Naming the expected assembly in the README avoids mismatches\.$/,
+    ) ??
+    item.match(
+      /^The documented command reads a reference genome and the README does not say which assembly it expects\. STRhub mounted (.+?); stating the assembly would remove the guess\.$/,
+    );
   if (mRefAsm) {
     const val = t("verified.engineText.recommendations.noRefAssembly", {
       assembly: mRefAsm[1],

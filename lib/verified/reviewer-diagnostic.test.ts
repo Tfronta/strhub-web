@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildReviewerDiagnostic, findDownloadFailure } from "./reviewer-diagnostic";
+import { buildReviewerDiagnostic, findDownloadFailure, findUnopenedFile } from "./reviewer-diagnostic";
 import type { VerifiedAssistedRun } from "@/types/verified";
 
 describe("buildReviewerDiagnostic", () => {
@@ -194,5 +194,48 @@ describe("findDownloadFailure", () => {
   it("does not read a download address alone as a failure", () => {
     expect(findDownloadFailure("-- Using src='https://example.org/htslib-1.9.tar.bz2'\nmake: *** [all] Error 2")).toBeNull();
     expect(findDownloadFailure("curl --version\ncurl 8.5.0 (x86_64-pc-linux-gnu)")).toBeNull();
+  });
+});
+
+// Invented programs and files: the signal is read from how the line is
+// worded, as harness/diagnose_log.py's `cannot_open` rules read it.
+describe("a file the program could not open", () => {
+  const ranThenStopped: VerifiedAssistedRun = {
+    attempted: true,
+    passed: false,
+    level: "installs",
+    adjustments: [],
+    gates: { available: true, installs: true, runs: false, io: false, content: false },
+    verified_commands: { run: "paneltally -k markerSheet /data/in/sample.fastq > alleles.txt" },
+  };
+
+  it.each([
+    ["Failed to open markerSheet for reading", "markerSheet"],
+    ["ERROR: can't open regions.txt: No such file or directory", "regions.txt"],
+    ['[E::open_input] Failed to open file "genome.fa" : No such file or directory', "genome.fa"],
+    ["fatal: could not open data/panel.json for writing", "data/panel.json"],
+    ["Unable to open input file settingsFile for reading", "settingsFile"],
+  ])("names the file in %j", (line, name) => {
+    expect(findUnopenedFile(`starting\n${line}\nexiting`)).toBe(name);
+  });
+
+  it.each([
+    "error while loading shared libraries: libfoo.so.2: cannot open shared object file: No such file or directory",
+    "Error: cannot open display: :0",
+    "opening the file now for reading",
+  ])("is not read into %j", (line) => {
+    expect(findUnopenedFile(line)).toBeNull();
+  });
+
+  it.each([
+    ["en", "could not open `markerSheet`"],
+    ["es", "no pudo abrir `markerSheet`"],
+    ["pt", "não conseguiu abrir `markerSheet`"],
+  ])("is the %s finding for a run that stopped on it", (lang, said) => {
+    const res = buildReviewerDiagnostic(ranThenStopped, "", "Failed to open markerSheet for reading\n", lang);
+    expect(res?.installPassed).toBe(true);
+    expect(res?.findings.map((f) => f.id)).toEqual(["cannot_open_file"]);
+    expect(res?.findings[0].where).toContain(said);
+    expect(res?.findings[0].tryNext).toContain("`markerSheet`");
   });
 });

@@ -65,12 +65,12 @@ export const INPUT_TYPES = [
     slug: "illumina-str-fastq",
     label: "Illumina STR FASTQ",
     description:
-      "Illumina MiSeq/MiniSeq STR FASTQ: Verogen ForenSeq or Promega PowerSeq 46GY (the only two kits in our NIST reference dataset for now)",
+      "Illumina MiSeq/MiniSeq STR FASTQ (reference slice: Verogen ForenSeq, NIST mds2-2157 donor NTD01)",
     hasExternalDataset: true,
     externalDataset: {
       name: "NIST mds2-2157",
       sourceUrl: "https://data.nist.gov/od/id/mds2-2157",
-      detail: "Verogen ForenSeq and Promega PowerSeq 46GY (donor NTD01)",
+      detail: "Illumina ForenSeq STR slice (donor NTD01)",
     },
     canonicalPaths: ["/data/in/sample.fastq"],
   },

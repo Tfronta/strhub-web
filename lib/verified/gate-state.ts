@@ -32,6 +32,32 @@ export function blockedBeforeRun(report: VerifiedReport): boolean {
     report.run?.step_outcome !== "success" && report.run?.step_outcome !== "failure";
 }
 
+/**
+ * Whether the documented (Level 1) command was run at all. Installing is not
+ * running: a command stopped before it ran (a value left to fill in, a file
+ * neither the repository nor STRhub holds) leaves the run step skipped and no
+ * run log; a command the tool rejected ran, and its step outcome or its log
+ * says so. The same criterion as the engine's `documented_run_executed`.
+ */
+export function documentedRunExecuted(report: VerifiedReport | null | undefined): boolean {
+  const gates = report?.gates;
+  if (!gates?.installs) return false;
+  if (gates.runs) return true;
+  const outcome = report?.run?.step_outcome;
+  if (outcome === "skipped") return false;
+  if (outcome === "success" || outcome === "failure" || outcome === "pass" || outcome === "fail") return true;
+  if (report?.verdict?.code !== "undetermined") return true;
+  return (report?.diagnostics?.external?.length ?? 0) > 0;
+}
+
+/** A documented command ran, in Level 1 or in the assisted Level 2 track. */
+export function anyRunExecuted(report: VerifiedReport | null | undefined): boolean {
+  const assisted = report?.assisted_run;
+  return documentedRunExecuted(report) ||
+    Boolean(assisted?.passed) ||
+    Boolean(assisted?.attempted && assisted?.gates?.installs);
+}
+
 export function blockedGateOf(report: VerifiedReport): "installs" | "runs" | undefined {
   if (blockedBeforeInstall(report)) return "installs";
   if (blockedBeforeRun(report)) return "runs";

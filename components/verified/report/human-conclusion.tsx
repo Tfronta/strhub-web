@@ -6,7 +6,7 @@ import { useLanguage } from "@/contexts/language-context";
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
 import { shortSha } from "@/lib/verified/history";
 import { classifyManual } from "@/lib/verified/status-summary";
-import { blockedBeforeInstall, blockedGateOf } from "@/lib/verified/gate-state";
+import { blockedBeforeInstall, blockedGateOf, documentedRunExecuted } from "@/lib/verified/gate-state";
 import { DATASET_PROVENANCE } from "@/lib/verified/dataset-provenance";
 import type { VerifiedReport } from "@/types/verified";
 
@@ -124,6 +124,11 @@ export function buildHumanConclusion(
   } else if (isOurs) {
     workBody = t("verified.humanConclusion.workOurs");
     docsBody = t("verified.humanConclusion.docsOurs");
+  } else if (code === "undetermined" && gates.installs && !documentedRunExecuted(report)) {
+    // Installed, then stopped before the documented command ran: neither a
+    // failed run nor missing setup steps.
+    workBody = t("verified.humanConclusion.workInstalledNotRun");
+    docsBody = t("verified.humanConclusion.docsInstalledNotRun");
   } else if (code === "undetermined") {
     workBody = t("verified.humanConclusion.workCannotTell");
     docsBody = t("verified.humanConclusion.docsCannotTell");

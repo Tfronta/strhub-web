@@ -69,6 +69,21 @@ function extractConfigFiles(runCmd: string, buildLog: string, runLog: string): s
   return uniqueStrings(found, 3);
 }
 
+// A file the program could not open, whatever printed it: the verb, the file,
+// and that it was being opened or was not there. Keep in step with the
+// `cannot_open` rules of harness/diagnose_log.py. A shared library or a
+// display is not a file the command names, and does not match.
+const CANNOT_OPEN_RE =
+  /(?:cannot|can'?t|could\s*n[o']t|failed to|unable to)\s+open\s+(?:(?:input|output)\s+)?(?:file\s+)?['"`]?([^\s'"`:]+)['"`]?(?:\s+for\s+(?:reading|writing)\b|\s*:\s*No such file)/i;
+
+export function findUnopenedFile(log: string): string | null {
+  for (const line of (log || "").split("\n")) {
+    const m = line.match(CANNOT_OPEN_RE);
+    if (m?.[1]) return stripContainerPrefix(m[1]);
+  }
+  return null;
+}
+
 // Download and unpacking failures, classified by phase rather than by the tool
 // that printed them. Keep in step with the `build_download_failed` rules of
 // harness/diagnose_log.py, which reads the log line by line the same way.
@@ -354,6 +369,26 @@ export function buildReviewerDiagnostic(
           : lang === "pt"
             ? `Você pode instalar ${hList} manualmente (por exemplo com \`conda install -c bioconda ${helpers.join(" ")}\`) e conferir os caminhos no \`$PATH\`${configList ? ` ou em ${configList}` : ""}.`
             : `Install ${hList} manually (for example via \`conda install -c bioconda ${helpers.join(" ")}\`) and verify their paths on \`$PATH\`${configList ? ` or in ${configList}` : ""}.`,
+    });
+  }
+
+  // Signal 2E: The program could not open a file the command names
+  const unopened = findUnopenedFile(runLogText);
+  if (findings.length < 2 && unopened) {
+    findings.push({
+      id: "cannot_open_file",
+      where:
+        lang === "es"
+          ? `El programa arrancó y se detuvo porque no pudo abrir \`${unopened}\`. El log no dice si la causa fue la ruta, los permisos o el formato.`
+          : lang === "pt"
+            ? `O programa iniciou e parou porque não conseguiu abrir \`${unopened}\`. O log não diz se a causa foi o caminho, as permissões ou o formato.`
+            : `The program started, then stopped because it could not open \`${unopened}\`. The log does not say whether the path, the permissions or the format was the cause.`,
+      tryNext:
+        lang === "es"
+          ? `Verificá que \`${unopened}\` exista en la ruta que indica el comando documentado (relativa a donde se ejecuta); si el comando lo usa como un valor a completar, reemplazalo por tu propio archivo antes de correr.`
+          : lang === "pt"
+            ? `Confira se \`${unopened}\` existe no caminho indicado pelo comando documentado (relativo a onde ele é executado); se o comando o usa como um valor a preencher, substitua-o pelo seu próprio arquivo antes de executar.`
+            : `Check that \`${unopened}\` exists at the path the documented command gives (relative to where it runs); if the command uses it as a value to fill in, replace it with your own file before running.`,
     });
   }
 

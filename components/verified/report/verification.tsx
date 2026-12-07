@@ -240,23 +240,27 @@ export function VerificationData({
   provenance,
   hasStrhubFixture,
   installsPassed = true,
+  runExecuted = installsPassed,
 }: {
   provenance: (DatasetProvenance & { type: string })[];
   hasStrhubFixture: boolean;
   installsPassed?: boolean;
+  /** Whether a documented command actually ran on the dataset: installing is not running. */
+  runExecuted?: boolean;
 }) {
   const { t } = useLanguage();
   if (provenance.length === 0 && !hasStrhubFixture) return null;
+  const state = runExecuted ? "" : installsPassed ? "NotExecuted" : "NotRun";
   return (
     <>
       {!useHeaded() && (<h2 className="mt-10 text-xl font-semibold">{t("verified.data.heading")}</h2>)}
       <p className="mt-1 text-base text-muted-foreground leading-relaxed">
-        {installsPassed ? t("verified.data.note") : t("verified.data.noteNotRun")}
+        {t(`verified.data.note${state}`)}
       </p>
 
       {hasStrhubFixture && (
         <p className="mt-3 text-base text-muted-foreground rounded-lg border border-border bg-muted/40 px-4 py-3 leading-relaxed">
-          {installsPassed ? t("verified.data.noOwnData") : t("verified.data.noOwnDataNotRun")}
+          {t(`verified.data.noOwnData${state}`)}
         </p>
       )}
 
@@ -308,7 +312,9 @@ export function VerificationData({
                       </dd>
                     </>
                   )}
-                  <dt className="text-muted-foreground pt-1">{t("verified.data.lociTested")}</dt>
+                  <dt className="text-muted-foreground pt-1">
+                    {t(runExecuted ? "verified.data.lociTested" : "verified.data.lociSelected")}
+                  </dt>
                   <dd className="pt-1">
                     <p className="text-sm text-muted-foreground mb-1">
                       {ds.loci.length}{" "}

@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { OptionGuideLink } from "@/components/verified/option-guide-link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/language-context";
@@ -276,7 +277,7 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
           {t("verified.trial.manualReview.nextStepsLead")}
         </p>
         <div className="grid gap-4 md:grid-cols-2">
-        <div className="flex flex-col justify-between rounded-lg border bg-background/70 p-4">
+        <div className="flex min-w-0 flex-col justify-between rounded-lg border bg-background/70 p-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               {t("verified.trial.manualReview.option1Tag")}
@@ -297,9 +298,7 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
             </p>
           </div>
           <div className="mt-4 space-y-2">
-            <Button asChild variant="outline" size="sm">
-              <Link href={step1.guideHref}>{step1.guideLabel}</Link>
-            </Button>
+            <OptionGuideLink href={step1.guideHref} label={step1.guideLabel} />
             {step1.code === "cannot_tell" && <ReadmeTemplateAction report={report} />}
           </div>
         </div>

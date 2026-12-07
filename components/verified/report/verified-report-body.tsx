@@ -29,7 +29,7 @@ import { shaMatches, type PriorManualMatch } from "@/lib/verified/existing-match
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
 import { badgeFor, unifiedReportBadge } from "@/lib/verified/badge";
 import { classifyManual } from "@/lib/verified/status-summary";
-import { blockedBeforeInstall, blockedGateOf } from "@/lib/verified/gate-state";
+import { anyRunExecuted, blockedBeforeInstall, blockedGateOf, documentedRunExecuted } from "@/lib/verified/gate-state";
 import {
   certificateOf,
   effectiveNeededBeyondRepo,
@@ -530,6 +530,7 @@ export function VerifiedReportBody({
                   provenance={data.provenance}
                   hasStrhubFixture={data.hasStrhubFixture}
                   installsPassed={Boolean(report.gates?.installs)}
+                  runExecuted={anyRunExecuted(report)}
                 />
               </Section>
             )}
@@ -791,6 +792,9 @@ export function VerifiedReportBody({
                         report.assisted_run?.gates?.installs ||
                         effectiveManualCompanion?.report.gates?.installs,
                     )}
+                    runExecuted={
+                      anyRunExecuted(report) || documentedRunExecuted(effectiveManualCompanion?.report)
+                    }
                   />
                 )}
 

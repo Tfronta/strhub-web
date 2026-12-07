@@ -264,7 +264,9 @@ export function AssistedVerificationSection({
             </p>
             {!assisted.attempted ? (
               <div className="space-y-2 text-sm sm:text-base leading-relaxed text-muted-foreground">
-                <p>{t("verified.assisted.step2DiffFromStep1")}</p>
+                <p>
+                  <InlineCodeText text={t("verified.assisted.step2DiffFromStep1")} />
+                </p>
                 <p className="font-medium text-foreground/90">
                   <InlineCodeText text={localizedSkipReason} />
                 </p>

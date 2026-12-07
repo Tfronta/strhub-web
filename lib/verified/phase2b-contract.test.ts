@@ -543,6 +543,47 @@ describe("Phase 2c — Live trial polish: blockedBeforeRun, medical STR panel la
 
     expect(html).toContain("Short reads (Illumina)");
     expect(html).toContain("Long reads (ONT)");
+    expect(html).toContain("<code");
+    expect(html).not.toContain("`environment.yml`");
+  });
+
+  it("reflects unassigned reference data in Technical Annex gate findings when datasets has no assigned dataset", () => {
+    const buildStoppedNoDataset = makeBaseReport({
+      level: "available",
+      gates: {
+        none: false,
+        available: true,
+        installs: false,
+        runs: false,
+        io: false,
+        content: false,
+      },
+      verdict: {
+        code: "fails",
+        title: "Stopped with error",
+        reason: "The environment did not build from the declared install steps.",
+        failure_phase: "build",
+      },
+      procedure_review: { install_ready: true, may_say_runs: false },
+      procedure_validation: { schema: "strhub-procedure-evidence/1", valid: true, reason: "ok" },
+      repo_test_data: { known: true, present: true, count: 30, paths: [] },
+      input_contract: {},
+      datasets: [
+        { leg: "external", label: "External data", available: false, type: null, dataset: null },
+        { leg: "example", label: "Tool's own example", available: false },
+      ],
+    });
+
+    const html = renderToStaticMarkup(
+      createElement(VerifiedReportBody, {
+        report: buildStoppedNoDataset,
+        slug: "no-dataset-tool",
+        logs: [],
+      }),
+    );
+
+    expect(html).toContain("No se asignó ningún dataset público de referencia");
+    expect(html).not.toContain("STRhub seleccionó datos de referencia públicos");
   });
 
   it("shows prior commit manual review on Cover Level 3 card when current commit has none, and hides Request manual review when exact SHA is manually approved", () => {

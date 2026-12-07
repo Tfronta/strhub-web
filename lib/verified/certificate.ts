@@ -911,25 +911,45 @@ function buildLocalizedConclusion(
   items.push(produced);
 
   const td = report.repo_test_data;
+  const hasAssignedReferenceDataset = Boolean(
+    report.input_contract?.type ||
+      report.assisted_run?.dataset_used ||
+      report.datasets?.some(
+        (d) => d.leg === "external" && Boolean(d.type || d.dataset),
+      ),
+  );
   if (!gates.installs && !aPassed) {
     if (!td?.known) {
-      items.push({
-        title: t("verified.certificate.conclusion.refInputNotRunTitle"),
-        body: t("verified.certificate.conclusion.refInputNotRunBody"),
-      });
+      items.push(
+        hasAssignedReferenceDataset
+          ? {
+              title: t("verified.certificate.conclusion.refInputNotRunTitle"),
+              body: t("verified.certificate.conclusion.refInputNotRunBody"),
+            }
+          : {
+              title: t("verified.certificate.conclusion.refInputNotAssignedTitle"),
+              body: t("verified.certificate.conclusion.refInputNotAssignedBody"),
+            },
+      );
     } else if (td.present) {
       items.push({
         title: t("verified.certificate.conclusion.repoDataNotUsedTitle"),
-        body: t("verified.certificate.conclusion.repoDataNotUsedNotRunBody", {
-          count: String(td.count ?? 0),
-        }),
+        body: t(
+          hasAssignedReferenceDataset
+            ? "verified.certificate.conclusion.repoDataNotUsedNotRunBody"
+            : "verified.certificate.conclusion.repoDataNotUsedNoDatasetBody",
+          { count: String(td.count ?? 0) },
+        ),
       });
     } else {
       items.push({
         title: t("verified.certificate.conclusion.noDemoDataTitle"),
-        body: t("verified.certificate.conclusion.noDemoDataNotRunBody", {
-          tool: report.tool.name,
-        }),
+        body: t(
+          hasAssignedReferenceDataset
+            ? "verified.certificate.conclusion.noDemoDataNotRunBody"
+            : "verified.certificate.conclusion.noDemoDataNoDatasetBody",
+          { tool: report.tool.name },
+        ),
       });
     }
     items.push({

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildReviewerDiagnostic } from "./reviewer-diagnostic";
+import { buildReviewerDiagnostic, findDownloadFailure } from "./reviewer-diagnostic";
 import type { VerifiedAssistedRun } from "@/types/verified";
 
 describe("buildReviewerDiagnostic", () => {
@@ -121,5 +121,78 @@ bzip2: (stdin) is not a bzip2 file.
     expect(res?.installPassed).toBe(false);
     expect(res?.findings.map((f) => f.id)).toEqual(["broken_build_archive_url"]);
     expect(res?.findings[0].where).toContain("htslib-1.9.tar.bz2");
+  });
+});
+
+// Same log lines as the `build_download_failed` rules of harness/diagnose_log.py.
+describe("findDownloadFailure", () => {
+  const failedInstall: VerifiedAssistedRun = {
+    attempted: true,
+    passed: false,
+    level: "available",
+    adjustments: [],
+    gates: { available: true, installs: false, runs: false, io: false, content: false },
+    verified_commands: { install: ["docker build ."] },
+  };
+
+  it("reads curl's exit code line and names the address curl was given", () => {
+    const log = [
+      "#8 [4/6] RUN curl -fsSL https://example.org/releases/tool-1.2.tar.gz -o /tmp/tool.tgz",
+      "#8 0.412 curl: (22) The requested URL returned error: 404",
+    ].join("\n");
+    expect(findDownloadFailure(log)).toEqual({
+      target: "https://example.org/releases/tool-1.2.tar.gz",
+      vcsClone: false,
+    });
+    const res = buildReviewerDiagnostic(failedInstall, log, "", "en");
+    expect(res?.findings.map((f) => f.id)).toEqual(["broken_build_archive_url"]);
+    expect(res?.findings[0].where).toContain("https://example.org/releases/tool-1.2.tar.gz");
+  });
+
+  it("reads wget's HTTP error and takes the address from wget's own fetch line", () => {
+    const log = [
+      "--2024-05-01 10:00:00--  https://drive5.com/downloads/usearch.gz",
+      "Resolving drive5.com... 1.2.3.4",
+      "HTTP request sent, awaiting response... 404 Not Found",
+      "2024-05-01 10:00:01 ERROR 404: Not Found.",
+    ].join("\n");
+    expect(findDownloadFailure(log)?.target).toBe("https://drive5.com/downloads/usearch.gz");
+    expect(findDownloadFailure("wget: unable to resolve host address 'example.invalid'")).not.toBeNull();
+  });
+
+  it("reads BuildKit's failed RUN line for a wget step", () => {
+    const log =
+      'ERROR: failed to solve: process "/bin/sh -c wget -q https://example.org/x.zip && unzip x.zip" did not complete successfully: exit code: 8';
+    expect(findDownloadFailure(log)?.target).toBe("https://example.org/x.zip");
+  });
+
+  it("reads pip's failed clone of a VCS requirement and says so", () => {
+    const log = [
+      "  Running command git clone --filter=blob:none --quiet https://github.com/example/gone.git /tmp/pip-req-build-abc",
+      "  fatal: could not read Username for 'https://github.com': terminal prompts disabled",
+      "  error: subprocess-exited-with-error",
+      "  × git clone --filter=blob:none --quiet https://github.com/example/gone.git /tmp/pip-req-build-abc did not run successfully.",
+    ].join("\n");
+    expect(findDownloadFailure(log)).toEqual({ target: "https://github.com/example/gone.git", vcsClone: true });
+    const res = buildReviewerDiagnostic(failedInstall, log, "", "es");
+    expect(res?.findings[0].where).toContain("no pudo clonar un requisito de control de versiones");
+    expect(res?.findings[0].where).toContain("https://github.com/example/gone.git");
+  });
+
+  it("reads xz, zstd and unzip rejecting a file that is not in their format", () => {
+    const fetched = "Downloading tool-2.0 from https://example.org/tool-2.0.tar.xz";
+    expect(findDownloadFailure(`${fetched}\nxz: (stdin): File format not recognized`)?.target).toBe(
+      "https://example.org/tool-2.0.tar.xz",
+    );
+    expect(findDownloadFailure("zstd: /tmp/a.zst: unknown header")).not.toBeNull();
+    expect(
+      findDownloadFailure("  End-of-central-directory signature not found.  Either this file is not a zipfile"),
+    ).not.toBeNull();
+    expect(findDownloadFailure("gzip: stdin: not in gzip format")).not.toBeNull();
+  });
+
+  it("does not read a download address alone as a failure", () => {
+    expect(findDownloadFailure("-- Using src='https://example.org/htslib-1.9.tar.bz2'\nmake: *** [all] Error 2")).toBeNull();
+    expect(findDownloadFailure("curl --version\ncurl 8.5.0 (x86_64-pc-linux-gnu)")).toBeNull();
   });
 });

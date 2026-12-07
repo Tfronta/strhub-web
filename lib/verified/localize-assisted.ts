@@ -2,6 +2,89 @@ import type { VerifiedAssistedAdjustment } from "@/types/verified";
 
 type Lang = "es" | "en" | "pt";
 
+// The STR panel of a registered reference slice (`datasets/index.json`), as
+// the harness names it in `Execution on the {panel} STR reference slice`.
+const PANEL_PHRASE: Record<string, { es: string; pt: string }> = {
+  forensic: { es: "STR forense", pt: "STR forense" },
+  medical: { es: "STR médico", pt: "STR médico" },
+  y_str: { es: "Y-STR", pt: "Y-STR" },
+  default: { es: "STR por defecto", pt: "STR padrão" },
+  alternate: { es: "STR alternativo", pt: "STR alternativo" },
+};
+
+function panelPhrase(panel: string, lang: "es" | "pt"): string {
+  return PANEL_PHRASE[panel]?.[lang] ?? `STR ${panel}`;
+}
+
+function modalityWord(modality: string, lang: "es" | "pt"): string {
+  if (modality === "long") return lang === "es" ? "largas" : "longas";
+  return lang === "es" ? "cortas" : "curtas";
+}
+
+function platformLabel(label: string, lang: "es" | "pt"): string {
+  return label === "registered" ? "plataforma registrada" : label;
+}
+
+/**
+ * What a run on a registered dataset showed, as the harness appends it
+ * (`_run_outcome_tail`): it exited with an error, it recognized N loci of the
+ * panel, or it ran; then whether its output failed the I/O or content check.
+ * Null when the tail is not one the harness writes.
+ */
+function localizeRunOutcomeTail(tail: string, lang: "es" | "pt"): string | null {
+  const m = tail.match(
+    /^(?:( exited with an error)| recognized (\d+) (locus|loci) of that panel| ran)(?:; its output did not pass the (I\/O|content) check)?$/,
+  );
+  if (!m) return null;
+  let out: string;
+  if (m[1]) out = lang === "es" ? " terminó con un error" : " terminou com erro";
+  else if (m[2]) out = lang === "es" ? ` reconoció ${m[2]} ${m[3]} de ese panel` : ` reconheceu ${m[2]} ${m[3]} desse painel`;
+  else out = lang === "es" ? " se completó" : " foi concluída";
+  if (m[4] === "I/O") {
+    out += lang === "es"
+      ? "; su salida no superó la verificación de E/S (salida esperada)"
+      : "; sua saída não passou na verificação de E/S (saída esperada)";
+  } else if (m[4] === "content") {
+    out += lang === "es"
+      ? "; su salida no superó la verificación de contenido (salida verosímil)"
+      : "; sua saída não passou na verificação de conteúdo (saída plausível)";
+  }
+  return out;
+}
+
+/**
+ * What a retry on a registered alternate dataset showed, as the harness
+ * appends it to the adjustment: the loci it recognized (against the loci of
+ * the first run, when that run executed), or that it exited with an error.
+ */
+function localizeRetryResult(tail: string, lang: "es" | "pt"): string | null {
+  if (!tail) return "";
+  if (tail === "; it exited with an error") return lang === "es" ? "; terminó con un error" : "; terminou com erro";
+  const m = tail.match(/^; it recognized (\d+) (locus|loci) of that panel(?:, against (\d+) (locus|loci) on (`[^`]+`))?$/);
+  if (!m) return null;
+  let out = lang === "es" ? `; reconoció ${m[1]} ${m[2]} de ese panel` : `; reconheceu ${m[1]} ${m[2]} desse painel`;
+  if (m[3]) out += lang === "es" ? `, frente a ${m[3]} ${m[4]} en ${m[5]}` : `, contra ${m[3]} ${m[4]} em ${m[5]}`;
+  return out;
+}
+
+// The harness names the README as the repository calls it (`README.rst`,
+// `readme.md`, `docs/README.md`); the patterns below are written against
+// `README.md`, so any other README name is matched as `README.md` and put back.
+const README_NAME = /(^|[^\w./-])((?:[\w.-]+\/)*readme(?:\.[A-Za-z0-9]+)?)(?![\w/-])/i;
+
+function withReadmeName(fn: (text: string, lang: Lang) => string): (text: string, lang: Lang) => string {
+  return (text, lang) => {
+    const out = fn(text, lang);
+    if (lang === "en" || !text || out !== text) return out;
+    const m = text.match(README_NAME);
+    if (!m || m[2] === "README.md") return out;
+    const name = m[2];
+    const canonical = text.split(name).join("README.md");
+    const localized = fn(canonical, lang);
+    return localized === canonical ? text : localized.split("README.md").join(name);
+  };
+}
+
 function localizeWhatFailed(text: string, lang: Lang): string {
   if (lang === "en" || !text) return text;
 
@@ -133,6 +216,27 @@ function localizeWhatFailed(text: string, lang: Lang): string {
     return lang === "es"
       ? `La ejecución sobre el slice forense por defecto (${m[1]}) produjo 0 loci reconocidos del panel forense.`
       : `A execução sobre o recorte forense padrão (${m[1]}) produziu 0 loci reconhecidos do painel forense.`;
+  }
+  if ((m = text.match(/^Execution on the (\S+) STR reference slice \((`[^`]+`)\)(.*)\.$/))) {
+    const tail = localizeRunOutcomeTail(m[3], lang);
+    if (tail !== null) {
+      return lang === "es"
+        ? `La ejecución sobre el slice de referencia ${panelPhrase(m[1], lang)} (${m[2]})${tail}.`
+        : `A execução sobre o recorte de referência ${panelPhrase(m[1], lang)} (${m[2]})${tail}.`;
+    }
+  }
+  if (
+    (m = text.match(
+      /^The documentation states (short|long) reads and names no sequencing platform; the run on the registry's (?:short|long)-read default \((`[^`]+`), ([^)]+)\)(.*)\.$/,
+    ))
+  ) {
+    const tail = localizeRunOutcomeTail(m[4], lang);
+    if (tail !== null) {
+      const mod = modalityWord(m[1], lang);
+      return lang === "es"
+        ? `La documentación indica lecturas ${mod} y no nombra la plataforma de secuenciación; la ejecución sobre el dataset por defecto del registro para lecturas ${mod} (${m[2]}, ${platformLabel(m[3], lang)})${tail}.`
+        : `A documentação indica leituras ${mod} e não nomeia a plataforma de sequenciamento; a execução sobre o dataset padrão do registro para leituras ${mod} (${m[2]}, ${platformLabel(m[3], lang)})${tail}.`;
+    }
   }
 
   return text;
@@ -270,12 +374,56 @@ function localizeAdjustmentApplied(text: string, lang: Lang): string {
   }
   if (
     (m = text.match(
-      /^Retried execution in the same built container \(without rebuilding Docker\) against the matching medical STR reference slice \((`[^`]+`)\)\.$/,
+      /^Applied explicit user-selected read-modality override \((`[^`]+`) -> (short|long) reads(?: \(([^)]+) reference data\))?, dataset (`[^`]+`)\)( for Level 2 evaluation)?\.$/,
     ))
   ) {
+    const mod = modalityWord(m[2], lang);
+    const data = m[3] ? (lang === "es" ? ` (datos de referencia ${m[3]})` : ` (dados de referência ${m[3]})`) : "";
     return lang === "es"
-      ? `Se reintentó la ejecución en el mismo contenedor ya compilado (sin reconstruir Docker) contra el slice médico de referencia correspondiente (${m[1]}).`
-      : `A execução foi repetida no mesmo contêiner já construído (sem reconstruir o Docker) contra o recorte médico de referência correspondente (${m[1]}).`;
+      ? `Se aplicó la selección explícita de modalidad de lectura indicada por el usuario (${m[1]} -> lecturas ${mod}${data}, dataset ${m[4]})${m[5] ? " para evaluar el Nivel 2" : ""}.`
+      : `Aplicada a seleção explícita de modalidade de leitura informada pelo usuário (${m[1]} -> leituras ${mod}${data}, dataset ${m[4]})${m[5] ? " para avaliar o Nível 2" : ""}.`;
+  }
+  if (
+    (m = text.match(
+      /^Retried execution in the same built container \(without rebuilding Docker\) against the matching medical STR reference slice \((`[^`]+`)\)(.*)\.$/,
+    ))
+  ) {
+    const result = localizeRetryResult(m[2], lang);
+    if (result !== null) {
+      return lang === "es"
+        ? `Se reintentó la ejecución en el mismo contenedor ya compilado (sin reconstruir Docker) contra el slice médico de referencia correspondiente (${m[1]})${result}.`
+        : `A execução foi repetida no mesmo contêiner já construído (sem reconstruir o Docker) contra o recorte médico de referência correspondente (${m[1]})${result}.`;
+    }
+  }
+  if (
+    (m = text.match(
+      /^Retried execution in the same built container \(without rebuilding Docker\) against the registered (\S+) STR reference slice of the same reads \((`[^`]+`)\)(?:; tried first because the repository's catalog (`[^`]+`) covers (\d+) (locus|loci) of it)?(.*)\.$/,
+    ))
+  ) {
+    const result = localizeRetryResult(m[6], lang);
+    if (result !== null) {
+      const choice = m[3]
+        ? lang === "es"
+          ? `; se probó primero porque el catálogo del repositorio ${m[3]} cubre ${m[4]} ${m[5]} de ese slice`
+          : `; testado primeiro porque o catálogo do repositório ${m[3]} cobre ${m[4]} ${m[5]} desse recorte`
+        : "";
+      return lang === "es"
+        ? `Se reintentó la ejecución en el mismo contenedor ya compilado (sin reconstruir Docker) contra el slice de referencia ${panelPhrase(m[1], lang)} registrado de las mismas lecturas (${m[2]})${choice}${result}.`
+        : `A execução foi repetida no mesmo contêiner já construído (sem reconstruir o Docker) contra o recorte de referência ${panelPhrase(m[1], lang)} registrado das mesmas leituras (${m[2]})${choice}${result}.`;
+    }
+  }
+  if (
+    (m = text.match(
+      /^Retried execution in the same built container \(without rebuilding Docker\) against the registered (short|long)-read dataset of another platform \((`[^`]+`), ([^)]+)\), same STR panel(.*)\.$/,
+    ))
+  ) {
+    const result = localizeRetryResult(m[4], lang);
+    if (result !== null) {
+      const mod = modalityWord(m[1], lang);
+      return lang === "es"
+        ? `Se reintentó la ejecución en el mismo contenedor ya compilado (sin reconstruir Docker) contra el dataset registrado de lecturas ${mod} de otra plataforma (${m[2]}, ${platformLabel(m[3], lang)}), con el mismo panel STR${result}.`
+        : `A execução foi repetida no mesmo contêiner já construído (sem reconstruir o Docker) contra o dataset registrado de leituras ${mod} de outra plataforma (${m[2]}, ${platformLabel(m[3], lang)}), com o mesmo painel STR${result}.`;
+    }
   }
 
   return text;
@@ -365,9 +513,28 @@ function localizeAuthorFix(text: string, lang: Lang): string {
       ? "Declarar el panel STR objetivo o el catálogo esperado de loci (por ejemplo marcadores forenses CODIS frente a loci médicos de expansión) en `README.md`."
       : "Declarar o painel STR alvo ou o catálogo esperado de loci (por exemplo marcadores forenses CODIS versus loci médicos de expansão) no `README.md`.";
   }
+  if (
+    (m = text.match(
+      /^Name the sequencing platform the tool expects \(for example (.+) for (short|long) reads\) alongside the example command in `README\.md`\.$/,
+    ))
+  ) {
+    const mod = modalityWord(m[2], lang);
+    const example = /^the (?:short|long)-read platform$/.test(m[1])
+      ? lang === "es"
+        ? `la plataforma de lecturas ${mod}`
+        : `a plataforma de leituras ${mod}`
+      : m[1].split(" or ").join(lang === "es" ? " o " : " ou ");
+    return lang === "es"
+      ? `Nombrar la plataforma de secuenciación que espera la herramienta (por ejemplo ${example} para lecturas ${mod}) junto al comando de ejemplo en \`README.md\`.`
+      : `Indicar a plataforma de sequenciamento que a ferramenta espera (por exemplo ${example} para leituras ${mod}) junto ao comando de exemplo no \`README.md\`.`;
+  }
 
   return text;
 }
+
+const localizeWhatFailedNamed = withReadmeName(localizeWhatFailed);
+const localizeAdjustmentAppliedNamed = withReadmeName(localizeAdjustmentApplied);
+const localizeAuthorFixNamed = withReadmeName(localizeAuthorFix);
 
 export function localizeAssistedAdjustment(
   adj: VerifiedAssistedAdjustment,
@@ -376,9 +543,9 @@ export function localizeAssistedAdjustment(
   if (lang === "en") return adj;
   return {
     ...adj,
-    what_failed_strict: localizeWhatFailed(adj.what_failed_strict, lang),
-    adjustment_applied: localizeAdjustmentApplied(adj.adjustment_applied, lang),
-    author_fix: localizeAuthorFix(adj.author_fix, lang),
+    what_failed_strict: localizeWhatFailedNamed(adj.what_failed_strict, lang),
+    adjustment_applied: localizeAdjustmentAppliedNamed(adj.adjustment_applied, lang),
+    author_fix: localizeAuthorFixNamed(adj.author_fix, lang),
   };
 }
 

@@ -817,6 +817,7 @@ export default {
         segfault: { title: "Tool crashed (segmentation fault)", suggestion: "This may indicate incompatible input data, a bug in the tool, or insufficient memory." },
         oom: { title: "Out of memory", suggestion: "Try reducing the input data size or increasing the timeout." },
         cmd_not_found: { title: "Command not found", suggestion: "Ensure the installation steps install this executable and place its directory on PATH." },
+        interpreter_missing: { title: "Interpreter named by a script not found ({0})", suggestion: "Observed: a script's first line runs '{0}' through /usr/bin/env, and no interpreter by that name is installed after the documented installation steps. Name the interpreter that is installed (for example `python3`) in the script, or declare the package that provides it in the installation instructions." },
         zero_genotyped: { title: "No loci were genotyped", suggestion: "All loci were filtered out. Check read quality filters, minimum read thresholds, and input data coverage." },
         genotyping_summary: { title: "Genotyping summary", suggestion: "" },
         bad_option: { title: "Unrecognized command-line option", suggestion: "Check the tool's --help or README for the correct option name." },

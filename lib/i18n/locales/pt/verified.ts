@@ -817,6 +817,7 @@ export default {
         segfault: { title: "A ferramenta travou (segmentation fault)", suggestion: "Pode indicar dados de entrada incompatíveis, um bug na ferramenta ou memória insuficiente." },
         oom: { title: "Sem memória", suggestion: "Tente reduzir o tamanho dos dados de entrada ou aumentar o timeout." },
         cmd_not_found: { title: "Comando não encontrado", suggestion: "Garanta que os passos de instalação instalem este executável e incluam sua localização no PATH." },
+        interpreter_missing: { title: "Interpretador indicado por um script não encontrado ({0})", suggestion: "Observado: a primeira linha de um script executa '{0}' via /usr/bin/env, e nenhum interpretador com esse nome fica instalado após os passos de instalação documentados. Indique no script o interpretador instalado (por exemplo `python3`), ou declare nas instruções de instalação o pacote que o fornece." },
         zero_genotyped: { title: "Nenhum locus foi genotipado", suggestion: "Todos os loci foram filtrados. Verifique filtros de qualidade de leitura, limiares mínimos e cobertura dos dados de entrada." },
         genotyping_summary: { title: "Resumo de genotipagem", suggestion: "" },
         bad_option: { title: "Opção de linha de comando não reconhecida", suggestion: "Verifique --help ou o README da ferramenta para o nome correto da opção." },

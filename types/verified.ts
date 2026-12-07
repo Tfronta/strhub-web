@@ -101,6 +101,20 @@ export interface VerifiedAssistedAdjustment {
   author_fix: string;
 }
 
+export interface VerifiedPanelFallbackAttempt {
+  dataset: string;
+  panel?: string | null;
+  platform?: string | null;
+  adopted: boolean;
+  /** Whether the run on this dataset exited 0; absent when it could not be started. */
+  runs?: boolean;
+  loci_detected?: number;
+  io_passed?: boolean;
+  content_passed?: boolean;
+  /** Why the run on this dataset could not be started. */
+  error?: string;
+}
+
 export interface VerifiedAssistedRun {
   schema?: string;
   attempted: boolean;
@@ -115,7 +129,11 @@ export interface VerifiedAssistedRun {
     from_dataset: string;
     to_dataset: string;
     loci_detected: number;
+    /** Loci the run on `from_dataset` recognized; absent when that run exited with an error. */
+    from_loci_detected?: number;
   };
+  /** Every retry on another registered dataset (slice or platform), adopted or not. */
+  panel_fallback_attempts?: VerifiedPanelFallbackAttempt[];
   content_verified?: boolean;
   gates: Partial<Record<VerifiedLevel, boolean>>;
   adjustments: VerifiedAssistedAdjustment[];

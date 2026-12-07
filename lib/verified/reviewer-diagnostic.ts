@@ -69,6 +69,73 @@ function extractConfigFiles(runCmd: string, buildLog: string, runLog: string): s
   return uniqueStrings(found, 3);
 }
 
+// Download and unpacking failures, classified by phase rather than by the tool
+// that printed them. Keep in step with the `build_download_failed` rules of
+// harness/diagnose_log.py, which reads the log line by line the same way.
+const DOWNLOAD_FAILURE_RULES: RegExp[] = [
+  // BuildKit's own line for a RUN step that downloads with wget/curl and fails.
+  /process "\/bin\/sh -c [^"]*?\b(?:wget|curl)\b[^"]*?(https?:\/\/[^\s"]+)[^"]*" did not complete successfully/i,
+  // CMake ExternalProject extraction.
+  /(?:Problem extracting tar(?::\s*(\S+))?|error:\s*extract of\s*['"]([^'"]+)['"]\s*failed)/i,
+  /(?:file DOWNLOAD HASH mismatch|Download failed\.\s+Status:\s+\d+[^\n]*|error:\s*downloading\s*['"](https?:\/\/[^'"]+)['"]|gzip:\s*stdin:\s*not in gzip format|bzip2:\s*[^\n]*is not a bzip2 file|tar:\s*This does not look like a tar archive)/i,
+  // curl exiting with an error: `curl: (22) The requested URL returned error: 404`.
+  /curl:\s*\(\d+\)[^\n]*/i,
+  // wget: `ERROR 404: Not Found.`, `wget: unable to resolve host address ...`.
+  /(?:\bERROR\s+[45]\d\d:\s[^\n]*|wget:\s*(?:unable to resolve host address|cannot\b|server returned error)[^\n]*)/i,
+  // pip's clone of a version-control requirement.
+  /git clone\b[^\n]*?((?:https?|ssh|git):\/\/\S+)[^\n]*did not run successfully/i,
+  // Any decompressor rejecting the file it was given (gzip, bzip2, xz, zstd, unzip, tar).
+  /(?:\b(?:gzip|gunzip|bzip2|bunzip2|xz|unxz|lzma|zstd|unzip|tar)\b[^\n]*?(?:not in \S+ format|is not a \S+ file|file format not recognized|does not look like a \S+ archive|unknown header|invalid compressed data|unexpected end of (?:file|input))|End-of-central-directory signature not found|cannot find zipfile directory)/i,
+];
+
+// Where a download was fetched from, when the failing line does not say.
+const DOWNLOADING_URL =
+  /(?:\bDownloading\b[^\n]*?\bfrom\s+(https?:\/\/\S+)|Using\s+src=['"](https?:\/\/[^'"]+)['"]|\bURL\s+['"]?(https?:\/\/[^'"\s]+)|^--\d{4}-\d\d-\d\d \d\d:\d\d:\d\d--\s+((?:https?|ftp):\/\/\S+)|\b(?:curl|wget|git clone)\b[^\n]*?((?:https?|ftp):\/\/\S+))/i;
+
+const HELP_LINE = /^(?:usage:|options?:|arguments?:|-{1,2}[a-z])/i;
+
+function cleanCapture(value: string): string {
+  return value
+    .trim()
+    .replace(/^["'`]+|["'`]+$/g, "")
+    .replace(/[:;,.]+$/, "")
+    .replace(/^["'`]+|["'`]+$/g, "");
+}
+
+export interface DownloadFailure {
+  /** The URL or archive the failing step fetched or unpacked, when the log names it. */
+  target: string | null;
+  /** The failure is pip's clone of a version-control requirement. */
+  vcsClone: boolean;
+}
+
+/** The first download or unpacking failure in a build log, if any. */
+export function findDownloadFailure(logText: string): DownloadFailure | null {
+  let lastDownloadUrl: string | null = null;
+  for (const raw of (logText || "").split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || HELP_LINE.test(line)) continue;
+    const mDl = line.match(DOWNLOADING_URL);
+    if (mDl) {
+      const url = mDl.slice(1).find((g) => g);
+      if (url) lastDownloadUrl = cleanCapture(url);
+    }
+    for (const rule of DOWNLOAD_FAILURE_RULES) {
+      const m = line.match(rule);
+      if (!m) continue;
+      const captured = m.slice(1).find((g) => g && !/^\d+$/.test(g));
+      const urlHere = line.match(/(?:https?|ssh|git|ftp):\/\/[^\s'"]+/i);
+      const target =
+        (captured ? cleanCapture(captured) : "") ||
+        (urlHere ? cleanCapture(urlHere[0]) : "") ||
+        lastDownloadUrl ||
+        null;
+      return { target, vcsClone: /\bgit clone\b/i.test(line) };
+    }
+  }
+  return null;
+}
+
 function extractScriptLauncher(runCmd: string): string | null {
   const m = runCmd.trim().match(/^(?:(?:bash|sh|python3?|perl)\s+)?(\.?\/?[A-Za-z0-9_./-]+\.(?:sh|py|pl))\b/);
   return m?.[1] ?? null;
@@ -173,41 +240,51 @@ export function buildReviewerDiagnostic(
       });
     }
 
-    // Signal 1D: Broken third-party archive download or tarball extraction during build
-    const mExtractFail = buildLogText.match(
-      /extract of ['"]([^'"]+)['"] failed|Problem extracting tar[^\n]*?([A-Za-z0-9_.-]+\.(?:tar(?:\.[A-Za-z0-9]+)?|tgz|tbz2|zip))\b/i,
-    );
-    const mDlUrl = buildLogText.match(
-      /(?:error:\s*downloading\s*['"]|using src=['"])(https?:\/\/[^\s'"]+)/i,
-    );
-    const isBrokenArchive =
-      Boolean(mExtractFail || mDlUrl) ||
-      /Problem extracting tar|DOWNLOAD HASH mismatch|Download failed\.\s+Status:|gzip:\s*stdin:\s*not in gzip format|bzip2:[^\n]*is not a bzip2 file|tar:\s*This does not look like a tar archive/i.test(
-        buildLogText,
-      );
-    if (isBrokenArchive) {
-      const rawTarget = mDlUrl?.[1] ?? mExtractFail?.[1] ?? mExtractFail?.[2] ?? null;
+    // Signal 1D: a download or unpacking failure during the build, whichever
+    // tool printed it (CMake, curl, wget, pip's clone of a VCS requirement, a
+    // decompressor). Mirror of `build_download_failed` in harness/diagnose_log.py.
+    const download = findDownloadFailure(buildLogText);
+    if (download) {
+      const rawTarget = download.target;
       const target = rawTarget
-        ? rawTarget.startsWith("http")
+        ? /^(?:https?|ssh|git|ftp):\/\//i.test(rawTarget)
           ? rawTarget
           : rawTarget.split("/").pop() || rawTarget
         : null;
       const targetNote = target ? ` (\`${target}\`)` : "";
-      findings.push({
-        id: "broken_build_archive_url",
-        where:
-          lang === "es"
-            ? `La compilación falló al descargar o extraer un archivo comprimido externo${targetNote}; suele ocurrir cuando una URL de terceros quedó caída o devolvió una respuesta inválida.`
-            : lang === "pt"
-              ? `A compilação falhou ao baixar ou extrair um arquivo compactado externo${targetNote}; isso costuma ocorrer quando uma URL de terceiros saiu do ar ou retornou uma resposta inválida.`
-              : `Compilation failed while downloading or extracting an external dependency archive${targetNote}, typically caused by a retired or unreachable upstream URL.`,
-        tryNext:
-          lang === "es"
-            ? "Podés actualizar la URL de descarga externa en los archivos de compilación (por ejemplo `CMakeLists.txt` o `ExternalProject`) hacia un release activo o proveer la librería preinstalada del sistema."
-            : lang === "pt"
-              ? "Você pode atualizar a URL de download externo nos arquivos de compilação (por exemplo `CMakeLists.txt` ou `ExternalProject`) para um release ativo ou usar a biblioteca pré-instalada do sistema."
-              : "Update the third-party archive URL in the build scripts (such as `CMakeLists.txt` or `ExternalProject`) to an active mirror, or link against a pre-installed system library.",
-      });
+      findings.push(
+        download.vcsClone
+          ? {
+              id: "broken_build_archive_url",
+              where:
+                lang === "es"
+                  ? `La instalación no pudo clonar un requisito de control de versiones${targetNote}; el repositorio puede haberse movido, borrado o vuelto privado.`
+                  : lang === "pt"
+                    ? `A instalação não conseguiu clonar um requisito de controle de versão${targetNote}; o repositório pode ter sido movido, apagado ou tornado privado.`
+                    : `The installation could not clone a version-control requirement${targetNote}; the repository may have moved, been deleted or made private.`,
+              tryNext:
+                lang === "es"
+                  ? "Podés verificar que el repositorio que nombra el requisito siga siendo público en esa dirección, o fijar una versión publicada del paquete en el índice de paquetes."
+                  : lang === "pt"
+                    ? "Você pode verificar se o repositório indicado pelo requisito continua público nesse endereço, ou fixar uma versão publicada do pacote no índice de pacotes."
+                    : "Check that the repository the requirement names is still public at that address, or pin a released version of the package from the package index.",
+            }
+          : {
+              id: "broken_build_archive_url",
+              where:
+                lang === "es"
+                  ? `La compilación falló al descargar o extraer un archivo externo${targetNote}; suele ocurrir cuando una URL de terceros quedó caída o devolvió una respuesta inválida.`
+                  : lang === "pt"
+                    ? `A compilação falhou ao baixar ou extrair um arquivo externo${targetNote}; isso costuma ocorrer quando uma URL de terceiros saiu do ar ou retornou uma resposta inválida.`
+                    : `Compilation failed while downloading or extracting an external dependency${targetNote}, typically caused by a retired or unreachable upstream URL.`,
+              tryNext:
+                lang === "es"
+                  ? "Podés actualizar la URL de descarga externa en los archivos de compilación (por ejemplo `CMakeLists.txt`, `ExternalProject` o el `Dockerfile`) hacia un release activo o proveer la librería preinstalada del sistema."
+                  : lang === "pt"
+                    ? "Você pode atualizar a URL de download externo nos arquivos de compilação (por exemplo `CMakeLists.txt`, `ExternalProject` ou o `Dockerfile`) para um release ativo ou usar a biblioteca pré-instalada do sistema."
+                    : "Update the third-party download URL in the build scripts (such as `CMakeLists.txt`, `ExternalProject` or the `Dockerfile`) to an active mirror, or link against a pre-installed system library.",
+            },
+      );
     }
 
     return { installPassed, findings: findings.slice(0, 2) };

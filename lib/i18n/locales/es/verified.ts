@@ -817,6 +817,7 @@ export default {
         segfault: { title: "La herramienta crasheó (segmentation fault)", suggestion: "Puede indicar datos de entrada incompatibles, un bug en la herramienta, o memoria insuficiente." },
         oom: { title: "Sin memoria", suggestion: "Probá reducir el tamaño de los datos de entrada o aumentar el timeout." },
         cmd_not_found: { title: "Comando no encontrado", suggestion: "Asegurate de que los pasos de instalación instalen este ejecutable y expongan su ubicación en PATH." },
+        interpreter_missing: { title: "No se encontró el intérprete que nombra un script ({0})", suggestion: "Observado: la primera línea de un script ejecuta '{0}' mediante /usr/bin/env, y ningún intérprete con ese nombre queda instalado tras los pasos de instalación documentados. Nombrá en el script el intérprete instalado (por ejemplo `python3`), o declará en las instrucciones de instalación el paquete que lo provee." },
         zero_genotyped: { title: "No se genotipó ningún locus", suggestion: "Todos los loci fueron filtrados. Revisá filtros de calidad de lectura, umbrales mínimos, y cobertura de datos de entrada." },
         genotyping_summary: { title: "Resumen de genotipado", suggestion: "" },
         bad_option: { title: "Opción de línea de comando no reconocida", suggestion: "Revisá --help o el README de la herramienta para el nombre correcto de la opción." },

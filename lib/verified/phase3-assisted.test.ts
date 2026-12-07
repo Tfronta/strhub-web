@@ -606,4 +606,186 @@ describe("Phase 3 — Assisted track ('Corre con ajustes') & canonical report", 
     );
     expect(medFallbackPt.adjustment_applied).toContain("sem reconstruir o Docker");
   });
+
+  // Texts as harness/assisted_remediation.py writes them (`_alternate_adjustment`,
+  // `_platform_fix_text`, `_override_human`, `_name_readme`).
+  it("localizes registered-alternate retries, the read-modality override and any README name", () => {
+    const platformEs = localizeAssistedAdjustment(
+      {
+        rule_id: "alternate_platform_fallback",
+        category: "cli_invocation",
+        what_failed_strict:
+          "The documentation states long reads and names no sequencing platform; the run on the registry's long-read default (`ont-bam-hg38`, Oxford Nanopore) recognized 0 loci of that panel; its output did not pass the content check.",
+        adjustment_applied:
+          "Retried execution in the same built container (without rebuilding Docker) against the registered long-read dataset of another platform (`pacbio-hifi-bam-hg38`, PacBio HiFi), same STR panel; it recognized 7 loci of that panel, against 0 loci on `ont-bam-hg38`.",
+        author_fix:
+          "Name the sequencing platform the tool expects (for example Oxford Nanopore or PacBio HiFi for long reads) alongside the example command in `README.rst`.",
+      },
+      "es",
+    );
+    expect(platformEs.what_failed_strict).toBe(
+      "La documentación indica lecturas largas y no nombra la plataforma de secuenciación; la ejecución sobre el dataset por defecto del registro para lecturas largas (`ont-bam-hg38`, Oxford Nanopore) reconoció 0 loci de ese panel; su salida no superó la verificación de contenido (salida verosímil).",
+    );
+    expect(platformEs.adjustment_applied).toBe(
+      "Se reintentó la ejecución en el mismo contenedor ya compilado (sin reconstruir Docker) contra el dataset registrado de lecturas largas de otra plataforma (`pacbio-hifi-bam-hg38`, PacBio HiFi), con el mismo panel STR; reconoció 7 loci de ese panel, frente a 0 loci en `ont-bam-hg38`.",
+    );
+    expect(platformEs.author_fix).toBe(
+      "Nombrar la plataforma de secuenciación que espera la herramienta (por ejemplo Oxford Nanopore o PacBio HiFi para lecturas largas) junto al comando de ejemplo en `README.rst`.",
+    );
+
+    const platformCrashPt = localizeAssistedAdjustment(
+      {
+        rule_id: "alternate_platform_fallback",
+        category: "cli_invocation",
+        what_failed_strict:
+          "The documentation states long reads and names no sequencing platform; the run on the registry's long-read default (`ont-bam-hg38`, Oxford Nanopore) exited with an error.",
+        adjustment_applied:
+          "Retried execution in the same built container (without rebuilding Docker) against the registered long-read dataset of another platform (`pacbio-hifi-bam-hg38`, PacBio HiFi), same STR panel; it recognized 3 loci of that panel.",
+        author_fix:
+          "Name the sequencing platform the tool expects (for example Illumina for short reads) alongside the example command in `README.md`.",
+      },
+      "pt",
+    );
+    expect(platformCrashPt.what_failed_strict).toBe(
+      "A documentação indica leituras longas e não nomeia a plataforma de sequenciamento; a execução sobre o dataset padrão do registro para leituras longas (`ont-bam-hg38`, Oxford Nanopore) terminou com erro.",
+    );
+    expect(platformCrashPt.adjustment_applied).toBe(
+      "A execução foi repetida no mesmo contêiner já construído (sem reconstruir o Docker) contra o dataset registrado de leituras longas de outra plataforma (`pacbio-hifi-bam-hg38`, PacBio HiFi), com o mesmo painel STR; reconheceu 3 loci desse painel.",
+    );
+    expect(platformCrashPt.author_fix).toBe(
+      "Indicar a plataforma de sequenciamento que a ferramenta espera (por exemplo Illumina para leituras curtas) junto ao comando de exemplo no `README.md`.",
+    );
+
+    const sliceCatalogEs = localizeAssistedAdjustment(
+      {
+        rule_id: "alternate_slice_fallback",
+        category: "cli_invocation",
+        what_failed_strict:
+          "Execution on the forensic STR reference slice (`illumina-bam-hg38`) recognized 0 loci of that panel; its output did not pass the I/O check.",
+        adjustment_applied:
+          "Retried execution in the same built container (without rebuilding Docker) against the registered medical STR reference slice of the same reads (`illumina-bam-hg38-med`); tried first because the repository's catalog `catalog/disease.json` covers 12 loci of it; it recognized 1 locus of that panel, against 0 loci on `illumina-bam-hg38`.",
+        author_fix:
+          "Declare the target STR panel or expected locus catalog (for example forensic CODIS vs disease-associated expansion loci) in `readme.md`.",
+      },
+      "es",
+    );
+    expect(sliceCatalogEs.what_failed_strict).toBe(
+      "La ejecución sobre el slice de referencia STR forense (`illumina-bam-hg38`) reconoció 0 loci de ese panel; su salida no superó la verificación de E/S (salida esperada).",
+    );
+    expect(sliceCatalogEs.adjustment_applied).toBe(
+      "Se reintentó la ejecución en el mismo contenedor ya compilado (sin reconstruir Docker) contra el slice de referencia STR médico registrado de las mismas lecturas (`illumina-bam-hg38-med`); se probó primero porque el catálogo del repositorio `catalog/disease.json` cubre 12 loci de ese slice; reconoció 1 locus de ese panel, frente a 0 loci en `illumina-bam-hg38`.",
+    );
+    expect(sliceCatalogEs.author_fix).toBe(
+      "Declarar el panel STR objetivo o el catálogo esperado de loci (por ejemplo marcadores forenses CODIS frente a loci médicos de expansión) en `readme.md`.",
+    );
+
+    const sliceCrashPt = localizeAssistedAdjustment(
+      {
+        rule_id: "alternate_slice_fallback",
+        category: "cli_invocation",
+        what_failed_strict:
+          "Execution on the forensic STR reference slice (`illumina-bam-hg38`) ran; its output did not pass the content check.",
+        adjustment_applied:
+          "Retried execution in the same built container (without rebuilding Docker) against the registered y_str STR reference slice of the same reads (`illumina-bam-hg38-y`); it exited with an error.",
+        author_fix:
+          "Declare the target STR panel or expected locus catalog (for example forensic CODIS vs disease-associated expansion loci) in `README.md`.",
+      },
+      "pt",
+    );
+    expect(sliceCrashPt.what_failed_strict).toBe(
+      "A execução sobre o recorte de referência STR forense (`illumina-bam-hg38`) foi concluída; sua saída não passou na verificação de conteúdo (saída plausível).",
+    );
+    expect(sliceCrashPt.adjustment_applied).toBe(
+      "A execução foi repetida no mesmo contêiner já construído (sem reconstruir o Docker) contra o recorte de referência Y-STR registrado das mesmas leituras (`illumina-bam-hg38-y`); terminou com erro.",
+    );
+
+    // The legacy medical retry with the result the harness now appends to it.
+    const medResultEs = localizeAssistedAdjustment(
+      {
+        rule_id: "medical_panel_fallback",
+        category: "cli_invocation",
+        what_failed_strict:
+          "Execution on the default forensic STR slice (`ont-bam-hg38`) produced 0 recognized forensic panel loci.",
+        adjustment_applied:
+          "Retried execution in the same built container (without rebuilding Docker) against the matching medical STR reference slice (`ont-bam-hg38-med`); it recognized 4 loci of that panel, against 0 loci on `ont-bam-hg38`.",
+        author_fix: "",
+      },
+      "es",
+    );
+    expect(medResultEs.what_failed_strict).toContain("produjo 0 loci reconocidos del panel forense");
+    expect(medResultEs.adjustment_applied).toBe(
+      "Se reintentó la ejecución en el mismo contenedor ya compilado (sin reconstruir Docker) contra el slice médico de referencia correspondiente (`ont-bam-hg38-med`); reconoció 4 loci de ese panel, frente a 0 loci en `ont-bam-hg38`.",
+    );
+
+    const overrideLongEs = localizeAssistedAdjustment(
+      {
+        rule_id: "explicit_platform_override",
+        category: "cli_invocation",
+        what_failed_strict:
+          "Repository documentation takes `BAM` input without declaring the expected sequencing platform (Illumina, Oxford Nanopore, or PacBio HiFi).",
+        adjustment_applied:
+          "Applied explicit user-selected read-modality override (`long_reads` -> long reads (Oxford Nanopore reference data), dataset `ont-bam-hg38`) for Level 2 evaluation.",
+        author_fix:
+          "Name the sequencing platform the tool expects (for example Oxford Nanopore or PacBio HiFi for long reads) alongside the example command in `README.md`.",
+      },
+      "es",
+    );
+    expect(overrideLongEs.what_failed_strict).toContain("sin declarar la plataforma de secuenciación esperada");
+    expect(overrideLongEs.adjustment_applied).toBe(
+      "Se aplicó la selección explícita de modalidad de lectura indicada por el usuario (`long_reads` -> lecturas largas (datos de referencia Oxford Nanopore), dataset `ont-bam-hg38`) para evaluar el Nivel 2.",
+    );
+
+    const overrideShortPt = localizeAssistedAdjustment(
+      {
+        rule_id: "explicit_platform_override",
+        category: "cli_invocation",
+        what_failed_strict: "Explicit sequencing platform selection requested for Level 2.",
+        adjustment_applied:
+          "Applied explicit user-selected read-modality override (`short_reads` -> short reads (Illumina reference data), dataset `illumina-bam-hg38`).",
+        author_fix: "",
+      },
+      "pt",
+    );
+    expect(overrideShortPt.what_failed_strict).toBe("Seleção explícita de plataforma de sequenciamento solicitada para o Nível 2.");
+    expect(overrideShortPt.adjustment_applied).toBe(
+      "Aplicada a seleção explícita de modalidade de leitura informada pelo usuário (`short_reads` -> leituras curtas (dados de referência Illumina), dataset `illumina-bam-hg38`).",
+    );
+
+    // Pre-existing README messages, with the README as the repository names it.
+    const readmeRstEs = localizeAssistedAdjustment(
+      {
+        rule_id: "no_copyable_install_block",
+        category: "environment",
+        what_failed_strict: "No literally copyable installation code block was admitted from README.rst.",
+        adjustment_applied: "",
+        author_fix: "Add `git clone --recursive` before the command to docs/README.md.",
+      },
+      "es",
+    );
+    expect(readmeRstEs.what_failed_strict).toBe(
+      "No se encontró un bloque de instalación copiable literalmente en `README.rst`.",
+    );
+    expect(readmeRstEs.author_fix).toBe("Agregar `git clone --recursive` en `docs/README.md`.");
+
+    const readmeBarePt = localizeAssistedAdjustment(
+      {
+        rule_id: "no_copyable_install_block",
+        category: "environment",
+        what_failed_strict: "",
+        adjustment_applied: "",
+        author_fix: "Add a copyable installation block directly to README.",
+      },
+      "pt",
+    );
+    expect(readmeBarePt.author_fix).toBe("Adicionar um bloco de instalação copiável diretamente no `README`.");
+
+    // Text no pattern knows stays in English, README name and all.
+    const unknown = "Something new about README.rst.";
+    expect(
+      localizeAssistedAdjustment(
+        { rule_id: "x", category: "environment", what_failed_strict: unknown, adjustment_applied: unknown, author_fix: unknown },
+        "es",
+      ),
+    ).toMatchObject({ what_failed_strict: unknown, adjustment_applied: unknown, author_fix: unknown });
+  });
 });

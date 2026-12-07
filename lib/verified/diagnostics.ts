@@ -115,6 +115,7 @@ const STRUCTURAL = new Set([
   "bad_option",
   "vcf_gz_required",
   "cmd_not_found",
+  "interpreter_missing",
   "missing_module",
   "import_error",
 ]);

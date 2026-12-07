@@ -50,11 +50,15 @@ function StatusIcon({
 export function VerificationStatusTags({
   autoRow,
   manualRow,
+  autoNote,
+  manualNote,
   size = "sm",
   className,
 }: {
   autoRow: StatusRowInput | null | undefined;
   manualRow?: StatusRowInput | null;
+  autoNote?: string | null;
+  manualNote?: string | null;
   size?: "sm" | "md";
   className?: string;
 }) {
@@ -110,39 +114,65 @@ export function VerificationStatusTags({
       })()
     : null;
 
-  return (
-    <div className={cn("flex flex-col items-start gap-1.5", className)}>
+  const autoPill = (
+    <span
+      className={cn(
+        "inline-flex items-center rounded-md border font-medium leading-tight tabular-nums max-w-full",
+        pillSize,
+        AUTO_STYLE[auto.kind],
+      )}
+    >
+      <StatusIcon state={autoIconState} />
+      <span className="truncate">
+        <span className="font-semibold">{t("verified.statusTag.autoLabel")}</span>
+        <span className="mx-1 opacity-55">·</span>
+        <span>{autoOutcome}</span>
+      </span>
+    </span>
+  );
+
+  const manualPill =
+    manual && manualOutcome ? (
       <span
         className={cn(
           "inline-flex items-center rounded-md border font-medium leading-tight tabular-nums max-w-full",
           pillSize,
-          AUTO_STYLE[auto.kind],
+          MANUAL_STYLE[manual.kind],
         )}
       >
-        <StatusIcon state={autoIconState} />
+        <StatusIcon state={manual.kind === "fail" ? "fail" : "pass"} />
         <span className="truncate">
-          <span className="font-semibold">{t("verified.statusTag.autoLabel")}</span>
+          <span className="font-semibold">{t("verified.statusTag.manualLabel")}</span>
           <span className="mx-1 opacity-55">·</span>
-          <span>{autoOutcome}</span>
+          <span>{manualOutcome}</span>
         </span>
       </span>
+    ) : null;
 
-      {manual && manualOutcome && (
-        <span
-          className={cn(
-            "inline-flex items-center rounded-md border font-medium leading-tight tabular-nums max-w-full",
-            pillSize,
-            MANUAL_STYLE[manual.kind],
-          )}
-        >
-          <StatusIcon state={manual.kind === "fail" ? "fail" : "pass"} />
-          <span className="truncate">
-            <span className="font-semibold">{t("verified.statusTag.manualLabel")}</span>
-            <span className="mx-1 opacity-55">·</span>
-            <span>{manualOutcome}</span>
+  return (
+    <div className={cn("flex flex-col items-start gap-1.5", className)}>
+      {autoNote ? (
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 max-w-full">
+          {autoPill}
+          <span className="text-[11px] tabular-nums text-muted-foreground">
+            {autoNote}
           </span>
-        </span>
+        </div>
+      ) : (
+        autoPill
       )}
+
+      {manualPill &&
+        (manualNote ? (
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 max-w-full">
+            {manualPill}
+            <span className="text-[11px] font-medium tabular-nums text-teal-800 dark:text-teal-300">
+              {manualNote}
+            </span>
+          </div>
+        ) : (
+          manualPill
+        ))}
     </div>
   );
 }

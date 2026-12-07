@@ -19,19 +19,23 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/language-context";
 import { PageTitle } from "@/components/page-title";
+import { VerificationStatusTags } from "@/components/verified/status-tags";
 import { VerifiedStart } from "@/components/verified/verified-start";
+import { formatCommitRefLabel, shortShaOf } from "@/lib/verified/existing-match";
+import { formatDate } from "@/lib/verified/format-date";
+import { historyOf, rowHref } from "@/lib/verified/history";
+import { mayStandBehindBadge } from "@/lib/verified/instrument";
 import { classifyLog, type LogFinding } from "@/lib/verified/log-kinds";
-import { VERIFIED_LEVELS, type VerifiedIndex, type VerifiedIndexEntry } from "@/types/verified";
+import type { VerifiedIndex, VerifiedIndexEntry } from "@/types/verified";
 
 function normalize(url: string): string {
   return url.trim().toLowerCase().replace(/\.git$/, "").replace(/\/+$/, "");
 }
 
 export function VerifiedCheck({ index }: { index: VerifiedIndex }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [repo, setRepo] = useState("");
   const [log, setLog] = useState("");
   const [findings, setFindings] = useState<LogFinding[] | null>(null);
@@ -77,18 +81,61 @@ export function VerifiedCheck({ index }: { index: VerifiedIndex }) {
           </CardHeader>
           <CardContent>
             <ul className="divide-y text-sm">
-              {matches.map((m) => (
-                <li key={m.slug} className="flex flex-wrap items-center gap-3 py-2">
-                  <Badge variant="outline">{VERIFIED_LEVELS[m.level]?.label ?? m.level}</Badge>
-                  <Link href={`/verified/${m.slug}`} className="font-medium underline underline-offset-2">{m.slug}</Link>
-                  <span className="text-muted-foreground">{m.source_ref?.slice(0, 7)} · {(m.generated ?? "").slice(0, 10)}</span>
-                  {m.ci_run && (
-                    <a href={m.ci_run} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs underline underline-offset-2">
-                      log <ExternalLink className="h-3 w-3" />
-                    </a>
-                  )}
-                </li>
-              ))}
+              {matches.map((m) => {
+                const live = historyOf([m]).filter((r) => !r.retired);
+                const autoRow = live.find((r) => mayStandBehindBadge(r.instrument)) ?? null;
+                const manualRow = live.find((r) => r.instrument === "curated") ?? null;
+                const primary = autoRow ?? manualRow ?? live[0];
+                const pubSha = primary?.sha ?? m.sha ?? null;
+                const pubVersion = primary?.version ?? m.version ?? null;
+                const commitLabel = formatCommitRefLabel(pubSha, pubVersion);
+                const autoNote = autoRow
+                  ? [
+                      shortShaOf(autoRow.sha ?? pubSha),
+                      autoRow.generated ? formatDate(autoRow.generated, language) : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" · ") || null
+                  : null;
+                const manualNote = manualRow
+                  ? [
+                      shortShaOf(manualRow.sha ?? pubSha),
+                      manualRow.generated ? formatDate(manualRow.generated, language) : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" · ") || null
+                  : null;
+                const href = primary ? rowHref(primary) : `/verified/${m.slug}`;
+                return (
+                  <li key={m.slug} className="space-y-2 py-3">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <Link href={href} className="font-medium underline underline-offset-2">
+                        {m.name || m.slug}
+                      </Link>
+                      <span className="text-xs text-muted-foreground">
+                        {t("verified.check.publishedCommit", { commit: commitLabel })}
+                      </span>
+                      {m.ci_run && (
+                        <a
+                          href={m.ci_run}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs underline underline-offset-2"
+                        >
+                          log <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
+                    </div>
+                    <VerificationStatusTags
+                      autoRow={autoRow}
+                      manualRow={manualRow}
+                      autoNote={autoNote}
+                      manualNote={manualNote}
+                      size="sm"
+                    />
+                  </li>
+                );
+              })}
             </ul>
           </CardContent>
         </Card>

@@ -18,12 +18,14 @@
  */
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft, Terminal } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Terminal } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import {
   type VerifiedInstrument,
   type VerifiedReport,
 } from "@/types/verified";
+import type { TrialRole } from "@/lib/verified/trial";
+import { shaMatches, type PriorManualMatch } from "@/lib/verified/existing-match";
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
 import { badgeFor, unifiedReportBadge } from "@/lib/verified/badge";
 import { classifyManual } from "@/lib/verified/status-summary";
@@ -65,6 +67,7 @@ import {
   NotDocumentedNotice,
 } from "./instrument";
 import { AssistedVerificationSection } from "./assisted-section";
+import { PlatformSelectorCard } from "./platform-selector-card";
 import {
   hasManualCodePatch,
   LevelAccordionItem,
@@ -104,6 +107,8 @@ export function VerifiedReportBody({
   afterAssisted,
   manualCompanion,
   existingManualSummary,
+  priorManual,
+  trialRole,
   afterSource,
   strictDockerfile,
   repoDockerfile,
@@ -133,6 +138,10 @@ export function VerifiedReportBody({
   manualCompanion?: ManualCompanionData | null;
   /** Separate summary of an existing published manual verification on this exact commit (shown only in Conclusion on trials). */
   existingManualSummary?: ExistingManualSummary | null;
+  /** Published manual verification on an earlier commit of the same repository, when current commit has none. */
+  priorManual?: PriorManualMatch | null;
+  /** Active trial role when rendered inside a trial page. */
+  trialRole?: TrialRole;
   /** Legacy optional slot after metadata (omitted when installBlocked). */
   afterSource?: ReactNode;
   /** Evaluator Dockerfile for Run 1, shown in the Technical Annex. */
@@ -271,9 +280,13 @@ export function VerifiedReportBody({
       ? (strictLogs.find((l) => l.leg === preferredLog) ?? strictLogs[0])?.href
       : undefined;
   const outputSectionHref = hasOutputSection ? "#verified-output-content" : undefined;
+  const reportSha = report.source.ref_resolved ?? report.source.ref ?? "";
+  const noteMatchesCurrentSha = Boolean(
+    note && (!reportSha || !note.row.sha || shaMatches(note.row.sha, reportSha)),
+  );
   const effectiveManualCompanion: ManualCompanionData | null =
     manualCompanion ??
-    (note
+    (note && noteMatchesCurrentSha
       ? {
           report: note.report,
           href: rowHref(note.row),
@@ -290,6 +303,62 @@ export function VerifiedReportBody({
             : undefined,
         }
       : null);
+  const companionManualSummary = effectiveManualCompanion
+    ? classifyManual({
+        level: effectiveManualCompanion.report.level,
+        verdict: effectiveManualCompanion.report.verdict?.code,
+        instrument: "curated",
+      })
+    : null;
+  const companionManualPassed =
+    companionManualSummary?.kind === "pass" ||
+    companionManualSummary?.kind === "pass_errors";
+  const exactManualApproved = Boolean(
+    (effectiveManualCompanion && companionManualPassed) ||
+      existingManualSummary?.passed,
+  );
+  const publishedManualHref =
+    effectiveManualCompanion?.href ?? existingManualSummary?.href;
+
+  const effectivePriorManual: PriorManualMatch | null = (() => {
+    if (effectiveManualCompanion || existingManualSummary) return null;
+    if (priorManual) return priorManual;
+    const candidateRows: HistoryRow[] = [
+      ...(history?.rows ?? []),
+      ...(note && !noteMatchesCurrentSha ? [note.row] : []),
+    ];
+    const otherCurated = candidateRows.filter(
+      (r) =>
+        !r.retired &&
+        r.instrument === "curated" &&
+        Boolean(r.sha) &&
+        (!reportSha || !shaMatches(r.sha, reportSha)),
+    );
+    if (otherCurated.length === 0) return null;
+    const scored = otherCurated.map((row) => {
+      const m = classifyManual({
+        level: row.level,
+        verdict: row.verdict,
+        errors_reported: row.errors_reported,
+        instrument: "curated",
+      });
+      return {
+        row,
+        passed: m?.kind === "pass" || m?.kind === "pass_errors",
+      };
+    });
+    const best = scored.find((s) => s.passed) ?? scored[0];
+    if (!best || !best.row.sha) return null;
+    return {
+      slug: best.row.slug,
+      sha: best.row.sha,
+      generated: best.row.generated ?? null,
+      version: best.row.version ?? null,
+      passed: best.passed,
+      href: rowHref(best.row),
+    };
+  })();
+
   const coverBadge = unifiedReportBadge(
     report,
     effectiveManualCompanion?.report,
@@ -299,7 +368,7 @@ export function VerifiedReportBody({
   const hasNextSteps = Boolean(
     !passedRun &&
       !report.assisted_run?.passed &&
-      (afterAssisted || report.manual_verification?.eligible),
+      (afterAssisted || report.manual_verification?.eligible || exactManualApproved),
   );
 
   // Open ONLY the furthest/most actionable verification level by default so the
@@ -399,7 +468,9 @@ export function VerifiedReportBody({
           pdfUrl={pdfUrl}
           isManualRun={isStrhubRun}
           manualCompanion={effectiveManualCompanion}
-          hasNextSteps={hasNextSteps}
+          exactManual={existingManualSummary}
+          priorManual={effectivePriorManual}
+          hasNextSteps={hasNextSteps && !exactManualApproved}
         />
 
         {history?.current.retired && <RetiredNotice row={history.current} />}
@@ -612,6 +683,8 @@ export function VerifiedReportBody({
               </HeadedProvider>
             </LevelAccordionItem>
 
+            <PlatformSelectorCard report={report} role={trialRole} />
+
             {(report.assisted_run?.attempted || report.assisted_run?.evaluated) && report.assisted_run && (
               <LevelAccordionItem
                 level={2}
@@ -653,7 +726,12 @@ export function VerifiedReportBody({
                   sliceScopeNote={report.slice_scope_note}
                   recommendations={report.assisted_run.attempted ? normalizedRecommendations : undefined}
                   assistedLogs={assistedLogs}
-                  hasManualVerification={Boolean(effectiveManualCompanion)}
+                  hasManualVerification={Boolean(effectiveManualCompanion || existingManualSummary)}
+                  manualReportHref={
+                    effectiveManualCompanion
+                      ? "#verified-manual-run"
+                      : existingManualSummary?.href
+                  }
                 />
               </LevelAccordionItem>
             )}
@@ -753,7 +831,32 @@ export function VerifiedReportBody({
             {hasNextSteps && (
               <div id="verified-next-steps" className="scroll-mt-20">
                 <Section n={next()} title={t("verified.trial.manualReview.nextStepsHeading")}>
-                  {afterAssisted ?? <ManualOffer report={report} slug={slug} />}
+                  {afterAssisted ??
+                    (exactManualApproved && publishedManualHref ? (
+                      <div className="rounded-lg border border-teal-600/40 bg-teal-50/70 p-4 text-sm dark:border-teal-500/40 dark:bg-teal-950/30">
+                        <p className="text-xs font-semibold uppercase tracking-wide text-teal-800 dark:text-teal-300">
+                          {t("verified.trial.existingManual.tag")}
+                        </p>
+                        <h3 className="mt-1.5 text-base font-semibold text-foreground">
+                          {t("verified.trial.existingManual.passedTitle")}
+                        </h3>
+                        <p className="mt-1 leading-relaxed text-muted-foreground">
+                          {t("verified.trial.existingManual.passedBody")}
+                        </p>
+                        <div className="mt-3">
+                          <Link
+                            href={publishedManualHref}
+                            className="inline-flex items-center gap-1.5 rounded-md bg-teal-600 px-3 py-1.5 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-teal-700 dark:bg-teal-600 dark:hover:bg-teal-500"
+                          >
+                            <BookOpen className="h-3.5 w-3.5" aria-hidden />
+                            <span>{t("verified.levels.openPublishedManual")}</span>
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                          </Link>
+                        </div>
+                      </div>
+                    ) : (
+                      <ManualOffer report={report} slug={slug} />
+                    ))}
                 </Section>
               </div>
             )}

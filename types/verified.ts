@@ -109,6 +109,13 @@ export interface VerifiedAssistedRun {
   level: VerifiedLevel;
   skip_reason_code?: string;
   skip_reason?: string;
+  dataset_used?: string;
+  platform_override?: "short_reads" | "long_reads";
+  panel_fallback?: {
+    from_dataset: string;
+    to_dataset: string;
+    loci_detected: number;
+  };
   content_verified?: boolean;
   gates: Partial<Record<VerifiedLevel, boolean>>;
   adjustments: VerifiedAssistedAdjustment[];
@@ -471,7 +478,7 @@ export interface VerifiedReport {
   step1?: VerifiedStep1 | null;
   input_contract?: { type?: string | null; regions?: string | null } | null;
   procedure_validation?: { schema: string; valid: boolean; reason: string } | null;
-  procedure_review?: { install_ready?: boolean; may_say_runs?: boolean } | null;
+  procedure_review?: { install_ready?: boolean; may_say_runs?: boolean; blocker?: string | null } | null;
   certificate?: VerifiedCertificate | null;
   /**
    * Where the pinned commit sits in its repository now.

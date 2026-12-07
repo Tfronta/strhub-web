@@ -140,7 +140,7 @@ export function VerifiedCheck({ index }: { index: VerifiedIndex }) {
 
       <div className="mt-10">
         {showTrial ? (
-          <VerifiedStart role="user" compact />
+          <VerifiedStart role="user" compact initialRepo={repo} />
         ) : (
           <Button type="button" onClick={() => setShowTrial(true)}>{t("verified.check.rehearse")}</Button>
         )}

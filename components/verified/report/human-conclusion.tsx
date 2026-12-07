@@ -37,6 +37,7 @@ function resolveDatasetDescription(
 export interface ExistingManualSummary {
   passed: boolean;
   sha: string;
+  generated?: string | null;
   href: string;
 }
 

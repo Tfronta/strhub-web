@@ -287,13 +287,14 @@ export async function deleteFile(path: string, message: string): Promise<void> {
 
 /** The web form can only dispatch private trials. */
 export async function dispatchTrial({
-  tool, repo, ref, refLabel, dispatchId,
+  tool, repo, ref, refLabel, dispatchId, platformOverride,
 }: {
   tool: string;
   repo: string;
   ref: string;
   refLabel: string;
   dispatchId: string;
+  platformOverride?: "short_reads" | "long_reads";
 }): Promise<void> {
   await gh(
     `/repos/${ENGINE_REPO}/actions/workflows/${WORKFLOW_FILE}/dispatches`,
@@ -306,6 +307,7 @@ export async function dispatchTrial({
           repo,
           ref,
           ...(refLabel ? { ref_label: refLabel } : {}),
+          ...(platformOverride ? { platform_override: platformOverride } : {}),
           dispatch_id: dispatchId,
           mode: "trial",
           publish: "false",

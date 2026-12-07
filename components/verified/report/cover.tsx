@@ -20,7 +20,9 @@ import { formatDate } from "@/lib/verified/format-date";
 import { GUIDE_URL } from "@/lib/verified/step1";
 import { cn } from "@/lib/utils";
 import type { PanelKind } from "@/lib/verified/dataset-provenance";
+import type { PriorManualMatch } from "@/lib/verified/existing-match";
 import { KvTable, type KvRow } from "./certificate";
+import type { ExistingManualSummary } from "./human-conclusion";
 import { InlineCodeText, manualLocale } from "./inline-code";
 import {
   hasManualCodePatch,
@@ -79,6 +81,8 @@ export function Cover({
   jsonUrl,
   isManualRun,
   manualCompanion,
+  exactManual,
+  priorManual,
   hasNextSteps = false,
 }: {
   report: VerifiedReport;
@@ -97,6 +101,8 @@ export function Cover({
   jsonUrl?: string;
   isManualRun?: boolean;
   manualCompanion?: ManualCompanionData | null;
+  exactManual?: ExistingManualSummary | null;
+  priorManual?: PriorManualMatch | null;
   hasNextSteps?: boolean;
 }) {
   const { t, language } = useLanguage();
@@ -415,7 +421,9 @@ export function Cover({
       {!isManual &&
         (report.assisted_run?.attempted ||
           report.assisted_run?.evaluated ||
-          Boolean(manualCompanion)) && (() => {
+          Boolean(manualCompanion) ||
+          Boolean(exactManual) ||
+          Boolean(priorManual)) && (() => {
           const strictPassed =
             report.verdict?.code === "runs" ||
             Boolean(report.gates?.runs && report.gates?.io);
@@ -427,8 +435,10 @@ export function Cover({
                 instrument: "curated",
               })
             : null;
-          const manualPassed =
-            manualSummary?.kind === "pass" || manualSummary?.kind === "pass_errors";
+          const manualPassed = manualCompanion
+            ? manualSummary?.kind === "pass" || manualSummary?.kind === "pass_errors"
+            : Boolean(exactManual?.passed);
+          const hasExactManual = Boolean(manualCompanion || exactManual);
           const manualPatched = manualCompanion
             ? hasManualCodePatch(manualCompanion.report)
             : false;
@@ -535,7 +545,7 @@ export function Cover({
                 <div
                   className={cn(
                     "flex flex-col justify-between rounded-md border p-3.5 text-sm",
-                    manualCompanion
+                    hasExactManual
                       ? manualPassed
                         ? "border-teal-600/45 bg-teal-50/60 dark:border-teal-500/45 dark:bg-teal-950/25"
                         : "border-red-500/45 bg-red-50/60 dark:border-red-600/50 dark:bg-red-950/25"
@@ -551,26 +561,50 @@ export function Cover({
                         ? manualPatched
                           ? t("verified.levels.scope3Patch")
                           : t("verified.levels.scope3Env")
-                        : t("verified.levels.scope3Pending")}
+                        : exactManual
+                          ? t("verified.levels.scope3Env")
+                          : t("verified.levels.scope3Pending")}
                     </p>
                     <p
                       className={cn(
                         "pt-0.5 text-sm font-normal leading-relaxed",
-                        manualCompanion && manualPassed
+                        hasExactManual && manualPassed
                           ? "text-teal-900 dark:text-teal-300"
-                          : manualCompanion
+                          : hasExactManual
                             ? "text-red-900 dark:text-red-300"
                             : "text-muted-foreground",
                       )}
                     >
-                      {manualCompanion
+                      {hasExactManual
                         ? manualPassed
                           ? t("verified.levels.step3Passed")
                           : t("verified.levels.step3FailedPatch")
-                        : strictPassed || assisted?.passed
-                          ? t("verified.levels.notNeededAuto")
-                          : t("verified.levels.step3Pending")}
+                        : priorManual
+                          ? t("verified.levels.priorManualNote", {
+                              sha: priorManual.sha.slice(0, 7),
+                              datePart: priorManual.generated
+                                ? t("verified.levels.priorManualOnDate", {
+                                    date: formatDate(priorManual.generated, language),
+                                  })
+                                : "",
+                            })
+                          : strictPassed || assisted?.passed
+                            ? t("verified.levels.notNeededAuto")
+                            : t("verified.levels.step3Pending")}
                     </p>
+                    {!hasExactManual && priorManual && (
+                      <Link
+                        href={priorManual.href}
+                        className="inline-flex items-center gap-1 pt-0.5 text-xs font-semibold text-teal-800 hover:underline dark:text-teal-300"
+                      >
+                        <span>
+                          {t("verified.levels.openPriorManual", {
+                            sha: priorManual.sha.slice(0, 7),
+                          })}
+                        </span>
+                        <ArrowRight className="h-3 w-3 shrink-0" aria-hidden />
+                      </Link>
+                    )}
                   </div>
                   {manualCompanion ? (
                     <a
@@ -580,6 +614,13 @@ export function Cover({
                     >
                       {t("verified.levels.openLevel3")}
                     </a>
+                  ) : exactManual ? (
+                    <Link
+                      href={exactManual.href}
+                      className="mt-2.5 inline-block text-xs font-semibold text-teal-800 hover:underline dark:text-teal-300"
+                    >
+                      {t("verified.levels.openPublishedManual")}
+                    </Link>
                   ) : !strictPassed && !assisted?.passed && hasNextSteps ? (
                     <a
                       href="#verified-next-steps"

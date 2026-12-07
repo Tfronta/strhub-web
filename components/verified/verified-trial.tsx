@@ -353,7 +353,7 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
                       : "bg-amber-600 text-white hover:bg-amber-700 dark:bg-amber-600 dark:hover:bg-amber-500"
                   }
                 >
-                  <Link href={status.existing.href}>
+                  <Link href={manual.href || status.existing.href}>
                     <BookOpen className="mr-1.5 h-3.5 w-3.5" aria-hidden />
                     {manualPassed
                       ? t("verified.trial.existingManual.cta")
@@ -541,6 +541,8 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
             backLink={false}
             afterHeader={verdictBlock}
             afterAssisted={actionOptionsBlock}
+            trialRole={role}
+            priorManual={status?.priorManual ?? null}
             existingManualSummary={
               status?.existing?.manual
                 ? (() => {
@@ -552,7 +554,8 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
                     return {
                       passed: mSum?.kind === "pass" || mSum?.kind === "pass_errors",
                       sha: report.source.ref_resolved ?? report.source.ref ?? "",
-                      href: status.existing.href,
+                      generated: status.existing.manual.generated ?? status.existing.generated ?? null,
+                      href: status.existing.manual.href || status.existing.href,
                     };
                   })()
                 : null

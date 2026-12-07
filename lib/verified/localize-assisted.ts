@@ -102,6 +102,38 @@ function localizeWhatFailed(text: string, lang: Lang): string {
       ? `El comando escribe en ruta(s) de salida anidada(s) ${m[1]}.`
       : `O comando grava em caminho(s) de saída aninhado(s) ${m[1]}.`;
   }
+  if (
+    (m = text.match(
+      /^Documentation installs from a remote Git URL \((`[^`]+`)\), which can resolve to code different from the audited commit \(([^)]+)\)\.$/,
+    ))
+  ) {
+    return lang === "es"
+      ? `La documentación instala desde una URL Git remota (${m[1]}), lo que puede descargar código distinto al commit auditado (${m[2]}).`
+      : `A documentação instala a partir de uma URL Git remota (${m[1]}), o que pode resolver para um código diferente do commit auditado (${m[2]}).`;
+  }
+  if (
+    (m = text.match(
+      /^Repository documentation takes (`[^`]+`) input without declaring the expected sequencing platform \(Illumina, Oxford Nanopore, or PacBio HiFi\)\.$/,
+    ))
+  ) {
+    return lang === "es"
+      ? `La documentación del repositorio pide entrada ${m[1]} sin declarar la plataforma de secuenciación esperada (Illumina, Oxford Nanopore o PacBio HiFi).`
+      : `A documentação do repositório pede entrada ${m[1]} sem declarar a plataforma de sequenciamento esperada (Illumina, Oxford Nanopore ou PacBio HiFi).`;
+  }
+  if (text === "Explicit sequencing platform selection requested for Level 2.") {
+    return lang === "es"
+      ? "Se solicitó explícitamente una selección de plataforma de secuenciación para el Nivel 2."
+      : "Seleção explícita de plataforma de sequenciamento solicitada para o Nível 2.";
+  }
+  if (
+    (m = text.match(
+      /^Execution on the default forensic STR slice \((`[^`]+`)\) produced 0 recognized forensic panel loci\.$/,
+    ))
+  ) {
+    return lang === "es"
+      ? `La ejecución sobre el slice forense por defecto (${m[1]}) produjo 0 loci reconocidos del panel forense.`
+      : `A execução sobre o recorte forense padrão (${m[1]}) produziu 0 loci reconhecidos do painel forense.`;
+  }
 
   return text;
 }
@@ -210,6 +242,41 @@ function localizeAdjustmentApplied(text: string, lang: Lang): string {
       ? `Se creó previamente el directorio de salida (${m[1]}).`
       : `O diretório de saída foi criado previamente (${m[1]}).`;
   }
+  if (
+    (m = text.match(
+      /^Installed the exact pinned commit locally \(`python -m pip install \.` from (`[^`]+`) in an isolated Ubuntu 22\.04 virtualenv; 0 source-code files modified, current dependencies resolved dynamically\)\.$/,
+    ))
+  ) {
+    return lang === "es"
+      ? `Se instaló localmente el commit exacto fijado (\`python -m pip install .\` desde ${m[1]} en un entorno virtual aislado sobre Ubuntu 22.04; 0 archivos del código fuente modificados y dependencias actuales resueltas al vuelo).`
+      : `O commit exato fixado foi instalado localmente (\`python -m pip install .\` a partir de ${m[1]} em um ambiente virtual isolado no Ubuntu 22.04; 0 arquivos de código-fonte modificados e dependências atuais resolvidas dinamicamente).`;
+  }
+  if (
+    (m = text.match(
+      /^Applied explicit user-selected sequencing platform override \((`[^`]+`) -> ([^,]+), dataset (`[^`]+`)\)(?: for Level 2 evaluation)?\.$/,
+    ))
+  ) {
+    const platLoc =
+      m[2] === "Illumina short reads"
+        ? lang === "es"
+          ? "lecturas cortas Illumina"
+          : "leituras curtas Illumina"
+        : lang === "es"
+          ? "lecturas largas Oxford Nanopore"
+          : "leituras longas Oxford Nanopore";
+    return lang === "es"
+      ? `Se aplicó la selección explícita de plataforma indicada por el usuario (${m[1]} -> ${platLoc}, dataset ${m[3]}) para evaluar el Nivel 2.`
+      : `Aplicada a seleção explícita de plataforma informada pelo usuário (${m[1]} -> ${platLoc}, dataset ${m[3]}) para avaliar o Nível 2.`;
+  }
+  if (
+    (m = text.match(
+      /^Retried execution in the same built container \(without rebuilding Docker\) against the matching medical STR reference slice \((`[^`]+`)\)\.$/,
+    ))
+  ) {
+    return lang === "es"
+      ? `Se reintentó la ejecución en el mismo contenedor ya compilado (sin reconstruir Docker) contra el slice médico de referencia correspondiente (${m[1]}).`
+      : `A execução foi repetida no mesmo contêiner já construído (sem reconstruir o Docker) contra o recorte médico de referência correspondente (${m[1]}).`;
+  }
 
   return text;
 }
@@ -269,8 +336,34 @@ function localizeAuthorFix(text: string, lang: Lang): string {
     "Accept direct CLI file flags (e.g. `--bam sample.bam --out results/`) or ship working relative example paths in the repository configuration."
   ) {
     return lang === "es"
-      ? "Admitir parámetros directos por línea de comandos (por ejemplo `--bam sample.bam --out results/`) o incluir rutas relativas funcionales de ejemplo en la configuración del repositorio."
+      ? "Admitir parámetros directos por línea de comandos (por ejemplo `--bam sample.bam --out results/`) o incluir rutas relativas funcionales de exemplo en la configuración del repositorio.".replace("exemplo", "ejemplo")
       : "Aceitar parâmetros diretos por linha de comando (por exemplo `--bam sample.bam --out results/`) ou incluir caminhos relativos funcionais de exemplo na configuração do repositório.";
+  }
+  if (
+    (m = text.match(
+      /^Document local installation from a cloned checkout \(`python3 -m venv \.venv && source \.venv\/bin\/activate && pip install \.`\) and pin critical dependency versions in (`[^`]+`) or `requirements\.txt`\.$/,
+    ))
+  ) {
+    return lang === "es"
+      ? `Documentar la instalación local sobre una copia clonada (\`python3 -m venv .venv && source .venv/bin/activate && pip install .\`) y fijar versiones críticas de dependencias en ${m[1]} o \`requirements.txt\`.`
+      : `Documentar a instalação local em um clone do repositório (\`python3 -m venv .venv && source .venv/bin/activate && pip install .\`) e fixar versões críticas de dependências em ${m[1]} ou \`requirements.txt\`.`;
+  }
+  if (
+    (m = text.match(
+      /^Declare the expected sequencing platform \(for example ([^)]+)\) alongside the example command in `README\.md`\.$/,
+    ))
+  ) {
+    return lang === "es"
+      ? `Declarar la plataforma de secuenciación esperada (por ejemplo ${m[1]}) junto al comando de ejemplo en \`README.md\`.`
+      : `Declarar a plataforma de sequenciamento esperada (por exemplo ${m[1]}) junto ao comando de exemplo no \`README.md\`.`;
+  }
+  if (
+    text ===
+    "Declare the target STR panel or expected locus catalog (for example forensic CODIS vs disease-associated expansion loci) in `README.md`."
+  ) {
+    return lang === "es"
+      ? "Declarar el panel STR objetivo o el catálogo esperado de loci (por ejemplo marcadores forenses CODIS frente a loci médicos de expansión) en `README.md`."
+      : "Declarar o painel STR alvo ou o catálogo esperado de loci (por exemplo marcadores forenses CODIS versus loci médicos de expansão) no `README.md`.";
   }
 
   return text;

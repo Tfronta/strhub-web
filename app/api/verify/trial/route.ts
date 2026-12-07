@@ -12,10 +12,16 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getVerifiedIndex } from "@/lib/verified";
-import { findExistingCommitMatch } from "@/lib/verified/existing-match";
+import { findExistingCommitMatch, findPriorManualMatch } from "@/lib/verified/existing-match";
 import { repoSlugOf } from "@/lib/verified/repo-url";
 import { githubRepoUrl, SHA_OR_TAG } from "@/lib/verified/submission";
-import { getTrial, startTrial, TRIAL_ID_RE, TRIAL_ROLES } from "@/lib/verified/trial";
+import {
+  getTrial,
+  PLATFORM_OVERRIDES,
+  startTrial,
+  TRIAL_ID_RE,
+  TRIAL_ROLES,
+} from "@/lib/verified/trial";
 import { GitHubApiError, GitHubConfigError } from "@/lib/verified/github";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { normalizeRepo } from "@/lib/verified/store";
@@ -28,6 +34,7 @@ const startSchema = z
     repo: githubRepoUrl,
     ref: z.string().trim().regex(SHA_OR_TAG, "Invalid git ref").max(100).optional().or(z.literal("")),
     role: z.enum(TRIAL_ROLES).optional(),
+    platformOverride: z.enum(PLATFORM_OVERRIDES).optional(),
   })
   .strict();
 
@@ -54,7 +61,7 @@ export async function POST(request: NextRequest) {
       { status: 400 }
     );
   }
-  const { repo, ref, role } = parsed.data;
+  const { repo, ref, role, platformOverride } = parsed.data;
   const effectiveRole = role ?? "user";
   const ip = clientIp(request);
   if (process.env.NODE_ENV === "production") {
@@ -72,7 +79,7 @@ export async function POST(request: NextRequest) {
     }
   }
   try {
-    const started = await startTrial(repo, ref || undefined);
+    const started = await startTrial(repo, ref || undefined, platformOverride);
     if ("error" in started) {
       return NextResponse.json({ ok: false, error: started.error }, { status: 404 });
     }
@@ -113,6 +120,7 @@ export async function GET(request: NextRequest) {
   try {
     const status = await getTrial(id);
     let existing = null;
+    let priorManual = null;
     if (status.state === "completed" && status.report?.source?.repo) {
       const slug = repoSlugOf(status.report.source.repo);
       const sha = status.report.source.ref_resolved ?? status.report.source.ref ?? "";
@@ -120,6 +128,9 @@ export async function GET(request: NextRequest) {
         try {
           const index = await getVerifiedIndex({ fresh: false });
           existing = findExistingCommitMatch(index, slug, sha);
+          if (!existing?.manual) {
+            priorManual = findPriorManualMatch(index, slug, sha);
+          }
         } catch {
           // Non-blocking lookup: never break trial polling if index fetch fails.
         }
@@ -129,6 +140,7 @@ export async function GET(request: NextRequest) {
       ok: true,
       ...status,
       ...(existing ? { existing } : {}),
+      ...(priorManual ? { priorManual } : {}),
     });
   } catch (e) {
     if (e instanceof GitHubConfigError) {

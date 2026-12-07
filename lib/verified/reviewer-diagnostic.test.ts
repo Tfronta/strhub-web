@@ -100,4 +100,26 @@ describe("buildReviewerDiagnostic", () => {
     expect(res?.installPassed).toBe(true);
     expect(res?.findings).toEqual([]);
   });
+
+  it("detects broken external archive downloads or tarball extraction failures during build", () => {
+    const assisted: VerifiedAssistedRun = {
+      attempted: true,
+      passed: false,
+      level: "available",
+      adjustments: [],
+      gates: { available: true, installs: false, runs: false, io: false, content: false },
+      verified_commands: {
+        install: ["cmake -B build && cmake --build build"],
+      },
+    };
+    const buildLog = `
+CMake Error at htslib-stamp/extract-htslib.cmake:40 (message):
+  error: extract of '/opt/tool/build/htslib-1.9.tar.bz2' failed
+bzip2: (stdin) is not a bzip2 file.
+`;
+    const res = buildReviewerDiagnostic(assisted, buildLog, "", "es");
+    expect(res?.installPassed).toBe(false);
+    expect(res?.findings.map((f) => f.id)).toEqual(["broken_build_archive_url"]);
+    expect(res?.findings[0].where).toContain("htslib-1.9.tar.bz2");
+  });
 });

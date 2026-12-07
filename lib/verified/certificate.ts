@@ -49,7 +49,11 @@ const VERDICT_REASON_EXACT: Record<string, string> = {
     "verified.engineText.verdictReason.installedThenRunFailed",
   "STRhub could not work out how to install or run this tool from its repository. The README does not say enough for a stranger to run it; each missing item is listed below.":
     "verified.engineText.verdictReason.readmeInsufficient",
+  "STRhub could not work out how to install or run this tool from its repository. The README does not say enough for a stranger to run it.":
+    "verified.engineText.verdictReason.readmeInsufficient",
   "STRhub could not work out how to install or run this tool from its repository. The repository documentation (README, linked docs, and build files) does not say enough for a stranger to run it; each missing item is listed below.":
+    "verified.engineText.verdictReason.readmeInsufficient",
+  "STRhub could not work out how to install or run this tool from its repository. The repository documentation (README, linked docs, and build files) does not say enough for a stranger to run it.":
     "verified.engineText.verdictReason.readmeInsufficient",
   "The pinned source could not be fetched.":
     "verified.engineText.verdictReason.sourceNotFetched",
@@ -79,6 +83,8 @@ const VERDICT_REASON_EXACT: Record<string, string> = {
     "verified.engineText.verdictReason.documentedFileMissing",
   "Counting platform mentions does not establish which shared dataset this procedure reads.":
     "verified.engineText.verdictReason.platformUnproven",
+  "Sequencing platform is undeclared in the documentation; no reference dataset was assigned automatically.":
+    "verified.engineText.verdictReason.platformUndeclared",
   "STRhub holds no reference sample of the kind this procedure reads, and the repository ships no example to run, so nothing was executed.":
     "verified.engineText.verdictReason.noReferenceSample",
 };

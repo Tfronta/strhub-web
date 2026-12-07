@@ -17,6 +17,7 @@ import {
   repoEntries,
   type HistoryRow,
 } from "@/lib/verified/history";
+import { shaMatches } from "@/lib/verified/existing-match";
 
 const BASE =
   process.env.NEXT_PUBLIC_VERIFIED_BASE ??
@@ -150,7 +151,13 @@ async function noteForSlug(
   deps: VerifiedFetcherDeps,
 ): Promise<{ row: HistoryRow; report: VerifiedReport } | undefined> {
   if (!current || current.instrument === "curated") return undefined;
-  const row = curatedNoteOf(rows.filter((r) => r.slug === slug));
+  const slugRows = rows.filter((r) => r.slug === slug);
+  const exactRow = current.sha
+    ? slugRows.find(
+        (r) => r.instrument === "curated" && !r.retired && shaMatches(r.sha, current.sha),
+      )
+    : undefined;
+  const row = exactRow ?? curatedNoteOf(slugRows);
   if (!row) return undefined;
   const report = await deps.getReportAt(row.report);
   return report && report.record_type !== "editorial_review" ? { row, report } : undefined;

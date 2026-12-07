@@ -97,4 +97,46 @@ describe("Verified recipe retirement", () => {
       publish: "false",
     });
   });
+
+  it("forwards explicit platformOverride for Level 2 re-runs and rejects invalid values", async () => {
+    const bad = await startTrial(
+      request("trial", "POST", { repo, ref: sha, platformOverride: "pacbio_raw" }),
+    );
+    expect(bad.status).toBe(400);
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    let dispatchedBody = "";
+    fetchMock.mockImplementation(async (input, init) => {
+      const url = String(input);
+      if (url.includes("/access_tokens")) {
+        return Response.json({ token: "test-token", expires_at: "2099-01-01T00:00:00Z" });
+      }
+      if (url.endsWith("/repos/example/tool")) {
+        return Response.json({ default_branch: "main" });
+      }
+      if (url.includes("/repos/example/tool/commits/")) {
+        return Response.json({ sha });
+      }
+      if (url.endsWith("/dispatches")) {
+        dispatchedBody = String(init?.body ?? "");
+        return new Response(null, { status: 204 });
+      }
+      throw new Error(`Unexpected fetch URL: ${url}`);
+    });
+
+    const ok = await startTrial(
+      request("trial", "POST", { repo, ref: sha, platformOverride: "long_reads" }),
+    );
+    expect(ok.status).toBe(202);
+    const { id, slug } = await ok.json();
+    expect(JSON.parse(dispatchedBody).inputs).toEqual({
+      tool: slug,
+      repo,
+      ref: sha,
+      dispatch_id: id,
+      platform_override: "long_reads",
+      mode: "trial",
+      publish: "false",
+    });
+  });
 });

@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { VerifiedIndex } from "@/types/verified";
-import { findExistingCommitMatch } from "./existing-match";
+import {
+  findExistingCommitMatch,
+  findExistingRepoMatch,
+  findPriorManualMatch,
+} from "./existing-match";
 
 const INDEX: VerifiedIndex = {
   schema: "strhub-verified/index/3",
@@ -102,6 +106,42 @@ describe("findExistingCommitMatch", () => {
         INDEX,
         "unique379r/strspy",
         "1111111111111111111111111111111111111111",
+      ),
+    ).toBeNull();
+  });
+});
+
+describe("findExistingRepoMatch and findPriorManualMatch", () => {
+  it("surfaces the existing repository report when resolving a newer unevaluated commit", () => {
+    const repoMatch = findExistingRepoMatch(INDEX, "unique379r/strspy");
+    expect(repoMatch).not.toBeNull();
+    expect(repoMatch?.slug).toBe("strspy");
+    expect(repoMatch?.sha).toBe("abcdef1234567890abcdef1234567890abcdef12");
+    expect(repoMatch?.href).toBe("/verified/strspy");
+    expect(repoMatch?.manual?.href).toBe("/verified/strspy?at=abcdef1&recipe=curated");
+  });
+
+  it("finds a prior approved manual verification when the current commit has none", () => {
+    const prior = findPriorManualMatch(
+      INDEX,
+      "unique379r/strspy",
+      "1111111111111111111111111111111111111111",
+    );
+    expect(prior).toEqual({
+      slug: "strspy",
+      sha: "abcdef1234567890abcdef1234567890abcdef12",
+      generated: "2026-11-21T10:00:00Z",
+      version: "v1.1.1",
+      passed: true,
+      href: "/verified/strspy?at=abcdef1&recipe=curated",
+    });
+
+    // When the current commit IS the manually verified commit, it is not a "prior" commit.
+    expect(
+      findPriorManualMatch(
+        INDEX,
+        "unique379r/strspy",
+        "abcdef1234567890abcdef1234567890abcdef12",
       ),
     ).toBeNull();
   });

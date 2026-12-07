@@ -18,7 +18,7 @@
  */
 import { type NextRequest, NextResponse } from "next/server";
 import { getVerifiedIndex } from "@/lib/verified";
-import { findExistingCommitMatch } from "@/lib/verified/existing-match";
+import { findExistingCommitMatch, findExistingRepoMatch } from "@/lib/verified/existing-match";
 import { resolveRef } from "@/lib/verified/trial";
 import { repoRefOf, repoSlugOf } from "@/lib/verified/repo-url";
 import { SHA_OR_TAG } from "@/lib/verified/submission";
@@ -53,9 +53,13 @@ export async function GET(request: NextRequest) {
   }
 
   let existing = null;
+  let repoExisting = null;
   try {
     const index = await getVerifiedIndex({ fresh: false });
     existing = findExistingCommitMatch(index, repoSlug, resolved.sha);
+    if (!existing) {
+      repoExisting = findExistingRepoMatch(index, repoSlug);
+    }
   } catch {
     // Non-blocking lookup: never fail commit resolution if the catalogue index is unavailable.
   }
@@ -64,5 +68,6 @@ export async function GET(request: NextRequest) {
     ok: true,
     ...resolved,
     ...(existing ? { existing } : {}),
+    ...(repoExisting ? { repoExisting } : {}),
   });
 }

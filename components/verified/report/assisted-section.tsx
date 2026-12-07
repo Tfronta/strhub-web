@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { AlertTriangle, ArrowRight, Check, CheckCircle2, Compass, Copy, Terminal } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import type {
@@ -94,6 +95,7 @@ export function AssistedVerificationSection({
   recommendations,
   assistedLogs,
   hasManualVerification = false,
+  manualReportHref,
 }: {
   assisted: VerifiedAssistedRun;
   repo?: string;
@@ -103,6 +105,7 @@ export function AssistedVerificationSection({
   recommendations?: string[];
   assistedLogs?: ReportLog[];
   hasManualVerification?: boolean;
+  manualReportHref?: string;
 }) {
   const { t, language } = useLanguage();
   const [showReadmeBlock, setShowReadmeBlock] = useState(false);
@@ -463,17 +466,27 @@ export function AssistedVerificationSection({
                 ? t("verified.assisted.reviewerClosingWithManual")
                 : t("verified.assisted.reviewerClosingNoManual")}
             </p>
-            <a
-              href={hasManualVerification ? "#verified-manual-run" : "#verified-next-steps"}
-              className="inline-flex shrink-0 items-center gap-1 font-semibold text-primary hover:underline"
-            >
-              <span>
-                {hasManualVerification
-                  ? t("verified.assisted.reviewerOpenManualCta")
-                  : t("verified.assisted.reviewerRequestManualCta")}
-              </span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-            </a>
+            {hasManualVerification && manualReportHref && !manualReportHref.startsWith("#") ? (
+              <Link
+                href={manualReportHref}
+                className="inline-flex shrink-0 items-center gap-1 font-semibold text-primary hover:underline"
+              >
+                <span>{t("verified.levels.openPublishedManual")}</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              </Link>
+            ) : (
+              <a
+                href={hasManualVerification ? manualReportHref || "#verified-manual-run" : "#verified-next-steps"}
+                className="inline-flex shrink-0 items-center gap-1 font-semibold text-primary hover:underline"
+              >
+                <span>
+                  {hasManualVerification
+                    ? t("verified.assisted.reviewerOpenManualCta")
+                    : t("verified.assisted.reviewerRequestManualCta")}
+                </span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              </a>
+            )}
           </div>
         </div>
       )}

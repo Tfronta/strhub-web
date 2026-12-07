@@ -24,10 +24,13 @@ import {
   type WorkflowRun,
 } from "./github";
 import type { VerifiedReport, VerifiedBlocker, VerifiedVerdict } from "@/types/verified";
-import type { ExistingCatalogMatch } from "./existing-match";
+import type { ExistingCatalogMatch, PriorManualMatch } from "./existing-match";
 
 export const TRIAL_ROLES = ["owner", "reviewer", "user"] as const;
 export type TrialRole = (typeof TRIAL_ROLES)[number];
+
+export const PLATFORM_OVERRIDES = ["short_reads", "long_reads"] as const;
+export type PlatformOverride = (typeof PLATFORM_OVERRIDES)[number];
 
 export type TrialBlocker = VerifiedBlocker;
 
@@ -60,6 +63,8 @@ export interface TrialStatus {
   files?: Partial<Record<TrialFileName, string>>;
   /** Published catalogue entry for this exact (repo, commit), when already evaluated. */
   existing?: ExistingCatalogMatch;
+  /** Published manual verification on an earlier/different commit of this repository, when current commit has none. */
+  priorManual?: PriorManualMatch | null;
   /** Full published manual verification report for this exact commit, when available. */
   manualReport?: VerifiedReport | null;
 }
@@ -120,15 +125,32 @@ export async function resolveRef(
   }
 }
 
+async function resolveLocalTrialScript(): Promise<string> {
+  const fs = await import("fs/promises");
+  const path = await import("path");
+  const candidates = [
+    path.resolve(process.cwd(), "../strhub-verified-next/harness/local_trial.py"),
+    path.resolve(process.cwd(), "../strhub-verified/harness/local_trial.py"),
+  ];
+  for (const candidate of candidates) {
+    try {
+      await fs.access(candidate);
+      return candidate;
+    } catch {
+      // try next
+    }
+  }
+  return candidates[0];
+}
+
 async function resolveRefViaLocalGit(
   repoSlug: string,
   ref: string | undefined
 ): Promise<{ sha: string; label: string; how: "given" | "release" | "tag" | "head" } | null> {
   const { execFile } = await import("child_process");
   const { promisify } = await import("util");
-  const path = await import("path");
   const execFileAsync = promisify(execFile);
-  const script = path.resolve(process.cwd(), "../strhub-verified/harness/local_trial.py");
+  const script = await resolveLocalTrialScript();
   try {
     const args = [script, "--repo", `https://github.com/${repoSlug}`, "--out-dir", "/tmp", "--resolve-only"];
     if (ref && ref.trim()) args.push("--ref", ref.trim());
@@ -166,7 +188,11 @@ export interface StartedTrial {
  * demonstrates the rule. The ref the form asked for is not honoured either —
  * the fixture is pinned to the commit it was written for, and the page says so.
  */
-async function startFixtureTrial(repoSlug: string, ref?: string): Promise<StartedTrial | null> {
+async function startFixtureTrial(
+  repoSlug: string,
+  ref?: string,
+  platformOverride?: PlatformOverride,
+): Promise<StartedTrial | null> {
   const dir = process.env.VERIFIED_TRIAL_FIXTURE_DIR;
   if (!dir || process.env.NODE_ENV === "production") return null;
   const fs = await import("fs/promises");
@@ -180,7 +206,7 @@ async function startFixtureTrial(repoSlug: string, ref?: string): Promise<Starte
   }
   const available: string[] = [];
   const matches: StartedTrial[] = [];
-  if (process.env.VERIFIED_LOCAL_LIVE !== "1") {
+  if (process.env.VERIFIED_LOCAL_LIVE !== "1" && !platformOverride) {
     // Sorted, so a repository with more than one scenario always resolves to the
     // same one rather than to whatever the filesystem listed first.
     for (const id of entries.filter((e) => TRIAL_ID_RE.test(e)).sort()) {
@@ -215,12 +241,13 @@ async function startFixtureTrial(repoSlug: string, ref?: string): Promise<Starte
   const { execFile } = await import("child_process");
   const { promisify } = await import("util");
   const execFileAsync = promisify(execFile);
-  const script = path.resolve(process.cwd(), "../strhub-verified/harness/local_trial.py");
+  const script = await resolveLocalTrialScript();
   const id = newTrialId();
   const outDir = path.resolve(process.cwd(), dir, id);
   try {
     const args = [script, "--repo", `https://github.com/${repoSlug}`, "--out-dir", outDir];
     if (ref && ref.trim()) args.push("--ref", ref.trim());
+    if (platformOverride) args.push("--platform-override", platformOverride);
     const { stdout } = await execFileAsync("python3", args, { timeout: 60000 });
     const parsed = JSON.parse(stdout.trim());
     const sha = (parsed.ref as string) || ref || "HEAD";
@@ -238,11 +265,15 @@ async function startFixtureTrial(repoSlug: string, ref?: string): Promise<Starte
   }
 }
 
-export async function startTrial(repoUrl: string, ref: string | undefined): Promise<StartedTrial | { error: string }> {
+export async function startTrial(
+  repoUrl: string,
+  ref: string | undefined,
+  platformOverride?: PlatformOverride,
+): Promise<StartedTrial | { error: string }> {
   const repoSlug = repoSlugOf(repoUrl);
   if (!repoSlug) return { error: "not_a_github_repo" };
   const effectiveRef = (ref && ref.trim()) ? ref.trim() : (repoRefOf(repoUrl) ?? undefined);
-  const fixture = await startFixtureTrial(repoSlug, effectiveRef);
+  const fixture = await startFixtureTrial(repoSlug, effectiveRef, platformOverride);
   if (fixture) return fixture;
   const resolved = await resolveRef(repoSlug, effectiveRef);
   if (!resolved) return { error: ref ? "ref_not_found" : "repo_not_found" };
@@ -262,6 +293,7 @@ export async function startTrial(repoUrl: string, ref: string | undefined): Prom
     ref: resolved.sha,
     refLabel,
     dispatchId: id,
+    platformOverride,
   });
   return { id, slug, repo: `https://github.com/${repoSlug}`, ref: resolved.sha, refLabel: resolved.label, refHow: resolved.how };
 }

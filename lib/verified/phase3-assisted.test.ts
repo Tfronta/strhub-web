@@ -4,6 +4,7 @@ import es from "@/lib/i18n/locales/es/verified";
 import pt from "@/lib/i18n/locales/pt/verified";
 import { buildHumanConclusion } from "@/components/verified/report/human-conclusion";
 import { describeStep1Outcome } from "@/components/verified/report/cover";
+import { needsPlatformSelection } from "@/components/verified/report/platform-selector-card";
 import { buildResultInterpretation } from "@/components/verified/report/result-interpretation";
 import type { VerifiedReport } from "@/types/verified";
 import { badgeFor, unifiedReportBadge } from "./badge";
@@ -520,5 +521,89 @@ describe("Phase 3 — Assisted track ('Corre con ajustes') & canonical report", 
         ).toBe(false);
       }
     }
+  });
+
+  it("detects undeclared platform pauses for Level 2 selector and localizes new adjustment rules", () => {
+    const baseReport: VerifiedReport = {
+      schema: "strhub-verified/1",
+      tool: { name: "example-tool" },
+      source: { repo: "https://github.com/example/tool", ref_resolved: "1234567890abcdef" },
+      environment: { source: "documented", os: ["ubuntu-22.04"] },
+      generated: "2026-12-06T00:00:00Z",
+      gates: {
+        none: false,
+        available: true,
+        installs: false,
+        runs: false,
+        io: false,
+        content: false,
+      },
+      level: "available",
+      verdict: {
+        code: "undetermined",
+        title: "Could not start (missing steps)",
+        reason: "Sequencing platform is undeclared in the documentation; no reference dataset was assigned automatically.",
+      },
+      assisted_run: {
+        attempted: false,
+        evaluated: true,
+        passed: false,
+        level: "none",
+        skip_reason_code: "platform_undeclared",
+        gates: {},
+        adjustments: [],
+      },
+      scope: "reproducible execution",
+    };
+
+    expect(needsPlatformSelection(baseReport)).toBe(true);
+    expect(
+      needsPlatformSelection({
+        ...baseReport,
+        assisted_run: {
+          ...baseReport.assisted_run!,
+          attempted: true,
+          platform_override: "short_reads",
+        },
+      }),
+    ).toBe(false);
+    expect(
+      needsPlatformSelection({
+        ...baseReport,
+        instrument: "curated",
+      }),
+    ).toBe(false);
+
+    const remotePipAdj = localizeAssistedAdjustment(
+      {
+        rule_id: "remote_git_pip_to_local",
+        category: "environment",
+        what_failed_strict:
+          "Documentation installs from a remote Git URL (`pip install git+https://github.com/example/tool.git`), which can resolve to code different from the audited commit (1234567890ab).",
+        adjustment_applied:
+          "Installed the exact pinned commit locally (`python -m pip install .` from `setup.py` in an isolated Ubuntu 22.04 virtualenv; 0 source-code files modified, current dependencies resolved dynamically).",
+        author_fix:
+          "Document local installation from a cloned checkout (`python3 -m venv .venv && source .venv/bin/activate && pip install .`) and pin critical dependency versions in `setup.py` or `requirements.txt`.",
+      },
+      "es",
+    );
+    expect(remotePipAdj.what_failed_strict).toContain("URL Git remota");
+    expect(remotePipAdj.adjustment_applied).toContain("python -m pip install .");
+    expect(remotePipAdj.author_fix).toContain("pip install .");
+
+    const medFallbackPt = localizeAssistedAdjustment(
+      {
+        rule_id: "medical_panel_fallback",
+        category: "cli_invocation",
+        what_failed_strict:
+          "Execution on the default forensic STR slice (`ont-bam-hg38`) produced 0 recognized forensic panel loci.",
+        adjustment_applied:
+          "Retried execution in the same built container (without rebuilding Docker) against the matching medical STR reference slice (`ont-bam-hg38-med`).",
+        author_fix:
+          "Declare the target STR panel or expected locus catalog (for example forensic CODIS vs disease-associated expansion loci) in `README.md`.",
+      },
+      "pt",
+    );
+    expect(medFallbackPt.adjustment_applied).toContain("sem reconstruir o Docker");
   });
 });

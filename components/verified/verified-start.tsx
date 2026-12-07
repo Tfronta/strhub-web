@@ -12,7 +12,7 @@ import { useLanguage } from "@/contexts/language-context";
 import { useTrackEvent } from "@/hooks/use-track-event";
 import { PageTitle } from "@/components/page-title";
 import type { TrialRole } from "@/lib/verified/trial";
-import type { ExistingCatalogMatch } from "@/lib/verified/existing-match";
+import type { ExistingCatalogMatch, RepoCatalogMatch } from "@/lib/verified/existing-match";
 import { formatDate } from "@/lib/verified/format-date";
 import { repoSlugOf } from "@/lib/verified/repo-url";
 import { GUIDE_URL } from "@/lib/verified/step1";
@@ -24,6 +24,7 @@ interface ResolvedRef {
   label: string;
   how: "given" | "release" | "tag" | "head";
   existing?: ExistingCatalogMatch;
+  repoExisting?: RepoCatalogMatch;
 }
 
 export function VerifiedStart({
@@ -78,6 +79,7 @@ export function VerifiedStart({
             label: data.label,
             how: data.how,
             existing: data.existing ?? undefined,
+            repoExisting: data.repoExisting ?? undefined,
           });
           if (!refTyped.current) setRef(data.sha);
         } else {
@@ -206,76 +208,93 @@ export function VerifiedStart({
                 </span>
               </p>
               <p className="text-muted-foreground">{t("verified.start.refHint")}</p>
-              {resolved.existing && (
-                <div className="mt-2.5 rounded-lg border border-border bg-muted/35 p-3.5 text-xs">
-                  <div className="flex items-start gap-2">
-                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400" aria-hidden />
-                    <div className="min-w-0 flex-1 space-y-2">
-                      <div>
-                        <p className="font-semibold text-foreground">
-                          {t("verified.start.existing.title")}
-                        </p>
-                        {resolved.existing.generated && (
-                          <p className="mt-0.5 text-muted-foreground">
-                            {t("verified.start.existing.evaluatedOn", {
-                              date: formatDate(resolved.existing.generated, language),
-                            })}
+              {(() => {
+                const match = resolved.existing ?? resolved.repoExisting;
+                const isExactCommit = Boolean(resolved.existing);
+                if (!match) return null;
+                const priorShaLabel =
+                  resolved.repoExisting?.version ||
+                  resolved.repoExisting?.sha?.slice(0, 7) ||
+                  "HEAD";
+                return (
+                  <div className="mt-2.5 rounded-lg border border-border bg-muted/35 p-3.5 text-xs">
+                    <div className="flex items-start gap-2">
+                      <Info className="mt-0.5 h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400" aria-hidden />
+                      <div className="min-w-0 flex-1 space-y-2">
+                        <div>
+                          <p className="font-semibold text-foreground">
+                            {isExactCommit
+                              ? t("verified.start.existing.title")
+                              : t("verified.start.existing.repoTitle")}
                           </p>
-                        )}
-                      </div>
-                      <VerificationStatusTags
-                        autoRow={
-                          resolved.existing.auto
-                            ? {
-                                level: resolved.existing.auto.level,
-                                verdict: resolved.existing.auto.verdict,
-                                errors_reported: resolved.existing.auto.errors_reported,
-                                assisted_runs: resolved.existing.auto.assisted_runs,
-                                assisted_level: resolved.existing.auto.assisted_level,
-                                instrument: "documented",
-                              }
-                            : null
-                        }
-                        manualRow={
-                          resolved.existing.manual
-                            ? {
-                                level: resolved.existing.manual.level,
-                                verdict: resolved.existing.manual.verdict,
-                                errors_reported: resolved.existing.manual.errors_reported,
-                                instrument: "curated",
-                              }
-                            : null
-                        }
-                        size="sm"
-                      />
-                      <div className="flex flex-wrap items-center gap-3 pt-0.5">
-                        <Link
-                          href={resolved.existing.href}
-                          className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
-                        >
-                          {resolved.existing.manual
-                            ? t("verified.start.existing.viewReportAndGuide")
-                            : t("verified.start.existing.viewReport")}
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                        {resolved.existing.manual &&
-                          resolved.existing.manual.href !== resolved.existing.href && (
+                          {match.generated && (
+                            <p className="mt-0.5 text-muted-foreground">
+                              {isExactCommit
+                                ? t("verified.start.existing.evaluatedOn", {
+                                    date: formatDate(match.generated, language),
+                                  })
+                                : t("verified.start.existing.repoEvaluatedAt", {
+                                    sha: priorShaLabel,
+                                    date: formatDate(match.generated, language),
+                                  })}
+                            </p>
+                          )}
+                        </div>
+                        <VerificationStatusTags
+                          autoRow={
+                            match.auto
+                              ? {
+                                  level: match.auto.level,
+                                  verdict: match.auto.verdict,
+                                  errors_reported: match.auto.errors_reported,
+                                  assisted_runs: match.auto.assisted_runs,
+                                  assisted_level: match.auto.assisted_level,
+                                  instrument: "documented",
+                                }
+                              : null
+                          }
+                          manualRow={
+                            match.manual
+                              ? {
+                                  level: match.manual.level,
+                                  verdict: match.manual.verdict,
+                                  errors_reported: match.manual.errors_reported,
+                                  instrument: "curated",
+                                }
+                              : null
+                          }
+                          size="sm"
+                        />
+                        <div className="flex flex-wrap items-center gap-3 pt-0.5">
+                          <Link
+                            href={match.href}
+                            className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+                          >
+                            {match.manual
+                              ? t("verified.start.existing.viewReportAndGuide")
+                              : t("verified.start.existing.viewReport")}
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </Link>
+                          {match.manual && match.manual.href !== match.href && (
                             <Link
-                              href={resolved.existing.manual.href}
+                              href={match.manual.href}
                               className="inline-flex items-center gap-1 font-medium text-teal-700 hover:underline dark:text-teal-300"
                             >
                               {t("verified.start.existing.viewManualGuide")}
                               <ArrowRight className="h-3.5 w-3.5" />
                             </Link>
                           )}
+                        </div>
+                        <p className="text-muted-foreground leading-relaxed">
+                          {isExactCommit
+                            ? t("verified.start.existing.canStillRun")
+                            : t("verified.start.existing.repoCanStillRun")}
+                        </p>
                       </div>
-                      <p className="text-muted-foreground leading-relaxed">
-                        {t("verified.start.existing.canStillRun")}
-                      </p>
                     </div>
                   </div>
-                </div>
-              )}
+                );
+              })()}
             </div>
           ) : unresolved ? (
             <p className="text-xs text-amber-700 dark:text-amber-500" aria-live="polite">{t("verified.start.refUnresolved")}</p>

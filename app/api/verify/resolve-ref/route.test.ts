@@ -137,4 +137,57 @@ describe("resolve-ref", () => {
       manual: null,
     });
   });
+
+  it("includes repoExisting when the repository has a published report at an earlier commit", async () => {
+    resolveRef.mockResolvedValue({
+      sha: "ffffffffffffffffffffffffffffffffffffffff",
+      label: "master",
+      how: "head",
+    });
+    getVerifiedIndex.mockResolvedValue({
+      schema: "strhub-verified/index/3",
+      generated: "2026-11-22T00:00:00Z",
+      count: 1,
+      tools: [
+        {
+          slug: "hipstr",
+          name: "HipSTR",
+          level: "content",
+          label: "Runs as documented",
+          generated: "2026-11-20T00:00:00Z",
+          version: "v0.7",
+          sha: "b2033bfbb5cf55496b776463bdf2993fa763a4be",
+          verdict: "runs",
+          instrument: "documented",
+          source_repo: "https://github.com/tfwillems/HipSTR",
+          source_ref: "v0.7",
+          ci_run: null,
+          distinct_str_loci: 50,
+          distinct_snp_markers: null,
+          total_reads: 1000,
+          report: "hipstr.json",
+          page: "hipstr.html",
+        },
+      ],
+    });
+
+    const res = await get({ repo: "https://github.com/tfwillems/HipSTR" });
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.existing).toBeUndefined();
+    expect(body.repoExisting).toEqual({
+      slug: "hipstr",
+      sha: "b2033bfbb5cf55496b776463bdf2993fa763a4be",
+      href: "/verified/hipstr",
+      generated: "2026-11-20T00:00:00Z",
+      version: "v0.7",
+      auto: {
+        level: "content",
+        verdict: "runs",
+        errors_reported: false,
+        href: "/verified/hipstr",
+      },
+      manual: null,
+    });
+  });
 });

@@ -173,6 +173,43 @@ export function buildReviewerDiagnostic(
       });
     }
 
+    // Signal 1D: Broken third-party archive download or tarball extraction during build
+    const mExtractFail = buildLogText.match(
+      /extract of ['"]([^'"]+)['"] failed|Problem extracting tar[^\n]*?([A-Za-z0-9_.-]+\.(?:tar(?:\.[A-Za-z0-9]+)?|tgz|tbz2|zip))\b/i,
+    );
+    const mDlUrl = buildLogText.match(
+      /(?:error:\s*downloading\s*['"]|using src=['"])(https?:\/\/[^\s'"]+)/i,
+    );
+    const isBrokenArchive =
+      Boolean(mExtractFail || mDlUrl) ||
+      /Problem extracting tar|DOWNLOAD HASH mismatch|Download failed\.\s+Status:|gzip:\s*stdin:\s*not in gzip format|bzip2:[^\n]*is not a bzip2 file|tar:\s*This does not look like a tar archive/i.test(
+        buildLogText,
+      );
+    if (isBrokenArchive) {
+      const rawTarget = mDlUrl?.[1] ?? mExtractFail?.[1] ?? mExtractFail?.[2] ?? null;
+      const target = rawTarget
+        ? rawTarget.startsWith("http")
+          ? rawTarget
+          : rawTarget.split("/").pop() || rawTarget
+        : null;
+      const targetNote = target ? ` (\`${target}\`)` : "";
+      findings.push({
+        id: "broken_build_archive_url",
+        where:
+          lang === "es"
+            ? `La compilación falló al descargar o extraer un archivo comprimido externo${targetNote}; suele ocurrir cuando una URL de terceros quedó caída o devolvió una respuesta inválida.`
+            : lang === "pt"
+              ? `A compilação falhou ao baixar ou extrair um arquivo compactado externo${targetNote}; isso costuma ocorrer quando uma URL de terceiros saiu do ar ou retornou uma resposta inválida.`
+              : `Compilation failed while downloading or extracting an external dependency archive${targetNote}, typically caused by a retired or unreachable upstream URL.`,
+        tryNext:
+          lang === "es"
+            ? "Podés actualizar la URL de descarga externa en los archivos de compilación (por ejemplo `CMakeLists.txt` o `ExternalProject`) hacia un release activo o proveer la librería preinstalada del sistema."
+            : lang === "pt"
+              ? "Você pode atualizar a URL de download externo nos arquivos de compilação (por exemplo `CMakeLists.txt` ou `ExternalProject`) para um release ativo ou usar a biblioteca pré-instalada do sistema."
+              : "Update the third-party archive URL in the build scripts (such as `CMakeLists.txt` or `ExternalProject`) to an active mirror, or link against a pre-installed system library.",
+      });
+    }
+
     return { installPassed, findings: findings.slice(0, 2) };
   }
 

@@ -504,4 +504,115 @@ describe("Phase 2c — Live trial polish: blockedBeforeRun, medical STR panel la
     expect(html).not.toContain("Tool&#x27;s own example");
     expect(html).toContain("baseline constante ubuntu:22.04@b000e69a50ff");
   });
+
+  it("renders quick platform selector card when platform is undeclared in Level 1", () => {
+    const undeclaredReport = makeBaseReport({
+      level: "available",
+      gates: {
+        none: false,
+        available: true,
+        installs: false,
+        runs: false,
+        io: false,
+        content: false,
+      },
+      verdict: {
+        code: "undetermined",
+        title: "Could not start (missing steps)",
+        reason: "Sequencing platform is undeclared in the documentation; no reference dataset was assigned automatically.",
+        failure_phase: "pre_execution",
+      },
+      assisted_run: {
+        attempted: false,
+        evaluated: true,
+        passed: false,
+        level: "none",
+        skip_reason_code: "platform_undeclared",
+        gates: {},
+        adjustments: [],
+      },
+    });
+
+    const html = renderToStaticMarkup(
+      createElement(VerifiedReportBody, {
+        report: undeclaredReport,
+        slug: "undeclared-tool",
+        logs: [],
+      }),
+    );
+
+    expect(html).toContain("Short reads (Illumina)");
+    expect(html).toContain("Long reads (ONT)");
+  });
+
+  it("shows prior commit manual review on Cover Level 3 card when current commit has none, and hides Request manual review when exact SHA is manually approved", () => {
+    const stoppedReport = makeBaseReport({
+      level: "installs",
+      gates: {
+        none: false,
+        available: true,
+        installs: true,
+        runs: false,
+        io: false,
+        content: false,
+      },
+      verdict: {
+        code: "fails",
+        title: "Stopped with error",
+        reason: "The tool exited with an error before producing its documented output.",
+        failure_phase: "runtime",
+      },
+      manual_verification: {
+        eligible: true,
+        basis: "detected",
+        reason_code: "detected_incompat:oom",
+        reason: "The run exhausted the CI runner's memory.",
+      },
+      assisted_run: {
+        attempted: true,
+        evaluated: true,
+        passed: false,
+        level: "installs",
+        gates: { available: true, installs: true, runs: false },
+        adjustments: [],
+      },
+    });
+
+    const htmlWithPrior = renderToStaticMarkup(
+      createElement(VerifiedReportBody, {
+        report: stoppedReport,
+        slug: "tool-x",
+        logs: [],
+        priorManual: {
+          slug: "tool-x",
+          sha: "abcdef1234567890abcdef1234567890abcdef12",
+          generated: "2026-11-10T00:00:00Z",
+          version: "v1.0",
+          passed: true,
+          href: "/verified/tool-x?at=abcdef1&recipe=curated",
+        },
+      }),
+    );
+
+    expect(htmlWithPrior).toContain("abcdef1");
+    expect(htmlWithPrior).toContain("/verified/tool-x?at=abcdef1&amp;recipe=curated");
+
+    const htmlWithExactApproved = renderToStaticMarkup(
+      createElement(VerifiedReportBody, {
+        report: stoppedReport,
+        slug: "tool-x",
+        logs: [],
+        existingManualSummary: {
+          passed: true,
+          sha: "51842ca000000000000000000000000000000000",
+          generated: "2026-11-26T00:00:00Z",
+          href: "/verified/tool-x?at=51842ca&recipe=curated",
+        },
+      }),
+    );
+
+    expect(htmlWithExactApproved).toContain(tEs("verified.levels.openPublishedManual"));
+    expect(htmlWithExactApproved).not.toContain(tEs("verified.levels.requestLevel3"));
+    expect(htmlWithExactApproved).not.toContain(tEs("verified.manual.cta"));
+  });
 });

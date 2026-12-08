@@ -106,7 +106,7 @@ export function SourceCard({
             <span
               className={cn(
                 "mt-1 block text-sm",
-                refIsFinding ? "text-amber-700 dark:text-amber-500" : "text-muted-foreground",
+                refIsFinding ? "text-warning" : "text-muted-foreground",
               )}
             >
               {upstreamNote}

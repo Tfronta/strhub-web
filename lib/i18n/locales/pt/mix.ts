@@ -78,7 +78,7 @@ mixProfiles: {
     igvGuideStep3: "Selecione o marcador STR",
     igvGuideNote:
       "Nota: o IGV exibe uma amostra por vez. Em perfis de mistura, inspecione cada amostra separadamente.",
-    igvGuideCta: "Abrir IGV Viewer →",
+    igvGuideCta: "Abrir IGV Viewer",
   },
   trueGenotypes: {
     toggleLabel: "Mostrar genótipos verdadeiros",

@@ -111,9 +111,9 @@ function VerificationRowCard({
           icon: "pass" as const,
           mode: t("verified.statusTag.manualLabel"),
           outcome: t("verified.statusTag.manual.pass", { passed, total: "5" }),
-          cardBorder: "border-teal-600/30 bg-teal-50/25 hover:border-teal-600/65 dark:border-teal-600/35 dark:bg-teal-950/20",
-          pillStyle: "border-teal-600/35 bg-teal-50 text-teal-900 dark:border-teal-500/40 dark:bg-teal-950/60 dark:text-teal-200",
-          ctaStyle: "border-teal-600/35 text-teal-800 hover:bg-teal-100/70 dark:text-teal-200 dark:hover:bg-teal-950/60",
+          cardBorder: "border-success/30 bg-success/5 hover:border-success/60 dark:bg-success/10",
+          pillStyle: "border-success/25 bg-success/10 text-success dark:bg-success/20",
+          ctaStyle: "border-success/30 text-success hover:bg-success/10 dark:hover:bg-success/20",
         };
       }
       if (kind === "pass_errors") {
@@ -121,18 +121,18 @@ function VerificationRowCard({
           icon: "pass" as const,
           mode: t("verified.statusTag.manualLabel"),
           outcome: t("verified.statusTag.manual.passErrors", { passed, total: "5" }),
-          cardBorder: "border-teal-600/30 bg-teal-50/20 hover:border-teal-600/65 dark:border-teal-600/35 dark:bg-teal-950/20",
-          pillStyle: "border-teal-500/35 bg-teal-50/80 text-teal-900 dark:border-teal-400/40 dark:bg-teal-950/50 dark:text-teal-200",
-          ctaStyle: "border-teal-600/35 text-teal-800 hover:bg-teal-100/70 dark:text-teal-200 dark:hover:bg-teal-950/60",
+          cardBorder: "border-warning/30 bg-warning/5 hover:border-warning/60 dark:bg-warning/10",
+          pillStyle: "border-warning/25 bg-warning/10 text-warning dark:bg-warning/20",
+          ctaStyle: "border-warning/30 text-warning hover:bg-warning/10 dark:hover:bg-warning/20",
         };
       }
       return {
         icon: "fail" as const,
         mode: t("verified.statusTag.manualLabel"),
         outcome: t("verified.statusTag.manual.fail", { passed, total: "5" }),
-        cardBorder: "border-red-500/30 bg-red-50/25 hover:border-red-500/65 dark:border-red-500/35 dark:bg-red-950/20",
-        pillStyle: "border-red-600/35 bg-red-50 text-red-900 dark:border-red-500/40 dark:bg-red-950/60 dark:text-red-200",
-        ctaStyle: "border-red-500/35 text-red-800 hover:bg-red-100/70 dark:text-red-200 dark:hover:bg-red-950/60",
+        cardBorder: "border-destructive/30 bg-destructive/5 hover:border-destructive/60 dark:bg-destructive/10",
+        pillStyle: "border-destructive/25 bg-destructive/10 text-destructive dark:bg-destructive/20",
+        ctaStyle: "border-destructive/30 text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/20",
       };
     }
 
@@ -143,9 +143,9 @@ function VerificationRowCard({
         icon: "pass" as const,
         mode: t("verified.statusTag.autoLabel"),
         outcome: t("verified.statusTag.auto.pass", { passed, total: "5" }),
-        cardBorder: "border-teal-600/30 bg-teal-50/25 hover:border-teal-600/65 dark:border-teal-600/35 dark:bg-teal-950/20",
-        pillStyle: "border-teal-600/35 bg-teal-50 text-teal-900 dark:border-teal-500/40 dark:bg-teal-950/60 dark:text-teal-200",
-        ctaStyle: "border-teal-600/35 text-teal-800 hover:bg-teal-100/70 dark:text-teal-200 dark:hover:bg-teal-950/60",
+        cardBorder: "border-success/30 bg-success/5 hover:border-success/60 dark:bg-success/10",
+        pillStyle: "border-success/25 bg-success/10 text-success dark:bg-success/20",
+        ctaStyle: "border-success/30 text-success hover:bg-success/10 dark:hover:bg-success/20",
       };
     }
     if (a.kind === "pass_errors") {
@@ -153,9 +153,9 @@ function VerificationRowCard({
         icon: "pass" as const,
         mode: t("verified.statusTag.autoLabel"),
         outcome: t("verified.statusTag.auto.passErrors", { passed, total: "5" }),
-        cardBorder: "border-amber-500/35 bg-amber-50/25 hover:border-amber-600/65 dark:border-amber-500/35 dark:bg-amber-950/20",
-        pillStyle: "border-amber-600/35 bg-amber-50 text-amber-900 dark:border-amber-500/40 dark:bg-amber-950/60 dark:text-amber-200",
-        ctaStyle: "border-amber-600/35 text-amber-900 hover:bg-amber-100/70 dark:text-amber-200 dark:hover:bg-amber-950/60",
+        cardBorder: "border-warning/30 bg-warning/5 hover:border-warning/60 dark:bg-warning/10",
+        pillStyle: "border-warning/25 bg-warning/10 text-warning dark:bg-warning/20",
+        ctaStyle: "border-warning/30 text-warning hover:bg-warning/10 dark:hover:bg-warning/20",
       };
     }
     if (a.kind === "fail") {
@@ -163,9 +163,9 @@ function VerificationRowCard({
         icon: "fail" as const,
         mode: t("verified.statusTag.autoLabel"),
         outcome: t("verified.statusTag.auto.fail", { passed, total: "5" }),
-        cardBorder: "border-red-500/30 bg-red-50/25 hover:border-red-500/65 dark:border-red-500/35 dark:bg-red-950/20",
-        pillStyle: "border-red-600/35 bg-red-50 text-red-900 dark:border-red-500/40 dark:bg-red-950/60 dark:text-red-200",
-        ctaStyle: "border-red-500/35 text-red-800 hover:bg-red-100/70 dark:text-red-200 dark:hover:bg-red-950/60",
+        cardBorder: "border-destructive/30 bg-destructive/5 hover:border-destructive/60 dark:bg-destructive/10",
+        pillStyle: "border-destructive/25 bg-destructive/10 text-destructive dark:bg-destructive/20",
+        ctaStyle: "border-destructive/30 text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/20",
       };
     }
     const outcome =
@@ -179,7 +179,7 @@ function VerificationRowCard({
       mode: t("verified.statusTag.autoLabel"),
       outcome,
       cardBorder: "border-border bg-muted/20 hover:border-foreground/40",
-      pillStyle: "border-slate-400/40 bg-slate-100/80 text-slate-700 dark:border-slate-600/50 dark:bg-slate-800/60 dark:text-slate-300",
+      pillStyle: "border-border bg-muted text-muted-foreground",
       ctaStyle: "border-border text-foreground hover:bg-muted",
     };
   })();
@@ -354,18 +354,16 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
             {t("verified.requirementsHint")}
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href="/verified/submit"
-              className="shrink-0 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-            >
-              {t("verified.submit.cta")}
-            </Link>
-            <Link
-              href={GUIDE_URL}
-              className="shrink-0 inline-flex items-center gap-1.5 rounded-md border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted"
-            >
-              {t("verified.requirementsCta")}
-            </Link>
+            <Button asChild>
+              <Link href="/verified/submit">
+                {t("verified.submit.cta")}
+              </Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href={GUIDE_URL}>
+                {t("verified.requirementsCta")}
+              </Link>
+            </Button>
           </div>
         </div>
 

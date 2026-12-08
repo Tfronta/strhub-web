@@ -12,18 +12,18 @@ import {
 } from "@/lib/verified/status-summary";
 
 const AUTO_STYLE: Record<AutoStatusSummary["kind"], string> = {
-  pass: "border-teal-600/35 bg-teal-50/90 text-teal-900 dark:border-teal-500/40 dark:bg-teal-950/50 dark:text-teal-200",
-  pass_errors: "border-amber-600/35 bg-amber-50/90 text-amber-900 dark:border-amber-500/40 dark:bg-amber-950/50 dark:text-amber-200",
-  fail: "border-red-600/35 bg-red-50/90 text-red-900 dark:border-red-500/40 dark:bg-red-950/50 dark:text-red-200",
-  undetermined: "border-slate-400/40 bg-slate-100/80 text-slate-700 dark:border-slate-600/50 dark:bg-slate-800/60 dark:text-slate-300",
-  out_of_scope: "border-slate-400/40 bg-slate-100/80 text-slate-700 dark:border-slate-600/50 dark:bg-slate-800/60 dark:text-slate-300",
-  none: "border-slate-400/40 bg-slate-100/80 text-slate-700 dark:border-slate-600/50 dark:bg-slate-800/60 dark:text-slate-300",
+  pass: "border-success/25 bg-success/10 text-success dark:bg-success/20",
+  pass_errors: "border-warning/25 bg-warning/10 text-warning dark:bg-warning/20",
+  fail: "border-destructive/25 bg-destructive/10 text-destructive dark:bg-destructive/20",
+  undetermined: "border-border bg-muted text-muted-foreground",
+  out_of_scope: "border-border bg-muted text-muted-foreground",
+  none: "border-border bg-muted text-muted-foreground",
 };
 
 const MANUAL_STYLE: Record<ManualStatusSummary["kind"], string> = {
-  pass: "border-teal-600/35 bg-teal-50/90 text-teal-900 dark:border-teal-500/40 dark:bg-teal-950/50 dark:text-teal-200",
-  pass_errors: "border-teal-500/35 bg-teal-50/75 text-teal-900 dark:border-teal-400/40 dark:bg-teal-950/45 dark:text-teal-200",
-  fail: "border-red-600/35 bg-red-50/90 text-red-900 dark:border-red-500/40 dark:bg-red-950/50 dark:text-red-200",
+  pass: "border-success/25 bg-success/10 text-success dark:bg-success/20",
+  pass_errors: "border-warning/25 bg-warning/10 text-warning dark:bg-warning/20",
+  fail: "border-destructive/25 bg-destructive/10 text-destructive dark:bg-destructive/20",
 };
 
 function StatusIcon({

@@ -15,7 +15,7 @@ tools: {
     disclaimer: "Todas las herramientas de software listadas en esta sección son de acceso abierto. STRhub no mantiene relación comercial con los desarrolladores de estas herramientas y no recibe compensación financiera por su inclusión.",
   },
   header: {
-    backToStrhub: "← Volver a STRhub",
+    backToStrhub: "Volver a STRhub",
   },
   common: {
     keyFeatures: "Características Clave:",

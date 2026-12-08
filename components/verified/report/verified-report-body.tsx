@@ -18,7 +18,7 @@
  */
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import { type VerifiedInstrument, type VerifiedReport } from "@/types/verified";
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
@@ -304,7 +304,7 @@ export function VerifiedReportBody({
                     href="/verified/how-to-read#manual"
                     className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
                   >
-                    {t("verified.strhubDid.howToReadManualLink")} &rarr;
+                    {t("verified.strhubDid.howToReadManualLink")} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                   </Link>
                 </p>
               </div>

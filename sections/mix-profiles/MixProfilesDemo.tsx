@@ -45,7 +45,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Check, ChevronsUpDown, Info } from "lucide-react";
+import { ArrowRight, Check, ChevronsUpDown, Info } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/contexts/language-context";
@@ -1272,9 +1272,10 @@ export default function MixProfilesDemo({
                 href={`/tools/igv-viewer?marker=${encodeURIComponent(
                   String(selectedMarker).toLowerCase()
                 )}`}
-                className="inline-flex items-center text-xs font-medium text-primary hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
               >
-                {t("mixProfiles.ngs.igvGuideCta")}
+                <span>{t("mixProfiles.ngs.igvGuideCta")}</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
               </Link>
             </PopoverContent>
           </Popover>

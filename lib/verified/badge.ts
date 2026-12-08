@@ -27,18 +27,18 @@ export interface BadgeDisplay {
 }
 
 export const TONE: Record<BadgeTone, string> = {
-  green: "bg-teal-600 text-white border-transparent",
-  amber: "bg-amber-500 text-white border-transparent",
-  red: "bg-red-600 text-white border-transparent",
-  grey: "bg-slate-500 text-white border-transparent",
+  green: "border-success/25 bg-success/10 text-success dark:bg-success/20",
+  amber: "border-warning/25 bg-warning/10 text-warning dark:bg-warning/20",
+  red: "border-destructive/25 bg-destructive/10 text-destructive dark:bg-destructive/20",
+  grey: "border-border bg-muted text-muted-foreground",
 };
 
 /** The verdict's own colours, on the trial page and the published one alike. */
 export const VERDICT_TONE: Record<VerifiedVerdictCode, string> = {
-  runs: "bg-teal-600 text-white",
-  fails: "bg-red-600 text-white",
-  undetermined: "bg-slate-500 text-white",
-  out_of_scope: "bg-slate-500 text-white",
+  runs: "border-success/25 bg-success/10 text-success dark:bg-success/20",
+  fails: "border-destructive/25 bg-destructive/10 text-destructive dark:bg-destructive/20",
+  undetermined: "border-border bg-muted text-muted-foreground",
+  out_of_scope: "border-border bg-muted text-muted-foreground",
 };
 
 export interface BadgeInput {

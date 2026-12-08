@@ -69,9 +69,9 @@ export function ReproTipsBox() {
 }
 
 const STEP1_BORDER: Record<Step1Tone, string> = {
-  green: "border-l-4 border-l-teal-600",
-  red: "border-l-4 border-l-red-600",
-  grey: "border-l-4 border-l-slate-400",
+  green: "border-l-4 border-l-success",
+  red: "border-l-4 border-l-destructive",
+  grey: "border-l-4 border-l-border",
 };
 
 export function ReadmeTemplateAction({ report }: { report: VerifiedReport }) {
@@ -96,7 +96,7 @@ export function ReadmeTemplateAction({ report }: { report: VerifiedReport }) {
         <Button type="button" variant="secondary" size="sm" onClick={copySnippet}>
           {copied ? (
             <>
-              <Check className="mr-1.5 h-3.5 w-3.5 text-teal-600" />
+              <Check className="mr-1.5 h-3.5 w-3.5 text-success" />
               {t("verified.trial.step1.templateCopied")}
             </>
           ) : (

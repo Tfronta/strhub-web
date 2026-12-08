@@ -678,7 +678,7 @@ export function applyCEThresholds(args: {
     if (p.rfu >= AT) {
       if (p.rfu < ST) {
         notes.push(
-          `⚠️ Drop-out risk: ${fmt(Number(p.allele))} (${Math.round(p.rfu)} RFU) < ST (${ST}).`
+          `Drop-out risk: ${fmt(Number(p.allele))} (${Math.round(p.rfu)} RFU) < ST (${ST}).`
         );
       }
       peaks.push(p);

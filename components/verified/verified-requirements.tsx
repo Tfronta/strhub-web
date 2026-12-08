@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, CheckCircle2, Clock, Copy } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
+import { PageTitle } from "@/components/page-title";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -48,12 +49,12 @@ export function VerifiedRequirements() {
           <ArrowLeft className="h-4 w-4" /> {t("verified.backToList")}
         </Link>
 
-        <h1 className="mt-6 text-3xl font-bold tracking-tight">
-          {t("verified.requirements.title")}
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-          {t("verified.requirements.lede")}
-        </p>
+        <div className="mt-6">
+          <PageTitle
+            title={t("verified.requirements.title")}
+            description={t("verified.requirements.lede")}
+          />
+        </div>
 
         <div className="mt-5 rounded-lg border-l-4 border-teal-600 bg-muted/50 px-4 py-3 text-base leading-relaxed">
           <strong className="font-semibold text-foreground">
@@ -74,7 +75,7 @@ export function VerifiedRequirements() {
             <ul className="space-y-2.5 text-base">
               {(["check1", "check2", "check3", "check4"] as const).map((key) => (
                 <li key={key} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal-600 dark:text-teal-400" />
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" />
                   <span>{t(`verified.requirements.${key}`)}</span>
                 </li>
               ))}
@@ -120,7 +121,7 @@ export function VerifiedRequirements() {
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               {t("verified.requirements.block3Ref")}
             </p>
-            <p className="mt-3 text-sm font-medium text-teal-700 dark:text-teal-400">
+            <p className="mt-3 text-sm font-medium text-info">
               {t("verified.requirements.block3Tip")}
             </p>
           </section>
@@ -143,7 +144,7 @@ export function VerifiedRequirements() {
             <Button type="button" variant="outline" size="sm" onClick={copyTemplate}>
               {copied ? (
                 <>
-                  <Check className="mr-1.5 h-3.5 w-3.5 text-teal-600" />
+                  <Check className="mr-1.5 h-3.5 w-3.5 text-success" />
                   {t("verified.requirements.copiedTemplate")}
                 </>
               ) : (
@@ -161,7 +162,7 @@ export function VerifiedRequirements() {
           </CardContent>
         </Card>
 
-        <Card className="mt-8 border-teal-500/40 bg-teal-50/40 dark:border-teal-800/60 dark:bg-teal-950/20">
+        <Card className="mt-8 border-info/30 bg-info/5 dark:bg-info/10">
           <CardHeader>
             <div className="flex flex-wrap items-center gap-2">
               <CardTitle className="text-lg">

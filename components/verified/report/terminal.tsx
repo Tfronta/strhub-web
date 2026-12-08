@@ -135,7 +135,7 @@ export function RecordedTerminal({
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900/70 px-4 py-2.5 text-xs text-slate-300">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               {outputSummary.passed ? (
-                <Check className="h-3.5 w-3.5 shrink-0 text-teal-400" aria-hidden />
+                <Check className="h-3.5 w-3.5 shrink-0 text-green-400" aria-hidden />
               ) : (
                 <X className="h-3.5 w-3.5 shrink-0 text-red-400" aria-hidden />
               )}

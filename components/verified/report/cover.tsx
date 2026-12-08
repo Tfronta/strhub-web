@@ -152,7 +152,7 @@ export function Cover({
                   onClick={copyTrialLink}
                   className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
                 >
-                  {copiedTrial ? <Check className="h-3.5 w-3.5 text-teal-600" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copiedTrial ? <Check className="h-3.5 w-3.5 text-success" /> : <Copy className="h-3.5 w-3.5" />}
                   {copiedTrial ? t("verified.certificate.cover.trialLinkCopied") : t("verified.certificate.cover.copyTrialLink")}
                 </button>
               )}
@@ -183,9 +183,15 @@ export function Cover({
         "mt-6 overflow-hidden rounded-lg border border-t-4 bg-card",
         isManual
           ? selfManual?.kind === "fail"
-            ? "border-t-red-500"
-            : "border-t-teal-600"
-          : "border-t-teal-600",
+            ? "border-t-destructive"
+            : "border-t-success"
+          : level.tone === "green"
+            ? "border-t-success"
+            : level.tone === "amber"
+              ? "border-t-warning"
+              : level.tone === "red"
+                ? "border-t-destructive"
+                : "border-t-border",
       )}
     >
       {isManual && (
@@ -193,8 +199,8 @@ export function Cover({
           className={cn(
             "flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3 sm:px-6",
             selfManual?.kind === "fail"
-              ? "border-red-200/80 bg-red-50/90 text-red-950 dark:border-red-800/50 dark:bg-red-950/40 dark:text-red-200"
-              : "border-teal-200/80 bg-teal-50/90 text-teal-950 dark:border-teal-800/50 dark:bg-teal-950/40 dark:text-teal-200",
+              ? "border-destructive/25 bg-destructive/10 text-destructive dark:bg-destructive/20"
+              : "border-success/25 bg-success/10 text-success dark:bg-success/20",
           )}
         >
           <span className="inline-flex items-center gap-2 text-sm sm:text-base font-bold uppercase tracking-wide">
@@ -206,7 +212,7 @@ export function Cover({
       )}
       <div className="p-5 sm:p-6">
       {!isManual && (
-        <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+        <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-primary">
           {t("verified.mode.eyebrowAuto")}
         </p>
       )}
@@ -217,8 +223,8 @@ export function Cover({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-sm font-bold tabular-nums",
                 selfManual.kind === "fail"
-                  ? "border-red-600/45 bg-red-50 text-red-900 dark:border-red-500/45 dark:bg-red-950/50 dark:text-red-200"
-                  : "border-teal-600/45 bg-teal-50 text-teal-900 dark:border-teal-500/45 dark:bg-teal-950/50 dark:text-teal-200"
+                  ? "border-destructive/30 bg-destructive/10 text-destructive dark:bg-destructive/20"
+                  : "border-success/30 bg-success/10 text-success dark:bg-success/20"
               )}
             >
               {selfManual.kind === "fail" ? (
@@ -239,7 +245,7 @@ export function Cover({
           ) : (
             <>
               <Badge className={cn("w-fit px-2.5 py-0.5 text-sm font-bold", TONE[level.tone])}>{level.label}</Badge>
-              <span className="inline-flex items-center rounded-full border border-teal-600/40 bg-teal-50/70 px-2.5 py-0.5 text-xs sm:text-sm font-medium text-teal-900 dark:border-teal-600/50 dark:bg-teal-950/40 dark:text-teal-200">
+              <span className="inline-flex items-center rounded-full border border-info/30 bg-info/10 px-2.5 py-0.5 text-xs sm:text-sm font-medium text-info dark:bg-info/20">
                 {t("verified.mode.autoBadge")}
               </span>
             </>
@@ -258,7 +264,7 @@ export function Cover({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted"
             >
-              <Play className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+              <Play className="h-3.5 w-3.5 text-primary" />
               {t("verified.trial.runLink")}
               <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
             </a>
@@ -267,7 +273,7 @@ export function Cover({
             <a
               href={pdfUrl}
               download
-              className="inline-flex items-center gap-1.5 rounded-md border border-teal-600/50 bg-teal-50/70 px-3 py-1.5 text-sm font-semibold text-teal-800 shadow-sm transition-colors hover:bg-teal-100/80 dark:bg-teal-950/40 dark:text-teal-300 dark:hover:bg-teal-950/70"
+              className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
             >
               <FileDown className="h-4 w-4" />
               {t("verified.files.pdf")}

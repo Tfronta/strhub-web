@@ -22,6 +22,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import { PageTitle } from "@/components/page-title";
 import Link from "next/link";
 import {
   MAX_REPEAT_COUNT,
@@ -177,16 +178,14 @@ export default function FastaGeneratorPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/40">
-      <div className="container mx-auto px-4 md:px-0 py-8 space-y-6">
+      <div className="container mx-auto px-4 py-8 space-y-6">
         <div>
           {/* Page Header */}
           <div className="mb-6">
-            <h1 className="text-3xl font-bold mb-2 tracking-tight">
-              {pageContent.title}
-            </h1>
-            <p className="text-lg text-muted-foreground text-pretty">
-              {renderBold(pageContent.subtitle)}
-            </p>
+            <PageTitle
+              title={pageContent.title}
+              description={renderBold(pageContent.subtitle)}
+            />
           </div>
 
           <div className="grid lg:grid-cols-2 gap-6">
@@ -200,17 +199,14 @@ export default function FastaGeneratorPage() {
               </CardHeader>
               <CardContent className="space-y-6 pt-0">
                 <div className="space-y-2">
-                  <Label
-                    htmlFor="marker-select"
-                    className="text-base font-semibold text-foreground"
-                  >
+                  <Label htmlFor="marker-select">
                     {configContent.markerLabel}
                   </Label>
                   <Select
                     value={selectedMarker}
                     onValueChange={setSelectedMarker}
                   >
-                    <SelectTrigger id="marker-select" className="h-11 text-base">
+                    <SelectTrigger id="marker-select">
                       <SelectValue
                         placeholder={configContent.markerPlaceholder}
                       />
@@ -220,7 +216,6 @@ export default function FastaGeneratorPage() {
                         <SelectItem
                           key={marker.name}
                           value={marker.name}
-                          className="text-base"
                         >
                           {marker.name} (Chr {marker.chromosome})
                         </SelectItem>
@@ -230,10 +225,7 @@ export default function FastaGeneratorPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label
-                    htmlFor="alleles"
-                    className="text-base font-semibold text-foreground"
-                  >
+                  <Label htmlFor="alleles">
                     {configContent.allelesLabel}
                   </Label>
                   <Input
@@ -244,7 +236,6 @@ export default function FastaGeneratorPage() {
                     onChange={(e) => setAllelesInput(e.target.value)}
                     placeholder={configContent.allelesPlaceholder}
                     aria-describedby="alleles-hint"
-                    className="h-11 text-base"
                   />
                   <p id="alleles-hint" className="text-sm text-muted-foreground">
                     {configContent.allelesHint.replace("{max}", String(MAX_REPEAT_COUNT))}
@@ -252,10 +243,7 @@ export default function FastaGeneratorPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label
-                    htmlFor="flanking-region"
-                    className="text-base font-semibold text-foreground"
-                  >
+                  <Label htmlFor="flanking-region">
                     {configContent.flankingLabel}
                   </Label>
                   <Input
@@ -266,22 +254,18 @@ export default function FastaGeneratorPage() {
                     min="0"
                     max="200"
                     placeholder="100"
-                    className="h-11 text-base"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label
-                    htmlFor="reference-genome"
-                    className="text-base font-semibold text-foreground"
-                  >
+                  <Label htmlFor="reference-genome">
                     {configContent.referenceLabel}
                   </Label>
                   <Select
                     value={referenceGenome}
                     onValueChange={(v) => setReferenceGenome(v as ReferenceGenomeId)}
                   >
-                    <SelectTrigger id="reference-genome" className="h-11 text-base">
+                    <SelectTrigger id="reference-genome">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -290,7 +274,6 @@ export default function FastaGeneratorPage() {
                           key={genome.id}
                           value={genome.id}
                           disabled={!genome.available}
-                          className="text-base"
                         >
                           {genome.label}
                           {!genome.available && ` (${configContent.comingSoon})`}
@@ -304,30 +287,27 @@ export default function FastaGeneratorPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label
-                    htmlFor="output-format"
-                    className="text-base font-semibold text-foreground"
-                  >
+                  <Label htmlFor="output-format">
                     {configContent.outputLabel}
                   </Label>
                   <Select
                     value={outputFormat}
                     onValueChange={(v) => setOutputFormat(v as ExportType)}
                   >
-                    <SelectTrigger id="output-format" className="h-11 text-base">
+                    <SelectTrigger id="output-format">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="standard" className="text-base">
+                      <SelectItem value="standard">
                         Standard FASTA
                       </SelectItem>
-                      <SelectItem value="reference" className="text-base">
+                      <SelectItem value="reference">
                         Reference-style FASTA
                       </SelectItem>
-                      <SelectItem value="tabular" className="text-base">
+                      <SelectItem value="tabular">
                         Tabular (CSV)
                       </SelectItem>
-                      <SelectItem value="multi" className="text-base">
+                      <SelectItem value="multi">
                         Multi-FASTA
                       </SelectItem>
                     </SelectContent>
@@ -336,7 +316,7 @@ export default function FastaGeneratorPage() {
 
                 <Button
                   onClick={generateFasta}
-                  className="w-full h-11 text-base font-semibold tracking-tight"
+                  className="w-full"
                   disabled={!selectedMarker}
                 >
                   <FileText className="h-4 w-4 mr-2" />
@@ -393,7 +373,6 @@ export default function FastaGeneratorPage() {
                       <Button
                         onClick={copyToClipboard}
                         variant="outline"
-                        className="text-base font-medium h-10 px-4"
                         disabled={!hasOutput}
                       >
                         <Copy className="h-4 w-4 mr-2" />
@@ -401,7 +380,6 @@ export default function FastaGeneratorPage() {
                       </Button>
                       <Button
                         onClick={downloadFasta}
-                        className="text-base font-medium h-10 px-4"
                         disabled={!hasOutput}
                       >
                         <Download className="h-4 w-4 mr-2" />

@@ -219,7 +219,7 @@ export default function CatalogPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 md:px-0 py-8">
+      <div className="container mx-auto px-4 py-8">
         {/* Page Header */}
         <div className="text-left mb-12">
           <PageTitle
@@ -511,10 +511,7 @@ export default function CatalogPage() {
                                   : marker.category}
                         </Badge>
                         {marker.nistVerified && (
-                          <Badge
-                            variant="outline"
-                            className="text-xs bg-green-50 text-green-700 border-green-200"
-                          >
+                          <Badge variant="success">
                             NIST
                           </Badge>
                         )}

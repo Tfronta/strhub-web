@@ -14,7 +14,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { Database, Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, Database, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 
 export default function AdminLogin() {
@@ -135,9 +135,10 @@ export default function AdminLogin() {
         <div className="text-center mt-6">
           <Link
             href="/"
-            className="text-sm text-muted-foreground hover:text-primary"
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary"
           >
-            ← Back to STRhub
+            <ArrowLeft className="h-4 w-4" aria-hidden />
+            Back to STRhub
           </Link>
         </div>
       </div>

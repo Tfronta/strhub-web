@@ -102,8 +102,8 @@ export function OutputContent({
                       className={cn(
                         "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs",
                         c.passed
-                          ? "border-teal-600/40 text-teal-700 dark:text-teal-400"
-                          : "border-red-500/40 text-red-700 dark:text-red-400",
+                          ? "border-success/30 bg-success/10 text-success dark:bg-success/20"
+                          : "border-destructive/30 bg-destructive/10 text-destructive dark:bg-destructive/20",
                       )}
                     >
                       {c.passed ? <Check className="h-3 w-3" /> : <X className="h-3 w-3" />}
@@ -138,7 +138,7 @@ export function OutputContent({
             </div>
             <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-muted" role="img"
                  aria-label={t("verified.content.panelCoverageValue", { hit: String(coverage.hit), given: String(coverage.given) })}>
-              <div className="h-full rounded-full bg-teal-600" style={{ width: `${Math.round((coverage.hit / coverage.given) * 100)}%` }} />
+              <div className="h-full rounded-full bg-success" style={{ width: `${Math.round((coverage.hit / coverage.given) * 100)}%` }} />
             </div>
             {coverage.notCalled.length > 0 && (
               <p className="mt-2 text-sm">

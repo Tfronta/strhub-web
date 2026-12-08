@@ -73,7 +73,7 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 md:px-0 py-8 space-y-6">
+      <div className="container mx-auto px-4 py-8 space-y-6">
         <PageTitle title={t("about.title")} />
         <div className="space-y-8">
           {/* Mission: short intro, no card, so People is visible without scrolling */}

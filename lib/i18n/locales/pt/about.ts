@@ -95,7 +95,7 @@ communityHub: {
   },
   aboutTeaser: {
     body: "Quer saber quem está por trás do STRhub e quem contribuiu?",
-    linkText: "Visitar a página Sobre →",
+    linkText: "Visitar a página Sobre",
   },
   howToJoin: {
     title: "Como você pode fazer parte disso",

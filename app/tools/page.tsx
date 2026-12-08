@@ -31,6 +31,7 @@ const BUILT_IN_TOOLS = [
 ];
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { PageTitle } from "@/components/page-title";
 import { CodeBlock } from "@/components/ui/code-block";
 import { CommandBlock } from "@/components/ui/command-block";
 import {
@@ -117,16 +118,16 @@ export default function ToolsPage() {
       {/* Hero Section */}
       <section className="pt-8 pb-2 px-4">
         <div className="container mx-auto text-left">
-          <h1 className="text-3xl font-bold mb-2 tracking-tight">
-            {t("tools.title")}
-          </h1>
-          <p className="text-lg text-muted-foreground text-pretty mb-4">
-            {t("tools.description")}
-          </p>
+          <div className="mb-4">
+            <PageTitle
+              title={t("tools.title")}
+              description={t("tools.description")}
+            />
+          </div>
           <Button
             variant="outline"
             size="sm"
-            className="h-8 text-xs font-normal rounded-sm px-3"
+            className="text-xs font-normal"
             asChild
           >
             <Link href="/about#contact">
@@ -188,7 +189,7 @@ export default function ToolsPage() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-8 text-xs rounded-sm gap-1.5"
+                  className="text-xs gap-1.5"
                   aria-label={t("tools.filters.filtersButton")}
                 >
                   <Filter className="h-3.5 w-3.5" />
@@ -321,7 +322,7 @@ export default function ToolsPage() {
                     <Badge
                       key={chip.id}
                       variant="secondary"
-                      className="text-xs font-normal px-2 py-0.5 rounded-sm"
+                      className="text-xs font-normal px-2 py-0.5"
                     >
                       {chip.label}
                     </Badge>
@@ -329,7 +330,7 @@ export default function ToolsPage() {
                   {extraCount > 0 && (
                     <Badge
                       variant="secondary"
-                      className="text-xs font-normal px-2 py-0.5 rounded-sm"
+                      className="text-xs font-normal px-2 py-0.5"
                     >
                       +{extraCount}
                     </Badge>
@@ -342,7 +343,7 @@ export default function ToolsPage() {
               <Button
                 variant="outline"
                 size="sm"
-                className="h-8 text-xs rounded-sm ml-auto sm:ml-0"
+                className="text-xs ml-auto sm:ml-0"
                 onClick={resetFilters}
                 aria-label={t("tools.filters.resetFilters")}
               >
@@ -367,7 +368,7 @@ export default function ToolsPage() {
 
       {/* Essential Bioinformatics Commands Section */}
       <section className="pt-16 pb-8 px-4 bg-muted/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto">
           <h3 className="text-3xl font-bold mb-12 text-left">
             {t("tools.commands.title")}
           </h3>

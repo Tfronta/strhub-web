@@ -133,7 +133,7 @@ marker: {
       populationOce:
         "Bougainville (NAN Melanesian) and New Guinea (Papuan).",
       populationLatam: "",
-      title: "⚠️ Notas sobre o conjunto de dados (importante)",
+      title: "Notas sobre o conjunto de dados (importante)",
       shortLine1:
         "As frequências alélicas mostradas aqui vêm diretamente do conjunto de dados STRs Local do SP-SMART / pop.STR.",
       shortLine2:
@@ -155,7 +155,7 @@ marker: {
       intro:
         "Essas frequências alélicas são derivadas de um estudo de sequenciamento de nova geração (NGS) publicado em 2022, baseado em 2.504 indivíduos pertencentes a 26 populações analisadas pelo Consórcio do Projeto 1000 Genomas.",
       populationGroupsLabel: "Populações incluídas",
-      datasetNotesTitle: "⚠️ Notas do conjunto de dados (importante)",
+      datasetNotesTitle: "Notas do conjunto de dados (importante)",
       datasetNotesParagraph1:
         "Neste estudo, os alelos de STR foram genotipados a partir de dados de sequenciamento do genoma completo com alta cobertura usando o software HipSTR. Todos os dados estão publicamente disponíveis como parte do conjunto de dados publicado.",
       datasetNotesParagraph2:

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { PageTitle } from "@/components/page-title";
 import { useLanguage } from "@/contexts/language-context";
 import { useTrackEvent } from "@/hooks/use-track-event";
 import { youtubeEmbedUrl, type Tutorial, type TutorialError } from "@/lib/tutorials";
@@ -199,7 +200,7 @@ export function TutorialPage({ tutorial, poster }: { tutorial: Tutorial; poster?
         </nav>
 
         <header className="space-y-3">
-          <h1 className="text-3xl font-bold tracking-tight">{text.title}</h1>
+          <PageTitle title={text.title} />
           <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
             <Badge variant="secondary" className="gap-1">
               <Wrench className="h-3 w-3" aria-hidden />

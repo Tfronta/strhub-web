@@ -48,17 +48,17 @@ export function WhatWasVerified({
   return (
     <div className="mt-6 overflow-hidden rounded-lg border bg-card">
       <div className="grid grid-cols-1 divide-y sm:grid-cols-2 sm:divide-x sm:divide-y-0 text-base">
-        <div className="bg-teal-50/35 p-5 dark:bg-teal-950/15">
-          <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-2.5">
+        <div className="bg-muted/10 p-5">
+          <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-primary mb-2.5">
             {t("verified.whatVerified.verifiedHeading")}
           </p>
           {stages.map(({ key, state }) => (
             <div key={key} className="flex items-center justify-between gap-3 py-0.5">
               <span className="flex items-center gap-2">
                 {state === "pass" ? (
-                  <Check className="h-4 w-4 text-teal-600 shrink-0" />
+                  <Check className="h-4 w-4 text-success shrink-0" />
                 ) : state === "fail" ? (
-                  <X className="h-4 w-4 text-red-600 shrink-0" />
+                  <X className="h-4 w-4 text-destructive shrink-0" />
                 ) : (
                   <Minus className="h-4 w-4 text-muted-foreground/60 shrink-0" />
                 )}
@@ -68,9 +68,9 @@ export function WhatWasVerified({
                 className={cn(
                   "text-xs font-semibold uppercase tracking-wide shrink-0",
                   state === "pass"
-                    ? "text-teal-700 dark:text-teal-400"
+                    ? "text-success"
                     : state === "fail"
-                      ? "text-red-700 dark:text-red-400"
+                      ? "text-destructive"
                       : "text-muted-foreground",
                 )}
               >
@@ -139,9 +139,9 @@ export function VerificationMatrix({
                 className={cn(
                   "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
                   state === "pass"
-                    ? "bg-teal-600 text-white"
+                    ? "bg-success/15 text-success dark:bg-success/25"
                     : state === "fail"
-                      ? "bg-amber-500 text-white"
+                      ? "bg-warning/15 text-warning dark:bg-warning/25"
                       : "bg-muted text-muted-foreground",
                 )}
               >
@@ -159,12 +159,12 @@ export function VerificationMatrix({
               )}
               <div className="ml-auto shrink-0 pl-2">
                 {state === "pass" && (
-                  <Badge variant="outline" className="border-teal-600/30 bg-teal-50 text-teal-700 dark:border-teal-800 dark:bg-teal-950/40 dark:text-teal-300 font-semibold text-xs sm:text-sm">
+                  <Badge variant="success" className="font-semibold text-xs sm:text-sm">
                     {t("verified.gate.state.pass")}
                   </Badge>
                 )}
                 {state === "fail" && (
-                  <Badge variant="outline" className="border-amber-500/40 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300 font-semibold text-xs sm:text-sm">
+                  <Badge variant="warning" className="font-semibold text-xs sm:text-sm">
                     {t("verified.gate.state.fail")}
                   </Badge>
                 )}

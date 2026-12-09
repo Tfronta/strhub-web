@@ -482,6 +482,7 @@ export function VerifiedReportBody({
           exactManual={existingManualSummary}
           priorManual={effectivePriorManual}
           hasNextSteps={hasNextSteps && !exactManualApproved}
+          openLevels={openLevels}
         />
 
         {history?.current.retired && <RetiredNotice row={history.current} />}
@@ -645,7 +646,7 @@ export function VerifiedReportBody({
                 />
 
                 {hasRun1Annex && (
-                  <p className="mt-2.5 text-xs sm:text-sm text-muted-foreground">
+                  <p className="mt-2.5 text-sm text-muted-foreground">
                     <a
                       href="#verified-annex-run1"
                       onClick={openAnnex}
@@ -686,7 +687,7 @@ export function VerifiedReportBody({
                       {normalizedRecommendations.map((rec, idx) => (
                         <li key={`${idx}-${rec.slice(0, 48)}`} className="flex gap-2 leading-relaxed">
                           <Diamond
-                            className="mt-1.5 h-2.5 w-2.5 shrink-0 fill-current text-teal-600 dark:text-teal-400"
+                            className="mt-1.5 h-2.5 w-2.5 shrink-0 fill-current text-primary"
                             aria-hidden
                           />
                           <span><InlineCodeText text={rec} /></span>
@@ -747,6 +748,8 @@ export function VerifiedReportBody({
                       ? "#verified-manual-run"
                       : existingManualSummary?.href
                   }
+                  strictInstallPassed={Boolean(report.gates?.installs)}
+                  evidence={report.evidence}
                 />
               </LevelAccordionItem>
             )}

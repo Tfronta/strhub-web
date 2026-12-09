@@ -39,7 +39,7 @@ function AnnexCodeCard({
         <button
           type="button"
           onClick={copy}
-          className="inline-flex items-center gap-1.5 rounded-md border bg-card px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1 text-sm font-medium text-foreground transition-colors hover:bg-muted"
         >
           {copied ? (
             <Check className="h-3.5 w-3.5 text-success" aria-hidden />
@@ -53,8 +53,8 @@ function AnnexCodeCard({
           </span>
         </button>
       </div>
-      {note && <p className="text-xs text-muted-foreground">{note}</p>}
-      <pre className="max-h-72 overflow-auto rounded-md border bg-muted p-3 font-mono text-xs leading-relaxed">
+      {note && <p className="text-sm text-muted-foreground">{note}</p>}
+      <pre className="max-h-72 overflow-auto rounded-md border border-border bg-muted p-3 font-mono text-xs sm:text-sm leading-relaxed">
         <code>{code}</code>
       </pre>
     </div>
@@ -152,7 +152,7 @@ export function TechnicalAnnex({
   return (
     <section
       id="verified-technical-annex"
-      className="mt-10 scroll-mt-20 overflow-hidden rounded-lg border bg-card"
+      className="mt-10 scroll-mt-20 overflow-hidden rounded-xl border border-border bg-card"
     >
       <button
         type="button"
@@ -162,7 +162,7 @@ export function TechnicalAnnex({
       >
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <Terminal className="h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400" aria-hidden />
+            <Terminal className="h-4 w-4 shrink-0 text-primary" aria-hidden />
             <h2 className="text-lg sm:text-xl font-semibold text-foreground">
               {t("verified.annex.heading")}
             </h2>
@@ -171,7 +171,7 @@ export function TechnicalAnnex({
             {t("verified.annex.subtitle")}
           </p>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border bg-background px-3 py-1.5 text-xs font-semibold text-foreground">
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border bg-background px-3.5 py-1.5 text-sm font-semibold text-foreground">
           <span>{open ? t("verified.annex.collapse") : t("verified.annex.expand")}</span>
           <ChevronDown
             className={cn("h-4 w-4 transition-transform", open && "rotate-180")}

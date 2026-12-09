@@ -105,7 +105,7 @@ export function LevelAccordionItem({
     <section
       id={id}
       className={cn(
-        "mt-6 scroll-mt-20 overflow-hidden rounded-lg border bg-card transition-colors",
+        "mt-6 scroll-mt-20 overflow-hidden rounded-xl border border-border bg-card transition-colors",
         open && OPEN_ACCENT_STYLE[statusTone],
       )}
     >
@@ -115,22 +115,22 @@ export function LevelAccordionItem({
         onClick={onToggle}
         className="flex w-full flex-wrap items-center justify-between gap-3 px-4 py-4 text-left transition-colors hover:bg-muted/35 sm:px-6"
       >
-        <div className="min-w-0 flex-1 space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+        <div className="min-w-0 flex-1 space-y-2">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
               {level}
             </span>
             <h2 className="text-base sm:text-lg font-bold tracking-tight text-foreground">
               {title}
             </h2>
           </div>
-          <div className="flex flex-wrap items-center gap-2 pl-8">
-            <span className="inline-flex items-center rounded border bg-muted/45 px-2 py-0.5 text-xs font-medium text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-2 pl-9">
+            <span className="inline-flex items-center rounded-md border border-border bg-muted/50 px-2.5 py-0.5 text-sm font-medium text-muted-foreground">
               {scopeLabel}
             </span>
             <span
               className={cn(
-                "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold",
+                "inline-flex items-center rounded-full border px-3 py-0.5 text-sm font-semibold",
                 STATUS_PILL_STYLE[statusTone],
               )}
             >
@@ -139,7 +139,7 @@ export function LevelAccordionItem({
           </div>
         </div>
 
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border bg-background px-3 py-1.5 text-xs font-semibold text-foreground">
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border bg-background px-3.5 py-1.5 text-sm font-semibold text-foreground">
           <span>
             {open ? t("verified.levels.collapse") : t("verified.levels.expand")}
           </span>

@@ -8,6 +8,7 @@ import type {
   VerifiedAssistedRun,
   VerifiedLevel,
   VerifiedOutputVerification,
+  VerifiedReport,
 } from "@/types/verified";
 import { localizeAssistedAdjustment } from "@/lib/verified/localize-assisted";
 import { buildReviewerDiagnostic } from "@/lib/verified/reviewer-diagnostic";
@@ -46,7 +47,7 @@ function CopyBlock({
         <button
           type="button"
           onClick={copy}
-          className="inline-flex items-center gap-1.5 rounded-md border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1 text-sm font-medium text-foreground transition-colors hover:bg-muted"
         >
           {copied ? (
             <Check className="h-3.5 w-3.5 text-success" aria-hidden />
@@ -60,10 +61,10 @@ function CopyBlock({
           </span>
         </button>
       </div>
-      <pre className="overflow-x-auto rounded-md border bg-muted p-3 font-mono text-xs sm:text-sm leading-relaxed">
+      <pre className="overflow-x-auto rounded-md border border-border bg-muted p-3 font-mono text-xs sm:text-sm leading-relaxed">
         <code>{code}</code>
       </pre>
-      {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
+      {hint && <p className="text-sm text-muted-foreground">{hint}</p>}
     </div>
   );
 }
@@ -86,6 +87,33 @@ function toLocalUserCommand(rawCmd: string): string {
     .replace(/\/data\/in\/regions\.tsv\b/g, "regions.tsv");
 }
 
+function extractNamedPlaceholders(raw?: string | null): string {
+  if (!raw) return "";
+  const seen = new Set<string>();
+  const out: string[] = [];
+  const re = /`([^`]+)`/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(raw)) !== null) {
+    const val = m[1].trim();
+    if (val && !seen.has(val)) {
+      seen.add(val);
+      out.push(`\`${val}\``);
+    }
+  }
+  return out.slice(0, 4).join(", ");
+}
+
+function detectEvaluatedManifest(evidence?: VerifiedReport["evidence"]): string | null {
+  if (!evidence?.length) return null;
+  const manifestRe =
+    /(?:^|\/)(install\.sh|environment\.ya?ml|env\.ya?ml|pyproject\.toml|setup\.py|Makefile|CMakeLists\.txt|Cargo\.toml)$/i;
+  for (const ev of evidence) {
+    const p = (ev.path ?? "").trim();
+    if (p && manifestRe.test(p)) return p;
+  }
+  return null;
+}
+
 export function AssistedVerificationSection({
   assisted,
   repo,
@@ -96,6 +124,8 @@ export function AssistedVerificationSection({
   assistedLogs,
   hasManualVerification = false,
   manualReportHref,
+  strictInstallPassed = false,
+  evidence,
 }: {
   assisted: VerifiedAssistedRun;
   repo?: string;
@@ -106,6 +136,8 @@ export function AssistedVerificationSection({
   assistedLogs?: ReportLog[];
   hasManualVerification?: boolean;
   manualReportHref?: string;
+  strictInstallPassed?: boolean;
+  evidence?: VerifiedReport["evidence"];
 }) {
   const { t, language } = useLanguage();
   const [showReadmeBlock, setShowReadmeBlock] = useState(false);
@@ -229,16 +261,46 @@ export function AssistedVerificationSection({
   const skipKey = assisted.skip_reason_code
     ? `verified.assisted.skip_${assisted.skip_reason_code}`
     : "";
-  const localizedSkipReason =
-    skipKey && t(skipKey) !== skipKey
-      ? t(skipKey)
-      : assisted.skip_reason || t("verified.assisted.skip_default");
+  const namedPlaceholders =
+    assisted.skip_reason_code === "unresolved_placeholders"
+      ? extractNamedPlaceholders(assisted.skip_reason)
+      : "";
+  const specificFormatMatch =
+    assisted.skip_reason_code === "unsupported_input_type"
+      ? assisted.skip_reason?.match(/\((FAST5\/POD5|MAF|VCF)\)/i)
+      : null;
+  const localizedSkipReason = namedPlaceholders
+    ? t("verified.assisted.skip_unresolved_placeholders_named", {
+        list: namedPlaceholders,
+      })
+    : specificFormatMatch?.[1]
+      ? t("verified.assisted.skip_unsupported_input_type_named", {
+          fmt: specificFormatMatch[1].toUpperCase(),
+        })
+      : skipKey && t(skipKey) !== skipKey
+        ? t(skipKey)
+        : assisted.skip_reason || t("verified.assisted.skip_default");
+
+  const detectedManifest = detectEvaluatedManifest(evidence);
+  const localizedAdjustments = (assisted.adjustments ?? []).map((rawAdj) =>
+    localizeAssistedAdjustment(rawAdj, language),
+  );
+
+  const envCheckSummary = strictInstallPassed
+    ? t("verified.assisted.thisRunEnvPassedStage1")
+    : detectedManifest
+      ? t("verified.assisted.thisRunEnvFoundManifest", {
+          file: `\`${detectedManifest}\``,
+        })
+      : assisted.skip_reason_code === "no_standard_installer"
+        ? t("verified.assisted.thisRunEnvNoManifest")
+        : t("verified.assisted.thisRunEnvCheckedTree");
 
   return (
     <div className="space-y-5">
       <div
         className={cn(
-          "rounded-lg border p-4 sm:p-5",
+          "rounded-xl border p-4 sm:p-5",
           assisted.passed
             ? "border-warning/35 bg-warning/5 dark:bg-warning/10"
             : "border-border bg-muted/35",
@@ -250,8 +312,8 @@ export function AssistedVerificationSection({
           ) : (
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
           )}
-          <div className="space-y-2">
-            <p className="text-base font-semibold text-foreground">
+          <div className="min-w-0 flex-1 space-y-3">
+            <p className="text-base sm:text-lg font-semibold text-foreground">
               {!assisted.attempted
                 ? t("verified.assisted.notExecutableTitle")
                 : assisted.passed
@@ -263,31 +325,80 @@ export function AssistedVerificationSection({
                       : t("verified.assisted.stoppedInstallTitle")}
             </p>
             {!assisted.attempted ? (
-              <div className="space-y-2 text-sm sm:text-base leading-relaxed text-muted-foreground">
-                <p>
-                  <InlineCodeText text={t("verified.assisted.step2DiffFromStep1")} />
+              <div className="rounded-lg border border-border bg-card p-3.5 sm:p-4 space-y-2.5 text-sm sm:text-base leading-relaxed">
+                <p className="text-sm font-semibold text-foreground">
+                  {t("verified.assisted.thisRunEvaluatedHeading")}
                 </p>
-                <p className="font-medium text-foreground/90">
-                  <InlineCodeText text={localizedSkipReason} />
-                </p>
+                <ul className="space-y-2 text-sm sm:text-base text-muted-foreground">
+                  <li className="flex gap-2">
+                    <span className="font-semibold text-foreground">1.</span>
+                    <span>
+                      <strong className="font-semibold text-foreground">
+                        {t("verified.assisted.thisRunEnvLabel")}
+                      </strong>{" "}
+                      <InlineCodeText text={envCheckSummary} />
+                    </span>
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="font-semibold text-foreground">2.</span>
+                    <span>
+                      <strong className="font-semibold text-foreground">
+                        {t("verified.assisted.thisRunCmdLabel")}
+                      </strong>{" "}
+                      <span className="text-foreground/95">
+                        <InlineCodeText text={localizedSkipReason} />
+                      </span>
+                    </span>
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="font-semibold text-foreground">3.</span>
+                    <span>
+                      <strong className="font-semibold text-foreground">
+                        {t("verified.assisted.thisRunActionLabel")}
+                      </strong>{" "}
+                      {t("verified.assisted.thisRunNoContainerAction")}
+                    </span>
+                  </li>
+                </ul>
               </div>
             ) : (
-              <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
-                {assisted.passed
-                  ? t("verified.assisted.passedBody")
-                  : hasManualVerification
-                    ? t("verified.assisted.stoppedBodyWithManual")
-                    : t("verified.assisted.stoppedBody")}
-              </p>
+              <div className="space-y-3">
+                <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+                  {assisted.passed
+                    ? t("verified.assisted.passedBody")
+                    : hasManualVerification
+                      ? t("verified.assisted.stoppedBodyWithManual")
+                      : t("verified.assisted.stoppedBody")}
+                </p>
+                {localizedAdjustments.length > 0 && (
+                  <div className="rounded-lg border border-border bg-card p-3.5 sm:p-4 space-y-2">
+                    <p className="text-sm font-semibold text-foreground">
+                      {t("verified.assisted.thisRunAppliedHeading", {
+                        count: String(localizedAdjustments.length),
+                      })}
+                    </p>
+                    <ul className="space-y-1.5 text-sm sm:text-base text-foreground/90">
+                      {localizedAdjustments.map((adj, idx) => (
+                        <li key={`sum-${adj.rule_id}-${idx}`} className="flex gap-2 leading-relaxed">
+                          <span className="font-semibold text-primary">{idx + 1}.</span>
+                          <span>
+                            <InlineCodeText text={adj.adjustment_applied} />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
             )}
-            <p className="text-xs font-medium text-muted-foreground pt-0.5">
+            <p className="text-sm font-medium text-muted-foreground pt-0.5">
               {t("verified.assisted.readOnlyGuarantee")}
             </p>
           </div>
         </div>
       </div>
 
-      {assisted.adjustments && assisted.adjustments.length > 0 && (
+      {localizedAdjustments.length > 0 && (
         <div className="space-y-2">
           <h3 className="text-base font-semibold">
             {t(
@@ -296,9 +407,9 @@ export function AssistedVerificationSection({
                 : "verified.assisted.adjustmentsAttemptedHeading",
             )}
           </h3>
-          <div className="overflow-x-auto rounded-lg border bg-card">
+          <div className="overflow-x-auto rounded-lg border border-border bg-card">
             <table className="w-full text-left text-sm">
-              <thead className="border-b bg-muted/50 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <thead className="border-b bg-muted/50 text-sm font-semibold text-muted-foreground">
                 <tr>
                   <th className="px-3.5 py-2.5">{t("verified.assisted.colWhatFailed")}</th>
                   <th className="px-3.5 py-2.5">{t("verified.assisted.colAdjustment")}</th>
@@ -306,22 +417,19 @@ export function AssistedVerificationSection({
                 </tr>
               </thead>
               <tbody className="divide-y">
-                {assisted.adjustments.map((rawAdj, idx) => {
-                  const adj = localizeAssistedAdjustment(rawAdj, language);
-                  return (
-                    <tr key={`${adj.rule_id}-${idx}`} className="align-top">
-                      <td className="px-3.5 py-3 leading-relaxed text-muted-foreground">
-                        <InlineCodeText text={adj.what_failed_strict} />
-                      </td>
-                      <td className="px-3.5 py-3 leading-relaxed font-medium text-foreground">
-                        <InlineCodeText text={adj.adjustment_applied} />
-                      </td>
-                      <td className="px-3.5 py-3 leading-relaxed text-foreground/90">
-                        <InlineCodeText text={adj.author_fix} />
-                      </td>
-                    </tr>
-                  );
-                })}
+                {localizedAdjustments.map((adj, idx) => (
+                  <tr key={`${adj.rule_id}-${idx}`} className="align-top">
+                    <td className="px-3.5 py-3 leading-relaxed text-muted-foreground">
+                      <InlineCodeText text={adj.what_failed_strict} />
+                    </td>
+                    <td className="px-3.5 py-3 leading-relaxed font-medium text-foreground">
+                      <InlineCodeText text={adj.adjustment_applied} />
+                    </td>
+                    <td className="px-3.5 py-3 leading-relaxed text-foreground/90">
+                      <InlineCodeText text={adj.author_fix} />
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
@@ -367,7 +475,7 @@ export function AssistedVerificationSection({
           <button
             type="button"
             onClick={() => setShowReadmeBlock((v) => !v)}
-            className="text-xs sm:text-sm font-medium text-primary underline underline-offset-2"
+            className="text-sm font-medium text-primary underline underline-offset-2"
           >
             {showReadmeBlock
               ? t("verified.assisted.hideReadmeBlock")
@@ -397,15 +505,15 @@ export function AssistedVerificationSection({
       )}
 
       {assisted.attempted && !assisted.passed && reviewerDiag && (
-        <div className="rounded-lg border border-border bg-muted/30 p-4 sm:p-5 space-y-4">
+        <div className="rounded-xl border border-border bg-muted/30 p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Compass className="h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400" aria-hidden />
+              <Compass className="h-4 w-4 shrink-0 text-info" aria-hidden />
               <h3 className="text-base font-semibold text-foreground">
                 {t("verified.assisted.reviewerGuideHeading")}
               </h3>
             </div>
-            <span className="inline-flex items-center rounded-full border border-teal-600/35 bg-teal-500/10 px-2.5 py-0.5 text-xs font-medium text-teal-800 dark:text-teal-300">
+            <span className="inline-flex items-center rounded-full border border-info/30 bg-info/10 px-2.5 py-0.5 text-xs font-semibold text-info dark:bg-info/20">
               {hasManualVerification
                 ? t("verified.assisted.reviewerGuideBadgeWithManual")
                 : t("verified.assisted.reviewerGuideBadge")}
@@ -418,7 +526,7 @@ export function AssistedVerificationSection({
                 <p className="text-sm font-semibold text-foreground">
                   {t("verified.assisted.reviewerInstallReadyTitle")}
                 </p>
-                <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
+                <p className="text-sm leading-relaxed text-muted-foreground">
                   {t("verified.assisted.reviewerInstallReadyBody")}
                 </p>
               </div>
@@ -462,7 +570,7 @@ export function AssistedVerificationSection({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-3 text-xs sm:text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-3 text-sm">
             <p className="text-muted-foreground">
               {hasManualVerification
                 ? t("verified.assisted.reviewerClosingWithManual")
@@ -498,7 +606,7 @@ export function AssistedVerificationSection({
           <h3 className="text-base font-semibold text-foreground">
             {t("verified.assisted.errorTerminalHeading")}
           </h3>
-          <p className="text-xs sm:text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             {t("verified.assisted.errorTerminalHint")}
           </p>
           <RecordedTerminal
@@ -513,7 +621,7 @@ export function AssistedVerificationSection({
       {assisted.attempted && (
         <div className="space-y-2">
           <GatesLadder gates={assisted.gates as Record<VerifiedLevel, boolean>} hideHowToRead />
-          <p className="text-xs sm:text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             <a
               href="#verified-annex-run2"
               onClick={openAnnex}

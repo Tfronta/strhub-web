@@ -215,12 +215,12 @@ export function HumanConclusionCard({
   );
 
   return (
-    <div className="mt-4 rounded-lg border border-teal-600/50 bg-teal-50/60 p-5 text-base leading-relaxed dark:bg-teal-950/20">
+    <div className="mt-4 rounded-lg border border-primary/30 bg-primary/5 p-5 text-base leading-relaxed dark:border-border dark:bg-card">
       <ul className="space-y-3">
         {items.map((item) => (
           <li key={item.title} className="flex items-start gap-2.5">
             <Diamond
-              className="mt-1.5 h-3 w-3 shrink-0 fill-current text-teal-700 dark:text-teal-400"
+              className="mt-1.5 h-3 w-3 shrink-0 fill-current text-primary"
               aria-hidden
             />
             <p className="leading-relaxed">
@@ -231,7 +231,7 @@ export function HumanConclusionCard({
                   {" "}
                   <Link
                     href={item.linkHref}
-                    className="inline-flex items-center gap-1 font-semibold text-teal-800 underline underline-offset-2 hover:text-teal-950 dark:text-teal-300 dark:hover:text-teal-200"
+                    className="inline-flex items-center gap-1 font-semibold text-primary underline underline-offset-2 hover:opacity-85"
                   >
                     <span>{item.linkLabel}</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden />

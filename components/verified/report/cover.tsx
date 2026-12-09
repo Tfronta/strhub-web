@@ -10,7 +10,7 @@
  */
 import { useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, Check, ClipboardCheck, Copy, ExternalLink, FileDown, ShieldCheck, X } from "lucide-react";
+import { AlertTriangle, ArrowDown, ArrowRight, ArrowUpRight, Check, ClipboardCheck, Copy, ExternalLink, FileDown, ShieldCheck, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/language-context";
 import type { VerifiedCertificate, VerifiedReport } from "@/types/verified";
@@ -28,6 +28,7 @@ import {
   hasManualCodePatch,
   openVerificationLevel,
   type ManualCompanionData,
+  type VerificationLevelNumber,
 } from "./level-accordion";
 
 export function describeStep1Outcome(
@@ -84,6 +85,7 @@ export function Cover({
   exactManual,
   priorManual,
   hasNextSteps = false,
+  openLevels,
 }: {
   report: VerifiedReport;
   certificate: VerifiedCertificate;
@@ -104,6 +106,7 @@ export function Cover({
   exactManual?: ExistingManualSummary | null;
   priorManual?: PriorManualMatch | null;
   hasNextSteps?: boolean;
+  openLevels?: Record<VerificationLevelNumber, boolean>;
 }) {
   const { t, language } = useLanguage();
   const [copiedTrial, setCopiedTrial] = useState(false);
@@ -419,7 +422,7 @@ export function Cover({
             )}
           </div>
         </div>
-        <KvTable rows={rows} labelWidth="11.5rem" />
+        <KvTable rows={rows} labelWidth="12.5rem" />
 
       {!isManual &&
         (report.assisted_run?.attempted ||
@@ -445,191 +448,247 @@ export function Cover({
           const manualPatched = manualCompanion
             ? hasManualCodePatch(manualCompanion.report)
             : false;
+          const isOpen1 = Boolean(openLevels?.[1]);
+          const isOpen2 = Boolean(openLevels?.[2]);
+          const isOpen3 = Boolean(openLevels?.[3]);
 
           return (
-            <div className="mt-5 border-t pt-4 space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                {t("verified.levels.progressionTitle")}
-              </p>
-              <div className="grid gap-3 md:grid-cols-3">
-                {/* Level 1: Literal from repository */}
+            <div className="mt-6 border-t border-border pt-5 space-y-4">
+              <div className="space-y-1">
+                <h2 className="text-base sm:text-lg font-semibold tracking-tight text-foreground">
+                  {t("verified.levels.progressionTitle")}
+                </h2>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {t("verified.levels.progressionLead")}
+                </p>
+              </div>
+              <div className="grid gap-3.5 md:grid-cols-3">
+                {/* Stage 1: Literal from repository */}
                 <div
                   className={cn(
-                    "flex flex-col justify-between rounded-md border p-3.5 text-sm",
+                    "flex flex-col justify-between rounded-xl border p-4 text-sm transition-colors",
                     strictPassed
                       ? "border-success/35 bg-success/5 dark:bg-success/10"
-                      : "bg-muted/30",
+                      : "border-border bg-background/80 dark:bg-muted/25",
+                    isOpen1 && "ring-2 ring-primary/25",
                   )}
                 >
-                  <div className="space-y-1">
-                    <p className="text-sm font-semibold leading-snug text-foreground">
-                      {t("verified.levels.card1Title")}
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <p className="text-base font-semibold leading-snug text-foreground">
+                        {t("verified.levels.card1Title")}
+                      </p>
+                      <span className="inline-flex items-center rounded-md border border-border bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
+                        {t("verified.levels.badgeAuto")}
+                      </span>
+                    </div>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {t("verified.levels.card1How")}
                     </p>
-                    <p className="text-xs font-medium text-muted-foreground">
-                      {t("verified.levels.scope1")}
-                    </p>
-                    <p
-                      className={cn(
-                        "pt-0.5 text-sm font-normal leading-relaxed",
-                        strictPassed
-                          ? "text-success"
-                          : "text-muted-foreground",
-                      )}
-                    >
-                      {describeStep1Outcome(report, t)}
-                    </p>
+                    <div className="border-t border-border/70 pt-2.5">
+                      <p
+                        className={cn(
+                          "text-sm font-semibold leading-relaxed",
+                          strictPassed
+                            ? "text-success"
+                            : "text-foreground",
+                        )}
+                      >
+                        {describeStep1Outcome(report, t)}
+                      </p>
+                    </div>
                   </div>
                   <a
                     href="#verified-literal-run"
                     onClick={() => openVerificationLevel(1)}
-                    className="mt-2.5 inline-block text-xs font-semibold text-primary hover:underline"
+                    className={cn(
+                      "mt-3.5 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline",
+                      isOpen1 ? "text-foreground/80" : "text-primary",
+                    )}
                   >
-                    {t("verified.levels.openLevel1")}
+                    <span>
+                      {isOpen1
+                        ? t("verified.levels.showingBelow")
+                        : t("verified.levels.openLevel1")}
+                    </span>
+                    <ArrowDown className="h-3.5 w-3.5 shrink-0" aria-hidden />
                   </a>
                 </div>
 
-                {/* Level 2: Automated with standard adjustments (repo untouched) */}
+                {/* Stage 2: Automated with standard adjustments (repo untouched) */}
                 <div
                   className={cn(
-                    "flex flex-col justify-between rounded-md border p-3.5 text-sm",
+                    "flex flex-col justify-between rounded-xl border p-4 text-sm transition-colors",
                     assisted?.passed
                       ? "border-warning/35 bg-warning/5 dark:bg-warning/10"
-                      : "bg-muted/30",
+                      : "border-border bg-background/80 dark:bg-muted/25",
+                    isOpen2 && "ring-2 ring-primary/25",
                   )}
                 >
-                  <div className="space-y-1">
-                    <p className="text-sm font-semibold leading-snug text-foreground">
-                      {t("verified.levels.card2Title")}
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <p className="text-base font-semibold leading-snug text-foreground">
+                        {t("verified.levels.card2Title")}
+                      </p>
+                      <span className="inline-flex items-center rounded-md border border-border bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
+                        {t("verified.levels.badgeAuto")}
+                      </span>
+                    </div>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {t("verified.levels.card2How")}
                     </p>
-                    <p className="text-xs font-medium text-muted-foreground">
-                      {t("verified.levels.scope2")}
-                    </p>
-                    <p
-                      className={cn(
-                        "pt-0.5 text-sm font-normal leading-relaxed",
-                        assisted?.passed
-                          ? "text-warning"
-                          : "text-muted-foreground",
-                      )}
-                    >
-                      {strictPassed && !assisted
-                        ? t("verified.levels.notNeededPassed1")
-                        : !assisted?.attempted
-                          ? t("verified.assisted.dualStep2NotExecutable")
-                          : assisted.passed
-                            ? t("verified.assisted.dualStep2Passed", {
-                                count: String(assisted.adjustments?.length ?? 1),
-                              })
-                            : assisted.gates?.runs
-                              ? t("verified.assisted.dualStep2StoppedOutput", {
+                    <div className="border-t border-border/70 pt-2.5">
+                      <p
+                        className={cn(
+                          "text-sm font-semibold leading-relaxed",
+                          assisted?.passed
+                            ? "text-warning"
+                            : "text-foreground",
+                        )}
+                      >
+                        {strictPassed && !assisted
+                          ? t("verified.levels.notNeededPassed1")
+                          : !assisted?.attempted
+                            ? t("verified.assisted.dualStep2NotExecutable")
+                            : assisted.passed
+                              ? t("verified.assisted.dualStep2Passed", {
                                   count: String(assisted.adjustments?.length ?? 1),
                                 })
-                              : assisted.gates?.installs
-                                ? t("verified.assisted.dualStep2StoppedRun", {
+                              : assisted.gates?.runs
+                                ? t("verified.assisted.dualStep2StoppedOutput", {
                                     count: String(assisted.adjustments?.length ?? 1),
                                   })
-                                : t("verified.assisted.dualStep2StoppedInstall", {
-                                    count: String(assisted.adjustments?.length ?? 1),
-                                  })}
-                    </p>
+                                : assisted.gates?.installs
+                                  ? t("verified.assisted.dualStep2StoppedRun", {
+                                      count: String(assisted.adjustments?.length ?? 1),
+                                    })
+                                  : t("verified.assisted.dualStep2StoppedInstall", {
+                                      count: String(assisted.adjustments?.length ?? 1),
+                                    })}
+                      </p>
+                    </div>
                   </div>
                   {(assisted?.attempted || assisted?.evaluated) && (
                     <a
                       href="#verified-assisted-run"
                       onClick={() => openVerificationLevel(2)}
-                      className="mt-2.5 inline-block text-xs font-semibold text-primary hover:underline"
+                      className={cn(
+                        "mt-3.5 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline",
+                        isOpen2 ? "text-foreground/80" : "text-primary",
+                      )}
                     >
-                      {t("verified.levels.openLevel2")}
+                      <span>
+                        {isOpen2
+                          ? t("verified.levels.showingBelow")
+                          : assisted?.attempted
+                            ? t("verified.levels.openLevel2")
+                            : t("verified.levels.openLevel2Paused")}
+                      </span>
+                      <ArrowDown className="h-3.5 w-3.5 shrink-0" aria-hidden />
                     </a>
                   )}
                 </div>
 
-                {/* Level 3: Manual Verification by STRhub (custom recipe / fixes allowed) */}
+                {/* Stage 3: Manual Verification by STRhub (custom recipe / fixes allowed) */}
                 <div
                   className={cn(
-                    "flex flex-col justify-between rounded-md border p-3.5 text-sm",
+                    "flex flex-col justify-between rounded-xl border p-4 text-sm transition-colors",
                     hasExactManual
                       ? manualPassed
                         ? "border-success/35 bg-success/5 dark:bg-success/10"
                         : "border-destructive/35 bg-destructive/5 dark:bg-destructive/10"
-                      : "border-dashed bg-muted/20",
+                      : "border-dashed border-border bg-muted/20",
+                    isOpen3 && "ring-2 ring-primary/25",
                   )}
                 >
-                  <div className="space-y-1">
-                    <p className="text-sm font-semibold leading-snug text-foreground">
-                      {t("verified.levels.card3Title")}
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <p className="text-base font-semibold leading-snug text-foreground">
+                        {t("verified.levels.card3Title")}
+                      </p>
+                      <span className="inline-flex items-center rounded-md border border-border bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
+                        {manualCompanion && manualPatched
+                          ? t("verified.levels.badgeManualPatch")
+                          : t("verified.levels.badgeManual")}
+                      </span>
+                    </div>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {t("verified.levels.card3How")}
                     </p>
-                    <p className="text-xs font-medium text-muted-foreground">
-                      {manualCompanion
-                        ? manualPatched
-                          ? t("verified.levels.scope3Patch")
-                          : t("verified.levels.scope3Env")
-                        : exactManual
-                          ? t("verified.levels.scope3Env")
-                          : t("verified.levels.scope3Pending")}
-                    </p>
-                    <p
-                      className={cn(
-                        "pt-0.5 text-sm font-normal leading-relaxed",
-                        hasExactManual && manualPassed
-                          ? "text-success"
-                          : hasExactManual
-                            ? "text-destructive"
-                            : "text-muted-foreground",
-                      )}
-                    >
-                      {hasExactManual
-                        ? manualPassed
-                          ? t("verified.levels.step3Passed")
-                          : t("verified.levels.step3FailedPatch")
-                        : priorManual
-                          ? t("verified.levels.priorManualNote", {
-                              sha: priorManual.sha.slice(0, 7),
-                              datePart: priorManual.generated
-                                ? t("verified.levels.priorManualOnDate", {
-                                    date: formatDate(priorManual.generated, language),
-                                  })
-                                : "",
-                            })
-                          : strictPassed || assisted?.passed
-                            ? t("verified.levels.notNeededAuto")
-                            : t("verified.levels.step3Pending")}
-                    </p>
-                    {!hasExactManual && priorManual && (
-                      <Link
-                        href={priorManual.href}
-                        className="inline-flex items-center gap-1 pt-0.5 text-xs font-semibold text-primary hover:underline"
+                    <div className="border-t border-border/70 pt-2.5 space-y-1.5">
+                      <p
+                        className={cn(
+                          "text-sm font-semibold leading-relaxed",
+                          hasExactManual && manualPassed
+                            ? "text-success"
+                            : hasExactManual
+                              ? "text-destructive"
+                              : "text-muted-foreground",
+                        )}
                       >
-                        <span>
-                          {t("verified.levels.openPriorManual", {
-                            sha: priorManual.sha.slice(0, 7),
-                          })}
-                        </span>
-                        <ArrowRight className="h-3 w-3 shrink-0" aria-hidden />
-                      </Link>
-                    )}
+                        {hasExactManual
+                          ? manualPassed
+                            ? t("verified.levels.step3Passed")
+                            : t("verified.levels.step3FailedPatch")
+                          : priorManual
+                            ? t("verified.levels.priorManualNote", {
+                                sha: priorManual.sha.slice(0, 7),
+                                datePart: priorManual.generated
+                                  ? t("verified.levels.priorManualOnDate", {
+                                      date: formatDate(priorManual.generated, language),
+                                    })
+                                  : "",
+                              })
+                            : strictPassed || assisted?.passed
+                              ? t("verified.levels.notNeededAuto")
+                              : t("verified.levels.step3Pending")}
+                      </p>
+                      {!hasExactManual && priorManual && (
+                        <Link
+                          href={priorManual.href}
+                          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+                        >
+                          <span>
+                            {t("verified.levels.openPriorManual", {
+                              sha: priorManual.sha.slice(0, 7),
+                            })}
+                          </span>
+                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                        </Link>
+                      )}
+                    </div>
                   </div>
                   {manualCompanion ? (
                     <a
                       href="#verified-manual-run"
                       onClick={() => openVerificationLevel(3)}
-                      className="mt-2.5 inline-block text-xs font-semibold text-primary hover:underline"
+                      className={cn(
+                        "mt-3.5 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline",
+                        isOpen3 ? "text-foreground/80" : "text-primary",
+                      )}
                     >
-                      {t("verified.levels.openLevel3")}
+                      <span>
+                        {isOpen3
+                          ? t("verified.levels.showingBelow")
+                          : t("verified.levels.openLevel3")}
+                      </span>
+                      <ArrowDown className="h-3.5 w-3.5 shrink-0" aria-hidden />
                     </a>
                   ) : exactManual ? (
                     <Link
                       href={exactManual.href}
-                      className="mt-2.5 inline-block text-xs font-semibold text-primary hover:underline"
+                      className="mt-3.5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
                     >
-                      {t("verified.levels.openPublishedManual")}
+                      <span>{t("verified.levels.openPublishedManual")}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
                     </Link>
                   ) : !strictPassed && !assisted?.passed && hasNextSteps ? (
                     <a
                       href="#verified-next-steps"
-                      className="mt-2.5 inline-block text-xs font-semibold text-primary hover:underline"
+                      className="mt-3.5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
                     >
-                      {t("verified.levels.requestLevel3")}
+                      <span>{t("verified.levels.requestLevel3")}</span>
+                      <ArrowDown className="h-3.5 w-3.5 shrink-0" aria-hidden />
                     </a>
                   ) : null}
                 </div>
@@ -638,13 +697,13 @@ export function Cover({
           );
         })()}
 
-        <div className="mt-4 border-t pt-3">
+        <div className="mt-4 border-t border-border pt-3.5">
           <Link
             href={GUIDE_URL}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-primary hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
           >
             <span>{t("verified.levels.requirementsLink")}</span>
-            <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
           </Link>
         </div>
       </div>

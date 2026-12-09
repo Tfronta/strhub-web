@@ -13,7 +13,7 @@ export function ScopeBlock({ scope }: { scope: string }) {
   return (
     <>
       {!useHeaded() && (<h2 className="mt-10 text-xl font-semibold">{t("verified.scope")}</h2>)}
-      <div className="mt-3 rounded-lg border-l-4 border-teal-600 bg-muted/50 p-4 text-sm">
+      <div className="mt-3 rounded-lg border-l-4 border-primary bg-muted/50 p-4 text-sm sm:text-base leading-relaxed">
         <p>{scope}</p>
         <p className="mt-3 text-muted-foreground">{t("verified.scopeNote")}</p>
       </div>

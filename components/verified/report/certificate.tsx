@@ -34,9 +34,9 @@ export function Section({ n, title, children }: { n: string; title: string; chil
   return (
     <Headed.Provider value={true}>
       <section className="mt-10">
-        <div className="flex items-baseline gap-3 border-b-2 border-teal-600/50 pb-1.5">
-          <span className="font-mono text-base font-bold text-teal-700 dark:text-teal-400">{n}</span>
-          <h2 className="text-base font-bold uppercase tracking-wider">{title}</h2>
+        <div className="flex items-baseline gap-3 border-b-2 border-primary/35 pb-2">
+          <span className="font-mono text-base font-bold text-primary">{n}</span>
+          <h2 className="text-base sm:text-lg font-bold tracking-tight text-foreground">{title}</h2>
         </div>
         <div className="[&>h2.mt-10]:mt-4 [&>:first-child]:mt-4">{children}</div>
       </section>
@@ -50,17 +50,17 @@ export interface KvRow {
 }
 
 /** Two columns, a rule between rows, the label in small capitals. */
-export function KvTable({ rows, labelWidth = "11.5rem" }: { rows: KvRow[]; labelWidth?: string }) {
+export function KvTable({ rows, labelWidth = "12.5rem" }: { rows: KvRow[]; labelWidth?: string }) {
   return (
-    <dl className="mt-4 divide-y rounded-md border text-base">
+    <dl className="mt-4 divide-y rounded-lg border border-border text-base">
       {rows.map((r, i) => (
         <div
           key={`${r.label}-${i}`}
           className="grid items-baseline gap-x-4 gap-y-1 px-4 py-3 sm:grid-cols-[var(--kv)_1fr] odd:bg-muted/30"
           style={{ "--kv": labelWidth } as React.CSSProperties}
         >
-          <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{r.label}</dt>
-          <dd className="min-w-0 break-words leading-relaxed">{r.value}</dd>
+          <dt className="text-sm font-semibold text-muted-foreground">{r.label}</dt>
+          <dd className="min-w-0 break-words text-sm sm:text-base leading-relaxed text-foreground">{r.value}</dd>
         </div>
       ))}
     </dl>
@@ -71,8 +71,8 @@ export function KvTable({ rows, labelWidth = "11.5rem" }: { rows: KvRow[]; label
 export function BoxedList({ lead, items, tone = "grey" }: { lead?: string; items: string[]; tone?: "grey" | "teal" }) {
   return (
     <div className={tone === "teal"
-      ? "mt-4 rounded-md border border-teal-600/40 bg-teal-50/60 p-4 sm:p-5 text-base leading-relaxed dark:bg-teal-950/20"
-      : "mt-4 rounded-md border bg-muted/40 p-4 sm:p-5 text-base leading-relaxed"}>
+      ? "mt-4 rounded-lg border border-primary/30 bg-primary/5 p-4 sm:p-5 text-base leading-relaxed dark:border-border dark:bg-muted/35"
+      : "mt-4 rounded-lg border border-border bg-muted/40 p-4 sm:p-5 text-base leading-relaxed"}>
       {lead && <p>{lead}</p>}
       <ul className={lead ? "mt-2 space-y-1.5" : "space-y-1.5"}>
         {items.map((item) => (
@@ -90,8 +90,8 @@ export function BoxedList({ lead, items, tone = "grey" }: { lead?: string; items
 export function BoxedText({ children, tone = "grey" }: { children: ReactNode; tone?: "grey" | "teal" }) {
   return (
     <div className={tone === "teal"
-      ? "mt-4 space-y-3 rounded-md border-l-4 border-teal-600 bg-teal-50/60 p-4 sm:p-5 text-base leading-relaxed dark:bg-teal-950/20"
-      : "mt-4 space-y-3 rounded-md border bg-muted/40 p-4 sm:p-5 text-base leading-relaxed"}>
+      ? "mt-4 space-y-3 rounded-lg border-l-4 border-primary bg-primary/5 p-4 sm:p-5 text-base leading-relaxed dark:bg-muted/35"
+      : "mt-4 space-y-3 rounded-lg border border-border bg-muted/40 p-4 sm:p-5 text-base leading-relaxed"}>
       {children}
     </div>
   );
@@ -101,12 +101,12 @@ export function BoxedText({ children, tone = "grey" }: { children: ReactNode; to
 export function ConclusionBox({ items }: { items: { title: string; body: string }[] }) {
   if (!items.length) return null;
   return (
-    <div className="mt-4 space-y-4 rounded-md border border-teal-600/50 bg-teal-50/60 p-5 text-base leading-relaxed dark:bg-teal-950/20">
+    <div className="mt-4 space-y-4 rounded-lg border border-primary/30 bg-primary/5 p-5 text-base leading-relaxed dark:border-border dark:bg-muted/35">
       {items.map((c) => (
         <div key={c.title}>
           <p className="flex items-center gap-2 font-semibold">
             <Diamond
-              className="h-3 w-3 shrink-0 fill-current text-teal-700 dark:text-teal-400"
+              className="h-3 w-3 shrink-0 fill-current text-primary"
               aria-hidden
             />
             <span>{c.title}</span>

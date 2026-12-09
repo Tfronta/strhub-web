@@ -409,8 +409,8 @@ export function ResultInterpretationCard({
   const items = buildResultInterpretation(report, terminalText, t, manualReport);
 
   return (
-    <div className="mt-4 rounded-lg border bg-card p-5 space-y-3.5 text-base leading-relaxed">
-      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+    <div className="mt-4 rounded-lg border border-border bg-card p-5 space-y-3.5 text-base leading-relaxed">
+      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
         <Info className="h-4 w-4 shrink-0" aria-hidden />
         <span>{t("verified.interp.eyebrow")}</span>
       </div>
@@ -420,7 +420,7 @@ export function ResultInterpretationCard({
             <p className="font-semibold text-foreground">
               <InlineCodeText text={item.title} />
             </p>
-            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+            <p className="text-base leading-relaxed text-muted-foreground">
               <InlineCodeText text={item.body} />
             </p>
           </li>

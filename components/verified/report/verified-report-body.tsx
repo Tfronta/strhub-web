@@ -42,6 +42,7 @@ import { Cover, describeStep1Outcome } from "./cover";
 import { Section, BoxedList, ConclusionBox, HeadedProvider, sectionCounter } from "./certificate";
 import { HumanConclusionCard, type ExistingManualSummary } from "./human-conclusion";
 import { ResultInterpretationCard } from "./result-interpretation";
+import { ConstructiveFeedbackCard } from "./constructive-feedback-card";
 import { GatesLadder, type ExtraGateRow } from "./gates";
 import { RecordedTerminal, type ReportLog } from "./terminal";
 import { WhatWasVerified, VerificationMatrix, VerificationData } from "./verification";
@@ -278,6 +279,16 @@ export function VerifiedReportBody({
     ? (assistedLogs.find((l) => l.leg === preferredAssistedLeg) ?? assistedLogs[0])?.href
     : !installBlocked
       ? (strictLogs.find((l) => l.leg === preferredLog) ?? strictLogs[0])?.href
+      : undefined;
+  const activeConstructiveBuildLogHref = report.assisted_run?.attempted
+    ? assistedLogs.find((l) => l.leg === "assisted-build")?.href
+    : !installBlocked
+      ? strictLogs.find((l) => l.leg === "build")?.href
+      : undefined;
+  const activeConstructiveRunLogHref = report.assisted_run?.attempted
+    ? assistedLogs.find((l) => l.leg === "assisted-external")?.href
+    : !installBlocked
+      ? (strictLogs.find((l) => l.leg === "own" || l.leg === "external") ?? undefined)?.href
       : undefined;
   const outputSectionHref = hasOutputSection ? "#verified-output-content" : undefined;
   const reportSha = report.source.ref_resolved ?? report.source.ref ?? "";
@@ -831,6 +842,16 @@ export function VerifiedReportBody({
                 report={report}
                 activeLogHref={activeInterpretationLogHref}
                 manualReport={effectiveManualCompanion?.report}
+              />
+            </Section>
+
+            {/* Evidence-based diagnosis and constructive repository suggestions */}
+            <Section n={next()} title={t("verified.constructive.sectionTitle")}>
+              <ConstructiveFeedbackCard
+                report={report}
+                buildLogHref={activeConstructiveBuildLogHref}
+                runLogHref={activeConstructiveRunLogHref}
+                recommendations={normalizedRecommendations}
               />
             </Section>
 

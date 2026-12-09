@@ -238,4 +238,36 @@ describe("a file the program could not open", () => {
     expect(res?.findings[0].where).toContain(said);
     expect(res?.findings[0].tryNext).toContain("`markerSheet`");
   });
+
+  it("identifies POSIX exit 127 when a slash-prefixed executable path does not exist", () => {
+    const res = buildReviewerDiagnostic(
+      ranThenStopped,
+      "",
+      "/bin/bash: line 1: ../bin/repeatcaller: No such file or directory\n[exit 127]\n",
+      "en",
+    );
+    expect(res?.installPassed).toBe(true);
+    expect(res?.findings.map((f) => f.id)).toEqual(["missing_invoked_executable"]);
+    expect(res?.findings[0].where).toContain("`../bin/repeatcaller`");
+    expect(res?.findings[0].tryNext).toContain("`repeatcaller`");
+  });
+
+  it("identifies missing autotools auxiliary scripts before ./configure", () => {
+    const buildStopped: VerifiedAssistedRun = {
+      attempted: true,
+      passed: false,
+      level: "available",
+      gates: { available: true, installs: false, runs: false, io: false, content: false },
+      adjustments: [],
+    };
+    const res = buildReviewerDiagnostic(
+      buildStopped,
+      "configure: error: cannot find required auxiliary files: config.guess config.sub\n[exit 1]\n",
+      "",
+      "es",
+    );
+    expect(res?.installPassed).toBe(false);
+    expect(res?.findings.map((f) => f.id)).toEqual(["autotools_aux_missing"]);
+    expect(res?.findings[0].tryNext).toContain("autoreconf -i");
+  });
 });

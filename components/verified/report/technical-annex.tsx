@@ -301,7 +301,7 @@ export function TechnicalAnnex({
         {!!conclusionItems?.length && (
           <div className={cn(hasRun1Block || assisted?.attempted || !!report.evidence?.length || (!installBlocked && !!localizedCaveats?.length) ? "border-t pt-6" : "")}>
             <h3 className="text-base font-semibold text-foreground">
-              {t("verified.annex.gateFindingsHeading")}
+              {t("verified.annex.gateFindingsRun1Heading")}
             </h3>
             <div className="mt-3 rounded-lg border bg-muted/30 p-4 space-y-2.5 text-sm leading-relaxed">
               {conclusionItems.map((item) => (

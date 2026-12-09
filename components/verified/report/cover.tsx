@@ -367,9 +367,12 @@ export function Cover({
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
             {title}
             {report.tool.version && (
-              <span className="ml-2.5 align-middle text-xl sm:text-2xl font-semibold text-muted-foreground">
-                {report.tool.version}
-              </span>
+              <>
+                {" "}
+                <span className="ml-2 align-middle text-xl sm:text-2xl font-semibold text-muted-foreground">
+                  {report.tool.version}
+                </span>
+              </>
             )}
           </h1>
 

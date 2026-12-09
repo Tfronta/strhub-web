@@ -302,6 +302,30 @@ export function buildReviewerDiagnostic(
       );
     }
 
+    // Signal 1E: Autotools auxiliary scripts absent before ./configure
+    if (
+      findings.length < 2 &&
+      /(?:cannot find required auxiliary files:\s*[^\n]+|cannot run \/bin\/sh [^\n]*config\.(?:sub|guess))/i.test(
+        buildLogText,
+      )
+    ) {
+      findings.push({
+        id: "autotools_aux_missing",
+        where:
+          lang === "es"
+            ? "La configuración autotools se detuvo porque faltan archivos auxiliares (`config.sub` / `config.guess`) en una dependencia o subproyecto."
+            : lang === "pt"
+              ? "A configuração autotools parou por falta de arquivos auxiliares (`config.sub` / `config.guess`) em uma dependência ou subprojeto."
+              : "Autotools configuration stopped because auxiliary scripts (`config.sub` / `config.guess`) are absent from the checkout or a vendored dependency.",
+        tryNext:
+          lang === "es"
+            ? "Podés ejecutar `autoreconf -i` (o `automake --add-missing`) antes de `./configure` en los pasos de compilación."
+            : lang === "pt"
+              ? "Você pode executar `autoreconf -i` (ou `automake --add-missing`) antes de `./configure` nas etapas de compilação."
+              : "Run `autoreconf -i` (or `automake --add-missing`) prior to `./configure` in the build steps.",
+      });
+    }
+
     return { installPassed, findings: findings.slice(0, 2) };
   }
 
@@ -370,6 +394,32 @@ export function buildReviewerDiagnostic(
             ? `Você pode instalar ${hList} manualmente (por exemplo com \`conda install -c bioconda ${helpers.join(" ")}\`) e conferir os caminhos no \`$PATH\`${configList ? ` ou em ${configList}` : ""}.`
             : `Install ${hList} manually (for example via \`conda install -c bioconda ${helpers.join(" ")}\`) and verify their paths on \`$PATH\`${configList ? ` or in ${configList}` : ""}.`,
     });
+  }
+
+  // Signal 2F: POSIX shell exit 127 when the invoked command uses a path containing '/'
+  if (findings.length < 2 && /\[exit\s+127\]/.test(runLogText)) {
+    const mSlashExe = runLogText.match(
+      /(?:\/bin\/(?:ba)?sh|(?:\b|^)(?:ba)?sh):\s*(?:line \d+:\s*|\d+:\s*)?([^\s:'"`]+\/[^\s:'"`]+):\s*No such file or directory/i,
+    );
+    if (mSlashExe?.[1]) {
+      const invokedPath = stripContainerPrefix(mSlashExe[1]);
+      const exeBase = invokedPath.split("/").pop() || invokedPath;
+      findings.push({
+        id: "missing_invoked_executable",
+        where:
+          lang === "es"
+            ? `El entorno base se construyó sin errores, pero el comando invoca el ejecutable en \`${invokedPath}\` y ese binario no existe en esa ruta (\`exit 127\`), ya sea porque falta el paso que compila \`${exeBase}\` o porque el ejemplo usa una ruta relativa fuera de la raíz del repositorio.`
+            : lang === "pt"
+              ? `O ambiente base foi construído sem erros, mas o comando invoca o executável em \`${invokedPath}\` e esse binário não existe nesse caminho (\`exit 127\`), seja por faltar a etapa que compila \`${exeBase}\` ou porque o exemplo usa um caminho relativo fora da raiz do repositório.`
+              : `The base environment built cleanly, yet the command invokes \`${invokedPath}\` and no binary exists at that path (\`exit 127\`), either because the step compiling \`${exeBase}\` is undocumented or because the example uses a relative path outside the repository root.`,
+        tryNext:
+          lang === "es"
+            ? `Documentá en \`README.md\` el paso que compila o instala \`${exeBase}\` dentro del entorno y actualizá el ejemplo para invocar \`${exeBase}\` desde la raíz del repositorio (o directamente desde \`$PATH\`).`
+            : lang === "pt"
+              ? `Documente no \`README.md\` a etapa que compila ou instala \`${exeBase}\` no ambiente e atualize o exemplo para invocar \`${exeBase}\` a partir da raiz do repositório (ou diretamente do \`$PATH\`).`
+              : `Document in \`README.md\` the step that compiles or installs \`${exeBase}\` into the environment, and update the example to invoke \`${exeBase}\` from the repository root (or directly from \`$PATH\`).`,
+      });
+    }
   }
 
   // Signal 2E: The program could not open a file the command names

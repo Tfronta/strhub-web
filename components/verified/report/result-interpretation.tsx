@@ -72,9 +72,15 @@ function extractTerminalSignals(text: string): {
   const configHint = mConfig?.[1] ? cleanDetectedPath(mConfig[1]) : null;
 
   const mCmd = text.match(
-    /(?:bash:\s*(?:line \d+:\s*)?|\/bin\/sh:\s*\d*:\s*)([A-Za-z0-9_.-]+):\s*(?:command )?not found/i,
+    /(?:(?:\/bin\/)?(?:ba)?sh:\s*(?:line \d+:\s*|\d+:\s*)?)([A-Za-z0-9_.-]+):\s*(?:command )?not found/i,
   );
-  const missingCmd = mCmd?.[1] ?? null;
+  const mSlashCmd127 =
+    exitCode === 127
+      ? text.match(
+          /(?:(?:\/bin\/)?(?:ba)?sh:\s*(?:line \d+:\s*|\d+:\s*)?)([^\s:'"`]+\/[^\s:'"`]+):\s*No such file or directory/i,
+        )
+      : null;
+  const missingCmd = mCmd?.[1] ?? (mSlashCmd127?.[1] ? cleanDetectedPath(mSlashCmd127[1]) : null);
 
   const mExc = text.match(
     /\b([A-Z][A-Za-z0-9_]*(?:Error|Exception)):\s*([^\n]{3,95})/,

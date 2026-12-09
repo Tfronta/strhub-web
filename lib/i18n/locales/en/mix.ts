@@ -7,6 +7,7 @@ mixProfiles: {
     "This simulator shows how two or three DNA profiles behave when mixed, in both capillary electrophoresis (CE) and NGS. It helps users understand how peak heights shift, how stutter artifacts appear, and how minor alleles can become hidden or confused with noise, illustrating the real complexity of interpreting mixed profiles in forensic genetics. **Profiles are derived from open-access 1000 Genomes samples. For educational purposes only, not validated for forensic casework interpretation.**",
   controls: {
     locus: "Locus",
+    locusNotOffered: "{locus} is not offered: it has no genotype for {samples}.",
     sampleA: "Sample A",
     sampleB: "Sample B",
     ratioA: "Ratio A",
@@ -137,6 +138,7 @@ mixProfiles: {
     degradationKTooltip: "Degradation coefficient k (per 100 bp): Simulates preferential signal loss in longer fragments due to DNA damage. Typical values: 0.010 (good quality), 0.015–0.020 (difficult samples), >0.020 (severely degraded). Higher k results in greater peak height loss for longer alleles.",
     noiseBaseTooltip: "Baseline noise (RFU): Simulates background fluorescence noise in capillary electrophoresis. Higher values produce more small peaks and baseline fluctuation, as seen in real samples with inhibitors or contamination.",
     stutterLevelTooltip: "Stutter level (×): Didactic factor that multiplies or reduces the modeled stutter intensity for this marker. 1.0 = realistic rate (per kit validation). >1.0 = exaggerated for teaching (e.g., to show how stutter can be confused with a minor allele).",
+    inputWarning: "Check the parameters: AT must not be higher than ST, k is used between 0 and 0.03, noise from 0 and stutter level between 0.5 and 2. Values outside these ranges are adjusted for the simulation.",
   },
   quickGuide: {
     title: "Quick Guide for DNA Mixture Configuration",
@@ -158,7 +160,6 @@ mixProfiles: {
       description: "Longer alleles generally show more noticeable stutter.",
       fga: "FGA",
       d18s51: "D18S51",
-      d21s11: "D21S11",
       d2s1338: "D2S1338",
     },
     simulation: {

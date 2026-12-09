@@ -72,7 +72,6 @@ import { markerStatisticsCE } from "@/app/marker/[id]/markerStatisticsCE";
 import { markerStatistics1000G } from "@/app/marker/[id]/markerStatistics1000G";
 import { markerStatisticsRAO } from "@/app/marker/[id]/markerStatisticsRAO";
 import { markerData } from "@/lib/markerData";
-import * as XLSX from "xlsx";
 
 type DataType = "CE" | "NGS";
 type DatasetId = "CE" | "1000G" | "RAO";
@@ -99,6 +98,9 @@ interface FrequencyRow {
 
 /** One locus in one population, with the forensic parameters its source publishes. */
 type ParameterRow = { locus: string; population: string } & Record<string, string | number | null>;
+
+/** Concept DOI of the STRhub release archive (Zenodo); also in app/layout.tsx. */
+const STRHUB_DOI = "10.5281/zenodo.22831681";
 
 // Parameters each source publishes, under its own labels: pop.STR for CE, and
 // Genes 2022 ST3 / Valle-Silva et al. 2022 ST9 for the NGS datasets.
@@ -532,35 +534,93 @@ export function DownloadPanel() {
   const exportRows: Array<Record<string, string | number | null>> =
     viewType === "parameters" ? filteredParameterData : pivotTableData;
 
+  // What a downloaded file contains, written into the file itself: a table
+  // filtered to one locus must not look like a dataset that only has one.
+  const lociOf = (rows: ReadonlyArray<{ locus: string }>) =>
+    Array.from(new Set(rows.map((row) => row.locus))).sort();
+  const activeLocusFilter =
+    locusFilter && locusFilter !== "all" ? locusFilter : "";
+  // The allele filter applies to the frequency and genotype tables only.
+  const activeAlleleFilter =
+    viewType === "parameters" ? "" : alleleFilter.trim();
+  const exportProvenance = () => ({
+    dataset: currentDataset?.name || "",
+    datasetId: selectedDataset,
+    technology: currentDataset?.technology || "",
+    populations: Array.from(selectedPopulations),
+    dataType: viewType,
+    ...(viewType === "parameters" ? { source: parametersSource } : {}),
+    ...(currentDataset?.publicationUrl
+      ? { publication: currentDataset.publicationUrl }
+      : {}),
+    locusFilter: activeLocusFilter || null,
+    alleleFilter: activeAlleleFilter || null,
+    lociIncluded: lociOf(
+      viewType === "parameters" ? filteredParameterData : filteredTableData,
+    ),
+    lociBeforeFilters: lociOf(
+      viewType === "parameters" ? parameterData : tableData,
+    ).length,
+    strhubDoi: STRHUB_DOI,
+    strhubBuild: process.env.NEXT_PUBLIC_BUILD_COMMIT || null,
+    generated: new Date().toISOString(),
+  });
+
+  // File names carry the filters too, for the CSV, which has no metadata block.
+  const exportFileName = (extension: string) => {
+    const safe = (value: string) => value.replace(/[^A-Za-z0-9.]+/g, "-");
+    return [
+      "datasets",
+      selectedDataset,
+      viewType,
+      Array.from(selectedPopulations).join("-"),
+      ...(activeLocusFilter ? [`locus-${safe(activeLocusFilter)}`] : []),
+      ...(activeAlleleFilter ? [`allele-${safe(activeAlleleFilter)}`] : []),
+    ].join("_") + `.${extension}`;
+  };
+
   // Download Excel
-  const handleDownloadExcel = () => {
+  const handleDownloadExcel = async () => {
     if (exportRows.length === 0) return;
 
     // Use pivot table data where each population is a column
-    const ws = XLSX.utils.json_to_sheet(exportRows);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, "Data");
-
-    // Add metadata sheet
-    const metadata = [
-      { Key: "Dataset", Value: currentDataset?.name || "" },
-      { Key: "Technology", Value: currentDataset?.technology || "" },
-      { Key: "Populations", Value: Array.from(selectedPopulations).join(", ") },
-      { Key: "Data Type", Value: viewType },
-      ...(viewType === "parameters"
-        ? [{ Key: "Source", Value: parametersSource }]
-        : []),
-      { Key: "Generated", Value: new Date().toISOString() },
+    const headers = Object.keys(exportRows[0]);
+    const data = [
+      headers,
+      ...exportRows.map((row) => headers.map((h) => row[h] ?? null)),
     ];
-    const metadataWs = XLSX.utils.json_to_sheet(metadata);
-    XLSX.utils.book_append_sheet(wb, metadataWs, "Metadata");
 
-    XLSX.writeFile(
-      wb,
-      `datasets_${selectedDataset}_${viewType}_${Array.from(
-        selectedPopulations,
-      ).join("-")}.xlsx`,
-    );
+    // Metadata sheet: what was exported, from where, with which filters.
+    const provenance = exportProvenance();
+    const metadata: Array<[string, string | number]> = [
+      ["Key", "Value"],
+      ["Dataset", provenance.dataset],
+      ["Technology", provenance.technology],
+      ["Populations", provenance.populations.join(", ")],
+      ["Data Type", provenance.dataType],
+      ...(provenance.source
+        ? ([["Source", provenance.source]] as Array<[string, string]>)
+        : []),
+      ...(provenance.publication
+        ? ([["Publication", provenance.publication]] as Array<[string, string]>)
+        : []),
+      ["Locus filter", provenance.locusFilter ?? "none"],
+      ["Allele filter", provenance.alleleFilter ?? "none"],
+      ["Loci in this file", provenance.lociIncluded.length],
+      ["Loci before filters", provenance.lociBeforeFilters],
+      ["Loci", provenance.lociIncluded.join(", ")],
+      ["STRhub DOI", provenance.strhubDoi],
+      ...(provenance.strhubBuild
+        ? ([["STRhub build", provenance.strhubBuild]] as Array<[string, string]>)
+        : []),
+      ["Generated", provenance.generated],
+    ];
+
+    const { default: writeExcelFile } = await import("write-excel-file/browser");
+    await writeExcelFile([
+      { data, sheet: "Data" },
+      { data: metadata, sheet: "Metadata" },
+    ]).toFile(exportFileName("xlsx"));
   };
 
   // Download CSV
@@ -591,9 +651,7 @@ export function DownloadPanel() {
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `datasets_${selectedDataset}_${viewType}_${Array.from(
-      selectedPopulations,
-    ).join("-")}.csv`;
+    a.download = exportFileName("csv");
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -604,15 +662,10 @@ export function DownloadPanel() {
   const handleDownloadJSON = () => {
     if (!hasRows) return;
 
+    // The same rows the table shows: the filters apply to every format.
     const exportData = {
-      dataset: currentDataset?.name || "",
-      datasetId: selectedDataset,
-      technology: currentDataset?.technology || "",
-      populations: Array.from(selectedPopulations),
-      dataType: viewType,
-      ...(viewType === "parameters" ? { source: parametersSource } : {}),
-      generated: new Date().toISOString(),
-      data: viewType === "parameters" ? filteredParameterData : tableData,
+      ...exportProvenance(),
+      data: viewType === "parameters" ? filteredParameterData : filteredTableData,
     };
 
     const blob = new Blob([JSON.stringify(exportData, null, 2)], {
@@ -621,9 +674,7 @@ export function DownloadPanel() {
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `datasets_${selectedDataset}_${viewType}_${Array.from(
-      selectedPopulations,
-    ).join("-")}.json`;
+    a.download = exportFileName("json");
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

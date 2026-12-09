@@ -107,6 +107,11 @@ export default function PrivacyPage() {
           <p>{p("hosting.body")}</p>
         </Section>
 
+        <Section heading={p("services.heading")}>
+          <p>{p("services.igv")}</p>
+          <p>{p("services.articles")}</p>
+        </Section>
+
         <Section heading={p("rights.heading")}>
           <p>{p("rights.body")}</p>
           <Button asChild variant="outline" size="sm" className="mt-2">

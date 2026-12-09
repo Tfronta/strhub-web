@@ -150,9 +150,10 @@ function getSampleAlleles(locusId: LocusId, sampleId: SampleId): number[] {
   return SAMPLE_DATABASE[sampleId]?.loci?.[locusId]?.alleles ?? [];
 }
 
+// Upper-case: looked up with locusId.toUpperCase().
 const LONG_LOCI = new Set([
-  "PentaE",
-  "PentaD",
+  "PENTAE",
+  "PENTAD",
   "FGA",
   "D21S11",
   "D18S51",
@@ -188,38 +189,39 @@ function splitByHb(nAlleles: number, cv: number, rand: () => number) {
 }
 
 /* ============== Presets de stutter ============== */
+// Tasas de stutter en CE por locus (posiciones -1 y +1) que usa el modelo.
 
 const STUTTER_CE: Record<
   string,
   { minus1: number; minus2?: number; plus1?: number; sd?: number }
 > = {
-  CSF1PO: { minus1: 0.111, plus1: 0.037 },          // de Luciellen
-  D3S1358: { minus1: 0.135, plus1: 0.017 },         // de Luciellen
-  D18S51: { minus1: 0.146, plus1: 0.028 },          // de Luciellen
-  D21S11: { minus1: 0.127, plus1: 0.028 },          // de Luciellen
-  FGA: { minus1: 0.124, plus1: 0.028 },             // de Luciellen
-  PentaE: { minus1: 0.072, plus1: 0.019 },          // de Luciellen
-  D16S539: { minus1: 0.120, plus1: 0.030 },         // de Luciellen
-  D2S1338: { minus1: 0.136, plus1: 0.022 },         // de Luciellen
-  D1S1656: { minus1: 0.143, plus1: 0.023 },         // de Luciellen
-  D2S441: { minus1: 0.090, plus1: 0.018 },          // de Luciellen
-  D10S1248: { minus1: 0.130, plus1: 0.013 },        // de Luciellen
-  D13S317: { minus1: 0.103, plus1: 0.022 },         // de Luciellen
-  PentaD: { minus1: 0.045, plus1: 0.037 },          // de Luciellen
-  TH01: { minus1: 0.048, plus1: 0.015 },            // de Luciellen
-  vWA: { minus1: 0.144, plus1: 0.027 },             // de Luciellen
-  D12S391: { minus1: 0.174, plus1: 0.027 },         // de Luciellen
-  D19S433: { minus1: 0.121, plus1: 0.026 },         // de Luciellen
-  SE33: { minus1: 0.161, plus1: 0.033 },            // de Luciellen
-  D22S1045: { minus1: 0.168, plus1: 0.090 },        // de Luciellen
-  // Los que no aparecen en Luciellen, mantengo tus originales o default
-  D5S818: { minus1: 0.111, plus1: 0.023 },          // de Luciellen (D5S818)
-  D7S820: { minus1: 0.097, plus1: 0.018 },          // de Luciellen
-  D8S1179: { minus1: 0.118, plus1: 0.034 },         // de Luciellen
-  TPOX: { minus1: 0.054, plus1: 0.011 },            // de Luciellen
+  CSF1PO: { minus1: 0.111, plus1: 0.037 },
+  D3S1358: { minus1: 0.135, plus1: 0.017 },
+  D18S51: { minus1: 0.146, plus1: 0.028 },
+  D21S11: { minus1: 0.127, plus1: 0.028 },
+  FGA: { minus1: 0.124, plus1: 0.028 },
+  PentaE: { minus1: 0.072, plus1: 0.019 },
+  D16S539: { minus1: 0.120, plus1: 0.030 },
+  D2S1338: { minus1: 0.136, plus1: 0.022 },
+  D1S1656: { minus1: 0.143, plus1: 0.023 },
+  D2S441: { minus1: 0.090, plus1: 0.018 },
+  D10S1248: { minus1: 0.130, plus1: 0.013 },
+  D13S317: { minus1: 0.103, plus1: 0.022 },
+  PentaD: { minus1: 0.045, plus1: 0.037 },
+  TH01: { minus1: 0.048, plus1: 0.015 },
+  vWA: { minus1: 0.144, plus1: 0.027 },
+  D12S391: { minus1: 0.174, plus1: 0.027 },
+  D19S433: { minus1: 0.121, plus1: 0.026 },
+  SE33: { minus1: 0.161, plus1: 0.033 },
+  D22S1045: { minus1: 0.168, plus1: 0.090 },
+  D5S818: { minus1: 0.111, plus1: 0.023 },
+  D7S820: { minus1: 0.097, plus1: 0.018 },
+  D8S1179: { minus1: 0.118, plus1: 0.034 },
+  TPOX: { minus1: 0.054, plus1: 0.011 },
 };
 
-const DEFAULT_STUTTER_CE = { minus1: 0.10, plus1: 0.02 };  // media razonable de Luciellen
+// Tasa por defecto para un locus sin entrada en la tabla.
+const DEFAULT_STUTTER_CE = { minus1: 0.10, plus1: 0.02 };
 /* ===================== Outputs ===================== */
 
 // CORE output: señal pura (sin umbrales)
@@ -248,7 +250,7 @@ function buildCoreSeed(args: {
   p: CEParams;
 }) {
   const { locusId, contributors, dnaInputNg, p } = args;
-  // OJO: no incluir AT/ST aquí.
+  // No incluir AT/ST aquí.
   return (
     p.seed ??
     [
@@ -281,7 +283,6 @@ export function simulateCECore(args: {
   const { locusId, contributors, dnaInputNg, params = {} } = args;
   const p: CEParams = { ...DEFAULT_CE, ...params };
   const st = STUTTER_CE[locusId] ?? DEFAULT_STUTTER_CE;
-  console.log(`Locus ${locusId}: using ${STUTTER_CE[locusId] ? 'specific rates' : 'DEFAULT_STUTTER_CE'} (minus1: ${st.minus1})`);
   const catalogAlleles = getCatalogAlleles(locusId);
 
   const LOCUS_LENGTH_META: Record<
@@ -305,11 +306,11 @@ export function simulateCECore(args: {
     D5S818: { alleleRef: 11, Lref: 210, motifLen: 4 },
     D7S820: { alleleRef: 10, Lref: 200, motifLen: 4 },
     D8S1179: { alleleRef: 12, Lref: 210, motifLen: 4 },
-    PentaD: { alleleRef: 9, Lref: 390, motifLen: 5 },
-    PentaE: { alleleRef: 10, Lref: 430, motifLen: 5 },
+    PENTAD: { alleleRef: 9, Lref: 390, motifLen: 5 },
+    PENTAE: { alleleRef: 10, Lref: 430, motifLen: 5 },
     TH01: { alleleRef: 7, Lref: 180, motifLen: 4 },
     TPOX: { alleleRef: 8, Lref: 190, motifLen: 4 },
-    vWA: { alleleRef: 16, Lref: 330, motifLen: 4 },
+    VWA: { alleleRef: 16, Lref: 330, motifLen: 4 },
   };
   const defaultMeta = { alleleRef: 10, Lref: 200, motifLen: 4 };
 
@@ -328,7 +329,7 @@ export function simulateCECore(args: {
     return meta.Lref + meta.motifLen * (allele - meta.alleleRef);
   };
 
-  // ✅ Seed determinista SIN AT/ST
+  // Seed determinista, sin AT/ST
   const seedStr = buildCoreSeed({ locusId, contributors, dnaInputNg, p });
   const rand = mulberry32(hash32(seedStr));
 
@@ -358,7 +359,7 @@ export function simulateCECore(args: {
     const dnaEff = dnaInputNg * c.proportion * p.locusEff;
     const scaleRFU = p.kappaRFU * dnaEff;
 
-    if (alleles.length === 2) {
+    if (alleles.length === 2 && alleles[0] !== alleles[1]) {
       // Heterozygote: smaller allele (by repeat size) gets major RFU, larger allele gets minor RFU.
       const smallerAllele = Math.min(alleles[0], alleles[1]);
       const largerAllele = Math.max(alleles[0], alleles[1]);
@@ -439,10 +440,9 @@ export function simulateCECore(args: {
       meanStutterRFU1 > 0
         ? Math.max(0, lognormal(meanStutterRFU1, stutterSigmaLN, rand))
         : 0;
-    stutterRFU1 = clamp(stutterRFU1, 0.08 * degradedRFU, 0.20 * degradedRFU);
+    stutterRFU1 = Math.min(stutterRFU1, maxRate * degradedRFU);
     const m1 = getStutterPosition(aNum, -1);
-    const isValidStutter1 = catalogAlleles.has(m1) || Math.abs(m1 - aNum) === 1;
-    console.log(`Parent ${aNum} stutter -1: baseRate ${baseRate1}, s1 ${s1}, mean ${meanStutterRFU1}, final RFU ${stutterRFU1} (${(stutterRFU1 / degradedRFU * 100).toFixed(1)}%)`);
+    const isValidStutter1 = catalogAlleles.has(m1) || Math.abs(Math.abs(m1 - aNum) - 1) < 1e-9;
     if (isValidStutter1 && stutterRFU1 > 0) {
       const e1: MapEntry =
         map.get(m1) ?? {
@@ -464,9 +464,9 @@ export function simulateCECore(args: {
         meanStutterRFU2 > 0
           ? Math.max(0, lognormal(meanStutterRFU2, stutterSigmaLN, rand))
           : 0;
-      stutterRFU2 = clamp(stutterRFU2, 0.01 * degradedRFU, 0.05 * degradedRFU);
+      stutterRFU2 = Math.min(stutterRFU2, maxRate * degradedRFU);
       const m2 = getStutterPosition(aNum, -2);
-      const isValidStutter2 = catalogAlleles.has(m2) || Math.abs(m2 - aNum) === 2;
+      const isValidStutter2 = catalogAlleles.has(m2) || Math.abs(Math.abs(m2 - aNum) - 2) < 1e-9;
       if (typeof process !== "undefined" && process.env?.NODE_ENV === "development") {
         console.log(`Parent ${aNum} stutter -2: baseRate ${baseRate2}, s2 ${s2}, mean ${meanStutterRFU2}, final RFU ${stutterRFU2} (${(stutterRFU2 / degradedRFU * 100).toFixed(1)}%)`);
       }
@@ -486,15 +486,15 @@ export function simulateCECore(args: {
 
     if (st.plus1) {
       const baseRateP = st.plus1 * stutterScale;
-      const sp = Math.max(0.01, Math.min(baseRateP + gaussian(rand) * sdev, maxRate));
+      const sp = Math.max(0, Math.min(baseRateP + gaussian(rand) * sdev, maxRate));
       const meanStutterRFUP = degradedRFU * sp;
       let stutterRFUP =
         meanStutterRFUP > 0
           ? Math.max(0, lognormal(meanStutterRFUP, stutterSigmaLN, rand))
           : 0;
-      stutterRFUP = clamp(stutterRFUP, 0.01 * degradedRFU, 0.05 * degradedRFU);
+      stutterRFUP = Math.min(stutterRFUP, maxRate * degradedRFU);
       const p1 = getStutterPosition(aNum, 1);
-      const isValidStutterP = catalogAlleles.has(p1) || Math.abs(p1 - aNum) === 1;
+      const isValidStutterP = catalogAlleles.has(p1) || Math.abs(Math.abs(p1 - aNum) - 1) < 1e-9;
       if (typeof process !== "undefined" && process.env?.NODE_ENV === "development") {
         console.log(`Parent ${aNum} stutter +1: baseRate ${baseRateP}, sp ${sp}, mean ${meanStutterRFUP}, final RFU ${stutterRFUP} (${(stutterRFUP / degradedRFU * 100).toFixed(1)}%)`);
       }
@@ -513,7 +513,7 @@ export function simulateCECore(args: {
     }
   }
 
-  // Baseline/noise: ✅ NO depende de AT
+  // Baseline/noise: no depende de AT
   const baselineRFU = Math.max(0, p.baselineMu + gaussian(rand) * p.baselineSd);
 
   const allelesPresent = [...map.keys()];

@@ -11,7 +11,7 @@ consent: {
 privacy: {
   title: "Privacidad",
   lead: "Qué mide STRhub, para qué y cómo desactivarlo.",
-  updated: "Última actualización: 11 de noviembre de 2026",
+  updated: "Última actualización: 1 de diciembre de 2026",
   who: {
     heading: "Quién es responsable",
     body: "STRhub es un proyecto de acceso abierto mantenido por Tamara Frontanilla. Para cualquier consulta sobre tus datos, escribinos a",
@@ -47,6 +47,11 @@ privacy: {
   hosting: {
     heading: "Alojamiento",
     body: "El sitio funciona en Vercel, que trata datos técnicos como tu dirección IP para servir las páginas y proteger el servicio.",
+  },
+  services: {
+    heading: "Otros servicios que el sitio contacta",
+    igv: "El visor IGV carga la referencia GRCh38 desde igv.org y el UCSC Genome Browser cuando cargás las lecturas. Esos servidores ven tu dirección IP y la región que se muestra.",
+    articles: "Las imágenes de los artículos las sirve Contentful, que ve tu dirección IP cuando una página las carga.",
   },
   rights: {
     heading: "Tu elección",

@@ -123,7 +123,6 @@ export const SAMPLE_DATABASE: Record<string, SampleProfile> = {
       D18S51: { alleles: [15, 16] },
       D19S433: { alleles: [13, 14.2] },
       D1S1656: { alleles: [11, 15] },
-      D21S11: { alleles: [29, 30] },
       D22S1045: { alleles: [10, 17] },
       D2S1338: { alleles: [20, 22] },
       D2S441: { alleles: [14, 14] },
@@ -150,7 +149,6 @@ export const SAMPLE_DATABASE: Record<string, SampleProfile> = {
       D18S51: { alleles: [14, 14] },
       D19S433: { alleles: [13, 13] },
       D1S1656: { alleles: [15, 17.3] },
-      D21S11: { alleles: [30, 31] },
       D22S1045: { alleles: [16, 16] },
       D2S1338: { alleles: [22, 24] },
       D2S441: { alleles: [10, 14] },
@@ -287,6 +285,24 @@ export const LOCI_ORDER: LocusId[] = (() => {
   return Array.from(candidates)
     .filter((locus) => entries.every(([id, sample]) => locus in sample.loci || isNoCall(id, locus)))
     .sort() as LocusId[];
+})();
+
+// Loci some samples have and LOCI_ORDER leaves out, with the samples that lack
+// them. Shown next to the locus selector, so a locus that is absent reads as
+// "not genotyped for every sample" and not as a locus the panel never had.
+export const LOCI_NOT_OFFERED: Array<{ locus: string; missingIn: string[] }> = (() => {
+  const entries = Object.entries(SAMPLE_DATABASE);
+  const offered = new Set<string>(LOCI_ORDER);
+  const candidates = new Set(entries.flatMap(([, sample]) => Object.keys(sample.loci)));
+  return Array.from(candidates)
+    .filter((locus) => !offered.has(locus))
+    .sort()
+    .map((locus) => ({
+      locus,
+      missingIn: entries
+        .filter(([id, sample]) => !(locus in sample.loci) && !isNoCall(id, locus))
+        .map(([id]) => id),
+    }));
 })();
 
 // ----------------------------------------------------
@@ -671,15 +687,6 @@ export function simulateMixtureForLocus({
         // Store degraded RFU in map
         const label = formatAlleleLabel(alleleValue);
         addToMap(trueMap, label, rfuDegraded, contrib.label);
-        
-        // Debug logging: verify degradation is applied correctly
-        // Log first few peaks for verification (can be removed in production)
-        // Format: console.debug('DEG TEST', allele, k, rfuRaw, rfuDegraded, rfuFinal);
-        // Increasing k must lower both rfuDegraded and rfuFinal
-        if (idx === 0 && degradationKPer100bp && degradationKPer100bp > 0) {
-          // Log first allele of first contributor for verification
-          console.debug('DEG TEST', alleleValue, degradationKPer100bp, rfuRaw.toFixed(1), rfuDegraded.toFixed(1), rfuDegraded.toFixed(1));
-        }
       });
     });
 
@@ -826,63 +833,6 @@ export function cePeaksToNGSRowsWithSeq(
     }
   }
 
-  // Get marker data for this locus (same source as Variant Alleles tab)
-  const markerEntry = getMarkerEntryByLocusId(locusId)
-  const markerSequences: Array<{
-    allele?: string;
-    pattern?: string;
-    sequence?: string;
-    isIsoallele?: boolean;
-  }> = Array.isArray(markerEntry?.sequences) ? markerEntry.sequences : []
-
-  // Debug log to inspect catalog structure
-  if (typeof console !== 'undefined' && console.log) {
-    console.log("NGS locus catalog", locusId, markerSequences.slice(0, 10))
-  }
-
-  // Helper: get variants for an allele from markerData
-  // Match by numeric repeat number from the allele field
-  const getVariantsForAllele = (alleleNumber: string | number): Array<{
-    repeatSequence?: string;
-    fullSequence?: string;
-    isIsoallele?: boolean;
-  }> => {
-    const num = typeof alleleNumber === 'number' ? alleleNumber : parseFloat(String(alleleNumber))
-    if (Number.isNaN(num)) return []
-    
-    const variants = markerSequences.filter((v: any) => {
-      // Extract numeric repeat number from allele field
-      // allele can be "7", "8", "12", "12.3", etc.
-      const variantAllele = v.allele
-      if (!variantAllele) return false
-      
-      // Parse the numeric part (handle cases like "12.3" or "12 iso")
-      const variantNum = parseFloat(String(variantAllele))
-      if (Number.isNaN(variantNum)) return false
-      
-      // Compare with tolerance for floating point
-      return Math.abs(variantNum - num) < 0.01
-    })
-
-    // Debug log to verify matching
-    if (typeof console !== 'undefined' && console.log) {
-      console.log(
-        "[NGS variants match]",
-        locusId,
-        "alleleNumber=",
-        alleleNumber,
-        "found=",
-        variants.length
-      )
-    }
-
-    return variants.map((v: any) => ({
-      repeatSequence: v.pattern,
-      fullSequence: v.sequence,
-      isIsoallele: v.isIsoallele || false,
-    }))
-  }
-
   // ---------------------------------------------------------------------------
   // Simulated read support (only for rows without HipSTR data)
   //
@@ -943,9 +893,6 @@ export function cePeaksToNGSRowsWithSeq(
     // Skip alleles with no coverage (they don't appear in peaks)
     if (totalCoverage <= 0) continue
 
-    // Get all variants for this allele from catalog
-    const variantsForAllele = getVariantsForAllele(alleleLabel)
-
     // Generate exactly copiesNeeded entries; prefer sample-specific NGS data when available
     for (let i = 0; i < copiesNeeded; i++) {
       const source = alleleToCopySources[alleleLabel]?.[i]
@@ -953,7 +900,7 @@ export function cePeaksToNGSRowsWithSeq(
       let fullSequence: string | '—' = '—'
       let fullSequenceSegments: { flank5?: string; repeat: string; flank3?: string } | undefined
       let isfgSegments: Array<{ t: string; c: string }> | undefined
-      let isIsoallele = copiesNeeded > 1 && i > 0
+      const isIsoallele = copiesNeeded > 1 && i > 0
 
       let rowCoverage: number | null = null
       if (source) {
@@ -1009,18 +956,9 @@ export function cePeaksToNGSRowsWithSeq(
           }
         }
       }
-      if (repeatSequence === '—' || fullSequence === '—') {
-        const variant = variantsForAllele.length > 0
-          ? variantsForAllele[i % variantsForAllele.length]
-          : null
-        if (variant) {
-          // Only fall back for the full DNA sequence. The catalog `pattern` is a
-          // STRbase bracketed string, NOT a STRNaming name, so it must not
-          // populate the STRNaming "Repeat Sequence" column.
-          if (fullSequence === '—') fullSequence = variant.fullSequence ?? '—'
-          isIsoallele = variant.isIsoallele || (copiesNeeded > 1 && i > 0)
-        }
-      }
+      // No fallback: a catalog sequence belongs to another individual and
+      // another window than the ISFG range, so a row without sample data
+      // shows "—" instead of borrowing one.
 
       const coveragePerCopy = copiesNeeded > 0
         ? Math.max(1, Math.floor(totalCoverage / copiesNeeded))

@@ -566,6 +566,7 @@ motifExplorerPage: {
     title: "Configuration",
     markerLabel: "STR marker",
     emptyState: "Please select a marker from the configuration panel.",
+    unknownMarker: "\"{marker}\" is not one of the markers shown here (FSSG v6.1 rows with their own sequence), so CSF1PO is shown.",
   },
   help: {
     general:

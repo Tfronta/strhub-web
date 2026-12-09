@@ -62,7 +62,10 @@ export async function GET(request: Request) {
       { items },
       {
         headers: {
-          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+          // Drafts are for the signed-in admin only: never in a shared cache.
+          "Cache-Control": preview
+            ? "private, no-store"
+            : "public, s-maxage=60, stale-while-revalidate=300",
         },
       },
     )

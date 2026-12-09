@@ -1,7 +1,12 @@
 const fs = require("fs");
 const path = require("path");
 
-const csvDir = "/Users/tfronta/Desktop";
+// Folder with the per-sample CSV files, given on the command line.
+const csvDir = process.argv[2];
+if (!csvDir) {
+  console.error("Usage: node scripts/merge-ngs-coverage.js <folder with the CSV files>");
+  process.exit(1);
+}
 const jsonDir = path.join(__dirname, "../sections/mix-profiles/data/ngs-haplotypes");
 const samples = ["HG02944", "HG00145", "HG00372", "HG00097", "HG01063"];
 

@@ -8,7 +8,7 @@
  */
 import crypto from "crypto";
 
-type Bucket = number[];
+type Bucket = { hits: number[]; windowMs: number };
 const buckets = new Map<string, Bucket>();
 const MAX_KEYS = 10_000;
 
@@ -25,10 +25,10 @@ export function rateLimit(
 ): RateLimitResult {
   const now = Date.now();
   const since = now - windowMs;
-  const hits = (buckets.get(key) ?? []).filter((t) => t > since);
+  const hits = (buckets.get(key)?.hits ?? []).filter((t) => t > since);
 
   if (hits.length >= max) {
-    buckets.set(key, hits);
+    buckets.set(key, { hits, windowMs });
     const oldest = hits[0];
     return {
       ok: false,
@@ -37,12 +37,13 @@ export function rateLimit(
   }
 
   hits.push(now);
-  buckets.set(key, hits);
+  buckets.set(key, { hits, windowMs });
 
-  // Keep the map bounded on long-lived processes.
+  // Keep the map bounded on long-lived processes. Each bucket is judged by its
+  // own window: a one-minute caller must not clear someone's one-hour lockout.
   if (buckets.size > MAX_KEYS) {
     for (const [k, v] of buckets) {
-      if (!v.some((t) => t > since)) buckets.delete(k);
+      if (!v.hits.some((t) => t > now - v.windowMs)) buckets.delete(k);
       if (buckets.size <= MAX_KEYS / 2) break;
     }
   }

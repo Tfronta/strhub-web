@@ -4,6 +4,20 @@ import { X } from "lucide-react"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import rehypeRaw from "rehype-raw"
+import rehypeSanitize, { defaultSchema } from "rehype-sanitize"
+
+// Article bodies come from Contentful and may hold raw HTML (rehype-raw).
+// Sanitize after parsing it: GitHub's allowlist, plus the tags the articles
+// use. Drops <script>, <iframe srcdoc>, <form>, <style>, on* handlers and
+// javascript: URLs, which would otherwise run on the strhub.app origin.
+const ARTICLE_SCHEMA = {
+  ...defaultSchema,
+  tagNames: [...(defaultSchema.tagNames ?? []), "figure", "figcaption"],
+  attributes: {
+    ...defaultSchema.attributes,
+    img: [...(defaultSchema.attributes?.img ?? []), "width", "height", "loading"],
+  },
+}
 
 function ImageLightbox({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
   useEffect(() => {
@@ -52,7 +66,7 @@ export default function MarkdownArticle({ markdown }: { markdown: string }) {
       <div id="cms-body" className="prose max-w-none">
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
-          rehypePlugins={[rehypeRaw]}
+          rehypePlugins={[rehypeRaw, [rehypeSanitize, ARTICLE_SCHEMA]]}
           components={{
             img: ({ src, alt }) => (
               <figure className="my-6" style={{ maxWidth: "min(100%, 760px)" }}>
@@ -96,13 +110,13 @@ export default function MarkdownArticle({ markdown }: { markdown: string }) {
             ),
             td: ({ node, ...props }) => <td className="border border-border px-3 py-2 text-[13px]" {...props} />,
             tr: ({ node, ...props }) => (
-              <tr className="odd:bg-background even:bg-muted/50 border-b border-border" {...props} />
+              <tr className="odd:bg-background even:bg-muted/40 border-b border-border" {...props} />
             ),
             code: ({ node, inline, className, children, ...props }: any) =>
               inline ? (
-                <code className="px-1 py-0.5 rounded bg-muted" {...props}>{children}</code>
+                <code className="px-1 py-0.5 rounded bg-muted text-foreground" {...props}>{children}</code>
               ) : (
-                <code className="block p-3 rounded bg-muted overflow-x-auto" {...props}>{children}</code>
+                <code className="block p-3 rounded bg-muted text-foreground overflow-x-auto" {...props}>{children}</code>
               ),
             h1: ({ node, ...props }) => <h1 className="mt-6 mb-3 font-semibold" {...props} />,
             h2: ({ node, ...props }) => <h2 className="mt-6 mb-3 font-semibold" {...props} />,

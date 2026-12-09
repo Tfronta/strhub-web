@@ -30,9 +30,12 @@ function isAuthOk(req: NextRequest) {
   return isAuthenticated(req);
 }
 
-// GET: lista (sin auth)
-export async function GET() {
+// GET: lista (solo admin; el dashboard ya envía el token)
+export async function GET(req: NextRequest) {
   try {
+    if (!isAuthOk(req)) {
+      return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+    }
     const entries = getStore();
     return NextResponse.json({ ok: true, entries }, { status: 200 });
   } catch (e: any) {

@@ -10,6 +10,7 @@ import {
   cePeaksToNGSRowsWithSeq,
   sampleOptions,
   LOCI_ORDER,
+  LOCI_NOT_OFFERED,
   type LocusId,
   type SampleId,
   type ContributorInput,
@@ -501,12 +502,12 @@ export default function MixProfilesDemo({
         hetCV: 0.15,
         sigmaLN: 0.25,
         locusEff: 0.95,
-        degrK: kDeg,
+        degrK: Math.min(0.03, Math.max(0, kDeg)),
         ampliconSize: 150,
-        baselineMu: noise,
-        baselineSd: Math.max(2, Math.round(noise * 0.45)),
+        baselineMu: Math.max(0, noise),
+        baselineSd: Math.max(2, Math.round(Math.max(0, noise) * 0.45)),
         stutter: { minus1: 0.06, minus2: 0.01, plus1: 0.005, sd: 0.02 },
-        stutterScale,
+        stutterScale: Math.min(2, Math.max(0.5, stutterScale)),
       },
     });
   }, [activeContributors, selectedMarker, kDeg, noise, stutterScale]);
@@ -545,7 +546,8 @@ export default function MixProfilesDemo({
       if (Number.isNaN(allele)) continue;
 
       if (p.kind === "true") {
-        if (p.rfu >= IT) {
+        // A peak under AT is never reported, whatever ST is set to.
+        if (p.rfu >= AT && p.rfu >= IT) {
           m.push({ allele, rfu: p.rfu, kind: "true" });
         } else if (p.rfu >= AT) {
           m.push({ allele, rfu: p.rfu, kind: "dropout" });
@@ -680,6 +682,14 @@ export default function MixProfilesDemo({
                 </PopoverContent>
               </Popover>
             </div>
+            {/* A locus left out is named, with the reason, instead of just missing. */}
+            {LOCI_NOT_OFFERED.map(({ locus, missingIn }) => (
+              <p key={locus} className="mt-2 text-xs text-muted-foreground">
+                {t("mixProfiles.controls.locusNotOffered")
+                  .replace("{locus}", locus)
+                  .replace("{samples}", missingIn.join(", "))}
+              </p>
+            ))}
             {/* Show true genotypes toggle */}
             <div className="mt-4 flex items-center gap-2">
               <Switch
@@ -1032,6 +1042,12 @@ export default function MixProfilesDemo({
                 />
               </div>
             </div>
+            {(AT > IT || AT < 0 || kDeg < 0 || kDeg > 0.03 || noise < 0 ||
+              stutterScale < 0.5 || stutterScale > 2) && (
+              <p role="alert" className="mt-2 text-xs text-amber-700 dark:text-amber-400">
+                {t("mixProfiles.parameters.inputWarning")}
+              </p>
+            )}
 
             {/* Y-axis scale toggle + presets */}
             <div className="mt-4 grid w-full grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-6">

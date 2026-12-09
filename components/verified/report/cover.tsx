@@ -535,7 +535,7 @@ export function Cover({
                       </span>
                     </div>
                     <p className="text-sm leading-relaxed text-muted-foreground">
-                      {t("verified.levels.card2How")}
+                      <InlineCodeText text={t("verified.levels.card2How")} />
                     </p>
                     <div className="border-t border-border/70 pt-2.5">
                       <p
@@ -697,14 +697,25 @@ export function Cover({
           );
         })()}
 
-        <div className="mt-4 border-t border-border pt-3.5">
-          <Link
-            href={GUIDE_URL}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
-          >
-            <span>{t("verified.levels.requirementsLink")}</span>
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
-          </Link>
+        <div className="mt-4 rounded-xl border border-border bg-muted/35 p-4 text-sm leading-relaxed">
+          <div className="flex items-start gap-2.5">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+            <div className="space-y-1.5">
+              <p className="text-muted-foreground">
+                <strong className="font-semibold text-foreground">
+                  {t("verified.levels.noForcingTitle")}
+                </strong>{" "}
+                <InlineCodeText text={t("verified.levels.noForcingBody")} />
+              </p>
+              <Link
+                href={GUIDE_URL}
+                className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline"
+              >
+                <span>{t("verified.levels.requirementsLink")}</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -101,10 +101,10 @@ export function PlatformSelectorCard({
   return (
     <section
       aria-labelledby="platform-selector-heading"
-      className="my-5 rounded-lg border border-teal-600/40 bg-teal-50/45 p-4 sm:p-5 dark:border-teal-500/40 dark:bg-teal-950/25"
+      className="my-5 rounded-lg border border-info/35 bg-info/5 p-4 sm:p-5 dark:bg-info/10"
     >
       <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-600/35 bg-teal-500/10 px-2.5 py-0.5 text-xs font-semibold text-teal-900 dark:text-teal-200">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-info/30 bg-info/10 px-2.5 py-0.5 text-xs font-semibold text-info dark:bg-info/20">
           <Dna className="h-3.5 w-3.5 shrink-0" aria-hidden />
           {t("verified.platformSelector.badge")}
         </span>
@@ -124,7 +124,7 @@ export function PlatformSelectorCard({
           type="button"
           disabled={selected !== null}
           onClick={() => runWithPlatform("short_reads")}
-          className="group flex items-center justify-between gap-3 rounded-lg border border-teal-700/30 bg-background px-4 py-3 text-left transition-colors hover:border-teal-600 hover:bg-teal-50/60 disabled:cursor-not-allowed disabled:opacity-65 dark:border-teal-500/35 dark:hover:bg-teal-950/40"
+          className="group flex items-center justify-between gap-3 rounded-lg border border-border bg-background px-4 py-3 text-left transition-colors hover:border-info/50 hover:bg-info/5 disabled:cursor-not-allowed disabled:opacity-65 dark:hover:bg-info/15"
         >
           <div className="min-w-0">
             <p className="text-sm font-semibold text-foreground">
@@ -137,9 +137,9 @@ export function PlatformSelectorCard({
             </p>
           </div>
           {selected === "short_reads" ? (
-            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-teal-600 dark:text-teal-400" aria-hidden />
+            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-info" aria-hidden />
           ) : (
-            <ArrowRight className="h-4 w-4 shrink-0 text-teal-700 transition-transform group-hover:translate-x-0.5 dark:text-teal-400" aria-hidden />
+            <ArrowRight className="h-4 w-4 shrink-0 text-info transition-transform group-hover:translate-x-0.5" aria-hidden />
           )}
         </button>
 
@@ -147,7 +147,7 @@ export function PlatformSelectorCard({
           type="button"
           disabled={selected !== null}
           onClick={() => runWithPlatform("long_reads")}
-          className="group flex items-center justify-between gap-3 rounded-lg border border-teal-700/30 bg-background px-4 py-3 text-left transition-colors hover:border-teal-600 hover:bg-teal-50/60 disabled:cursor-not-allowed disabled:opacity-65 dark:border-teal-500/35 dark:hover:bg-teal-950/40"
+          className="group flex items-center justify-between gap-3 rounded-lg border border-border bg-background px-4 py-3 text-left transition-colors hover:border-info/50 hover:bg-info/5 disabled:cursor-not-allowed disabled:opacity-65 dark:hover:bg-info/15"
         >
           <div className="min-w-0">
             <p className="text-sm font-semibold text-foreground">
@@ -160,9 +160,9 @@ export function PlatformSelectorCard({
             </p>
           </div>
           {selected === "long_reads" ? (
-            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-teal-600 dark:text-teal-400" aria-hidden />
+            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-info" aria-hidden />
           ) : (
-            <ArrowRight className="h-4 w-4 shrink-0 text-teal-700 transition-transform group-hover:translate-x-0.5 dark:text-teal-400" aria-hidden />
+            <ArrowRight className="h-4 w-4 shrink-0 text-info transition-transform group-hover:translate-x-0.5" aria-hidden />
           )}
         </button>
       </div>
@@ -170,7 +170,7 @@ export function PlatformSelectorCard({
       {error && (
         <p
           role="alert"
-          className="mt-3 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-xs sm:text-sm text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200"
+          className="mt-3 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs sm:text-sm text-destructive dark:bg-destructive/20"
         >
           {error}
         </p>

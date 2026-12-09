@@ -18,7 +18,7 @@
  */
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BookOpen, Terminal } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Diamond, Terminal } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import {
   type VerifiedInstrument,
@@ -674,7 +674,10 @@ export function VerifiedReportBody({
                     <ul className="space-y-1.5 text-sm text-muted-foreground">
                       {normalizedRecommendations.map((rec, idx) => (
                         <li key={`${idx}-${rec.slice(0, 48)}`} className="flex gap-2 leading-relaxed">
-                          <span className="mt-0.5 shrink-0 text-xs text-teal-600 dark:text-teal-400" aria-hidden="true">&#9670;</span>
+                          <Diamond
+                            className="mt-1.5 h-2.5 w-2.5 shrink-0 fill-current text-teal-600 dark:text-teal-400"
+                            aria-hidden
+                          />
                           <span><InlineCodeText text={rec} /></span>
                         </li>
                       ))}
@@ -837,8 +840,8 @@ export function VerifiedReportBody({
                 <Section n={next()} title={t("verified.trial.manualReview.nextStepsHeading")}>
                   {afterAssisted ??
                     (exactManualApproved && publishedManualHref ? (
-                      <div className="rounded-lg border border-teal-600/40 bg-teal-50/70 p-4 text-sm dark:border-teal-500/40 dark:bg-teal-950/30">
-                        <p className="text-xs font-semibold uppercase tracking-wide text-teal-800 dark:text-teal-300">
+                      <div className="rounded-lg border border-success/35 bg-success/5 p-4 text-sm dark:bg-success/10">
+                        <p className="text-xs font-semibold uppercase tracking-wide text-success">
                           {t("verified.trial.existingManual.tag")}
                         </p>
                         <h3 className="mt-1.5 text-base font-semibold text-foreground">
@@ -850,7 +853,7 @@ export function VerifiedReportBody({
                         <div className="mt-3">
                           <Link
                             href={publishedManualHref}
-                            className="inline-flex items-center gap-1.5 rounded-md bg-teal-600 px-3 py-1.5 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-teal-700 dark:bg-teal-600 dark:hover:bg-teal-500"
+                            className="inline-flex items-center gap-1.5 rounded-md border border-success/30 bg-success/10 px-3 py-1.5 text-xs sm:text-sm font-semibold text-success transition-colors hover:bg-success/15 dark:bg-success/20 dark:hover:bg-success/30"
                           >
                             <BookOpen className="h-3.5 w-3.5" aria-hidden />
                             <span>{t("verified.levels.openPublishedManual")}</span>

@@ -38,7 +38,7 @@ export default function DataPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <main className="container mx-auto px-4 py-6">
+      <div className="container mx-auto px-4 py-6">
         <div className="mb-6">
           <PageTitle
             title={t("datasets.hub.title")}
@@ -71,7 +71,7 @@ export default function DataPage() {
             <DownloadPanel />
           </TabsContent>
         </Tabs>
-      </main>
+      </div>
     </div>
   );
 }

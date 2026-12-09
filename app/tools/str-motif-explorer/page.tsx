@@ -5,6 +5,7 @@ import { Grid3x3, Settings } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { PageTitle } from "@/components/page-title";
 import {
   Select,
   SelectContent,
@@ -139,19 +140,12 @@ export default function MotifExplorerPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/40">
-      <section className="px-4 pt-12">
-        <div className="container mx-auto flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
-            <Grid3x3 className="h-5 w-5 text-primary-foreground" />
-          </div>
-          <span className="text-3xl font-bold text-gradient">{t("title")}</span>
+      <div className="container mx-auto px-4 py-8 space-y-6">
+        <div className="mb-6">
+          <PageTitle title={t("title")} description={t("subtitle")} />
         </div>
-      </section>
 
-      <div className="container mx-auto px-4 pb-12 pt-6">
-        <div className="mx-auto max-w-6xl">
-          <p className="mb-8 text-lg text-muted-foreground">{t("subtitle")}</p>
-
+        <div>
           <div className="grid gap-6 lg:grid-cols-[30%_70%]">
             {/* Configuration */}
             <Card className="border-0 bg-card/70 shadow-lg backdrop-blur-sm">
@@ -163,14 +157,14 @@ export default function MotifExplorerPage() {
               </CardHeader>
               <CardContent className="space-y-6 pt-0">
                 <div className="space-y-2">
-                  <Label className="text-base font-semibold text-foreground">
+                  <Label>
                     {t("configuration.markerLabel")}
                   </Label>
                   <Select
                     value={selectedMarkerId}
                     onValueChange={(id) => selectMarker(id, "selector")}
                   >
-                    <SelectTrigger className="h-11 text-base">
+                    <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -184,7 +178,6 @@ export default function MotifExplorerPage() {
                               <SelectItem
                                 key={m}
                                 value={m}
-                                className="text-base"
                               >
                                 {m}
                               </SelectItem>
@@ -197,7 +190,7 @@ export default function MotifExplorerPage() {
                 </div>
 
                 <div className="border-t pt-4">
-                  <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  <p className="text-sm leading-relaxed text-muted-foreground">
                     {t("help.general")}
                   </p>
                   <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
@@ -214,7 +207,7 @@ export default function MotifExplorerPage() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-7 px-3 text-xs"
+                      className="text-xs"
                       asChild
                     >
                       <a
@@ -249,7 +242,7 @@ export default function MotifExplorerPage() {
                       nomenclatureNote={nomenclatureNote}
                       referenceName={referenceNameOf(selectedMarkerId)}
                     />
-                    <div className="flex items-start gap-1.5 border-t pt-4 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                    <div className="flex items-start gap-1.5 border-t pt-4 text-xs leading-relaxed text-muted-foreground">
                       <span>{t("kits.note")}</span>
                       <InfoTip term="kitRange" />
                     </div>

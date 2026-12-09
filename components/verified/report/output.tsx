@@ -44,7 +44,7 @@ export function OutputPreviewCard({
           {t("verified.content.previewHeading")}
         </h3>
         {preview.truncated && !preview.binary && (
-          <span className="rounded-full border border-amber-500/40 bg-amber-50/70 px-2.5 py-0.5 text-xs font-medium text-amber-900 dark:border-amber-600/50 dark:bg-amber-950/35 dark:text-amber-300">
+          <span className="rounded-full border border-warning/30 bg-warning/10 px-2.5 py-0.5 text-xs font-medium text-warning dark:bg-warning/20">
             {t("verified.content.previewTruncated", {
               lines: String(preview.lines.length),
             })}
@@ -179,11 +179,11 @@ export function OutputContent({
   const format = io?.format?.toUpperCase();
 
   const statusCallout = contentUnverified ? (
-    <div className="mb-4 rounded-lg border border-amber-500/45 bg-amber-50/60 p-4 text-sm dark:border-amber-600/50 dark:bg-amber-950/25">
+    <div className="mb-4 rounded-lg border border-warning/35 bg-warning/5 p-4 text-sm dark:bg-warning/10">
       <div className="flex items-start gap-2.5">
-        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden />
+        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden />
         <div className="space-y-1">
-          <p className="font-semibold text-amber-950 dark:text-amber-200">
+          <p className="font-semibold text-foreground">
             {t("verified.content.unverifiedTitle")}
           </p>
           <p className="text-muted-foreground leading-relaxed">
@@ -195,7 +195,7 @@ export function OutputContent({
       </div>
     </div>
   ) : contentVerified && stats ? (
-    <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-teal-600/40 bg-teal-50/75 px-3 py-1 text-xs font-semibold text-teal-900 dark:border-teal-500/45 dark:bg-teal-950/40 dark:text-teal-200">
+    <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/10 px-3 py-1 text-xs font-semibold text-success dark:bg-success/20">
       <Check className="h-3.5 w-3.5 shrink-0" aria-hidden />
       <span>{t("verified.content.verifiedBadge")}</span>
     </div>
@@ -222,8 +222,8 @@ export function OutputContent({
                 className={cn(
                   "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs",
                   c.passed
-                    ? "border-teal-600/40 text-teal-700 dark:text-teal-400"
-                    : "border-red-500/40 text-red-700 dark:text-red-400",
+                    ? "border-success/30 bg-success/10 text-success dark:bg-success/20"
+                    : "border-destructive/30 bg-destructive/10 text-destructive dark:bg-destructive/20",
                 )}
               >
                 {c.passed ? <Check className="h-3 w-3" /> : <X className="h-3 w-3" />}
@@ -291,7 +291,7 @@ export function OutputContent({
             </div>
             <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-muted" role="img"
                  aria-label={t("verified.content.panelCoverageValue", { hit: String(coverage.hit), given: String(coverage.given) })}>
-              <div className="h-full rounded-full bg-teal-600" style={{ width: `${Math.round((coverage.hit / coverage.given) * 100)}%` }} />
+              <div className="h-full rounded-full bg-success" style={{ width: `${Math.round((coverage.hit / coverage.given) * 100)}%` }} />
             </div>
             {coverage.notCalled.length > 0 && (
               <p className="mt-2 text-sm">

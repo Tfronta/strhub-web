@@ -114,25 +114,25 @@ function rowToneClasses(
   if (anyPass) {
     return {
       cardBorder:
-        "border-teal-600/30 bg-teal-50/20 hover:border-teal-600/65 dark:border-teal-600/35 dark:bg-teal-950/20",
+        "border-success/30 bg-success/5 hover:border-success/55 dark:bg-success/10",
       ctaStyle:
-        "border-teal-600/35 text-teal-800 hover:bg-teal-100/70 dark:text-teal-200 dark:hover:bg-teal-950/60",
+        "border-success/30 text-success hover:bg-success/15 dark:hover:bg-success/25",
     };
   }
   if (auto.kind === "pass_adjusted") {
     return {
       cardBorder:
-        "border-amber-500/40 bg-amber-50/25 hover:border-amber-600/65 dark:border-amber-500/40 dark:bg-amber-950/20",
+        "border-warning/30 bg-warning/5 hover:border-warning/55 dark:bg-warning/10",
       ctaStyle:
-        "border-amber-600/40 text-amber-900 hover:bg-amber-100/70 dark:text-amber-200 dark:hover:bg-amber-950/60",
+        "border-warning/30 text-warning hover:bg-warning/15 dark:hover:bg-warning/25",
     };
   }
   if (auto.kind === "fail" || manual?.kind === "fail") {
     return {
       cardBorder:
-        "border-red-500/30 bg-red-50/20 hover:border-red-500/65 dark:border-red-500/35 dark:bg-red-950/20",
+        "border-destructive/30 bg-destructive/5 hover:border-destructive/55 dark:bg-destructive/10",
       ctaStyle:
-        "border-red-500/35 text-red-800 hover:bg-red-100/70 dark:text-red-200 dark:hover:bg-red-950/60",
+        "border-destructive/30 text-destructive hover:bg-destructive/15 dark:hover:bg-destructive/25",
     };
   }
   return {
@@ -314,18 +314,20 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
             {t("verified.requirementsHint")}
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href="/verified/submit"
-              className="shrink-0 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+            <Button asChild>
+              <Link href="/verified/submit">
+                {t("verified.submit.cta")}
+              </Link>
+            </Button>
+            <Button
+              variant="outline"
+              asChild
+              className="hover:bg-muted hover:text-foreground"
             >
-              {t("verified.submit.cta")}
-            </Link>
-            <Link
-              href={GUIDE_URL}
-              className="shrink-0 inline-flex items-center gap-1.5 rounded-md border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted"
-            >
-              {t("verified.requirementsCta")}
-            </Link>
+              <Link href={GUIDE_URL}>
+                {t("verified.requirementsCta")}
+              </Link>
+            </Button>
           </div>
         </div>
 

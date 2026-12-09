@@ -14,6 +14,7 @@
  */
 import Link from "next/link";
 import { ArrowLeft, LifeBuoy, Mail } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/language-context";
 import { PageTitle } from "@/components/page-title";
 import { manualRequestMailto, reasonI18nKey } from "@/lib/verified/manual";
@@ -62,7 +63,7 @@ export function VerifiedManualRequest({
 
   return (
     <div className="min-h-screen bg-background">
-      <main className="container mx-auto max-w-3xl px-4 py-8 md:px-0">
+      <div className="container mx-auto max-w-3xl px-4 py-8">
         <Link
           href={backHref}
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
@@ -121,13 +122,12 @@ export function VerifiedManualRequest({
                 <li>{t("verified.manual.whatYouGet3")}</li>
               </ul>
               {mailto && (
-                <a
-                  href={mailto}
-                  className="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
-                >
-                  <Mail className="h-4 w-4" />
-                  {t("verified.manual.emailCta")}
-                </a>
+                <Button asChild className="mt-5">
+                  <a href={mailto}>
+                    <Mail className="h-4 w-4" />
+                    {t("verified.manual.emailCta")}
+                  </a>
+                </Button>
               )}
               <p className="mt-3 text-xs text-muted-foreground">
                 {t("verified.manual.emailHint")}
@@ -149,25 +149,29 @@ export function VerifiedManualRequest({
               {t("verified.manual.freeHelp")}
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link
-                href="/verified/submit"
-                className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
+              <Button asChild>
+                <Link href="/verified/submit">
+                  {t("verified.submit.cta")}
+                </Link>
+              </Button>
+              <Button
+                variant="outline"
+                asChild
+                className="hover:bg-muted hover:text-foreground"
               >
-                {t("verified.submit.cta")}
-              </Link>
-              <a
-                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-                  t("verified.manual.helpMailSubject"),
-                )}`}
-                className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted"
-              >
-                <Mail className="h-4 w-4" />
-                {t("verified.manual.freeHelpCta")}
-              </a>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+                    t("verified.manual.helpMailSubject"),
+                  )}`}
+                >
+                  <Mail className="h-4 w-4" />
+                  {t("verified.manual.freeHelpCta")}
+                </a>
+              </Button>
             </div>
           </section>
         )}
-      </main>
+      </div>
     </div>
   );
 }

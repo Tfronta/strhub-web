@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { BookOpen, ChevronRight, ExternalLink, Eye, Info } from "lucide-react";
 import { IGV_MARKERS } from "./markers";
+import { PageTitle } from "@/components/page-title";
 import { useLanguage } from "@/contexts/language-context";
 import {
   Card,
@@ -164,15 +165,13 @@ export default function IgvViewerPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 md:px-0 py-8 space-y-6">
+      <div className="container mx-auto px-4 py-8 space-y-6">
         <div>
           <div className="mb-6">
-            <h1 className="text-3xl font-bold mb-2 tracking-tight">
-              {t("tools.igvViewer.pageTitle")}
-            </h1>
-            <p className="text-lg text-muted-foreground text-pretty">
-              {t("tools.igvViewer.pageSubtitle")}
-            </p>
+            <PageTitle
+              title={t("tools.igvViewer.pageTitle")}
+              description={t("tools.igvViewer.pageSubtitle")}
+            />
           </div>
 
           {/* Controls bar */}

@@ -3,6 +3,7 @@
 import { useLanguage } from "@/contexts/language-context";
 import MixProfilesDemo from "@/sections/mix-profiles/MixProfilesDemo";
 import { HelpCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { PageTitle } from "@/components/page-title";
 import { renderBold } from "@/lib/i18n/renderBold";
 import {
@@ -15,19 +16,20 @@ export default function Page() {
   const { t } = useLanguage();
   return (
     <div className="min-h-screen bg-background">
-      <main className="container mx-auto px-4 md:px-0 py-8 space-y-6">
+      <div className="container mx-auto px-4 py-8 space-y-6">
         <div className="mb-3 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <PageTitle title={t("mixProfiles.title")} />
             <Popover>
               <PopoverTrigger asChild>
-                <button
-                  className="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium hover:bg-accent transition-colors"
+                <Button
+                  type="button"
+                  variant="outline"
                   aria-label={t("mixProfiles.quickGuide.title")}
                 >
                   <HelpCircle className="h-4 w-4" />
                   {t("mixProfiles.quickGuide.button")}
-                </button>
+                </Button>
               </PopoverTrigger>
               <PopoverContent
                 side="bottom"
@@ -116,7 +118,7 @@ export default function Page() {
           </p>
         </div>
         <MixProfilesDemo />
-      </main>
+      </div>
     </div>
   );
 }

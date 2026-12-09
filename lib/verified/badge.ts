@@ -34,20 +34,24 @@ export interface BadgeDisplay {
 }
 
 export const TONE: Record<BadgeTone, string> = {
-  green: "bg-teal-600 text-white border-transparent",
+  green:
+    "border border-success/30 bg-success/10 text-success hover:bg-success/15 dark:bg-success/20",
   tealSoft:
-    "border border-teal-600/50 bg-teal-50 text-teal-900 hover:bg-teal-50 dark:border-teal-500/50 dark:bg-teal-950/60 dark:text-teal-200",
-  amber: "bg-amber-500 text-white border-transparent",
-  red: "bg-red-600 text-white border-transparent",
-  grey: "bg-slate-500 text-white border-transparent",
+    "border border-success/30 bg-success/10 text-success hover:bg-success/15 dark:bg-success/20",
+  amber:
+    "border border-warning/30 bg-warning/10 text-warning hover:bg-warning/15 dark:bg-warning/20",
+  red:
+    "border border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/15 dark:bg-destructive/20",
+  grey:
+    "border border-border bg-muted text-muted-foreground hover:bg-muted",
 };
 
 /** The verdict's own colours, on the trial page and the published one alike. */
 export const VERDICT_TONE: Record<VerifiedVerdictCode, string> = {
-  runs: "bg-teal-600 text-white",
-  fails: "bg-red-600 text-white",
-  undetermined: "bg-red-600 text-white",
-  out_of_scope: "bg-slate-500 text-white",
+  runs: "border border-success/30 bg-success/10 text-success dark:bg-success/20",
+  fails: "border border-destructive/30 bg-destructive/10 text-destructive dark:bg-destructive/20",
+  undetermined: "border border-destructive/30 bg-destructive/10 text-destructive dark:bg-destructive/20",
+  out_of_scope: "border border-border bg-muted text-muted-foreground",
 };
 
 export interface BadgeInput {

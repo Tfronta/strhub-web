@@ -10,6 +10,7 @@
  * it when a numbered section already names it.
  */
 import { createContext, useContext, type ReactNode } from "react";
+import { Diamond } from "lucide-react";
 import { InlineCodeText } from "./inline-code";
 
 const Headed = createContext(false);
@@ -103,8 +104,12 @@ export function ConclusionBox({ items }: { items: { title: string; body: string 
     <div className="mt-4 space-y-4 rounded-md border border-teal-600/50 bg-teal-50/60 p-5 text-base leading-relaxed dark:bg-teal-950/20">
       {items.map((c) => (
         <div key={c.title}>
-          <p className="font-semibold">
-            <span className="mr-2 text-teal-700 dark:text-teal-400" aria-hidden="true">&#9670;</span>{c.title}
+          <p className="flex items-center gap-2 font-semibold">
+            <Diamond
+              className="h-3 w-3 shrink-0 fill-current text-teal-700 dark:text-teal-400"
+              aria-hidden
+            />
+            <span>{c.title}</span>
           </p>
           <p className="mt-1 pl-5 text-muted-foreground"><InlineCodeText text={c.body} /></p>
         </div>

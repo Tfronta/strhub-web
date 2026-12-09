@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PageTitle } from "@/components/page-title";
 import { useLanguage } from "@/contexts/language-context";
 import type { VerifiedEditorialNotice } from "@/types/verified";
 
@@ -11,10 +12,10 @@ export function EditorialReview({ report, pdfUrl, jsonUrl }: {
   const { t } = useLanguage();
   const review = report.evidence_review;
   return (
-    <main className="container mx-auto max-w-3xl space-y-6 px-4 py-10">
+    <div className="container mx-auto max-w-3xl space-y-6 px-4 py-10">
       <Link className="text-primary underline" href="/verified">{t("verified.backToList")}</Link>
       <p className="text-sm font-medium text-muted-foreground">{t("verified.evidenceReview.kind")}</p>
-      <h1 className="text-3xl font-semibold">{report.tool.name}: {t("verified.evidenceReview.title")}</h1>
+      <PageTitle title={`${report.tool.name}: ${t("verified.evidenceReview.title")}`} />
       <p>{t("verified.evidenceReview.explanation")}</p>
       {review && <>
         <p className="rounded-lg border bg-muted/40 p-5">{review.reason}</p>
@@ -30,6 +31,6 @@ export function EditorialReview({ report, pdfUrl, jsonUrl }: {
         <a className="text-primary underline" href={pdfUrl}>{t("verified.evidenceReview.pdf")}</a>
         <a className="text-primary underline" href={jsonUrl}>{t("verified.evidenceReview.json")}</a>
       </div>
-    </main>
+    </div>
   );
 }

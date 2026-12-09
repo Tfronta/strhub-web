@@ -12,12 +12,12 @@ import {
 } from "@/lib/verified/status-summary";
 
 const NON_RUNNING_STYLE =
-  "border-red-600/35 bg-red-50/90 text-red-900 dark:border-red-500/40 dark:bg-red-950/50 dark:text-red-200";
+  "border-destructive/30 bg-destructive/10 text-destructive dark:bg-destructive/20";
 
 const AUTO_STYLE: Record<AutoStatusSummary["kind"], string> = {
-  pass: "border-teal-600/35 bg-teal-50/90 text-teal-900 dark:border-teal-500/40 dark:bg-teal-950/50 dark:text-teal-200",
-  pass_errors: "border-amber-600/35 bg-amber-50/90 text-amber-900 dark:border-amber-500/40 dark:bg-amber-950/50 dark:text-amber-200",
-  pass_adjusted: "border-amber-600/40 bg-amber-50/90 text-amber-950 dark:border-amber-500/45 dark:bg-amber-950/50 dark:text-amber-200",
+  pass: "border-success/30 bg-success/10 text-success dark:bg-success/20",
+  pass_errors: "border-warning/30 bg-warning/10 text-warning dark:bg-warning/20",
+  pass_adjusted: "border-warning/30 bg-warning/10 text-warning dark:bg-warning/20",
   fail: NON_RUNNING_STYLE,
   undetermined: NON_RUNNING_STYLE,
   out_of_scope: NON_RUNNING_STYLE,
@@ -25,9 +25,9 @@ const AUTO_STYLE: Record<AutoStatusSummary["kind"], string> = {
 };
 
 const MANUAL_STYLE: Record<ManualStatusSummary["kind"], string> = {
-  pass: "border-teal-600/35 bg-teal-50/90 text-teal-900 dark:border-teal-500/40 dark:bg-teal-950/50 dark:text-teal-200",
-  pass_errors: "border-teal-500/35 bg-teal-50/75 text-teal-900 dark:border-teal-400/40 dark:bg-teal-950/45 dark:text-teal-200",
-  fail: "border-red-600/35 bg-red-50/90 text-red-900 dark:border-red-500/40 dark:bg-red-950/50 dark:text-red-200",
+  pass: "border-success/30 bg-success/10 text-success dark:bg-success/20",
+  pass_errors: "border-success/30 bg-success/10 text-success dark:bg-success/20",
+  fail: NON_RUNNING_STYLE,
 };
 
 function StatusIcon({
@@ -166,7 +166,7 @@ export function VerificationStatusTags({
         (manualNote ? (
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 max-w-full">
             {manualPill}
-            <span className="text-[11px] font-medium tabular-nums text-teal-800 dark:text-teal-300">
+            <span className="text-[11px] font-medium tabular-nums text-success">
               {manualNote}
             </span>
           </div>

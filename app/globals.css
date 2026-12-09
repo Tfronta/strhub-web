@@ -21,6 +21,9 @@
   --accent-foreground: oklch(1 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.527 0.154 150.069);
+  --warning: oklch(0.555 0.163 48.998);
+  --info: oklch(0.52 0.145 235);
   --border: oklch(0.9 0.005 240);
   /* The border colour of form controls, per shadcn — not their background.
      It was pure white here, which made every `border-input` a white line on a
@@ -53,46 +56,45 @@
 }
 
 .dark {
-  /* Updated dark mode colors to maintain blue/cyan theme */
-  --background: oklch(0.08 0.01 240);
-  --foreground: oklch(0.95 0.005 240);
-  --card: oklch(0.12 0.01 240);
-  --card-foreground: oklch(0.95 0.005 240);
-  --popover: oklch(0.08 0.01 240);
-  --popover-foreground: oklch(0.95 0.005 240);
-  --primary: oklch(0.92 0 0);
-  --primary-foreground: oklch(0.18 0 0);
-  --secondary: oklch(0.2 0 0);
-  --secondary-foreground: oklch(0.95 0 0);
-  --muted: oklch(0.15 0.01 240);
-  --muted-foreground: oklch(0.6 0.005 240);
-  --accent: oklch(0.25 0 0);
-  --accent-foreground: oklch(0.95 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.95 0.005 240);
-  --border: oklch(0.36 0 0);
-  /* Same fix in dark: it sat at 0.15, all but identical to the page behind it.
-     `dark:bg-input/30` reads this too, so the fill lightens from invisible to
-     the subtle wash shadcn's dark inputs have. */
+  /* Official Shadcn neutral dark surface scale (retaining STRhub cyan/teal chart series) */
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --success: oklch(0.792 0.209 151.711);
+  --warning: oklch(0.828 0.189 84.429);
+  --info: oklch(0.746 0.16 232.661);
+  --border: oklch(0.32 0 0);
   --input: oklch(0.36 0 0);
-  --ring: oklch(0.5 0 0 / 0.5);
+  --ring: oklch(0.556 0 0 / 0.5);
   --chart-1: oklch(0.7 0.15 200);
   --chart-2: oklch(0.75 0.12 190);
   --chart-3: oklch(0.65 0.13 180);
   --chart-4: oklch(0.6 0.1 210);
   --chart-5: oklch(0.8 0.08 170);
-  --sidebar: oklch(0.12 0.01 240);
-  --sidebar-foreground: oklch(0.95 0.005 240);
-  --sidebar-primary: oklch(0.92 0 0);
-  --sidebar-primary-foreground: oklch(0.18 0 0);
-  --sidebar-accent: oklch(0.15 0.01 240);
-  --sidebar-accent-foreground: oklch(0.95 0.005 240);
-  --sidebar-border: oklch(0.2 0.01 240);
-  --sidebar-ring: oklch(0.5 0 0 / 0.5);
-  --color-background-secondary: oklch(0.17 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.922 0 0);
+  --sidebar-primary-foreground: oklch(0.205 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.32 0 0);
+  --sidebar-ring: oklch(0.556 0 0 / 0.5);
+  --color-background-secondary: oklch(0.269 0 0);
   --color-text-primary: var(--foreground);
   --color-text-secondary: var(--muted-foreground);
-  --color-border-tertiary: oklch(0.28 0 0);
+  --color-border-tertiary: oklch(0.32 0 0);
   --border-radius-md: calc(var(--radius) - 2px);
   --border-radius-lg: 0.5rem;
 }
@@ -117,6 +119,9 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -169,23 +174,24 @@
 }
 #cms-body th,
 #cms-body td {
-  border: 1px solid #d1d5db; /* gray-300 */
+  border: 1px solid var(--border);
   padding: 0.5rem 0.75rem;
   text-align: center; /* center all cells */
   vertical-align: middle;
   word-break: break-word;
 }
 #cms-body thead th {
-  background: #f3f4f6; /* gray-100 */
+  background: var(--muted);
+  color: var(--foreground);
   font-weight: 600;
 }
 /* Zebra striping */
 #cms-body tbody tr:nth-child(odd) {
-  background: #ffffff;
+  background: var(--background);
 }
 #cms-body tbody tr:nth-child(even) {
-  background: #f9fafb;
-} /* gray-50 */
+  background: color-mix(in oklab, var(--muted) 55%, var(--background));
+}
 
 /* Make sure bullets show once and nicely aligned */
 #cms-body ul {

@@ -102,8 +102,8 @@ export function BuildFailedCard({
     ["verified.install.meaning.maintainLabel", installFaultKey(d.faults)],
   ];
   return (
-    <div className="mt-6 rounded-lg border border-amber-500/40 bg-amber-50/40 dark:border-amber-800/60 dark:bg-amber-950/20 p-5 sm:p-6">
-      <h2 className="text-base font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-400">
+    <div className="mt-6 rounded-lg border border-warning/35 bg-warning/5 dark:bg-warning/10 p-5 sm:p-6">
+      <h2 className="text-base font-semibold uppercase tracking-wider text-warning">
         {t("verified.install.heading")}
       </h2>
       <p className="mt-2 text-base leading-relaxed">{t("verified.install.note", params)}</p>
@@ -223,15 +223,15 @@ export function AutoDiagnostics({
               className={cn(
                 "rounded-lg border border-l-4 px-4 py-3 text-base",
                 issue.severity === "error"
-                  ? "border-red-500/40 border-l-red-600 bg-red-50/40 dark:border-red-900/50 dark:border-l-red-500 dark:bg-red-950/20"
-                  : "border-amber-500/40 border-l-amber-500 bg-amber-50/40 dark:border-amber-900/50 dark:border-l-amber-500 dark:bg-amber-950/20",
+                  ? "border-destructive/35 border-l-destructive bg-destructive/5 dark:bg-destructive/10"
+                  : "border-warning/35 border-l-warning bg-warning/5 dark:bg-warning/10",
               )}
             >
               <div className="flex items-start gap-2.5">
                 {issue.severity === "error" ? (
-                  <XCircle className="h-4 w-4 mt-1 shrink-0 text-red-600 dark:text-red-400" />
+                  <XCircle className="h-4 w-4 mt-1 shrink-0 text-destructive" />
                 ) : (
-                  <AlertTriangle className="h-4 w-4 mt-1 shrink-0 text-amber-600 dark:text-amber-400" />
+                  <AlertTriangle className="h-4 w-4 mt-1 shrink-0 text-warning" />
                 )}
                 <div className="min-w-0">
                   <p className="font-medium">
@@ -405,9 +405,9 @@ export function ReadmeCheck({ check }: { check: VerifiedReadmeCheck | null | und
                 className={cn(
                   "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[11px] font-bold leading-none",
                   present
-                    ? "bg-teal-600 text-white"
+                    ? "bg-success/15 text-success dark:bg-success/25"
                     : partial
-                      ? "bg-amber-500 text-white"
+                      ? "bg-warning/15 text-warning dark:bg-warning/25"
                       : "bg-muted text-muted-foreground",
                 )}
               >
@@ -424,7 +424,7 @@ export function ReadmeCheck({ check }: { check: VerifiedReadmeCheck | null | und
                   present
                     ? "text-foreground"
                     : partial
-                      ? "text-amber-900 dark:text-amber-200"
+                      ? "text-warning"
                       : "text-muted-foreground"
                 }
               >

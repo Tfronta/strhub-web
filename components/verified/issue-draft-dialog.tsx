@@ -190,7 +190,7 @@ export function IssueDraftDialog({
             ) : null}
 
             {tooLong && (
-              <p className="flex items-start gap-2 text-xs text-amber-700 dark:text-amber-500">
+              <p className="flex items-start gap-2 text-xs text-warning">
                 <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 Demasiado largo para precargar el formulario de GitHub sin truncarlo.
                 Copialo y pegalo allá.

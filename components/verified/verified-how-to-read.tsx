@@ -10,6 +10,7 @@
  */
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { PageTitle } from "@/components/page-title";
 import { useLanguage } from "@/contexts/language-context";
 
 export function VerifiedHowToRead() {
@@ -32,12 +33,12 @@ export function VerifiedHowToRead() {
           <ArrowLeft className="h-4 w-4" /> {t("verified.backToList")}
         </Link>
 
-        <h1 className="mt-6 text-2xl font-semibold tracking-tight">
-          {t("verified.howToRead.title")}
-        </h1>
-        <p className="mt-3 text-muted-foreground leading-relaxed">
-          {t("verified.howToRead.lede")}
-        </p>
+        <div className="mt-6">
+          <PageTitle
+            title={t("verified.howToRead.title")}
+            description={t("verified.howToRead.lede")}
+          />
+        </div>
 
         <h2 className="mt-10 text-xl font-semibold">
           {t("verified.howToRead.stoppedHeading")}
@@ -70,7 +71,7 @@ export function VerifiedHowToRead() {
           </p>
           <dl className="mt-4 divide-y rounded-lg border bg-card text-sm">
             <div className="p-4">
-              <dt className="font-semibold text-teal-800 dark:text-teal-300">
+              <dt className="font-semibold text-success">
                 {t("verified.howToRead.manualVerifiedLabel")}
               </dt>
               <dd className="mt-1 text-muted-foreground leading-relaxed">
@@ -78,7 +79,7 @@ export function VerifiedHowToRead() {
               </dd>
             </div>
             <div className="p-4">
-              <dt className="font-semibold text-red-800 dark:text-red-300">
+              <dt className="font-semibold text-destructive">
                 {t("verified.howToRead.manualFailLabel")}
               </dt>
               <dd className="mt-1 text-muted-foreground leading-relaxed">
@@ -104,7 +105,7 @@ export function VerifiedHowToRead() {
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               {can.map((k) => (
                 <li key={k} className="flex gap-2">
-                  <span aria-hidden="true" className="text-teal-600">
+                  <span aria-hidden="true" className="text-success">
                     &bull;
                   </span>
                   <span>{t(`verified.howToRead.${k}`)}</span>

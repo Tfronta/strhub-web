@@ -42,7 +42,7 @@ function AnnexCodeCard({
           className="inline-flex items-center gap-1.5 rounded-md border bg-card px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted"
         >
           {copied ? (
-            <Check className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" aria-hidden />
+            <Check className="h-3.5 w-3.5 text-success" aria-hidden />
           ) : (
             <Copy className="h-3.5 w-3.5 text-muted-foreground" aria-hidden />
           )}

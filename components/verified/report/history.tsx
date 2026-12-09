@@ -75,7 +75,7 @@ export function VersionHistory({
                       <span className="rounded-full border px-1.5 text-[10px] text-muted-foreground">{t(`verified.panel.${panel}`)}</span>
                     )}
                     {row.isNewest && row.instrument !== "curated" && (
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">{t("verified.history.newest")}</span>
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-primary">{t("verified.history.newest")}</span>
                     )}
                     {isCurrent && (
                       <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{t("verified.history.thisPage")}</span>
@@ -166,7 +166,7 @@ export function OlderVersionNotice({ current, newest }: { current: HistoryRow; n
     : t("verified.history.older.commit", { sha });
   const what = label === sha ? commit : `${label} (${commit})`;
   return (
-    <div className="mt-6 rounded-lg border border-amber-300 bg-amber-50/60 p-4 text-sm dark:border-amber-800 dark:bg-amber-950/20">
+    <div className="mt-6 rounded-lg border border-warning/35 bg-warning/10 p-4 text-sm dark:bg-warning/15">
       <p className="font-semibold">{t("verified.history.older.title")}</p>
       <p className="mt-1 text-muted-foreground">
         {t("verified.history.older.body", { what, newest: nameOf(newest) })}
@@ -186,7 +186,7 @@ export function RetiredNotice({ row }: { row: HistoryRow }) {
   const { t, language } = useLanguage();
   if (!row.retired) return null;
   return (
-    <div className="mt-6 rounded-lg border border-slate-300 bg-slate-50 p-4 text-sm dark:border-slate-700 dark:bg-slate-900/40">
+    <div className="mt-6 rounded-lg border border-border bg-muted/50 p-4 text-sm">
       <p className="font-semibold">{t("verified.history.retired.title")}</p>
       <p className="mt-1 text-muted-foreground">{t("verified.history.retired.body", { date: formatDate(row.retired.retired, language) })}</p>
       <p className="mt-2">{row.retired.reason}</p>

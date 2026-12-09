@@ -56,26 +56,26 @@ const STATUS_PILL_STYLE: Record<
   string
 > = {
   green:
-    "border-emerald-600/45 bg-emerald-50/90 text-emerald-900 dark:border-emerald-500/45 dark:bg-emerald-950/45 dark:text-emerald-200",
+    "border-success/30 bg-success/10 text-success dark:bg-success/20",
   teal:
-    "border-teal-600/45 bg-teal-50/90 text-teal-900 dark:border-teal-500/45 dark:bg-teal-950/45 dark:text-teal-200",
+    "border-success/30 bg-success/10 text-success dark:bg-success/20",
   amber:
-    "border-amber-500/50 bg-amber-50/90 text-amber-950 dark:border-amber-500/50 dark:bg-amber-950/45 dark:text-amber-200",
+    "border-warning/30 bg-warning/10 text-warning dark:bg-warning/20",
   red:
-    "border-red-600/45 bg-red-50/90 text-red-900 dark:border-red-500/45 dark:bg-red-950/45 dark:text-red-200",
+    "border-destructive/30 bg-destructive/10 text-destructive dark:bg-destructive/20",
   slate:
-    "border-slate-400/50 bg-muted/60 text-muted-foreground dark:border-slate-600/60",
+    "border-border bg-muted text-muted-foreground",
 };
 
 const OPEN_ACCENT_STYLE: Record<
   "green" | "amber" | "red" | "slate" | "teal",
   string
 > = {
-  green: "border-l-4 border-l-emerald-600",
-  teal: "border-l-4 border-l-teal-600",
-  amber: "border-l-4 border-l-amber-500",
-  red: "border-l-4 border-l-red-600",
-  slate: "border-l-4 border-l-slate-400",
+  green: "border-l-4 border-l-success",
+  teal: "border-l-4 border-l-success",
+  amber: "border-l-4 border-l-warning",
+  red: "border-l-4 border-l-destructive",
+  slate: "border-l-4 border-l-muted-foreground/40",
 };
 
 export function LevelAccordionItem({
@@ -117,7 +117,7 @@ export function LevelAccordionItem({
       >
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-600/15 text-xs font-bold text-teal-800 dark:bg-teal-400/20 dark:text-teal-300">
+            <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
               {level}
             </span>
             <h2 className="text-base sm:text-lg font-bold tracking-tight text-foreground">
@@ -204,14 +204,14 @@ export function ManualLevelBody({
         className={cn(
           "flex items-start gap-3 rounded-lg border p-4",
           patched
-            ? "border-amber-500/45 bg-amber-50/55 dark:border-amber-600/45 dark:bg-amber-950/25"
-            : "border-teal-600/40 bg-teal-50/55 dark:border-teal-500/40 dark:bg-teal-950/25",
+            ? "border-warning/35 bg-warning/10 dark:bg-warning/15"
+            : "border-success/35 bg-success/10 dark:bg-success/15",
         )}
       >
         {patched ? (
-          <Wrench className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden />
+          <Wrench className="mt-0.5 h-5 w-5 shrink-0 text-warning" aria-hidden />
         ) : (
-          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-teal-700 dark:text-teal-400" aria-hidden />
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden />
         )}
         <div className="space-y-1 text-sm">
           <p className="font-semibold text-foreground">

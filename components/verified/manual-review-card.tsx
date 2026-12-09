@@ -75,10 +75,10 @@ export function ManualReviewCard({
   }
 
   return (
-    <div className="flex flex-col justify-between rounded-lg border border-teal-600/35 bg-teal-50/35 p-4 dark:border-teal-800/60 dark:bg-teal-950/20">
+    <div className="flex flex-col justify-between rounded-lg border border-info/30 bg-info/5 p-4 dark:bg-info/10">
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-teal-800 dark:text-teal-300">
+          <p className="text-xs font-semibold uppercase tracking-wide text-info">
             {t("verified.trial.manualReview.option2Tag")}
           </p>
           <Badge variant="outline" className="inline-flex items-center gap-1 text-xs">
@@ -96,12 +96,12 @@ export function ManualReviewCard({
 
       <div className="mt-4">
         {sent ? (
-          <div className="rounded-md border border-teal-600/40 bg-teal-50 p-3 text-sm text-teal-900 dark:border-teal-800 dark:bg-teal-950/40 dark:text-teal-200">
+          <div className="rounded-md border border-success/30 bg-success/10 p-3 text-sm text-success dark:bg-success/20">
             <p className="inline-flex items-center gap-1.5 font-semibold">
-              <CheckCircle2 className="h-4 w-4 text-teal-600 dark:text-teal-400" />
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
               {t("verified.trial.manualReview.sentTitle")}
             </p>
-            <p className="mt-1 text-xs leading-relaxed">
+            <p className="mt-1 text-xs leading-relaxed text-foreground/85">
               {t("verified.trial.manualReview.sentBody")}
             </p>
           </div>
@@ -156,7 +156,7 @@ export function ManualReviewCard({
               />
             </div>
             {error && (
-              <p role="alert" className="text-xs text-red-600 dark:text-red-400">
+              <p role="alert" className="text-xs text-destructive">
                 {error}
               </p>
             )}

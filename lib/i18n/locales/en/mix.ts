@@ -77,7 +77,7 @@ mixProfiles: {
     igvGuideStep3: "Select the STR marker",
     igvGuideNote:
       "Note: IGV displays one sample at a time. For mixture profiles, inspect each sample separately.",
-    igvGuideCta: "Open IGV Viewer →",
+    igvGuideCta: "Open IGV Viewer",
   },
   trueGenotypes: {
     toggleLabel: "Show true genotypes",

@@ -49,7 +49,7 @@ function CopyBlock({
           className="inline-flex items-center gap-1.5 rounded-md border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted"
         >
           {copied ? (
-            <Check className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" aria-hidden />
+            <Check className="h-3.5 w-3.5 text-success" aria-hidden />
           ) : (
             <Copy className="h-3.5 w-3.5 text-muted-foreground" aria-hidden />
           )}
@@ -240,13 +240,13 @@ export function AssistedVerificationSection({
         className={cn(
           "rounded-lg border p-4 sm:p-5",
           assisted.passed
-            ? "border-amber-500/45 bg-amber-50/55 dark:border-amber-600/50 dark:bg-amber-950/25"
-            : "border-slate-300/70 bg-muted/35 dark:border-slate-700/60",
+            ? "border-warning/35 bg-warning/5 dark:bg-warning/10"
+            : "border-border bg-muted/35",
         )}
       >
         <div className="flex items-start gap-3">
           {assisted.passed ? (
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden />
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-warning" aria-hidden />
           ) : (
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
           )}

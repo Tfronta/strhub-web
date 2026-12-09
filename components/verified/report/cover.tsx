@@ -192,7 +192,7 @@ export function Cover({
             )}
           </span>
           {upstreamNote && (
-            <p className={cn("text-xs", refIsFinding ? "text-amber-700 dark:text-amber-400" : "text-muted-foreground")}>
+            <p className={cn("text-xs", refIsFinding ? "text-warning" : "text-muted-foreground")}>
               {upstreamNote}
             </p>
           )}
@@ -251,7 +251,7 @@ export function Cover({
                   onClick={copyTrialLink}
                   className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
                 >
-                  {copiedTrial ? <Check className="h-3.5 w-3.5 text-teal-600" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copiedTrial ? <Check className="h-3.5 w-3.5 text-success" /> : <Copy className="h-3.5 w-3.5" />}
                   {copiedTrial ? t("verified.certificate.cover.trialLinkCopied") : t("verified.certificate.cover.copyTrialLink")}
                 </button>
               )}
@@ -291,10 +291,10 @@ export function Cover({
     <div
       className={cn(
         "mt-6 overflow-hidden rounded-lg border border-t-4 bg-card",
-        headerTheme === "teal" && "border-t-teal-600",
-        headerTheme === "amber" && "border-t-amber-500",
-        headerTheme === "red" && "border-t-red-500",
-        headerTheme === "slate" && "border-t-slate-400 dark:border-t-slate-500",
+        headerTheme === "teal" && "border-t-success",
+        headerTheme === "amber" && "border-t-warning",
+        headerTheme === "red" && "border-t-destructive",
+        headerTheme === "slate" && "border-t-muted-foreground/40",
       )}
     >
       {/* Top prominent institutional banner + document actions */}
@@ -302,13 +302,13 @@ export function Cover({
         className={cn(
           "flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3.5 sm:px-6",
           headerTheme === "teal" &&
-            "border-teal-200/70 bg-teal-50/60 text-teal-950 dark:border-teal-800/50 dark:bg-teal-950/30 dark:text-teal-100",
+            "border-success/25 bg-success/10 text-success dark:bg-success/15",
           headerTheme === "amber" &&
-            "border-amber-200/80 bg-amber-50/70 text-amber-950 dark:border-amber-800/50 dark:bg-amber-950/30 dark:text-amber-100",
+            "border-warning/25 bg-warning/10 text-warning dark:bg-warning/15",
           headerTheme === "red" &&
-            "border-red-200/80 bg-red-50/80 text-red-950 dark:border-red-800/50 dark:bg-red-950/35 dark:text-red-200",
+            "border-destructive/25 bg-destructive/10 text-destructive dark:bg-destructive/15",
           headerTheme === "slate" &&
-            "border-border bg-muted/55 text-foreground dark:bg-slate-900/60",
+            "border-border bg-muted/55 text-foreground",
         )}
       >
         <div className="inline-flex items-center gap-2.5">
@@ -317,8 +317,8 @@ export function Cover({
               className={cn(
                 "h-5 w-5 shrink-0",
                 headerTheme === "red"
-                  ? "text-red-700 dark:text-red-400"
-                  : "text-teal-700 dark:text-teal-400",
+                  ? "text-destructive"
+                  : "text-success",
               )}
               aria-hidden
             />
@@ -326,9 +326,9 @@ export function Cover({
             <ShieldCheck
               className={cn(
                 "h-5 w-5 shrink-0",
-                headerTheme === "teal" && "text-teal-700 dark:text-teal-400",
-                headerTheme === "amber" && "text-amber-700 dark:text-amber-400",
-                headerTheme === "red" && "text-red-700 dark:text-red-400",
+                headerTheme === "teal" && "text-success",
+                headerTheme === "amber" && "text-warning",
+                headerTheme === "red" && "text-destructive",
                 headerTheme === "slate" && "text-muted-foreground",
               )}
               aria-hidden
@@ -351,7 +351,7 @@ export function Cover({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-md border bg-background/95 px-3 py-1.5 text-xs sm:text-sm font-semibold shadow-sm transition-colors",
                 headerTheme === "teal"
-                  ? "border-teal-600/55 text-teal-800 hover:bg-teal-50 dark:text-teal-300 dark:hover:bg-teal-950/60"
+                  ? "border-success/40 text-success hover:bg-success/10"
                   : "border-border text-foreground hover:bg-muted",
               )}
             >
@@ -379,8 +379,8 @@ export function Cover({
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-md border px-3 py-1 text-sm font-bold tabular-nums",
                   selfManual.kind === "fail"
-                    ? "border-red-600/45 bg-red-50 text-red-900 dark:border-red-500/45 dark:bg-red-950/50 dark:text-red-200"
-                    : "border-teal-600/45 bg-teal-50 text-teal-900 dark:border-teal-500/45 dark:bg-teal-950/50 dark:text-teal-200",
+                    ? "border-destructive/30 bg-destructive/10 text-destructive dark:bg-destructive/20"
+                    : "border-success/30 bg-success/10 text-success dark:bg-success/20",
                 )}
               >
                 {selfManual.kind === "fail" ? (
@@ -407,8 +407,8 @@ export function Cover({
                   (report.output_verification?.content_verified === false ||
                     report.verdict?.content_verified === false ||
                     report.gates?.content === false) && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/45 bg-amber-50/80 px-2.5 py-0.5 text-xs font-semibold text-amber-950 dark:border-amber-600/50 dark:bg-amber-950/40 dark:text-amber-200">
-                      <AlertTriangle className="h-3 w-3 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden />
+                    <span className="inline-flex items-center gap-1 rounded-full border border-warning/30 bg-warning/10 px-2.5 py-0.5 text-xs font-semibold text-warning dark:bg-warning/20">
+                      <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden />
                       {t("verified.content.unverifiedBadge")}
                     </span>
                   )}
@@ -454,7 +454,7 @@ export function Cover({
                   className={cn(
                     "flex flex-col justify-between rounded-md border p-3.5 text-sm",
                     strictPassed
-                      ? "border-emerald-600/45 bg-emerald-50/55 dark:border-emerald-500/45 dark:bg-emerald-950/25"
+                      ? "border-success/35 bg-success/5 dark:bg-success/10"
                       : "bg-muted/30",
                   )}
                 >
@@ -469,7 +469,7 @@ export function Cover({
                       className={cn(
                         "pt-0.5 text-sm font-normal leading-relaxed",
                         strictPassed
-                          ? "text-emerald-900 dark:text-emerald-300"
+                          ? "text-success"
                           : "text-muted-foreground",
                       )}
                     >
@@ -490,7 +490,7 @@ export function Cover({
                   className={cn(
                     "flex flex-col justify-between rounded-md border p-3.5 text-sm",
                     assisted?.passed
-                      ? "border-amber-500/45 bg-amber-50/60 dark:border-amber-600/50 dark:bg-amber-950/25"
+                      ? "border-warning/35 bg-warning/5 dark:bg-warning/10"
                       : "bg-muted/30",
                   )}
                 >
@@ -505,7 +505,7 @@ export function Cover({
                       className={cn(
                         "pt-0.5 text-sm font-normal leading-relaxed",
                         assisted?.passed
-                          ? "text-amber-900 dark:text-amber-300"
+                          ? "text-warning"
                           : "text-muted-foreground",
                       )}
                     >
@@ -547,8 +547,8 @@ export function Cover({
                     "flex flex-col justify-between rounded-md border p-3.5 text-sm",
                     hasExactManual
                       ? manualPassed
-                        ? "border-teal-600/45 bg-teal-50/60 dark:border-teal-500/45 dark:bg-teal-950/25"
-                        : "border-red-500/45 bg-red-50/60 dark:border-red-600/50 dark:bg-red-950/25"
+                        ? "border-success/35 bg-success/5 dark:bg-success/10"
+                        : "border-destructive/35 bg-destructive/5 dark:bg-destructive/10"
                       : "border-dashed bg-muted/20",
                   )}
                 >
@@ -569,9 +569,9 @@ export function Cover({
                       className={cn(
                         "pt-0.5 text-sm font-normal leading-relaxed",
                         hasExactManual && manualPassed
-                          ? "text-teal-900 dark:text-teal-300"
+                          ? "text-success"
                           : hasExactManual
-                            ? "text-red-900 dark:text-red-300"
+                            ? "text-destructive"
                             : "text-muted-foreground",
                       )}
                     >
@@ -595,7 +595,7 @@ export function Cover({
                     {!hasExactManual && priorManual && (
                       <Link
                         href={priorManual.href}
-                        className="inline-flex items-center gap-1 pt-0.5 text-xs font-semibold text-teal-800 hover:underline dark:text-teal-300"
+                        className="inline-flex items-center gap-1 pt-0.5 text-xs font-semibold text-primary hover:underline"
                       >
                         <span>
                           {t("verified.levels.openPriorManual", {
@@ -610,14 +610,14 @@ export function Cover({
                     <a
                       href="#verified-manual-run"
                       onClick={() => openVerificationLevel(3)}
-                      className="mt-2.5 inline-block text-xs font-semibold text-teal-800 hover:underline dark:text-teal-300"
+                      className="mt-2.5 inline-block text-xs font-semibold text-primary hover:underline"
                     >
                       {t("verified.levels.openLevel3")}
                     </a>
                   ) : exactManual ? (
                     <Link
                       href={exactManual.href}
-                      className="mt-2.5 inline-block text-xs font-semibold text-teal-800 hover:underline dark:text-teal-300"
+                      className="mt-2.5 inline-block text-xs font-semibold text-primary hover:underline"
                     >
                       {t("verified.levels.openPublishedManual")}
                     </Link>

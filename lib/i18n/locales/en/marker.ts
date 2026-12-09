@@ -133,7 +133,7 @@ marker: {
       populationOce:
         "Bougainville (NAN Melanesian) and New Guinea (Papuan).",
       populationLatam: "",
-      title: "⚠️ Dataset notes (important)",
+      title: "Dataset notes (important)",
       shortLine1:
         "The allele frequencies shown here come directly from the STRs Local dataset of SP-SMART / pop.STR.",
       shortLine2:
@@ -155,7 +155,7 @@ marker: {
       intro:
         "These allele frequencies are derived from a next-generation sequencing (NGS) study published in 2022, based on 2,504 individuals belonging to 26 populations analyzed by the 1000 Genomes Project Consortium.",
       populationGroupsLabel: "Population groups included",
-      datasetNotesTitle: "⚠️ Dataset notes (important)",
+      datasetNotesTitle: "Dataset notes (important)",
       datasetNotesParagraph1:
         "In this study, STR alleles were genotyped from high-coverage whole-genome sequencing data using the HipSTR software. All data are publicly available as part of the published dataset.",
       datasetNotesParagraph2:

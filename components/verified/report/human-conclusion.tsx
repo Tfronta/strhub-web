@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Diamond } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
 import { shortSha } from "@/lib/verified/history";
@@ -219,12 +219,10 @@ export function HumanConclusionCard({
       <ul className="space-y-3">
         {items.map((item) => (
           <li key={item.title} className="flex items-start gap-2.5">
-            <span
-              className="mt-0.5 shrink-0 text-sm text-teal-700 dark:text-teal-400"
-              aria-hidden="true"
-            >
-              &#9670;
-            </span>
+            <Diamond
+              className="mt-1.5 h-3 w-3 shrink-0 fill-current text-teal-700 dark:text-teal-400"
+              aria-hidden
+            />
             <p className="leading-relaxed">
               <strong className="font-semibold text-foreground">{item.title}</strong>{" "}
               <span className="text-foreground/90">{item.body}</span>

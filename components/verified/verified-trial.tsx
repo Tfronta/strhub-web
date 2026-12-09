@@ -42,9 +42,9 @@ const GIVE_UP_AFTER_MS = 45 * 60 * 1000;
 
 /** Step 1 leads the page, so its border carries the result. */
 const STEP1_BORDER: Record<Step1Tone, string> = {
-  green: "border-teal-600/60",
-  red: "border-red-600/60",
-  grey: "border-slate-400/60",
+  green: "border-success/60",
+  red: "border-destructive/60",
+  grey: "border-border",
 };
 
 
@@ -148,8 +148,8 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
 
       {/* Full-width problem diagnosis BEFORE the action cards */}
       {step1.code !== "runs" && report && (
-        <div className="mt-4 rounded-lg border border-amber-500/40 bg-amber-50/40 p-4 sm:p-5 dark:border-amber-800/60 dark:bg-amber-950/20">
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-900 dark:text-amber-300">
+        <div className="mt-4 rounded-lg border border-warning/35 bg-warning/5 p-4 sm:p-5 dark:bg-warning/10">
+          <p className="text-xs font-semibold uppercase tracking-wider text-warning">
             {t("verified.trial.manualReview.diagnosisHeading")}
           </p>
 
@@ -254,7 +254,7 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
       <div className="space-y-4">
         {status?.existing && !status.existing.manual && (
           <div className="rounded-lg border border-border bg-muted/35 p-4 text-sm">
-            <p className="text-xs font-semibold uppercase tracking-wide text-teal-700 dark:text-teal-400">
+            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
               {t("verified.trial.existingAuto.tag")}
             </p>
             <p className="mt-1 font-semibold text-foreground">
@@ -317,16 +317,16 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
             <div
               className={`flex flex-col justify-between rounded-lg border p-4 ${
                 manualPassed
-                  ? "border-teal-600/40 bg-teal-50/70 dark:border-teal-500/40 dark:bg-teal-950/30"
-                  : "border-amber-500/45 bg-amber-50/70 dark:border-amber-600/45 dark:bg-amber-950/30"
+                  ? "border-success/35 bg-success/5 dark:bg-success/10"
+                  : "border-warning/35 bg-warning/5 dark:bg-warning/10"
               }`}
             >
               <div>
                 <p
                   className={`text-xs font-semibold uppercase tracking-wide ${
                     manualPassed
-                      ? "text-teal-800 dark:text-teal-300"
-                      : "text-amber-900 dark:text-amber-300"
+                      ? "text-success"
+                      : "text-warning"
                   }`}
                 >
                   {t("verified.trial.existingManual.tag")}
@@ -346,10 +346,11 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
                 <Button
                   asChild
                   size="sm"
+                  variant="outline"
                   className={
                     manualPassed
-                      ? "bg-teal-600 text-white hover:bg-teal-700 dark:bg-teal-600 dark:hover:bg-teal-500"
-                      : "bg-amber-600 text-white hover:bg-amber-700 dark:bg-amber-600 dark:hover:bg-amber-500"
+                      ? "border-success/30 bg-success/10 text-success hover:bg-success/15 hover:text-success dark:bg-success/20 dark:hover:bg-success/30"
+                      : "border-warning/30 bg-warning/10 text-warning hover:bg-warning/15 hover:text-warning dark:bg-warning/20 dark:hover:bg-warning/30"
                   }
                 >
                   <Link href={manual.href || status.existing.href}>
@@ -413,7 +414,7 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
       )}
 
       {!step1 && verdict.blockers && verdict.blockers.length > 0 && (
-        <Card className="mt-6 border-amber-500/40 dark:border-amber-800">
+        <Card className="mt-6 border-warning/40">
           <CardHeader>
             <CardTitle className="text-lg">{t("verified.trial.stoppedTitle")}</CardTitle>
           </CardHeader>
@@ -453,36 +454,36 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
       {!report && <PageTitle title={t("verified.trial.title")} />}
 
       {fetchError && (
-        <p role="alert" className="mt-6 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800">{fetchError}</p>
+        <p role="alert" className="mt-6 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive dark:bg-destructive/20">{fetchError}</p>
       )}
 
       {initialLoading && !fetchError && (
         <Card className="mt-6">
           <CardContent className="flex items-center gap-3 py-6 text-sm text-muted-foreground">
-            <Loader2 className="h-4 w-4 animate-spin text-teal-600 shrink-0" aria-hidden />
+            <Loader2 className="h-4 w-4 animate-spin text-primary shrink-0" aria-hidden />
             <span>{t("verified.trial.loadingStatus")}</span>
           </CardContent>
         </Card>
       )}
 
       {running && !fetchError && (
-        <Card className="mt-6 border-teal-200/80 bg-teal-50/40 shadow-sm dark:border-teal-900/60 dark:bg-teal-950/20">
+        <Card className="mt-6 border-info/30 bg-info/5 shadow-sm dark:bg-info/10">
           <CardContent className="pt-6">
             <div className="flex items-start gap-3.5">
-              <Loader2 className="h-5 w-5 animate-spin text-teal-600 shrink-0 mt-0.5 dark:text-teal-400" aria-hidden />
+              <Loader2 className="h-5 w-5 animate-spin text-info shrink-0 mt-0.5" aria-hidden />
               <div className="flex-1 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-base font-semibold text-teal-950 dark:text-teal-100">
+                  <h2 className="text-base font-semibold text-foreground">
                     {t("verified.trial.waitingBannerTitle")}
                   </h2>
-                  <span className="rounded bg-teal-100/80 px-2 py-0.5 font-mono text-xs font-medium text-teal-900 dark:bg-teal-900/60 dark:text-teal-200">
+                  <span className="rounded bg-info/10 px-2 py-0.5 font-mono text-xs font-medium text-info dark:bg-info/20">
                     {t("verified.trial.elapsed", { minutes: String(elapsedMin) })}
                   </span>
                 </div>
-                <p className="text-sm leading-relaxed text-teal-900/85 dark:text-teal-300/85">
+                <p className="text-sm leading-relaxed text-muted-foreground">
                   {t("verified.trial.waitingBannerDescription")}
                 </p>
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-teal-200/60 pt-3 text-xs dark:border-teal-900/50">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-info/20 pt-3 text-xs">
                   <span className="text-muted-foreground">
                     <span className="font-medium text-foreground">{t("verified.trial.currentStatusLabel")}:</span>{" "}
                     {t(`verified.trial.state.${stalled ? "stalled" : status?.state ?? "pending"}`)}
@@ -492,14 +493,14 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
                       href={status.runUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-teal-700 hover:underline dark:text-teal-400"
+                      className="inline-flex items-center gap-1 font-medium text-info hover:underline"
                     >
                       {t("verified.trial.runLink")} <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   )}
                 </div>
                 {elapsedMin >= 2 && (status?.state === "pending" || !status?.state || status?.state === "queued") && (
-                  <p className="mt-2 rounded border border-amber-200 bg-amber-50 p-2.5 text-xs text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-300">
+                  <p className="mt-2 rounded border border-warning/30 bg-warning/10 p-2.5 text-xs text-warning dark:bg-warning/20">
                     {t("verified.trial.queueDelayNotice")}
                   </p>
                 )}

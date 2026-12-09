@@ -67,7 +67,7 @@ export function ExistingEvaluationBanner({
     <div className="mt-2.5 rounded-lg border border-border bg-muted/35 p-3.5 text-xs">
       <div className="flex items-start gap-2">
         <Info
-          className="mt-0.5 h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400"
+          className="mt-0.5 h-4 w-4 shrink-0 text-info"
           aria-hidden
         />
         <div className="min-w-0 flex-1 space-y-2">
@@ -133,7 +133,7 @@ export function ExistingEvaluationBanner({
             {match.manual && match.manual.href !== match.href && (
               <Link
                 href={match.manual.href}
-                className="inline-flex items-center gap-1 font-medium text-teal-700 hover:underline dark:text-teal-300"
+                className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
               >
                 {t("verified.start.existing.viewManualGuide")}
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -263,7 +263,7 @@ export function VerifiedStart({
     <div className={compact ? "" : "container mx-auto max-w-3xl px-4 py-10"}>
       {!compact && (
         <>
-          <p className="mb-2 text-xs font-medium uppercase tracking-wider text-teal-700 dark:text-teal-400">
+          <p className="mb-2 text-xs font-medium uppercase tracking-wider text-primary">
             {t("verified.start.eyebrow")}
           </p>
           <PageTitle
@@ -318,7 +318,7 @@ export function VerifiedStart({
           />
           {resolving ? (
             <p className="flex items-center gap-1.5 text-xs text-muted-foreground" aria-live="polite">
-              <Loader2 className="h-3.5 w-3.5 animate-spin text-teal-600" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />
               {t("verified.start.refResolving")}
             </p>
           ) : resolved ? (
@@ -347,14 +347,14 @@ export function VerifiedStart({
               })()}
             </div>
           ) : unresolved ? (
-            <p className="text-xs text-amber-700 dark:text-amber-500" aria-live="polite">{t("verified.start.refUnresolved")}</p>
+            <p className="text-xs text-warning" aria-live="polite">{t("verified.start.refUnresolved")}</p>
           ) : (
             <p className="text-xs text-muted-foreground">{t("verified.start.refHint")}</p>
           )}
         </div>
 
         {error && (
-          <p role="alert" className="rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200">
+          <p role="alert" className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive dark:bg-destructive/20">
             {error}
           </p>
         )}
@@ -381,12 +381,12 @@ export function VerifiedStart({
       </Card>}
 
       {!compact && (
-        <Card id="readme-tips" className="mt-6 scroll-mt-8 border-teal-200/60 bg-teal-50/40 dark:border-teal-900/50 dark:bg-teal-950/20">
+        <Card id="readme-tips" className="mt-6 scroll-mt-8 border-info/30 bg-info/5 dark:bg-info/10">
           <CardContent className="pt-6">
             <div className="flex items-start gap-3">
-              <Lightbulb className="h-5 w-5 mt-0.5 shrink-0 text-teal-600 dark:text-teal-400" />
+              <Lightbulb className="h-5 w-5 mt-0.5 shrink-0 text-info" />
               <div className="space-y-1">
-                <h2 className="text-base font-semibold text-teal-950 dark:text-teal-200">
+                <h2 className="text-base font-semibold text-foreground">
                   {t("verified.start.readmeTipsTitle")}
                 </h2>
                 <p className="text-xs text-muted-foreground">
@@ -401,7 +401,7 @@ export function VerifiedStart({
                 <div className="pt-3">
                   <Link
                     href={GUIDE_URL}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-teal-700 hover:underline dark:text-teal-400"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                   >
                     {t("verified.start.readmeTips.guideLink")}
                   </Link>

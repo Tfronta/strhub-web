@@ -24,13 +24,13 @@ export { buildReadmeTemplate };
 
 const FAILURE_PHASE_STYLE: Record<VerifiedFailurePhase, string> = {
   pre_execution:
-    "border-slate-400/50 bg-slate-100/80 text-slate-800 dark:border-slate-600/60 dark:bg-slate-800/60 dark:text-slate-200",
+    "border-border bg-muted text-muted-foreground",
   build:
-    "border-amber-500/45 bg-amber-50/80 text-amber-950 dark:border-amber-600/50 dark:bg-amber-950/35 dark:text-amber-200",
+    "border-warning/30 bg-warning/10 text-warning dark:bg-warning/20",
   runtime:
-    "border-red-600/45 bg-red-50/80 text-red-950 dark:border-red-500/50 dark:bg-red-950/35 dark:text-red-200",
+    "border-destructive/30 bg-destructive/10 text-destructive dark:bg-destructive/20",
   output:
-    "border-amber-600/45 bg-amber-50/80 text-amber-950 dark:border-amber-600/50 dark:bg-amber-950/35 dark:text-amber-200",
+    "border-warning/30 bg-warning/10 text-warning dark:bg-warning/20",
 };
 
 export function FailurePhaseBadge({
@@ -104,9 +104,9 @@ export function ReproTipsBox() {
 }
 
 const STEP1_BORDER: Record<Step1Tone, string> = {
-  green: "border-l-4 border-l-teal-600",
-  red: "border-l-4 border-l-red-600",
-  grey: "border-l-4 border-l-slate-400",
+  green: "border-l-4 border-l-success",
+  red: "border-l-4 border-l-destructive",
+  grey: "border-l-4 border-l-muted-foreground/40",
 };
 
 export function ReadmeTemplateAction({ report }: { report: VerifiedReport }) {
@@ -131,7 +131,7 @@ export function ReadmeTemplateAction({ report }: { report: VerifiedReport }) {
         <Button type="button" variant="secondary" size="sm" onClick={copySnippet}>
           {copied ? (
             <>
-              <Check className="mr-1.5 h-3.5 w-3.5 text-teal-600" />
+              <Check className="mr-1.5 h-3.5 w-3.5 text-success" />
               {t("verified.trial.step1.templateCopied")}
             </>
           ) : (
@@ -202,8 +202,8 @@ export function AsItIsOpening({ report, children }: { report: VerifiedReport; ch
                 <Step1BodyText body={step1.body} />
               </p>
               {contentUnverified && (
-                <div className="mt-3 flex items-start gap-2 rounded-md border border-amber-500/40 bg-amber-50/60 px-3.5 py-2.5 text-sm text-amber-950 dark:border-amber-600/50 dark:bg-amber-950/30 dark:text-amber-200">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden />
+                <div className="mt-3 flex items-start gap-2 rounded-md border border-warning/35 bg-warning/10 px-3.5 py-2.5 text-sm text-warning dark:bg-warning/15">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
                   <span>{t("verified.content.unverifiedTitle")}</span>
                 </div>
               )}
@@ -246,7 +246,7 @@ export function AsItIsOpening({ report, children }: { report: VerifiedReport; ch
               </div>
               {localizedReason && <p className="mt-2 text-base leading-relaxed text-muted-foreground">{localizedReason}</p>}
               {!step1 && contentUnverified && (
-                <p className="mt-2 text-sm font-medium text-amber-900 dark:text-amber-300">
+                <p className="mt-2 text-sm font-medium text-warning">
                   {t("verified.content.unverifiedTitle")}
                 </p>
               )}

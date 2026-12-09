@@ -9,6 +9,7 @@ import {
   ExternalLink,
   Info,
   Download,
+  TriangleAlert,
 } from "lucide-react";
 import {
   Card,
@@ -479,6 +480,10 @@ export function MarkerView({
         {/* TODO: move these dataset notes strings into the i18n translation files (EN/ES/PT) */}
         <div className="mt-3 text-sm text-muted-foreground space-y-1">
           <p className="font-medium flex items-center gap-2">
+            <TriangleAlert
+              className="h-4 w-4 shrink-0 text-warning"
+              aria-hidden
+            />
             <span>{t("marker.frequencies.datasetNotes.title")}</span>
           </p>
           <p>{t("marker.frequencies.datasetNotes.shortLine1")}</p>
@@ -1249,6 +1254,10 @@ export function MarkerView({
                           </p>
                           <div className="space-y-1">
                             <p className="font-medium flex items-center gap-2">
+                              <TriangleAlert
+                                className="h-4 w-4 shrink-0 text-warning"
+                                aria-hidden
+                              />
                               <span>
                                 {t(
                                   "marker.frequencies.ngs1000G.datasetNotesTitle",
@@ -1629,6 +1638,10 @@ export function MarkerView({
                       <p>{t("marker.frequencies.ngs1000G.intro")}</p>
                       <div className="space-y-1">
                         <p className="font-medium flex items-center gap-2">
+                          <TriangleAlert
+                            className="h-4 w-4 shrink-0 text-warning"
+                            aria-hidden
+                          />
                           <span>
                             {t(
                               "marker.frequencies.ngs1000G.datasetNotesTitle",
@@ -1741,7 +1754,7 @@ export function MarkerView({
 
   return (
     <div className="min-h-screen bg-background">
-      <main className="container mx-auto px-4 py-6">
+      <div className="container mx-auto px-4 py-6">
         <div className="mb-4 flex flex-wrap items-center gap-3">
           {fromBasics && (
             <Link
@@ -2469,7 +2482,7 @@ export function MarkerView({
             </Card>
           </TabsContent>
         </Tabs>
-      </main>
+      </div>
     </div>
   );
 }

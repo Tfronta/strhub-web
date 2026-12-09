@@ -54,7 +54,7 @@ export default function ArticlePageClient({
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 md:px-0 pt-8">
+      <div className="container mx-auto px-4 pt-8">
         <Link
           href="/basics"
           className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -64,7 +64,7 @@ export default function ArticlePageClient({
         </Link>
       </div>
 
-      <article className="container mx-auto px-4 md:px-0 py-6 space-y-6">
+      <article className="container mx-auto px-4 py-6 space-y-6">
         <header className="mb-6">
           <h1 className="text-3xl font-bold mb-4 text-balance">
             {post.fields.title}

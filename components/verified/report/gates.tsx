@@ -49,7 +49,7 @@ export function GatesLadder({
       <span
         className={cn(
           "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs",
-          r.passed ? "bg-teal-600 text-white" : "bg-muted text-muted-foreground",
+          r.passed ? "bg-success/15 text-success dark:bg-success/25" : "bg-muted text-muted-foreground",
         )}
       >
         {r.passed ? <Check className="h-4 w-4" /> : <Minus className="h-4 w-4" />}
@@ -58,7 +58,7 @@ export function GatesLadder({
       <span className="text-muted-foreground">{r.meaning}</span>
       <div className="ml-auto shrink-0 pl-2">
         {r.passed ? (
-          <Badge variant="outline" className="border-teal-600/30 bg-teal-50 text-teal-700 dark:border-teal-800 dark:bg-teal-950/40 dark:text-teal-300 font-semibold text-xs sm:text-sm">
+          <Badge variant="success" className="text-xs sm:text-sm">
             {t("verified.gate.state.pass")}
           </Badge>
         ) : (
@@ -82,9 +82,9 @@ export function GatesLadder({
                 className={cn(
                   "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs",
                   state === "pass"
-                    ? "bg-teal-600 text-white"
+                    ? "bg-success/15 text-success dark:bg-success/25"
                     : state === "stopped"
-                      ? "bg-red-600 text-white"
+                      ? "bg-destructive/15 text-destructive dark:bg-destructive/25"
                       : "bg-muted text-muted-foreground",
                 )}
               >
@@ -96,7 +96,7 @@ export function GatesLadder({
               <span className="text-muted-foreground leading-snug">
                 {t(g.meaningKey)}
                 {state === "stopped" && (
-                  <span className="ml-2 font-medium text-red-700 dark:text-red-400">{t("verified.gate.stoppedHere")}</span>
+                  <span className="ml-2 font-medium text-destructive">{t("verified.gate.stoppedHere")}</span>
                 )}
                 {state === "blocked" && (
                   <span className="ml-2 font-medium">
@@ -109,12 +109,12 @@ export function GatesLadder({
               </span>
               <div className="ml-auto shrink-0 pl-2">
                 {state === "pass" && (
-                  <Badge variant="outline" className="border-teal-600/30 bg-teal-50 text-teal-700 dark:border-teal-800 dark:bg-teal-950/40 dark:text-teal-300 font-semibold text-xs sm:text-sm">
+                  <Badge variant="success" className="text-xs sm:text-sm">
                     {t("verified.gate.state.pass")}
                   </Badge>
                 )}
                 {state === "stopped" && (
-                  <Badge variant="destructive" className="bg-red-600 text-white dark:bg-red-700 font-semibold text-xs sm:text-sm">
+                  <Badge variant="destructive" className="text-xs sm:text-sm">
                     {t("verified.gate.state.fail")}
                   </Badge>
                 )}
@@ -143,7 +143,7 @@ export function GatesLadder({
           so a reviewer immediately sees what the ladder does and does not establish
           without having to navigate away from the report. */}
       {!hideHowToRead && (
-      <div className="mt-4 rounded-lg border border-teal-600/35 bg-muted/40 p-4 sm:p-5">
+      <div className="mt-4 rounded-lg border border-border bg-muted/40 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
@@ -151,7 +151,7 @@ export function GatesLadder({
             onClick={() => setHowOpen((v) => !v)}
             className="inline-flex items-center gap-2 text-left text-base font-semibold text-foreground hover:text-primary"
           >
-            <Info className="h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400" />
+            <Info className="h-4 w-4 shrink-0 text-info" />
             <span>{t("verified.gate.howToReadLink")}</span>
             <ChevronDown className={cn("h-4 w-4 transition-transform", howOpen && "rotate-180")} />
           </button>
@@ -175,13 +175,13 @@ export function GatesLadder({
             </p>
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-success">
                   {t("verified.howToRead.canHeading")}
                 </h3>
                 <ul className="mt-2 space-y-1.5 text-sm sm:text-base text-muted-foreground">
                   {canKeys.map((k) => (
                     <li key={k} className="flex gap-2">
-                      <span aria-hidden="true" className="text-teal-600">&bull;</span>
+                      <span aria-hidden="true" className="text-success">&bull;</span>
                       <span>{t(`verified.howToRead.${k}`)}</span>
                     </li>
                   ))}

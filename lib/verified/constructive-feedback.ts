@@ -358,15 +358,24 @@ export function buildConstructiveFeedback({
     });
   }
 
-  if (skipCode === "platform_undeclared") {
+  const itProp = report.procedure_review?.evidence?.proposal?.input_type;
+  const readsFormatKnown = Boolean(
+    itProp?.how === "read" ||
+      itProp?.how === "command" ||
+      (itProp?.signals?.bam ?? 0) > 0 ||
+      (itProp?.signals?.fastq ?? 0) > 0,
+  );
+
+  if (
+    skipCode === "platform_undeclared" ||
+    (gapItems.has("input") && readsFormatKnown && !report.input_contract?.type)
+  ) {
     pushUnique(items, {
       id: "doc_platform_undeclared",
       observed: t("verified.constructive.obsPlatformUndeclared"),
       suggestion: t("verified.constructive.sugPlatformUndeclared"),
     });
-  }
-
-  if (
+  } else if (
     skipCode === "input_undetermined" ||
     blockerCodes.has("input_undetermined") ||
     gapItems.has("input") ||

@@ -509,6 +509,8 @@ export interface VerifiedReport {
       proposal?: {
         input_type?: {
           best?: string | null;
+          how?: string | null;
+          signals?: Record<string, number> | null;
           unsupported?: { kinds?: string[]; platform?: string | null } | null;
         } | null;
       } | null;

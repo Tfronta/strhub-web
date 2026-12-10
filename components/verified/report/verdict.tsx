@@ -13,6 +13,7 @@ import Link from "next/link";
 import { AlertTriangle, Check, Copy, FileCode2, Info, LifeBuoy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/language-context";
+import { hasUndeterminedInputGap } from "@/lib/verified/badge";
 import { localizeReadmeGap, localizeVerdictReason } from "@/lib/verified/certificate";
 import { buildReadmeTemplate, splitStep1Denial, step1For, type Step1Tone } from "@/lib/verified/step1";
 import type { VerifiedFailurePhase, VerifiedReport } from "@/types/verified";
@@ -163,20 +164,44 @@ export function ReadmeTemplateAction({ report }: { report: VerifiedReport }) {
 export function AsItIsOpening({ report, children }: { report: VerifiedReport; children?: ReactNode }) {
   const { t } = useLanguage();
   const v = report.verdict;
-  const step1 = step1For(report.step1, t);
+  const undeterminedInput = hasUndeterminedInputGap(report);
+  const rawStep1 =
+    undeterminedInput && report.step1?.code === "ours"
+      ? {
+          ...report.step1,
+          code: "cannot_tell" as const,
+          missing: Array.from(
+            new Set([
+              ...(report.step1.missing ?? []),
+              ...(report.procedure_review?.install_ready === false &&
+              report.procedure_review?.installation?.gap === "commit"
+                ? (["install"] as const)
+                : []),
+              "input" as const,
+            ]),
+          ),
+        }
+      : report.step1;
+  const step1 = step1For(rawStep1, t);
   const meaning = v
     ? v.code === "undetermined" && step1?.code === "ours"
       ? "undeterminedOurs"
       : v.code
     : null;
-  const localizedReason = localizeVerdictReason(v?.reason, t);
+  const localizedReason =
+    undeterminedInput && /holds no reference sample|no public reference sample/i.test(v?.reason ?? "")
+      ? t("verified.constructive.obsInputUndetermined")
+      : localizeVerdictReason(v?.reason, t);
   const contentUnverified =
     (v?.code === "runs" || Boolean(report.gates?.runs && report.gates?.io)) &&
     (report.output_verification?.content_verified === false ||
       v?.content_verified === false ||
       report.gates?.content === false);
   const showSeparateVerdictCard = Boolean(
-    v && (!step1 || v.code !== "runs" || (v.readme_gaps && v.readme_gaps.length > 0)),
+    v &&
+      (!step1 ||
+        v.code !== "runs" ||
+        (step1.code !== "ours" && v.readme_gaps && v.readme_gaps.length > 0)),
   );
 
   return (
@@ -256,7 +281,7 @@ export function AsItIsOpening({ report, children }: { report: VerifiedReport; ch
                   <InlineCodeText text={report.scope_limit} />
                 </p>
               )}
-              {v.readme_gaps && v.readme_gaps.length > 0 && (
+              {step1?.code !== "ours" && v.readme_gaps && v.readme_gaps.length > 0 && (
                 <div className="mt-4">
                   <h3 className="text-base font-semibold">{t("verified.trial.gapsTitle")}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{t("verified.trial.gapsHint")}</p>

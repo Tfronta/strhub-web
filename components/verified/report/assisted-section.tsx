@@ -126,6 +126,7 @@ export function AssistedVerificationSection({
   manualReportHref,
   strictInstallPassed = false,
   evidence,
+  undeterminedInputGap = false,
 }: {
   assisted: VerifiedAssistedRun;
   repo?: string;
@@ -138,6 +139,7 @@ export function AssistedVerificationSection({
   manualReportHref?: string;
   strictInstallPassed?: boolean;
   evidence?: VerifiedReport["evidence"];
+  undeterminedInputGap?: boolean;
 }) {
   const { t, language } = useLanguage();
   const [showReadmeBlock, setShowReadmeBlock] = useState(false);
@@ -258,15 +260,19 @@ export function AssistedVerificationSection({
     }
   }
 
-  const skipKey = assisted.skip_reason_code
-    ? `verified.assisted.skip_${assisted.skip_reason_code}`
+  const effectiveSkipCode =
+    undeterminedInputGap && assisted.skip_reason_code === "unsupported_input_type"
+      ? "input_undetermined"
+      : assisted.skip_reason_code;
+  const skipKey = effectiveSkipCode
+    ? `verified.assisted.skip_${effectiveSkipCode}`
     : "";
   const namedPlaceholders =
-    assisted.skip_reason_code === "unresolved_placeholders"
+    effectiveSkipCode === "unresolved_placeholders"
       ? extractNamedPlaceholders(assisted.skip_reason)
       : "";
   const specificFormatMatch =
-    assisted.skip_reason_code === "unsupported_input_type"
+    effectiveSkipCode === "unsupported_input_type"
       ? assisted.skip_reason?.match(/\((FAST5\/POD5|MAF|VCF)\)/i)
       : null;
   const localizedSkipReason = namedPlaceholders

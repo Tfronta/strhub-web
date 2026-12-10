@@ -14,7 +14,7 @@ import { AlertTriangle, ArrowDown, ArrowRight, ArrowUpRight, Check, ClipboardChe
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/language-context";
 import type { VerifiedCertificate, VerifiedReport } from "@/types/verified";
-import { TONE, type BadgeDisplay } from "@/lib/verified/badge";
+import { hasUndeterminedInputGap, TONE, type BadgeDisplay } from "@/lib/verified/badge";
 import { classifyManual } from "@/lib/verified/status-summary";
 import { formatDate } from "@/lib/verified/format-date";
 import { GUIDE_URL } from "@/lib/verified/step1";
@@ -44,11 +44,12 @@ export function describeStep1Outcome(
     return t("verified.assisted.dualStep1Passed");
   }
   if (
-    code === "out_of_scope" ||
-    step1Code === "ours" ||
-    report.verdict?.basis === "strhub_infra" ||
-    report.verdict?.basis === "scope" ||
-    report.verdict?.basis === "strhub"
+    !hasUndeterminedInputGap(report) &&
+    (code === "out_of_scope" ||
+      step1Code === "ours" ||
+      report.verdict?.basis === "strhub_infra" ||
+      report.verdict?.basis === "scope" ||
+      report.verdict?.basis === "strhub")
   ) {
     return t("verified.assisted.dualStep1ScopeBoundary");
   }

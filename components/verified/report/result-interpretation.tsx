@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Info } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
+import { hasUndeterminedInputGap } from "@/lib/verified/badge";
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
 import { localizeVerdictReason } from "@/lib/verified/certificate";
 import { classifyManual } from "@/lib/verified/status-summary";
@@ -148,17 +149,18 @@ export function buildResultInterpretation(
   const installBlocked = blockedBeforeInstall(report);
   const procUnestablished = blockedGateOf(report) !== null;
   const isOurs =
-    report.step1?.code === "ours" ||
-    code === "out_of_scope" ||
-    v?.basis === "strhub_infra" ||
-    v?.basis === "scope" ||
-    v?.basis === "strhub" ||
-    (!strictRuns &&
-      !assistedPassed &&
-      !assistedAttempted &&
-      code !== "fails" &&
-      (installBlocked || procUnestablished) &&
-      report.step1?.code !== "cannot_tell");
+    !hasUndeterminedInputGap(report) &&
+    (report.step1?.code === "ours" ||
+      code === "out_of_scope" ||
+      v?.basis === "strhub_infra" ||
+      v?.basis === "scope" ||
+      v?.basis === "strhub" ||
+      (!strictRuns &&
+        !assistedPassed &&
+        !assistedAttempted &&
+        code !== "fails" &&
+        (installBlocked || procUnestablished) &&
+        report.step1?.code !== "cannot_tell"));
 
   const signals = extractTerminalSignals(terminalText);
   const allDiags = collectDiagnostics(report);
@@ -356,8 +358,13 @@ export function buildResultInterpretation(
   const hasHardcodedPaths =
     skipCode === "hardcoded_script_paths" ||
     /edit paths inside|hardcoded/i.test(skipReason);
-  const detectedCause =
+  const rawCause =
     (localizeVerdictReason(v?.reason, t) ?? v?.reason ?? "").trim() || skipReason;
+  const detectedCause =
+    hasUndeterminedInputGap(report) &&
+    /holds no reference sample|no public reference sample/i.test(rawCause)
+      ? t("verified.constructive.obsInputUndetermined")
+      : rawCause;
 
   return [
     {

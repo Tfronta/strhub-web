@@ -27,7 +27,7 @@ import {
 import type { TrialRole } from "@/lib/verified/trial";
 import { shaMatches, type PriorManualMatch } from "@/lib/verified/existing-match";
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
-import { badgeFor, unifiedReportBadge } from "@/lib/verified/badge";
+import { badgeFor, hasUndeterminedInputGap, unifiedReportBadge } from "@/lib/verified/badge";
 import { classifyManual } from "@/lib/verified/status-summary";
 import { anyRunExecuted, blockedBeforeInstall, blockedGateOf, documentedRunExecuted } from "@/lib/verified/gate-state";
 import {
@@ -750,6 +750,7 @@ export function VerifiedReportBody({
                   }
                   strictInstallPassed={Boolean(report.gates?.installs)}
                   evidence={report.evidence}
+                  undeterminedInputGap={hasUndeterminedInputGap(report)}
                 />
               </LevelAccordionItem>
             )}

@@ -496,7 +496,24 @@ export interface VerifiedReport {
   step1?: VerifiedStep1 | null;
   input_contract?: { type?: string | null; regions?: string | null } | null;
   procedure_validation?: { schema: string; valid: boolean; reason: string } | null;
-  procedure_review?: { install_ready?: boolean; may_say_runs?: boolean; blocker?: string | null } | null;
+  procedure_review?: {
+    install_ready?: boolean;
+    may_say_runs?: boolean;
+    blocker?: string | null;
+    installation?: {
+      ready?: boolean;
+      gap?: string | null;
+      reason?: string | null;
+    } | null;
+    evidence?: {
+      proposal?: {
+        input_type?: {
+          best?: string | null;
+          unsupported?: { kinds?: string[]; platform?: string | null } | null;
+        } | null;
+      } | null;
+    } | null;
+  } | null;
   certificate?: VerifiedCertificate | null;
   /**
    * Where the pinned commit sits in its repository now.

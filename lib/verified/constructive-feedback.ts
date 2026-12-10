@@ -1,3 +1,4 @@
+import { hasUndeterminedInputGap } from "./badge";
 import { hasReportedErrors } from "./diagnostics";
 import { localizeVerdictReason } from "./certificate";
 import { blockedBeforeInstall, blockedGateOf } from "./gate-state";
@@ -118,21 +119,23 @@ export function buildConstructiveFeedback({
   const procUnestablished = blockedGateOf(report) !== null;
   const hasWarnings = hasReportedErrors(report.diagnostics);
 
+  const undeterminedInput = hasUndeterminedInputGap(report);
   const isScopeBoundary =
-    skipCode === "unsupported_input_type" ||
-    skipCode === "runner_resource_boundary" ||
-    report.step1?.code === "ours" ||
-    code === "out_of_scope" ||
-    v?.basis === "strhub_infra" ||
-    v?.basis === "scope" ||
-    v?.basis === "strhub" ||
-    (!strictRuns &&
-      !assistedPassed &&
-      !assistedAttempted &&
-      code !== "fails" &&
-      (installBlocked || procUnestablished) &&
-      report.step1?.code !== "cannot_tell" &&
-      !skipCode);
+    !undeterminedInput &&
+    (skipCode === "unsupported_input_type" ||
+      skipCode === "runner_resource_boundary" ||
+      report.step1?.code === "ours" ||
+      code === "out_of_scope" ||
+      v?.basis === "strhub_infra" ||
+      v?.basis === "scope" ||
+      v?.basis === "strhub" ||
+      (!strictRuns &&
+        !assistedPassed &&
+        !assistedAttempted &&
+        code !== "fails" &&
+        (installBlocked || procUnestablished) &&
+        report.step1?.code !== "cannot_tell" &&
+        !skipCode));
 
   // 1. Clean Level 1 pass: celebrate reproducibility and attach only optional gentle tips
   if (strictRuns) {
@@ -325,7 +328,9 @@ export function buildConstructiveFeedback({
     !gates.installs &&
     (blockerCodes.has("install_not_copyable") ||
       skipCode === "no_standard_installer" ||
-      (report.step1?.missing ?? []).includes("install"))
+      (report.step1?.missing ?? []).includes("install") ||
+      (report.procedure_review?.install_ready === false &&
+        report.procedure_review?.installation?.gap === "commit"))
   ) {
     const localizedWhy = (localizeVerdictReason(v?.reason, t) ?? "").trim();
     const leavesOrStep =
@@ -358,6 +363,19 @@ export function buildConstructiveFeedback({
       id: "doc_platform_undeclared",
       observed: t("verified.constructive.obsPlatformUndeclared"),
       suggestion: t("verified.constructive.sugPlatformUndeclared"),
+    });
+  }
+
+  if (
+    skipCode === "input_undetermined" ||
+    blockerCodes.has("input_undetermined") ||
+    gapItems.has("input") ||
+    undeterminedInput
+  ) {
+    pushUnique(items, {
+      id: "doc_input_undetermined",
+      observed: t("verified.constructive.obsInputUndetermined"),
+      suggestion: t("verified.constructive.sugInputUndetermined"),
     });
   }
 

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, Diamond } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
+import { hasUndeterminedInputGap } from "@/lib/verified/badge";
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
 import { shortSha } from "@/lib/verified/history";
 import { classifyManual } from "@/lib/verified/status-summary";
@@ -67,17 +68,18 @@ export function buildHumanConclusion(
   const procUnestablished = blockedGateOf(report) !== null;
 
   const isOurs =
-    report.step1?.code === "ours" ||
-    code === "out_of_scope" ||
-    v?.basis === "strhub_infra" ||
-    v?.basis === "scope" ||
-    v?.basis === "strhub" ||
-    (!isManualRun &&
-      !strictRuns &&
-      !assistedPassed &&
-      code !== "fails" &&
-      (installBlocked || procUnestablished) &&
-      report.step1?.code !== "cannot_tell");
+    !hasUndeterminedInputGap(report) &&
+    (report.step1?.code === "ours" ||
+      code === "out_of_scope" ||
+      v?.basis === "strhub_infra" ||
+      v?.basis === "scope" ||
+      v?.basis === "strhub" ||
+      (!isManualRun &&
+        !strictRuns &&
+        !assistedPassed &&
+        code !== "fails" &&
+        (installBlocked || procUnestablished) &&
+        report.step1?.code !== "cannot_tell"));
 
   const manualSum = manualReport
     ? classifyManual({

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import en from "@/lib/i18n/locales/en/verified";
 import es from "@/lib/i18n/locales/es/verified";
+import { hasUndeterminedInputGap, unifiedReportBadge } from "./badge";
 import { buildConstructiveFeedback } from "./constructive-feedback";
 import type { VerifiedReport } from "@/types/verified";
 
@@ -233,5 +234,111 @@ describe("buildConstructiveFeedback", () => {
     expect(res.tone).toBe("constructive");
     expect(res.items).toEqual([]);
     expect(res.honestBoundaryNote).toContain("Rather than guessing a fix");
+  });
+
+  it("distinguishes an undeclared input format (documentation gap) from a declared unsupported input modality (scope boundary)", () => {
+    const undeclaredReport = baseFictionalReport({
+      input_contract: {},
+      verdict: {
+        code: "undetermined",
+        title: "Could not be determined",
+        basis: "recipe",
+        reason: "No reference sample staged.",
+        readme_gaps: [{ item: "input", text: "Input data format not stated." }],
+      },
+      step1: {
+        code: "ours",
+        headline: "Scope notice",
+        body: "Scope body",
+        missing: [],
+        missing_text: [],
+        guide: "docs/GUIA-PASO-1.md",
+      },
+      procedure_review: {
+        install_ready: false,
+        may_say_runs: false,
+        blocker: "missing_input",
+        installation: { ready: false, gap: "commit" },
+        evidence: {
+          proposal: {
+            input_type: { best: null, unsupported: null },
+          },
+        },
+      },
+      assisted_run: {
+        attempted: false,
+        evaluated: true,
+        passed: false,
+        level: "available",
+        gates: { available: true, installs: false, runs: false, io: false, content: false },
+        adjustments: [],
+        skip_reason_code: "unsupported_input_type",
+        skip_reason: "Prior skip text",
+      },
+    });
+
+    expect(hasUndeterminedInputGap(undeclaredReport)).toBe(true);
+    const badgeUndeclared = unifiedReportBadge(undeclaredReport, null, false, tEn);
+    expect(badgeUndeclared.tone).toBe("red");
+    const fbUndeclared = buildConstructiveFeedback({
+      report: undeclaredReport,
+      t: tEn,
+      language: "en",
+    });
+    expect(fbUndeclared.tone).toBe("constructive");
+    expect(fbUndeclared.items.map((i) => i.id)).toEqual([
+      "doc_missing_install",
+      "doc_input_undetermined",
+    ]);
+
+    const declaredUnsupportedReport = baseFictionalReport({
+      input_contract: {},
+      verdict: {
+        code: "undetermined",
+        title: "Could not be determined",
+        basis: "recipe",
+        reason: "Raw signal archive required.",
+        readme_gaps: [],
+      },
+      step1: {
+        code: "ours",
+        headline: "Scope boundary",
+        body: "Limitation is ours.",
+        missing: [],
+        missing_text: [],
+        guide: "docs/GUIA-PASO-1.md",
+      },
+      procedure_review: {
+        install_ready: false,
+        may_say_runs: false,
+        blocker: "missing_input",
+        evidence: {
+          proposal: {
+            input_type: { best: null, unsupported: { kinds: ["signal"], platform: "ont" } },
+          },
+        },
+      },
+      assisted_run: {
+        attempted: false,
+        evaluated: true,
+        passed: false,
+        level: "available",
+        gates: { available: true, installs: false, runs: false, io: false, content: false },
+        adjustments: [],
+        skip_reason_code: "unsupported_input_type",
+        skip_reason: "No public single-sample reference dataset is registered for raw signal data (FAST5/POD5).",
+      },
+    });
+
+    expect(hasUndeterminedInputGap(declaredUnsupportedReport)).toBe(false);
+    const badgeScope = unifiedReportBadge(declaredUnsupportedReport, null, false, tEn);
+    expect(badgeScope.tone).toBe("grey");
+    const fbScope = buildConstructiveFeedback({
+      report: declaredUnsupportedReport,
+      t: tEn,
+      language: "en",
+    });
+    expect(fbScope.tone).toBe("scope");
+    expect(fbScope.items).toEqual([]);
   });
 });

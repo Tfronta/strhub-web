@@ -84,6 +84,35 @@ export function badgeFor(run: BadgeInput, t: Translate): BadgeDisplay {
 }
 
 /**
+ * True when neither a supported input dataset nor a declared unsupported input
+ * modality was identified in the repository documentation — meaning stopping
+ * pre-execution is a documentation/CLI gap rather than an STRhub scope boundary.
+ */
+export function hasUndeterminedInputGap(report: VerifiedReport): boolean {
+  const proc = report.procedure_review;
+  const assisted = report.assisted_run;
+  if (
+    proc?.blocker === "input_undetermined" ||
+    assisted?.skip_reason_code === "input_undetermined"
+  ) {
+    return true;
+  }
+  if (report.input_contract?.type) {
+    return false;
+  }
+  const itProp = proc?.evidence?.proposal?.input_type;
+  if (itProp && !itProp.best && !itProp.unsupported) {
+    if (
+      proc?.blocker === "missing_input" ||
+      assisted?.skip_reason_code === "unsupported_input_type"
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
  * Primary outcome badge for the unified 3-level report header (`Cover`).
  * Reflects the highest verified outcome reached across Level 1 (literal),
  * Level 2 (automated standard adjustments), and Level 3 (STRhub manual review),
@@ -141,11 +170,12 @@ export function unifiedReportBadge(
   }
 
   if (
-    report.verdict?.code === "out_of_scope" ||
-    report.step1?.code === "ours" ||
-    report.verdict?.basis === "strhub_infra" ||
-    report.verdict?.basis === "scope" ||
-    report.verdict?.basis === "strhub"
+    !hasUndeterminedInputGap(report) &&
+    (report.verdict?.code === "out_of_scope" ||
+      report.step1?.code === "ours" ||
+      report.verdict?.basis === "strhub_infra" ||
+      report.verdict?.basis === "scope" ||
+      report.verdict?.basis === "strhub")
   ) {
     return { label: t("verified.unifiedHeadline.outOfScope"), tone: "grey" };
   }

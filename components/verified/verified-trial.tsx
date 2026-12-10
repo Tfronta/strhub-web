@@ -19,7 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/language-context";
 import { PageTitle } from "@/components/page-title";
 import type { TrialRole, TrialStatus } from "@/lib/verified/trial";
-import { VERDICT_TONE } from "@/lib/verified/badge";
+import { hasUndeterminedInputGap, VERDICT_TONE } from "@/lib/verified/badge";
 import { extraGateRowsFor } from "@/lib/verified/extra-gates";
 import {
   localizeBlocker,
@@ -106,19 +106,48 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
   // later section and never changes it (engine docs/PLAN-Paso-1.md). Absent on
   // a report written before the engine carried it, and then the verdict leads
   // as it always did.
-  const step1 = step1For(report?.step1, t);
+  const undeterminedInput = report ? hasUndeterminedInputGap(report) : false;
+  const rawStep1 =
+    undeterminedInput && report?.step1?.code === "ours"
+      ? {
+          ...report.step1,
+          code: "cannot_tell" as const,
+          missing: Array.from(
+            new Set([
+              ...(report.step1.missing ?? []),
+              ...(report.procedure_review?.install_ready === false &&
+              report.procedure_review?.installation?.gap === "commit"
+                ? (["install"] as const)
+                : []),
+              "input" as const,
+            ]),
+          ),
+        }
+      : report?.step1;
+  const step1 = step1For(rawStep1, t);
   const step1Diagnostics = [
     ...(report?.install_detail?.diagnostics ?? []),
     ...actionableDiagnostics(report?.diagnostics, false),
   ];
-  const localizedReason = localizeVerdictReason(verdict?.reason, t) ?? verdict?.reason;
-  const issueBlockers = (verdict?.blockers ?? []).map((b) => ({
-    ...b,
-    localizedWhat: localizeBlocker(b, t),
-    issueUrl: report
-      ? ownerIssueUrl(report, b, typeof window !== "undefined" ? window.location.href.split("?")[0] : "")
-      : null,
-  }));
+  const localizedReason =
+    undeterminedInput &&
+    /holds no reference sample|no public reference sample/i.test(verdict?.reason ?? "")
+      ? t("verified.constructive.obsInputUndetermined")
+      : (localizeVerdictReason(verdict?.reason, t) ?? verdict?.reason);
+  const installNeverAttempted = report?.procedure_review?.install_ready === false;
+  const issueBlockers = (verdict?.blockers ?? [])
+    .filter((b) => {
+      if (installNeverAttempted && b.code === "build_failed") return false;
+      if (undeterminedInput && b.code === "no_reference_dataset") return false;
+      return true;
+    })
+    .map((b) => ({
+      ...b,
+      localizedWhat: localizeBlocker(b, t),
+      issueUrl: report
+        ? ownerIssueUrl(report, b, typeof window !== "undefined" ? window.location.href.split("?")[0] : "")
+        : null,
+    }));
 
   const assistedPassed = Boolean(report?.assisted_run?.passed);
 
@@ -204,7 +233,7 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
                   </ul>
                 </div>
               )}
-              {verdict?.readme_gaps && verdict.readme_gaps.length > 0 && (
+              {step1.code !== "ours" && verdict?.readme_gaps && verdict.readme_gaps.length > 0 && (
                 <div>
                   <p className="text-sm font-semibold text-muted-foreground">{t("verified.trial.gapsTitle")}</p>
                   <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm sm:text-base">
@@ -214,7 +243,7 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
                   </ul>
                 </div>
               )}
-              {issueBlockers.some((b) => b.localizedWhat !== localizedReason) && (
+              {step1.code !== "ours" && issueBlockers.some((b) => b.localizedWhat !== localizedReason) && (
                 <ul className="list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
                   {issueBlockers
                     .filter((b) => b.localizedWhat !== localizedReason)
@@ -228,7 +257,7 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
             </div>
           )}
 
-          {issueBlockers.some((b) => b.issueUrl) && (
+          {step1.code !== "ours" && issueBlockers.some((b) => b.issueUrl) && (
             <div className="mt-3 flex flex-wrap gap-2 border-t border-border/50 pt-3">
               {issueBlockers
                 .filter((b) => b.issueUrl)

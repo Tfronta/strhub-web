@@ -212,6 +212,29 @@ export function buildReviewerDiagnostic(
       });
     }
 
+    // Signal 1A-0: Build time limit exceeded
+    const mBuildTimeout = buildLogText.match(
+      /STRhub:\s+the build was stopped at the time limit of (\d+) minutes/i,
+    );
+    if (mBuildTimeout) {
+      const mins = mBuildTimeout[1] || "20";
+      findings.push({
+        id: "build_timeout",
+        where:
+          lang === "es"
+            ? `La construcción del entorno superó el límite de tiempo de ${mins} minutos del runner automático antes de completarse.`
+            : lang === "pt"
+              ? `A construção do ambiente excedeu o limite de tempo de ${mins} minutos do runner automático antes de terminar.`
+              : `Environment build exceeded the ${mins}-minute automated runner time limit before completing.`,
+        tryNext:
+          lang === "es"
+            ? "Si la instalación usa un manifiesto Conda muy extenso o con cientos de versiones fijadas, recortá paquetes innecesarios o definí un conjunto liviano de dependencias directas (o `mamba`) para que entornos limpios resuelvan dentro de los límites estándar de CI."
+            : lang === "pt"
+              ? "Se a instalação usa um manifesto Conda muito extenso ou com centenas de versões fixadas, remova pacotes desnecessários ou defina um conjunto enxuto de dependências diretas (ou `mamba`) para que ambientes limpos resolvam dentro dos limites padrão de CI."
+              : "If setup uses a large or strictly pinned Conda manifest, trim unused packages or specify a lightweight set of direct dependencies (or `mamba`) so clean environments resolve within standard CI limits.",
+      });
+    }
+
     // Signal 1B: Python / pip version incompatibility
     const mPipNoMatch = buildLogText.match(/No matching distribution found for\s+([^\s\n]+)/i);
     if (!isCondaConflict && (/Requires-Python/i.test(buildLogText) || mPipNoMatch)) {
@@ -220,16 +243,16 @@ export function buildReviewerDiagnostic(
         id: "pip_version_conflict",
         where:
           lang === "es"
-            ? `Probablemente el bloqueo está en una incompatibilidad entre la versión de Python y los paquetes solicitados${pkg ? ` (\`${pkg}\`)` : ""}.`
+            ? `Probablemente el bloqueo está en una incompatibilidad entre la versión activa de Python y los paquetes solicitados${pkg ? ` (\`${pkg}\`)` : ""}.`
             : lang === "pt"
-              ? `Provavelmente o bloqueio está em uma incompatibilidade entre a versão do Python e os pacotes solicitados${pkg ? ` (\`${pkg}\`)` : ""}.`
+              ? `Provavelmente o bloqueio está em uma incompatibilidade entre a versão ativa do Python e os pacotes solicitados${pkg ? ` (\`${pkg}\`)` : ""}.`
               : `The blocker is likely a compatibility mismatch between the active Python version and requested packages${pkg ? ` (\`${pkg}\`)` : ""}.`,
         tryNext:
           lang === "es"
-            ? "Podés probar crear un entorno Conda fijando una versión de Python compatible con la fecha de publicación del repositorio antes de instalar sus dependencias."
+            ? "Declará explícitamente la versión de Python requerida en `README.md` (por ejemplo creando un entorno Conda o virtual con una versión compatible de Python) antes de instalar las dependencias."
             : lang === "pt"
-              ? "Você pode tentar criar um ambiente Conda fixando uma versão do Python compatível com a época de publicação do repositório antes de instalar as dependências."
-              : "Try creating a Conda environment pinned to a Python version matching the repository's release era before installing its dependencies.",
+              ? "Declare explicitamente a versão do Python exigida no `README.md` (por exemplo criando um ambiente Conda ou virtual com uma versão compatível do Python) antes de instalar as dependências."
+              : "Declare the required Python version explicitly in `README.md` (for example by creating a Conda or virtual environment with a compatible Python version) before installing dependencies.",
       });
     }
 

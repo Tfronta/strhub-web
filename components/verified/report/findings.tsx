@@ -45,13 +45,23 @@ export function getDiagnosticText(
   const hasI18nTitle = i18nTitle !== titleKey;
 
   let finalTitle = hasI18nTitle ? i18nTitle : issue.title;
-  if (hasI18nTitle && params["0"] && !finalTitle.includes(params["0"]) && issue.id !== "str_too_long" && issue.id !== "run_timeout") {
+  if (
+    hasI18nTitle &&
+    params["0"] &&
+    !finalTitle.includes(params["0"]) &&
+    issue.id !== "str_too_long" &&
+    issue.id !== "run_timeout" &&
+    issue.id !== "build_timeout"
+  ) {
     const suffix = issue.id === "bad_option" ? `--${params["0"]}` : params["0"];
     finalTitle = `${finalTitle}: ${suffix}`;
   }
 
   const rawItem =
-    params["0"] && issue.id !== "str_too_long" && issue.id !== "run_timeout"
+    params["0"] &&
+    issue.id !== "str_too_long" &&
+    issue.id !== "run_timeout" &&
+    issue.id !== "build_timeout"
       ? issue.id === "bad_option" && !params["0"].startsWith("-")
         ? `--${params["0"]}`
         : params["0"]

@@ -35,19 +35,35 @@ function normLang(language?: string): Lang {
   return "en";
 }
 
-function collectAllDiagnostics(report: VerifiedReport): VerifiedDiagnostic[] {
-  const out: VerifiedDiagnostic[] = [];
+interface TaggedDiagnostic {
+  phase: "build" | "runtime";
+  diag: VerifiedDiagnostic;
+}
+
+function collectAllDiagnostics(report: VerifiedReport): TaggedDiagnostic[] {
+  const out: TaggedDiagnostic[] = [];
   if (report.assisted_run?.attempted && report.assisted_run.diagnostics) {
-    for (const list of Object.values(report.assisted_run.diagnostics)) {
-      if (Array.isArray(list)) out.push(...list);
+    const instOk = Boolean(report.assisted_run.gates?.installs);
+    for (const [leg, list] of Object.entries(report.assisted_run.diagnostics)) {
+      if (Array.isArray(list)) {
+        const phase: "build" | "runtime" = leg === "build" || !instOk ? "build" : "runtime";
+        for (const d of list) out.push({ phase, diag: d });
+      }
+    }
+    return out;
+  }
+  const s1InstOk = Boolean(report.gates?.installs);
+  if (report.install_detail?.diagnostics) {
+    for (const d of report.install_detail.diagnostics) {
+      out.push({ phase: "build", diag: d });
     }
   }
-  if (report.install_detail?.diagnostics) {
-    out.push(...report.install_detail.diagnostics);
-  }
   if (report.diagnostics) {
-    for (const list of Object.values(report.diagnostics)) {
-      if (Array.isArray(list)) out.push(...list);
+    for (const [leg, list] of Object.entries(report.diagnostics)) {
+      if (Array.isArray(list)) {
+        const phase: "build" | "runtime" = leg === "build" || !s1InstOk ? "build" : "runtime";
+        for (const d of list) out.push({ phase, diag: d });
+      }
     }
   }
   return out;
@@ -251,13 +267,26 @@ export function buildConstructiveFeedback({
 
     // 4c. Engine log diagnostics for patterns not already covered by buildReviewerDiagnostic
     const allDiags = collectAllDiagnostics(report);
-    for (const d of allDiags) {
+    for (const { phase, diag: d } of allDiags) {
+      const ex0 = d.examples?.[0]?.trim() ?? "";
       if (d.id === "build_download_failed" && !items.some((x) => x.id === "rev_broken_build_archive_url")) {
-        const ex = d.examples?.[0] ? ` (\`${d.examples[0].split("/").pop() || d.examples[0]}\`)` : "";
+        const ex = ex0 ? ` (\`${ex0.split("/").pop() || ex0}\`)` : "";
         pushUnique(items, {
           id: "diag_build_download_failed",
           observed: t("verified.constructive.obsDownloadFailed", { target: ex }),
           suggestion: t("verified.constructive.sugDownloadFailed"),
+        });
+      } else if (d.id === "build_timeout" && !items.some((x) => x.id === "rev_build_timeout")) {
+        pushUnique(items, {
+          id: "diag_build_timeout",
+          observed: t("verified.constructive.obsBuildTimeout", { mins: ex0 || "20" }),
+          suggestion: t("verified.constructive.sugBuildTimeout"),
+        });
+      } else if (d.id === "run_timeout") {
+        pushUnique(items, {
+          id: "diag_run_timeout",
+          observed: t("verified.constructive.obsRunTimeout", { mins: ex0 || "20" }),
+          suggestion: t("verified.constructive.sugRunTimeout"),
         });
       } else if (d.id === "conda_unsatisfiable" && !items.some((x) => x.id === "rev_conda_pin_conflict")) {
         pushUnique(items, {
@@ -265,6 +294,31 @@ export function buildConstructiveFeedback({
           observed: t("verified.constructive.obsCondaConflict"),
           suggestion: t("verified.constructive.sugCondaConflict"),
         });
+      } else if (
+        (d.id === "pip_unresolvable" || d.id === "python_version_mismatch") &&
+        !items.some((x) => x.id === "rev_pip_version_conflict")
+      ) {
+        const pkg = ex0 ? ` (\`${ex0}\`)` : "";
+        pushUnique(items, {
+          id: "diag_pip_unresolvable",
+          observed: t("verified.constructive.obsPipUnresolvable", { pkg }),
+          suggestion: t("verified.constructive.sugPipUnresolvable"),
+        });
+      } else if ((d.id === "missing_module" || d.id === "import_error") && ex0) {
+        const mod = `\`${ex0}\``;
+        if (phase === "build") {
+          pushUnique(items, {
+            id: `diag_${d.id}_build`,
+            observed: t("verified.constructive.obsMissingModuleBuild", { mod }),
+            suggestion: t("verified.constructive.sugMissingModuleBuild", { mod }),
+          });
+        } else {
+          pushUnique(items, {
+            id: `diag_${d.id}`,
+            observed: t("verified.constructive.obsMissingModuleRuntime", { mod }),
+            suggestion: t("verified.constructive.sugMissingModuleRuntime", { mod }),
+          });
+        }
       } else if (d.id === "autotools_aux_missing" && !items.some((x) => x.id === "rev_autotools_aux_missing")) {
         pushUnique(items, {
           id: "diag_autotools_aux",
@@ -275,14 +329,14 @@ export function buildConstructiveFeedback({
         (d.id === "missing_header" || d.id === "cmake_package_missing") &&
         !items.some((x) => x.id === "rev_native_missing_dep")
       ) {
-        const ex = d.examples?.[0] ? ` (\`${d.examples[0]}\`)` : "";
+        const ex = ex0 ? ` (\`${ex0}\`)` : "";
         pushUnique(items, {
           id: `diag_${d.id}`,
           observed: t("verified.constructive.obsMissingSystemDev", { dep: ex }),
           suggestion: t("verified.constructive.sugMissingSystemDev"),
         });
       } else if (d.id === "bad_option") {
-        const ex = d.examples?.[0] ? ` (\`--${d.examples[0].replace(/^--+/, "")}\`)` : "";
+        const ex = ex0 ? ` (\`--${ex0.replace(/^--+/, "")}\`)` : "";
         pushUnique(items, {
           id: "diag_bad_option",
           observed: t("verified.constructive.obsBadOption", { flag: ex }),
@@ -290,10 +344,19 @@ export function buildConstructiveFeedback({
         });
       } else if (
         d.id === "cmd_not_found" &&
+        ex0 &&
         !items.some((x) => x.id === "rev_missing_helper_binary" || x.id === "rev_missing_invoked_executable")
       ) {
-        const ex = d.examples?.[0] ? `\`${d.examples[0]}\`` : "";
-        if (ex) {
+        const ex = `\`${ex0}\``;
+        if (phase === "build") {
+          pushUnique(items, {
+            id: "diag_cmd_not_found_build",
+            observed: t("verified.constructive.obsCmdNotFoundBuild", { cmd: ex }),
+            suggestion: ex0.includes("/")
+              ? t("verified.constructive.sugCmdNotFoundBuildPath", { cmd: ex })
+              : t("verified.constructive.sugCmdNotFoundBuildPkg", { cmd: ex }),
+          });
+        } else {
           pushUnique(items, {
             id: "diag_cmd_not_found",
             observed: t("verified.constructive.obsCmdNotFound", { cmd: ex }),
@@ -333,14 +396,24 @@ export function buildConstructiveFeedback({
         report.procedure_review?.installation?.gap === "commit"))
   ) {
     const localizedWhy = (localizeVerdictReason(v?.reason, t) ?? "").trim();
+    const rawInstReason = (
+      report.procedure_review?.installation?.reason ??
+      v?.reason ??
+      ""
+    ).trim();
     const leavesOrStep =
       localizedWhy && /line \d+|línea \d+|linha \d+/i.test(localizedWhy)
         ? localizedWhy
         : t("verified.constructive.obsMissingInstall");
+    const sugInstall = /installs from a remote Git URL or ref/i.test(rawInstReason)
+      ? t("verified.constructive.sugMissingInstallRemoteGit")
+      : /installation step is outside this profile/i.test(rawInstReason)
+        ? t("verified.constructive.sugMissingInstallOutProfile")
+        : t("verified.constructive.sugMissingInstall");
     pushUnique(items, {
       id: "doc_missing_install",
       observed: leavesOrStep,
-      suggestion: t("verified.constructive.sugMissingInstall"),
+      suggestion: sugInstall,
     });
   }
 

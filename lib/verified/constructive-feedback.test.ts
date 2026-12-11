@@ -341,4 +341,175 @@ describe("buildConstructiveFeedback", () => {
     expect(fbScope.tone).toBe("scope");
     expect(fbScope.items).toEqual([]);
   });
+
+  it("distinguishes build-phase missing modules, build scripts, and build timeouts from runtime failures", () => {
+    const buildStopReport = baseFictionalReport({
+      verdict: {
+        code: "undetermined",
+        title: "Could not be determined",
+        basis: "readme",
+        reason: "No copyable install block.",
+      },
+      assisted_run: {
+        attempted: true,
+        evaluated: true,
+        passed: false,
+        level: "available",
+        gates: { available: true, installs: false, runs: false, io: false, content: false },
+        adjustments: [],
+        diagnostics: {
+          build: [
+            {
+              id: "missing_module",
+              severity: "error",
+              title: "Python module not found: zyx_synth_ext",
+              count: 1,
+              examples: ["zyx_synth_ext"],
+            },
+            {
+              id: "cmd_not_found",
+              severity: "error",
+              title: "Command not found: ./vendor_mod/configure",
+              count: 1,
+              examples: ["./vendor_mod/configure"],
+            },
+          ],
+        },
+      },
+    });
+    const fbBuild = buildConstructiveFeedback({
+      report: buildStopReport,
+      t: tEn,
+      language: "en",
+    });
+    expect(fbBuild.items.map((i) => i.id)).toEqual([
+      "diag_missing_module_build",
+      "diag_cmd_not_found_build",
+    ]);
+    expect(fbBuild.items[0].observed).toContain("`zyx_synth_ext`");
+    expect(fbBuild.items[0].suggestion).toContain("pyproject.toml");
+    expect(fbBuild.items[1].observed).not.toContain("After running the setup steps");
+    expect(fbBuild.items[1].observed).toContain("during the build");
+    expect(fbBuild.items[1].suggestion).toContain("--recursive");
+    expect(fbBuild.honestBoundaryNote).toBeUndefined();
+
+    const timeoutReport = baseFictionalReport({
+      verdict: {
+        code: "fails",
+        title: "Fails",
+        basis: "gates",
+        reason: "The environment did not build from the declared install steps.",
+      },
+      install_detail: {
+        passed: false,
+        diagnostics: [
+          {
+            id: "build_timeout",
+            severity: "error",
+            title: "The build did not finish within its time limit (20 minutes)",
+            count: 1,
+            examples: ["20"],
+          },
+        ],
+      },
+    });
+    const fbTimeout = buildConstructiveFeedback({
+      report: timeoutReport,
+      buildLogText:
+        "Solving environment: ...working... STRhub: the build was stopped at the time limit of 20 minutes.\n",
+      t: tEs,
+      language: "es",
+    });
+    expect(fbTimeout.items).toHaveLength(1);
+    expect(fbTimeout.items[0].observed).toContain("20 minutos");
+    expect(fbTimeout.honestBoundaryNote).toBeUndefined();
+  });
+
+  it("tailors installation suggestions for remote Git URLs vs out-of-profile commands", () => {
+    const remoteGitReport = baseFictionalReport({
+      verdict: {
+        code: "undetermined",
+        title: "Could not be determined",
+        basis: "procedure",
+        reason:
+          "Documented installation installs from a remote Git URL or ref (README.md, line 14: `pip install git+https://example.org/fictional.git`).",
+        blockers: [
+          {
+            code: "install_not_copyable",
+            what: "Remote URL",
+            ask_owner: { title: "Install", body: "Use local checkout" },
+          },
+        ],
+      },
+      procedure_review: {
+        install_ready: false,
+        may_say_runs: false,
+        installation: {
+          ready: false,
+          gap: "commit",
+          reason:
+            "Documented installation installs from a remote Git URL or ref (README.md, line 14: `pip install git+https://example.org/fictional.git`).",
+        },
+      },
+      assisted_run: {
+        attempted: false,
+        evaluated: true,
+        passed: false,
+        level: "available",
+        gates: { available: true, installs: false, runs: false, io: false, content: false },
+        adjustments: [],
+        skip_reason_code: "platform_undeclared",
+      },
+    });
+    const fbRemote = buildConstructiveFeedback({
+      report: remoteGitReport,
+      t: tEn,
+      language: "en",
+    });
+    const instItem = fbRemote.items.find((i) => i.id === "doc_missing_install");
+    expect(instItem?.suggestion).toContain("pip install .");
+
+    const outProfileReport = baseFictionalReport({
+      verdict: {
+        code: "undetermined",
+        title: "Could not be determined",
+        basis: "procedure",
+        reason:
+          "An installation step is outside this profile (README.md, line 22: `conda create -n $MY_ENV`).",
+        blockers: [
+          {
+            code: "install_not_copyable",
+            what: "Outside profile",
+            ask_owner: { title: "Install", body: "Write self-contained commands" },
+          },
+        ],
+      },
+      procedure_review: {
+        install_ready: false,
+        may_say_runs: false,
+        installation: {
+          ready: false,
+          gap: "commit",
+          reason:
+            "An installation step is outside this profile (README.md, line 22: `conda create -n $MY_ENV`).",
+        },
+      },
+      assisted_run: {
+        attempted: false,
+        evaluated: true,
+        passed: false,
+        level: "available",
+        gates: { available: true, installs: false, runs: false, io: false, content: false },
+        adjustments: [],
+        skip_reason_code: "platform_undeclared",
+      },
+    });
+    const fbOut = buildConstructiveFeedback({
+      report: outProfileReport,
+      t: tEs,
+      language: "es",
+    });
+    const outItem = fbOut.items.find((i) => i.id === "doc_missing_install");
+    expect(outItem?.suggestion).toContain("autocontenidos desde la raíz del repositorio");
+  });
 });

@@ -208,6 +208,16 @@ function localizeWhatFailed(text: string, lang: Lang): string {
       ? "Se solicitó explícitamente una selección de plataforma de secuenciación para el Nivel 2."
       : "Seleção explícita de plataforma de sequenciamento solicitada para o Nível 2.";
   }
+  if (text === "Explicit reference dataset selection requested for Stage 2.") {
+    return lang === "es"
+      ? "Se solicitó explícitamente una selección de dataset de referencia para la Etapa 2."
+      : "Seleção explícita de dataset de referência solicitada para a Etapa 2.";
+  }
+  if (text === "Repository documentation does not declare a complete input dataset profile.") {
+    return lang === "es"
+      ? "La documentación del repositorio no declara un perfil completo de dataset de entrada."
+      : "A documentação do repositório não declara um perfil completo de dataset de entrada.";
+  }
   if (
     (m = text.match(
       /^Execution on the default forensic STR slice \((`[^`]+`)\) produced 0 recognized forensic panel loci\.$/,
@@ -374,7 +384,7 @@ function localizeAdjustmentApplied(text: string, lang: Lang): string {
   }
   if (
     (m = text.match(
-      /^Applied explicit user-selected read-modality override \((`[^`]+`) -> (short|long) reads(?: \(([^)]+) reference data\))?, dataset (`[^`]+`)\)( for Level 2 evaluation)?\.$/,
+      /^Applied explicit user-selected read-modality override \((`[^`]+`) -> (short|long) reads(?: \(([^)]+) reference data\))?, dataset (`[^`]+`)\)( for (?:Level|Stage) 2 evaluation)?\.$/,
     ))
   ) {
     const mod = modalityWord(m[2], lang);
@@ -382,6 +392,28 @@ function localizeAdjustmentApplied(text: string, lang: Lang): string {
     return lang === "es"
       ? `Se aplicó la selección explícita de modalidad de lectura indicada por el usuario (${m[1]} -> lecturas ${mod}${data}, dataset ${m[4]})${m[5] ? " para evaluar el Nivel 2" : ""}.`
       : `Aplicada a seleção explícita de modalidade de leitura informada pelo usuário (${m[1]} -> leituras ${mod}${data}, dataset ${m[4]})${m[5] ? " para avaliar o Nível 2" : ""}.`;
+  }
+  if (
+    (m = text.match(
+      /^Applied explicit user-selected dataset override \((`[^`]+`) -> (.+), dataset (`[^`]+`)\)( for (?:Level|Stage) 2 evaluation)?\.$/,
+    ))
+  ) {
+    const rawDesc = m[2];
+    const modMatch = rawDesc.match(/^(short|long) reads(?: \(([^)]+) reference data\))?$/);
+    if (modMatch) {
+      const mod = modalityWord(modMatch[1], lang);
+      const data = modMatch[2]
+        ? lang === "es"
+          ? ` (datos de referencia ${modMatch[2]})`
+          : ` (dados de referência ${modMatch[2]})`
+        : "";
+      return lang === "es"
+        ? `Se aplicó la selección explícita de dataset indicada por el usuario (${m[1]} -> lecturas ${mod}${data}, dataset ${m[3]})${m[4] ? " para evaluar la Etapa 2" : ""}.`
+        : `Aplicada a seleção explícita de dataset informada pelo usuário (${m[1]} -> leituras ${mod}${data}, dataset ${m[3]})${m[4] ? " para avaliar a Etapa 2" : ""}.`;
+    }
+    return lang === "es"
+      ? `Se aplicó el dataset de referencia de STRhub seleccionado por el usuario (${m[1]} -> ${rawDesc}, dataset ${m[3]})${m[4] ? " para evaluar la Etapa 2" : ""}.`
+      : `Aplicado o dataset de referência do STRhub selecionado pelo usuário (${m[1]} -> ${rawDesc}, dataset ${m[3]})${m[4] ? " para avaliar a Etapa 2" : ""}.`;
   }
   if (
     (m = text.match(

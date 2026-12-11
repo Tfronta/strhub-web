@@ -11,7 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useLanguage } from "@/contexts/language-context";
 import { useTrackEvent } from "@/hooks/use-track-event";
 import { PageTitle } from "@/components/page-title";
-import type { TrialRole } from "@/lib/verified/trial";
+import type { DatasetOverride, TrialRole } from "@/lib/verified/trial";
 import {
   describeExistingBannerRelation,
   type ExistingCatalogMatch,
@@ -172,6 +172,7 @@ export function VerifiedStart({
   const router = useRouter();
   const [repo, setRepo] = useState(initialRepo);
   const [ref, setRef] = useState("");
+  const [datasetOverride, setDatasetOverride] = useState<"" | DatasetOverride>("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // The commit the run would pin, resolved as the person types. A ref they
@@ -239,7 +240,11 @@ export function VerifiedStart({
       const res = await fetch("/api/verify/trial", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ repo: repo.trim(), ref: effectiveRef }),
+        body: JSON.stringify({
+          repo: repo.trim(),
+          ref: effectiveRef,
+          ...(datasetOverride ? { platformOverride: datasetOverride } : {}),
+        }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
@@ -302,6 +307,33 @@ export function VerifiedStart({
             value={repo}
             onChange={(e) => setRepo(e.target.value)}
           />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="trial-dataset">{t("verified.start.datasetLabel")}</Label>
+          <select
+            id="trial-dataset"
+            value={datasetOverride}
+            onChange={(e) => setDatasetOverride(e.target.value as "" | DatasetOverride)}
+            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            <option value="">{t("verified.start.datasetAuto")}</option>
+            <optgroup label={t("verified.start.datasetGroupShort")}>
+              <option value="illumina-bam-hg38">{t("verified.start.datasets.illuminaBamForensic")}</option>
+              <option value="illumina-bam-hg38-med">{t("verified.start.datasets.illuminaBamMedical")}</option>
+              <option value="illumina-bam-hg38-y">{t("verified.start.datasets.illuminaBamY")}</option>
+              <option value="illumina-str-fastq">{t("verified.start.datasets.illuminaFastqForensic")}</option>
+            </optgroup>
+            <optgroup label={t("verified.start.datasetGroupOnt")}>
+              <option value="ont-bam-hg38">{t("verified.start.datasets.ontBamForensic")}</option>
+              <option value="ont-bam-hg38-med">{t("verified.start.datasets.ontBamMedical")}</option>
+              <option value="ont-fastq">{t("verified.start.datasets.ontFastqForensic")}</option>
+            </optgroup>
+            <optgroup label={t("verified.start.datasetGroupPacbio")}>
+              <option value="pacbio-hifi-bam-hg38">{t("verified.start.datasets.pacbioBamForensic")}</option>
+              <option value="pacbio-hifi-bam-hg38-med">{t("verified.start.datasets.pacbioBamMedical")}</option>
+            </optgroup>
+          </select>
+          <p className="text-xs text-muted-foreground">{t("verified.start.datasetHint")}</p>
         </div>
         <div className="space-y-2">
           <Label htmlFor="trial-ref">{t("verified.start.refLabel")}</Label>

@@ -437,6 +437,10 @@ export function VerifiedReportBody({
 
   const next = sectionCounter();
 
+  const ranBundledExample =
+    (report.verdict?.basis === "example" && report.verdict?.code === "runs") ||
+    (report.assisted_run?.execution_basis === "example" && report.assisted_run?.passed);
+
   const datasetsLabel = data.provenance.length
     ? data.provenance
         .map((p) => {
@@ -444,7 +448,9 @@ export function VerifiedReportBody({
           return t(k) !== k ? t(k) : p.name;
         })
         .join("; ")
-    : undefined;
+    : ranBundledExample
+      ? t("verified.matrix.own")
+      : undefined;
 
   const localizedNeeded = effectiveNeededBeyondRepo(report, t);
   const localizedCaveats = report.caveats?.items?.map((item) =>

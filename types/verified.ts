@@ -124,7 +124,8 @@ export interface VerifiedAssistedRun {
   skip_reason_code?: string;
   skip_reason?: string;
   dataset_used?: string;
-  platform_override?: "short_reads" | "long_reads";
+  execution_basis?: "example" | string;
+  platform_override?: string;
   panel_fallback?: {
     from_dataset: string;
     to_dataset: string;

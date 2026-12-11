@@ -29,7 +29,24 @@ import type { ExistingCatalogMatch, PriorManualMatch } from "./existing-match";
 export const TRIAL_ROLES = ["owner", "reviewer", "user"] as const;
 export type TrialRole = (typeof TRIAL_ROLES)[number];
 
-export const PLATFORM_OVERRIDES = ["short_reads", "long_reads"] as const;
+export const DATASET_OVERRIDES = [
+  "illumina-bam-hg38",
+  "illumina-bam-hg38-med",
+  "illumina-bam-hg38-y",
+  "illumina-str-fastq",
+  "ont-bam-hg38",
+  "ont-bam-hg38-med",
+  "ont-fastq",
+  "pacbio-hifi-bam-hg38",
+  "pacbio-hifi-bam-hg38-med",
+] as const;
+export type DatasetOverride = (typeof DATASET_OVERRIDES)[number];
+
+export const PLATFORM_OVERRIDES = [
+  "short_reads",
+  "long_reads",
+  ...DATASET_OVERRIDES,
+] as const;
 export type PlatformOverride = (typeof PLATFORM_OVERRIDES)[number];
 
 export type TrialBlocker = VerifiedBlocker;

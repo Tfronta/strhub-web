@@ -294,7 +294,7 @@ export async function dispatchTrial({
   ref: string;
   refLabel: string;
   dispatchId: string;
-  platformOverride?: "short_reads" | "long_reads";
+  platformOverride?: string;
 }): Promise<void> {
   await gh(
     `/repos/${ENGINE_REPO}/actions/workflows/${WORKFLOW_FILE}/dispatches`,

@@ -1,4 +1,4 @@
-import { hasUndeterminedInputGap } from "./badge";
+import { hasUndeterminedInputGap, isStrictRuns } from "./badge";
 import { hasReportedErrors } from "./diagnostics";
 import { localizeVerdictReason } from "./certificate";
 import { blockedBeforeInstall, blockedGateOf } from "./gate-state";
@@ -126,7 +126,7 @@ export function buildConstructiveFeedback({
   const gates = report.gates ?? {};
   const v = report.verdict;
   const code = v?.code;
-  const strictRuns = code === "runs" || Boolean(gates.runs && gates.io);
+  const strictRuns = isStrictRuns(report);
   const assisted = report.assisted_run;
   const assistedPassed = Boolean(assisted?.passed);
   const assistedAttempted = Boolean(assisted?.attempted);

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Check, ChevronDown, Copy, Terminal } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import type { VerifiedReport } from "@/types/verified";
+import { isStrictRuns } from "@/lib/verified/badge";
 import type { TerminalOutputSummary } from "@/lib/verified/output-evidence";
 import { cn } from "@/lib/utils";
 import { HeadedProvider } from "./certificate";
@@ -132,9 +133,7 @@ export function TechnicalAnnex({
   const assistedVc = assisted?.verified_commands;
   const preferredAssistedLeg =
     assisted?.gates?.installs === false ? "assisted-build" : "assisted-external";
-  const strictPassed =
-    report.verdict?.code === "runs" ||
-    Boolean(report.gates?.runs && report.gates?.io);
+  const strictPassed = isStrictRuns(report);
 
   const hasRun1Block = Boolean(
     (!installBlocked && (strictCmd || strictDockerfile || repoDockerfile)) ||

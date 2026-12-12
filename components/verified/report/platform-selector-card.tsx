@@ -5,6 +5,7 @@ import { ArrowRight, Dna, Loader2 } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import type { VerifiedReport } from "@/types/verified";
 import type { PlatformOverride, TrialRole } from "@/lib/verified/trial";
+import { isStrictRuns } from "@/lib/verified/badge";
 import { repoSlugOf } from "@/lib/verified/repo-url";
 
 /**
@@ -13,9 +14,7 @@ import { repoSlugOf } from "@/lib/verified/repo-url";
  * not yet run with an explicit platform override.
  */
 export function needsPlatformSelection(report: VerifiedReport): boolean {
-  const passed1 =
-    report.verdict?.code === "runs" ||
-    Boolean(report.gates?.runs && report.gates?.io);
+  const passed1 = isStrictRuns(report);
   if (passed1 || report.assisted_run?.passed) return false;
   if (report.assisted_run?.platform_override) return false;
   if (

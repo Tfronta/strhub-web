@@ -13,7 +13,7 @@ import Link from "next/link";
 import { AlertTriangle, Check, Copy, FileCode2, Info, LifeBuoy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/language-context";
-import { hasUndeterminedInputGap } from "@/lib/verified/badge";
+import { hasUndeterminedInputGap, isStrictRuns } from "@/lib/verified/badge";
 import { localizeReadmeGap, localizeVerdictReason } from "@/lib/verified/certificate";
 import { buildReadmeTemplate, splitStep1Denial, step1For, type Step1Tone } from "@/lib/verified/step1";
 import type { VerifiedFailurePhase, VerifiedReport } from "@/types/verified";
@@ -193,7 +193,7 @@ export function AsItIsOpening({ report, children }: { report: VerifiedReport; ch
       ? t("verified.constructive.obsInputUndetermined")
       : localizeVerdictReason(v?.reason, t);
   const contentUnverified =
-    (v?.code === "runs" || Boolean(report.gates?.runs && report.gates?.io)) &&
+    isStrictRuns(report) &&
     (report.output_verification?.content_verified === false ||
       v?.content_verified === false ||
       report.gates?.content === false);

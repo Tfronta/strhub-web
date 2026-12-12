@@ -1,0 +1,214 @@
+import { describe, expect, it } from "vitest";
+import { badgeFor, isStrictRuns, unifiedReportBadge } from "./badge";
+import { normalizeTrialReport } from "./trial";
+import { shaMatches } from "./existing-match";
+import { buildReviewerDiagnostic } from "./reviewer-diagnostic";
+import { localizeAssistedAdjustment } from "./localize-assisted";
+import enVerified from "@/lib/i18n/locales/en/verified";
+import esVerified from "@/lib/i18n/locales/es/verified";
+import ptVerified from "@/lib/i18n/locales/pt/verified";
+import type { VerifiedAssistedRun, VerifiedReport } from "@/types/verified";
+
+function lookupKey(obj: Record<string, unknown>, dottedKey: string): string {
+  const root = ("verified" in obj ? (obj.verified as Record<string, unknown>) : obj);
+  const rel = dottedKey.replace(/^verified\./, "");
+  let cur: unknown = root;
+  for (const part of rel.split(".")) {
+    if (cur && typeof cur === "object" && part in (cur as Record<string, unknown>)) {
+      cur = (cur as Record<string, unknown>)[part];
+    } else {
+      return dottedKey;
+    }
+  }
+  return typeof cur === "string" ? cur : dottedKey;
+}
+
+const tEn = (key: string, params?: Record<string, string>) => {
+  let val = lookupKey(enVerified as unknown as Record<string, unknown>, key);
+  if (params) {
+    for (const [k, v] of Object.entries(params)) {
+      val = val.replaceAll(`{${k}}`, v);
+    }
+  }
+  return val;
+};
+
+function syntheticReport(verdictCode: "undetermined" | "fails" | "out_of_scope"): VerifiedReport {
+  return {
+    schema: "strhub-verified/report/1",
+    generated: "2026-12-12T18:00:00Z",
+    tool: { name: "novel", version: "0.1.0" },
+    source: { repo: "https://github.com/fictional-lab/novel", ref: "a".repeat(40), ref_resolved: "a".repeat(40) },
+    environment: { os: ["ubuntu-22.04"], source: "documented" },
+    level: "io",
+    label: "Synthetic",
+    gates: { none: false, available: true, installs: true, runs: true, io: true, content: false },
+    verdict: {
+      code: verdictCode,
+      basis: verdictCode === "out_of_scope" ? "scope" : "repo",
+      reason: "Synthetic adversarial verdict test.",
+      content_verified: false,
+      blockers: [],
+      readme_gaps: [],
+    },
+  } as unknown as VerifiedReport;
+}
+
+describe("Adversarial methodological contracts (H4, H6, H8, H9, Stage 3 SHA)", () => {
+  it("H6: unifiedReportBadge never upgrades undetermined, fails, or out_of_scope to 'Runs as documented' even when gates.runs && gates.io are true", () => {
+    for (const code of ["undetermined", "fails", "out_of_scope"] as const) {
+      const report = syntheticReport(code);
+      expect(isStrictRuns(report)).toBe(false);
+
+      const coverBadge = unifiedReportBadge(report, null, false, tEn);
+      const catalogBadge = badgeFor(
+        {
+          level: report.level,
+          verdict: code,
+          errors_reported: false,
+          instrument: "documented",
+          assisted_runs: false,
+        },
+        tEn,
+      );
+
+      expect(coverBadge.label).not.toBe("Runs as documented");
+      expect(coverBadge.tone).not.toBe("green");
+      expect(catalogBadge.tone).toBe(coverBadge.tone);
+    }
+
+    // Legacy record without verdict still falls back cleanly to gates.runs && gates.io
+    expect(
+      isStrictRuns({
+        verdict: undefined,
+        gates: { runs: true, io: true },
+      }),
+    ).toBe(true);
+  });
+
+  it("H4/H6: normalizeTrialReport neutralizes skipped strict runs and inconsistent assisted passes upon JSON load", () => {
+    const inconsistentAssisted = normalizeTrialReport({
+      ...syntheticReport("fails"),
+      gates: { none: false, available: true, installs: false, runs: false, io: false, content: false },
+      assisted_run: {
+        attempted: true,
+        passed: true,
+        level: "content",
+        content_verified: true,
+        gates: { available: true, installs: false, runs: false, io: false, content: false },
+        adjustments: [],
+      },
+    });
+    expect(inconsistentAssisted.assisted_run?.passed).toBe(false);
+    expect(inconsistentAssisted.assisted_run?.content_verified).toBe(false);
+
+    const skippedStrict = normalizeTrialReport({
+      ...syntheticReport("fails"),
+      verdict: {
+        code: "runs",
+        basis: "repo",
+        reason: "Synthetic corrupt record.",
+        content_verified: false,
+        blockers: [],
+        readme_gaps: [],
+      },
+      gates: { none: false, available: true, installs: true, runs: true, io: true, content: false },
+      run: { cmd: "novel --bam s.bam", step_outcome: "skipped" },
+    } as unknown as VerifiedReport);
+    expect(skippedStrict.gates.runs).toBe(false);
+    expect(skippedStrict.gates.io).toBe(false);
+    expect(skippedStrict.verdict?.code).toBe("undetermined");
+    expect(isStrictRuns(skippedStrict)).toBe(false);
+  });
+
+  it("Stage 3 independence: missing commit SHA on either side never matches as the current commit", () => {
+    const fullSha = "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2";
+    expect(shaMatches(fullSha, "")).toBe(false);
+    expect(shaMatches("", fullSha)).toBe(false);
+    expect(shaMatches(null, fullSha)).toBe(false);
+    expect(shaMatches(fullSha, undefined)).toBe(false);
+
+    const checkCurrentCommitAssociation = (reportSha: string, noteRowSha?: string | null) =>
+      Boolean(reportSha && noteRowSha && shaMatches(noteRowSha, reportSha));
+
+    expect(checkCurrentCommitAssociation("", fullSha)).toBe(false);
+    expect(checkCurrentCommitAssociation(fullSha, "")).toBe(false);
+    expect(checkCurrentCommitAssociation(fullSha, null)).toBe(false);
+    expect(checkCurrentCommitAssociation(fullSha, fullSha.slice(0, 8))).toBe(true);
+  });
+
+  it("H8: buildReviewerDiagnostic never attributes a Segmentation fault to CLI/config validation", () => {
+    const assisted: VerifiedAssistedRun = {
+      attempted: true,
+      passed: false,
+      level: "installs",
+      gates: { available: true, installs: true, runs: false, io: false, content: false },
+      adjustments: [
+        {
+          rule_id: "custom_config_diagnostic_run",
+          category: "cli_invocation",
+          what_failed_strict: "custom",
+          adjustment_applied: "ran as written",
+          author_fix: "add cli flags",
+        },
+      ],
+      verified_commands: {
+        install: ["pip install ."],
+        run: "python3 novel.py --config settings.yaml",
+      },
+    };
+
+    for (const lang of ["en", "es", "pt"] as const) {
+      const segfaultRes = buildReviewerDiagnostic(
+        assisted,
+        "Successfully installed novel-0.1.0",
+        "Segmentation fault",
+        lang,
+      );
+      expect(segfaultRes?.installPassed).toBe(true);
+      expect(segfaultRes?.findings).toEqual([]);
+    }
+
+    // Conversely, when the log genuinely prints an argument validation error, it is reported
+    const genuineUsageRes = buildReviewerDiagnostic(
+      assisted,
+      "Successfully installed novel-0.1.0",
+      "usage: novel.py [-h] --config CONFIG --reads BAM\nnovel.py: error: the following arguments are required: --reads",
+      "en",
+    );
+    expect(genuineUsageRes?.findings.map((f) => f.id)).toEqual(["wrapper_or_config_validation"]);
+  });
+
+  it("H9: ES and PT translations preserve epistemic certainty without inflating admission or defect-free claims", () => {
+    const adjEs = localizeAssistedAdjustment(
+      {
+        rule_id: "no_copyable_install_block",
+        category: "environment",
+        what_failed_strict: "No literally copyable installation code block was admitted from README.md.",
+        adjustment_applied: "",
+        author_fix: "",
+      },
+      "es",
+    );
+    const adjPt = localizeAssistedAdjustment(
+      {
+        rule_id: "no_copyable_install_block",
+        category: "environment",
+        what_failed_strict: "No literally copyable installation code block was admitted from README.md.",
+        adjustment_applied: "",
+        author_fix: "",
+      },
+      "pt",
+    );
+
+    expect(adjEs.what_failed_strict).toContain("admitió");
+    expect(adjEs.what_failed_strict).not.toContain("encontró");
+    expect(adjPt.what_failed_strict).toContain("admitido");
+    expect(adjPt.what_failed_strict).not.toContain("encontrado");
+
+    const esDump = JSON.stringify(esVerified);
+    const ptDump = JSON.stringify(ptVerified);
+    expect(esDump).not.toContain("no presenta fallas");
+    expect(ptDump).not.toContain("sem falhas");
+  });
+});

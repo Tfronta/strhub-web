@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, Diamond } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
-import { hasUndeterminedInputGap } from "@/lib/verified/badge";
+import { hasUndeterminedInputGap, isStrictRuns } from "@/lib/verified/badge";
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
 import { shortSha } from "@/lib/verified/history";
 import { classifyManual } from "@/lib/verified/status-summary";
@@ -59,7 +59,7 @@ export function buildHumanConclusion(
   const gates = report.gates ?? {};
   const v = report.verdict;
   const code = v?.code;
-  const strictRuns = code === "runs" || Boolean(gates.runs && gates.io);
+  const strictRuns = isStrictRuns(report);
   const assistedPassed = Boolean(report.assisted_run?.passed);
   const assistedAttempted = Boolean(report.assisted_run?.attempted);
   const assistedInstalls = Boolean(report.assisted_run?.gates?.installs);

@@ -27,7 +27,7 @@ import {
 import type { TrialRole } from "@/lib/verified/trial";
 import { shaMatches, type PriorManualMatch } from "@/lib/verified/existing-match";
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
-import { badgeFor, hasUndeterminedInputGap, unifiedReportBadge } from "@/lib/verified/badge";
+import { badgeFor, hasUndeterminedInputGap, isStrictRuns, unifiedReportBadge } from "@/lib/verified/badge";
 import { classifyManual } from "@/lib/verified/status-summary";
 import { anyRunExecuted, blockedBeforeInstall, blockedGateOf, documentedRunExecuted } from "@/lib/verified/gate-state";
 import {
@@ -190,9 +190,7 @@ export function VerifiedReportBody({
     report.environment?.source === "prepared" ||
     Boolean(report.preparation);
   const permalink = history ? `${SITE}${rowHref(history.current)}` : undefined;
-  const passedRun =
-    report.verdict?.code === "runs" ||
-    Boolean(report.gates?.runs && report.gates?.io);
+  const passedRun = isStrictRuns(report);
   const actionableIssues = actionableDiagnostics(report.diagnostics, passedRun);
   const preferredLog = report.gates.installs === false ? "build" :
     report.datasets?.some((dataset) => dataset.leg === "own" && dataset.available) ? "own" : "external";
@@ -293,7 +291,7 @@ export function VerifiedReportBody({
   const outputSectionHref = hasOutputSection ? "#verified-output-content" : undefined;
   const reportSha = report.source.ref_resolved ?? report.source.ref ?? "";
   const noteMatchesCurrentSha = Boolean(
-    note && (!reportSha || !note.row.sha || shaMatches(note.row.sha, reportSha)),
+    note && reportSha && note.row.sha && shaMatches(note.row.sha, reportSha),
   );
   const effectiveManualCompanion: ManualCompanionData | null =
     manualCompanion ??

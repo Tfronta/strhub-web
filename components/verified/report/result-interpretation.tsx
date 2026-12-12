@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Info } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
-import { hasUndeterminedInputGap } from "@/lib/verified/badge";
+import { hasUndeterminedInputGap, isStrictRuns } from "@/lib/verified/badge";
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
 import { localizeVerdictReason } from "@/lib/verified/certificate";
 import { classifyManual } from "@/lib/verified/status-summary";
@@ -137,7 +137,7 @@ export function buildResultInterpretation(
   const gates = report.gates ?? {};
   const v = report.verdict;
   const code = v?.code;
-  const strictRuns = code === "runs" || Boolean(gates.runs && gates.io);
+  const strictRuns = isStrictRuns(report);
   const assisted = report.assisted_run;
   const assistedPassed = Boolean(assisted?.passed);
   const assistedAttempted = Boolean(assisted?.attempted);

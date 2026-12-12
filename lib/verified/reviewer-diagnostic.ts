@@ -490,20 +490,33 @@ export function buildReviewerDiagnostic(
     });
   }
 
-  // Signal 2D: Custom config files + wrapper script failure (e.g. missing CLI flags or broken internal relative check)
+  // Signal 2D: Custom config files + wrapper script failure — ONLY when the runtime log explicitly prints a CLI/config/working-directory validation message (never on crashes/segfaults or opaque exits)
   const hasCustomConfigRule = Boolean(
     assisted.adjustments?.some((a) => a.rule_id === "custom_config_diagnostic_run"),
   );
-  if (findings.length === 0 && (hasCustomConfigRule || configFiles.length > 0)) {
+  const cliOrConfigValidationSignal =
+    /(?:^|\n)\s*usage:\s|\bunrecognized arguments?\b|\binvalid (?:option|argument|parameter|config|choice)\b|\bmissing required\b|\berror:\s*(?:the following arguments?|argument\s+-)|\b(?:working|current|same)\s+directory\b|\b(?:ConfigError|ValidationError|ArgumentError)\b/i.test(
+      runLogText,
+    );
+  const crashOrSignal =
+    /\b(?:segmentation fault|sigsegv|sigabrt|sigbus|bus error|illegal instruction|core dumped|aborted)\b|\[exit 13\d\]/i.test(
+      runLogText,
+    );
+  if (
+    findings.length === 0 &&
+    (hasCustomConfigRule || configFiles.length > 0) &&
+    cliOrConfigValidationSignal &&
+    !crashOrSignal
+  ) {
     const scriptName = launcher ? `\`${launcher}\`` : (lang === "es" ? "el script principal" : lang === "pt" ? "o script principal" : "the main wrapper script");
     findings.push({
       id: "wrapper_or_config_validation",
       where:
         lang === "es"
-          ? `Las dependencias instalaron sin errores, pero ${scriptName} se detuvo al validar sus argumentos o las rutas internas${configList ? ` (${configList})` : ""} (o al buscar sub-scripts en una ruta relativa distinta).`
+          ? `Las dependencias instalaron sin errores y ${scriptName} finalizó tras imprimir un mensaje de validación de argumentos, directorio de trabajo o configuración${configList ? ` (${configList})` : ""}.`
           : lang === "pt"
-            ? `As dependências instalaram sem erros, mas ${scriptName} parou ao validar seus argumentos ou caminhos internos${configList ? ` (${configList})` : ""} (ou ao procurar sub-scripts em um caminho relativo diferente).`
-            : `Dependencies installed cleanly, then ${scriptName} stopped while validating its CLI flags or internal paths${configList ? ` (${configList})` : ""} (or when checking relative paths to sub-scripts).`,
+            ? `As dependências instalaram sem erros e ${scriptName} encerrou após imprimir uma mensagem de validação de argumentos, diretório de trabalho ou configuração${configList ? ` (${configList})` : ""}.`
+            : `Dependencies installed cleanly, and ${scriptName} exited after printing a CLI argument, working-directory, or configuration validation message${configList ? ` (${configList})` : ""}.`,
       tryNext:
         lang === "es"
           ? `Partiendo del entorno ya instalado arriba, consultá la ayuda de ${scriptName} (\`-h\`) para confirmar los flags requeridos, completá tus rutas locales${configList ? ` en ${configList}` : ""} y revisá las rutas relativas dentro de ${scriptName} si vuelve a frenar.`

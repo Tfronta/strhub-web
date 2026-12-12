@@ -364,6 +364,91 @@ function baseStatus(id: string, run: WorkflowRun | null): TrialStatus {
   };
 }
 
+/**
+ * Enforce methodological gate/verdict coherence when deserializing a trial report JSON,
+ * ensuring skipped steps or unreached gates can never elevate a Stage 1 or Stage 2 verdict.
+ */
+export function normalizeTrialReport<T extends VerifiedReport>(raw: T): T {
+  const gates = { ...(raw.gates ?? {}) };
+  const stepSkipped =
+    raw.run?.step_outcome === "skipped" || raw.run?.step_outcome === "cancelled";
+  if (stepSkipped) {
+    gates.runs = false;
+    gates.io = false;
+    gates.content = false;
+  }
+  if (!gates.available) {
+    gates.installs = false;
+    gates.runs = false;
+    gates.io = false;
+    gates.content = false;
+  } else if (!gates.installs) {
+    gates.runs = false;
+    gates.io = false;
+    gates.content = false;
+  } else if (!gates.runs) {
+    gates.io = false;
+    gates.content = false;
+  } else if (!gates.io) {
+    gates.content = false;
+  }
+
+  let verdict = raw.verdict ? { ...raw.verdict } : raw.verdict;
+  if (verdict?.code === "runs" && !(gates.runs && gates.io)) {
+    verdict = {
+      ...verdict,
+      code: stepSkipped ? "undetermined" : "fails",
+    };
+  }
+
+  let assisted = raw.assisted_run ? { ...raw.assisted_run } : raw.assisted_run;
+  if (assisted) {
+    const aGates = { ...(assisted.gates ?? {}) };
+    const traceRunExecuted = assisted.execution_trace?.run?.executed;
+    if (traceRunExecuted === false) {
+      aGates.runs = false;
+      aGates.io = false;
+      aGates.content = false;
+    }
+    if (!aGates.available) {
+      aGates.installs = false;
+      aGates.runs = false;
+      aGates.io = false;
+      aGates.content = false;
+    } else if (!aGates.installs) {
+      aGates.runs = false;
+      aGates.io = false;
+      aGates.content = false;
+    } else if (!aGates.runs) {
+      aGates.io = false;
+      aGates.content = false;
+    } else if (!aGates.io) {
+      aGates.content = false;
+    }
+    const canPass = Boolean(
+      assisted.attempted &&
+        aGates.available &&
+        aGates.installs &&
+        aGates.runs &&
+        aGates.io,
+    );
+    const passed = Boolean(assisted.passed && canPass);
+    assisted = {
+      ...assisted,
+      gates: aGates,
+      passed,
+      content_verified: Boolean(assisted.content_verified && passed && aGates.content),
+    };
+  }
+
+  return {
+    ...raw,
+    gates,
+    ...(verdict !== undefined ? { verdict } : {}),
+    ...(assisted !== undefined ? { assisted_run: assisted } : {}),
+  };
+}
+
 async function readArtifact(runId: number, slug: string, id: string): Promise<(Partial<TrialStatus> & { _bin?: Record<string, Uint8Array> }) | "expired" | null> {
   const artifacts = await listRunArtifacts(runId);
   const art = artifacts.find((a) => a.name === `trial-${slug}`) ?? artifacts.find((a) => a.name.startsWith("trial-"));
@@ -385,7 +470,7 @@ async function readArtifact(runId: number, slug: string, id: string): Promise<(P
     if (file) bin[name] = file;
   }
   return {
-    report: reportText ? (JSON.parse(reportText) as TrialReport) : null,
+    report: reportText ? normalizeTrialReport(JSON.parse(reportText) as TrialReport) : null,
     recipe: recipeText ? (JSON.parse(recipeText) as TrialRecipe) : null,
     summaryMd: text(`${stem}.summary.md`),
     logs: logTails(bin),
@@ -407,7 +492,9 @@ async function fixtureTrial(id: string): Promise<TrialStatus | null> {
   const path = await import("path");
   const base = path.join(dir, id);
   try {
-    const report = JSON.parse(await fs.readFile(path.join(base, "report.json"), "utf-8")) as TrialReport;
+    const report = normalizeTrialReport(
+      JSON.parse(await fs.readFile(path.join(base, "report.json"), "utf-8")) as TrialReport,
+    );
     const recipe = await fs.readFile(path.join(base, "recipe.json"), "utf-8").then((x) => JSON.parse(x) as TrialRecipe).catch(() => null);
     const summaryMd = await fs.readFile(path.join(base, "summary.md"), "utf-8").catch(() => null);
     const bin: Record<string, Uint8Array> = {};

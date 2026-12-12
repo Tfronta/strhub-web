@@ -324,7 +324,9 @@ export function AssistedVerificationSection({
                 ? t("verified.assisted.notExecutableTitle")
                 : assisted.passed
                   ? t("verified.assisted.passedTitle")
-                  : assisted.gates?.runs
+                  : assisted.exploration_retained_stage1
+                    ? t("verified.levels.notNeededPassed1")
+                    : assisted.gates?.runs
                     ? t("verified.assisted.stoppedOutputTitle")
                     : assisted.gates?.installs
                       ? t("verified.assisted.stoppedRunTitle")

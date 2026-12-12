@@ -13,6 +13,7 @@ import type {
   VerifiedOutputVerification,
   VerifiedVerdict,
 } from "@/types/verified";
+import { isStrictRuns } from "@/lib/verified/badge";
 import { ioChecks, panelCoverage, vcfFileEvidence } from "@/lib/verified/output-evidence";
 
 const STANDARD_SLICE_NOTE_PREFIX = "Reference sample scope: STRhub's standard reference dataset is a bounded genomic slice";
@@ -159,8 +160,7 @@ export function OutputContent({
   const { t, language } = useLanguage();
   const status = outputVerification?.status ?? verdict?.output_status;
   const runProducedOutput =
-    verdict?.code === "runs" ||
-    Boolean(gates?.runs && gates?.io) ||
+    isStrictRuns({ verdict, gates }) ||
     outputVerification?.io_passed === true ||
     io?.passed === true;
   const contentVerified =

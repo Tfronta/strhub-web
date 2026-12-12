@@ -14,7 +14,7 @@ import { AlertTriangle, ArrowDown, ArrowRight, ArrowUpRight, Check, ClipboardChe
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/language-context";
 import type { VerifiedCertificate, VerifiedReport } from "@/types/verified";
-import { hasUndeterminedInputGap, TONE, type BadgeDisplay } from "@/lib/verified/badge";
+import { hasUndeterminedInputGap, isStrictRuns, TONE, type BadgeDisplay } from "@/lib/verified/badge";
 import { classifyManual } from "@/lib/verified/status-summary";
 import { formatDate } from "@/lib/verified/format-date";
 import { GUIDE_URL } from "@/lib/verified/step1";
@@ -38,7 +38,7 @@ export function describeStep1Outcome(
   const gates = report.gates ?? {};
   const code = report.verdict?.code;
   const step1Code = report.step1?.code;
-  const passed = code === "runs" || Boolean(gates.runs && gates.io);
+  const passed = isStrictRuns(report);
 
   if (passed) {
     return t("verified.assisted.dualStep1Passed");
@@ -410,7 +410,7 @@ export function Cover({
                 <Badge className={cn("w-fit px-3 py-1 text-sm font-bold", TONE[level.tone])}>
                   {level.label}
                 </Badge>
-                {(report.verdict?.code === "runs" || Boolean(report.gates?.runs && report.gates?.io)) &&
+                {isStrictRuns(report) &&
                   (report.output_verification?.content_verified === false ||
                     report.verdict?.content_verified === false ||
                     report.gates?.content === false) && (
@@ -431,9 +431,7 @@ export function Cover({
           Boolean(manualCompanion) ||
           Boolean(exactManual) ||
           Boolean(priorManual)) && (() => {
-          const strictPassed =
-            report.verdict?.code === "runs" ||
-            Boolean(report.gates?.runs && report.gates?.io);
+          const strictPassed = isStrictRuns(report);
           const assisted = report.assisted_run;
           const manualSummary = manualCompanion
             ? classifyManual({
@@ -547,7 +545,7 @@ export function Cover({
                             : "text-foreground",
                         )}
                       >
-                        {strictPassed && !assisted
+                        {strictPassed && (!assisted || !assisted.passed || assisted.exploration_retained_stage1)
                           ? t("verified.levels.notNeededPassed1")
                           : !assisted?.attempted
                             ? t("verified.assisted.dualStep2NotExecutable")

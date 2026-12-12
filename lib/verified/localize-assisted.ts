@@ -90,8 +90,8 @@ function localizeWhatFailed(text: string, lang: Lang): string {
 
   if (text === "No literally copyable installation code block was admitted from README.md.") {
     return lang === "es"
-      ? "No se encontró un bloque de instalación copiable literalmente en `README.md`."
-      : "Nenhum bloco de instalação literalmente copiável foi encontrado no `README.md`.";
+      ? "No se admitió un bloque de instalación copiable literalmente desde `README.md`."
+      : "Nenhum bloco de instalação literalmente copiável foi admitido a partir do `README.md`.";
   }
   if (text === "The documented command passes a multi-sample comma-separated input list.") {
     return lang === "es"

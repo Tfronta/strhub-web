@@ -105,14 +105,45 @@ export interface VerifiedPanelFallbackAttempt {
   dataset: string;
   panel?: string | null;
   platform?: string | null;
+  command?: string;
+  exit_code?: number | null;
   adopted: boolean;
   /** Whether the run on this dataset exited 0; absent when it could not be started. */
   runs?: boolean;
   loci_detected?: number;
   io_passed?: boolean;
   content_passed?: boolean;
+  log?: string;
+  terminal?: string;
   /** Why the run on this dataset could not be started. */
   error?: string;
+}
+
+export interface VerifiedAssistedExecutionTrace {
+  build?: {
+    planned: boolean;
+    executed: boolean;
+    reused_stage1_image?: boolean;
+    exit_code?: number | null;
+    passed: boolean;
+  };
+  run?: {
+    planned: boolean;
+    executed: boolean;
+    exit_code?: number | null;
+    passed: boolean;
+    container_invocations?: number;
+    attempts?: VerifiedPanelFallbackAttempt[];
+  };
+  io_verified?: boolean;
+  content_verified?: boolean;
+}
+
+export interface VerifiedAssistedSourceIntegrity {
+  tree_sha256_before?: string | null;
+  tree_sha256_after?: string | null;
+  checkout_unmodified?: boolean | null;
+  carrier_origin?: string | null;
 }
 
 export interface VerifiedAssistedRun {
@@ -121,6 +152,8 @@ export interface VerifiedAssistedRun {
   evaluated?: boolean;
   passed: boolean;
   level: VerifiedLevel;
+  selection_mode?: "single_run" | "multi_panel_exploration";
+  exploration_retained_stage1?: boolean;
   skip_reason_code?: string;
   skip_reason?: string;
   dataset_used?: string;
@@ -135,6 +168,8 @@ export interface VerifiedAssistedRun {
   };
   /** Every retry on another registered dataset (slice or platform), adopted or not. */
   panel_fallback_attempts?: VerifiedPanelFallbackAttempt[];
+  execution_trace?: VerifiedAssistedExecutionTrace;
+  source_integrity?: VerifiedAssistedSourceIntegrity;
   content_verified?: boolean;
   gates: Partial<Record<VerifiedLevel, boolean>>;
   adjustments: VerifiedAssistedAdjustment[];

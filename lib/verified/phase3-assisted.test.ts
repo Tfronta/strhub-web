@@ -475,9 +475,9 @@ describe("Phase 3 — Assisted track ('Corre con ajustes') & canonical report", 
     };
     const adjEs = localizeAssistedAdjustment(sampleAdj, "es");
     const adjPt = localizeAssistedAdjustment(sampleAdj, "pt");
-    expect(adjEs.what_failed_strict).toContain("No se encontró un bloque de instalación");
+    expect(adjEs.what_failed_strict).toContain("No se admitió un bloque de instalación");
     expect(adjEs.adjustment_applied).toContain("entorno Conda");
-    expect(adjPt.what_failed_strict).toContain("Nenhum bloco de instalação");
+    expect(adjPt.what_failed_strict).toContain("Nenhum bloco de instalação literalmente copiável foi admitido");
     expect(adjPt.adjustment_applied).toContain("ambiente Conda");
 
     const recRaw =
@@ -763,7 +763,7 @@ describe("Phase 3 — Assisted track ('Corre con ajustes') & canonical report", 
       "es",
     );
     expect(readmeRstEs.what_failed_strict).toBe(
-      "No se encontró un bloque de instalación copiable literalmente en `README.rst`.",
+      "No se admitió un bloque de instalación copiable literalmente desde `README.rst`.",
     );
     expect(readmeRstEs.author_fix).toBe("Agregar `git clone --recursive` en `docs/README.md`.");
 

@@ -113,6 +113,20 @@ export function hasUndeterminedInputGap(report: VerifiedReport): boolean {
 }
 
 /**
+ * Authoritative Stage 1 pass check matching catalog `badgeFor` and Python `_strict_runs`:
+ * when `verdict.code` is present, it governs (`code === "runs"`); `gates.runs && gates.io`
+ * is consulted only on legacy records from before `verdict` was emitted.
+ */
+export function isStrictRuns(report: {
+  verdict?: { code?: string | null } | null;
+  gates?: { runs?: boolean; io?: boolean } | null;
+}): boolean {
+  const code = report.verdict?.code;
+  if (code) return code === "runs";
+  return Boolean(report.gates?.runs && report.gates?.io);
+}
+
+/**
  * Primary outcome badge for the unified 3-level report header (`Cover`).
  * Reflects the highest verified outcome reached across Level 1 (literal),
  * Level 2 (automated standard adjustments), and Level 3 (STRhub manual review),
@@ -132,9 +146,7 @@ export function unifiedReportBadge(
     return { label: t("verified.headline.notDocumented"), tone: "grey" };
   }
 
-  const strictRuns =
-    report.verdict?.code === "runs" ||
-    Boolean(report.gates?.runs && report.gates?.io);
+  const strictRuns = isStrictRuns(report);
   if (strictRuns) {
     return errorsReported
       ? { label: t("verified.unifiedHeadline.runsErrors"), tone: "amber" }

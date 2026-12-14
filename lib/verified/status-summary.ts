@@ -15,6 +15,7 @@ export const LEVEL_RANK: Record<VerifiedLevel, number> = {
 };
 
 export interface StatusRowInput {
+  contract_valid?: boolean;
   level: VerifiedLevel;
   verdict?: string | null;
   errors_reported?: boolean;
@@ -30,6 +31,7 @@ export type AutoStatusKind =
   | "fail"
   | "undetermined"
   | "out_of_scope"
+  | "invalid"
   | "none";
 
 export type ManualStatusKind = "pass" | "pass_errors" | "fail";
@@ -64,6 +66,9 @@ export function classifyAuto(
   if (!row || row.instrument === "curated") {
     return { kind: "none", gatesPassed: 0 };
   }
+  if (row.contract_valid === false) {
+    return { kind: "invalid", gatesPassed: 0 };
+  }
   const gatesPassed = LEVEL_RANK[row.level] ?? 0;
   if (isPassingRun(row)) {
     return {
@@ -90,7 +95,7 @@ export function classifyAuto(
 export function classifyManual(
   row: StatusRowInput | null | undefined,
 ): ManualStatusSummary | null {
-  if (!row) return null;
+  if (!row || row.contract_valid === false) return null;
   const gatesPassed = LEVEL_RANK[row.level] ?? 0;
   if (isPassingRun(row)) {
     return {
@@ -154,6 +159,7 @@ export function matchesCatalogFilter(
       return (
         (auto.kind === "undetermined" ||
           auto.kind === "out_of_scope" ||
+          auto.kind === "invalid" ||
           auto.kind === "none") &&
         manual === null
       );

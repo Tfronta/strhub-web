@@ -40,6 +40,8 @@ export interface HistoryRow {
   assisted_level?: VerifiedLevel | null;
   content_verified?: boolean;
   errors_reported: boolean;
+  contract_valid?: boolean;
+  contract_issues?: string[];
   dataset_types: string[];
   /** Paths relative to the gh-pages root. */
   report: string;
@@ -75,6 +77,8 @@ function rowOf(entry: VerifiedIndexEntry, v: VerifiedVersionEntry, isAlias: bool
     assisted_level: v.assisted_level ?? entry.assisted_level ?? null,
     content_verified: v.content_verified ?? entry.content_verified,
     errors_reported: v.errors_reported ?? false,
+    contract_valid: v.contract_valid ?? (isAlias ? entry.contract_valid : undefined),
+    contract_issues: v.contract_issues ?? (isAlias ? entry.contract_issues : undefined),
     dataset_types: entry.dataset_types ?? [],
     report: v.report,
     page: v.page,
@@ -109,6 +113,8 @@ export function rowsOf(entry: VerifiedIndexEntry): HistoryRow[] {
         assisted_level: entry.assisted_level,
         content_verified: entry.content_verified,
         errors_reported: entry.errors_reported,
+        contract_valid: entry.contract_valid,
+        contract_issues: entry.contract_issues,
         ci_run: entry.ci_run,
         report: entry.report,
         page: entry.page,

@@ -21,6 +21,7 @@ const AUTO_STYLE: Record<AutoStatusSummary["kind"], string> = {
   fail: NON_RUNNING_STYLE,
   undetermined: NON_RUNNING_STYLE,
   out_of_scope: NON_RUNNING_STYLE,
+  invalid: "border-border bg-muted text-muted-foreground",
   none: NON_RUNNING_STYLE,
 };
 
@@ -72,9 +73,11 @@ export function VerificationStatusTags({
       : "px-2 py-0.5 text-[11px] gap-1.5";
 
   const autoIconState =
-    auto.kind === "pass" || auto.kind === "pass_errors" || auto.kind === "pass_adjusted"
-      ? "pass"
-      : "fail";
+    auto.kind === "invalid"
+      ? "neutral"
+      : auto.kind === "pass" || auto.kind === "pass_errors" || auto.kind === "pass_adjusted"
+        ? "pass"
+        : "fail";
 
   const stoppedStageOutcome = (gatesPassed: number) => {
     if (gatesPassed <= 1) return t("verified.statusTag.stoppedSetup");
@@ -96,23 +99,28 @@ export function VerificationStatusTags({
         return t("verified.statusTag.auto.undetermined");
       case "out_of_scope":
         return t("verified.statusTag.auto.outOfScope");
+      case "invalid":
+        return t("verified.contract.invalid");
       case "none":
         return t("verified.statusTag.auto.none");
     }
   })();
 
-  const manualOutcome = manual
-    ? (() => {
-        switch (manual.kind) {
-          case "pass":
-            return t("verified.statusTag.manual.pass", { passed: String(manual.gatesPassed), total: "5" });
-          case "pass_errors":
-            return t("verified.statusTag.manual.passErrors", { passed: String(manual.gatesPassed), total: "5" });
-          case "fail":
-            return stoppedStageOutcome(manual.gatesPassed);
-        }
-      })()
-    : null;
+  const manualInvalid = manualRow?.contract_valid === false;
+  const manualOutcome = manualInvalid
+    ? t("verified.contract.invalid")
+    : manual
+      ? (() => {
+          switch (manual.kind) {
+            case "pass":
+              return t("verified.statusTag.manual.pass", { passed: String(manual.gatesPassed), total: "5" });
+            case "pass_errors":
+              return t("verified.statusTag.manual.passErrors", { passed: String(manual.gatesPassed), total: "5" });
+            case "fail":
+              return stoppedStageOutcome(manual.gatesPassed);
+          }
+        })()
+      : null;
 
   const autoPill = (
     <span
@@ -132,15 +140,15 @@ export function VerificationStatusTags({
   );
 
   const manualPill =
-    manual && manualOutcome ? (
+    (manual || manualInvalid) && manualOutcome ? (
       <span
         className={cn(
           "inline-flex items-center rounded-md border font-medium leading-tight tabular-nums max-w-full",
           pillSize,
-          MANUAL_STYLE[manual.kind],
+          manualInvalid ? "border-border bg-muted text-muted-foreground" : MANUAL_STYLE[manual!.kind],
         )}
       >
-        <StatusIcon state={manual.kind === "fail" ? "fail" : "pass"} />
+        <StatusIcon state={manualInvalid ? "neutral" : manual!.kind === "fail" ? "fail" : "pass"} />
         <span className="truncate">
           <span className="font-semibold">{t("verified.statusTag.manualLabel")}</span>
           <span className="mx-1 opacity-55">·</span>

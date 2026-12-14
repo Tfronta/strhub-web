@@ -56,6 +56,7 @@ export const VERDICT_TONE: Record<VerifiedVerdictCode, string> = {
 
 export interface BadgeInput {
   record_type?: "editorial_review";
+  contract_valid?: boolean;
   level: VerifiedLevel;
   verdict?: string | null;
   errors_reported?: boolean;
@@ -66,6 +67,7 @@ export interface BadgeInput {
 type Translate = (key: string, params?: Record<string, string>) => string;
 
 export function badgeFor(run: BadgeInput, t: Translate): BadgeDisplay {
+  if (run.contract_valid === false) return { label: t("verified.contract.invalid"), tone: "grey" };
   if (run.record_type === "editorial_review") return { label: t("verified.evidenceReview.title"), tone: "grey" };
   if (run.instrument === "curated") return { label: t("verified.headline.notDocumented"), tone: "grey" };
   // A report from before the verdict is read off the rung.
@@ -138,6 +140,9 @@ export function unifiedReportBadge(
   errorsReported: boolean,
   t: Translate,
 ): BadgeDisplay {
+  if (report.contract_validation?.valid === false) {
+    return { label: t("verified.contract.invalid"), tone: "grey" };
+  }
   if (
     report.instrument === "curated" ||
     report.environment?.source === "prepared" ||
@@ -157,7 +162,7 @@ export function unifiedReportBadge(
     return { label: t("verified.unifiedHeadline.runsAdjusted"), tone: "amber" };
   }
 
-  if (manualReport) {
+  if (manualReport && manualReport.contract_validation?.valid !== false) {
     const manualSummary = classifyManual({
       level: manualReport.level,
       verdict: manualReport.verdict?.code,

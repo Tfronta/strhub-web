@@ -26,6 +26,7 @@ import {
 } from "@/types/verified";
 import type { TrialRole } from "@/lib/verified/trial";
 import { shaMatches, type PriorManualMatch } from "@/lib/verified/existing-match";
+import { normalizeTrialReport } from "@/lib/verified/report-contract";
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
 import { badgeFor, hasUndeterminedInputGap, isStrictRuns, unifiedReportBadge } from "@/lib/verified/badge";
 import { classifyManual } from "@/lib/verified/status-summary";
@@ -165,11 +166,30 @@ export function VerifiedReportBody({
   note?: { row: HistoryRow; report: VerifiedReport };
 }) {
   const { t, language } = useLanguage();
+  report = normalizeTrialReport(report);
+  const normalizedNote = note
+    ? { ...note, report: normalizeTrialReport(note.report) }
+    : undefined;
+  const validNote =
+    normalizedNote &&
+    normalizedNote.report.contract_validation?.valid !== false &&
+    normalizedNote.row.contract_valid !== false
+      ? normalizedNote
+      : undefined;
+  const normalizedManualCompanionProp = manualCompanion
+    ? (() => {
+        const norm = normalizeTrialReport(manualCompanion.report);
+        return norm.contract_validation?.valid === false
+          ? null
+          : { ...manualCompanion, report: norm };
+      })()
+    : null;
   // The label is the first thing a reviewer sees, and one rule writes it
   // everywhere (lib/verified/badge.ts): the result as it is in the
   // repository, in words, exactly as the engine's badge and certificate do.
   const level = badgeFor(
     {
+      contract_valid: report.contract_validation?.valid,
       level: report.level,
       verdict: report.verdict?.code,
       errors_reported: hasReportedErrors(report.diagnostics),
@@ -291,20 +311,20 @@ export function VerifiedReportBody({
   const outputSectionHref = hasOutputSection ? "#verified-output-content" : undefined;
   const reportSha = report.source.ref_resolved ?? report.source.ref ?? "";
   const noteMatchesCurrentSha = Boolean(
-    note && reportSha && note.row.sha && shaMatches(note.row.sha, reportSha),
+    validNote && reportSha && validNote.row.sha && shaMatches(validNote.row.sha, reportSha),
   );
   const effectiveManualCompanion: ManualCompanionData | null =
-    manualCompanion ??
-    (note && noteMatchesCurrentSha
+    normalizedManualCompanionProp ??
+    (validNote && noteMatchesCurrentSha
       ? {
-          report: note.report,
-          href: rowHref(note.row),
-          pdfUrl: note.row.pdf
-            ? `https://raw.githubusercontent.com/Tfronta/strhub-verified-next/gh-pages/${note.row.pdf.replace(/^\/+/, "")}`
+          report: validNote.report,
+          href: rowHref(validNote.row),
+          pdfUrl: validNote.row.pdf
+            ? `https://raw.githubusercontent.com/Tfronta/strhub-verified-next/gh-pages/${validNote.row.pdf.replace(/^\/+/, "")}`
             : undefined,
-          baseUrl: note.row.report
+          baseUrl: validNote.row.report
             ? (() => {
-                const p = note.row.report.replace(/^\/+/, "");
+                const p = validNote.row.report.replace(/^\/+/, "");
                 return p.includes("/")
                   ? `https://raw.githubusercontent.com/Tfronta/strhub-verified-next/gh-pages/${p.replace(/\/[^/]+$/, "")}`
                   : "https://raw.githubusercontent.com/Tfronta/strhub-verified-next/gh-pages";
@@ -334,11 +354,12 @@ export function VerifiedReportBody({
     if (priorManual) return priorManual;
     const candidateRows: HistoryRow[] = [
       ...(history?.rows ?? []),
-      ...(note && !noteMatchesCurrentSha ? [note.row] : []),
+      ...(validNote && !noteMatchesCurrentSha ? [validNote.row] : []),
     ];
     const otherCurated = candidateRows.filter(
       (r) =>
         !r.retired &&
+        r.contract_valid !== false &&
         r.instrument === "curated" &&
         Boolean(r.sha) &&
         (!reportSha || !shaMatches(r.sha, reportSha)),
@@ -459,6 +480,22 @@ export function VerifiedReportBody({
     if (typeof window !== "undefined") {
       window.dispatchEvent(new Event("strhub:open-annex"));
     }
+  }
+
+  if (report.contract_validation?.valid === false) {
+    return (
+      <section className="container mx-auto max-w-4xl px-4 py-8" role="alert">
+        <h1 className="text-xl font-semibold">{t("verified.contract.invalid")}</h1>
+        <p className="mt-3">{t("verified.contract.explanation")}</p>
+        <ul className="mt-3 list-disc pl-5">
+          {report.contract_validation.issues.map((issue, i) => <li key={i}>{issue}</li>)}
+        </ul>
+        <nav className="mt-4 flex flex-wrap gap-4" aria-label="Evidence">
+          {jsonUrl && <a className="underline" href={jsonUrl}>JSON</a>}
+          {logs.map((log) => <a className="underline" href={log.href} key={log.leg}>{log.label}</a>)}
+        </nav>
+      </section>
+    );
   }
 
   return (

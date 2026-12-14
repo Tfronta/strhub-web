@@ -121,14 +121,14 @@ export interface VerifiedPanelFallbackAttempt {
 
 export interface VerifiedAssistedExecutionTrace {
   build?: {
-    planned: boolean;
+    planned: boolean | string[];
     executed: boolean;
     reused_stage1_image?: boolean;
     exit_code?: number | null;
     passed: boolean;
   };
   run?: {
-    planned: boolean;
+    planned: boolean | string;
     executed: boolean;
     exit_code?: number | null;
     passed: boolean;
@@ -140,6 +140,8 @@ export interface VerifiedAssistedExecutionTrace {
 }
 
 export interface VerifiedAssistedSourceIntegrity {
+  scope?: "host_checkout_only";
+  strhub_source_patches_applied?: boolean;
   tree_sha256_before?: string | null;
   tree_sha256_after?: string | null;
   checkout_unmodified?: boolean | null;
@@ -184,7 +186,8 @@ export interface VerifiedAssistedRun {
   };
   readme_suggestion?: string;
   io_detail?: { passed?: boolean; outputs?: VerifiedIoOutput[] } | null;
-  content_detail?: { outputs?: { stats?: VerifiedContentStats }[] };
+  example_detail?: { applicable?: boolean; passed?: boolean; reason?: string } | null;
+  content_detail?: { passed?: boolean; outputs?: { stats?: VerifiedContentStats }[] };
   output_preview?: VerifiedOutputPreview | null;
   diagnostics?: Record<string, VerifiedDiagnostic[]>;
   logs?: Record<string, string>;
@@ -249,6 +252,8 @@ export interface VerifiedVersionEntry {
   assisted_level?: VerifiedLevel | null;
   content_verified?: boolean;
   errors_reported?: boolean;
+  contract_valid?: boolean;
+  contract_issues?: string[];
   ci_run?: string | null;
   /** Paths relative to the gh-pages root. */
   report: string;
@@ -271,6 +276,8 @@ export interface VerifiedIndexEntry {
   name: string;
   level: VerifiedLevel;
   label: string;
+  contract_valid?: boolean;
+  contract_issues?: string[];
   /** The run reported error-severity diagnostics (absent on older reports). */
   errors_reported?: boolean;
   generated: string | null;
@@ -504,7 +511,7 @@ export interface VerifiedReport {
   recommendations?: VerifiedRecommendation[] | null;
   generated: string;
   ci_run?: string;
-  gates: Record<VerifiedLevel, boolean>;
+  gates: Record<VerifiedLevel, boolean> & { example?: boolean };
   level: VerifiedLevel;
   /**
    * Which instrument this run is, and — for a recipe somebody wrote — what it
@@ -532,6 +539,7 @@ export interface VerifiedReport {
   step1?: VerifiedStep1 | null;
   input_contract?: { type?: string | null; regions?: string | null } | null;
   procedure_validation?: { schema: string; valid: boolean; reason: string } | null;
+  contract_validation?: { valid: boolean; issues: string[] };
   procedure_review?: {
     install_ready?: boolean;
     may_say_runs?: boolean;
@@ -573,6 +581,7 @@ export interface VerifiedReport {
     behind_by?: number;
   } | null;
   io_detail?: { passed?: boolean; outputs?: VerifiedIoOutput[] } | null;
+  example_detail?: { applicable?: boolean; passed?: boolean; reason?: string } | null;
   /**
    * The command the gates ran, as the tool saw it: the manifest's `run.cmd`
    * with the harness's capture wrapper stripped. The PDF prints it under
@@ -629,7 +638,7 @@ export interface VerifiedReport {
     diagnostics?: VerifiedDiagnostic[];
     faults?: ("author" | "strhub" | "harness")[];
   } | null;
-  content_detail?: { outputs?: { stats?: VerifiedContentStats }[] };
+  content_detail?: { passed?: boolean; outputs?: { stats?: VerifiedContentStats }[] };
   output_verification?: VerifiedOutputVerification | null;
   output_preview?: VerifiedOutputPreview | null;
   assisted_run?: VerifiedAssistedRun | null;

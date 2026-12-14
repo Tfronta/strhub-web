@@ -68,7 +68,7 @@ describe("a command stopped before it ran", () => {
     expect(documentedRunExecuted(installedNotRun(over as Partial<VerifiedReport>))).toBe(true);
   });
 
-  it("an assisted run that installed counts as a run", () => {
+  it("installing alone is not an executed assisted run", () => {
     const r = installedNotRun({
       assisted_run: {
         attempted: true, passed: false, level: "installs", adjustments: [],
@@ -76,7 +76,7 @@ describe("a command stopped before it ran", () => {
       },
     });
     expect(documentedRunExecuted(r)).toBe(false);
-    expect(anyRunExecuted(r)).toBe(true);
+    expect(anyRunExecuted(r)).toBe(false);
   });
 
   it.each([

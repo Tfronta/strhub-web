@@ -604,7 +604,7 @@ export function localizeCaveatItem(item: string, t: Translate): string {
   }
   if (
     (m = item.match(
-      /^Input: the documented command takes (BAM|FASTQ) \((.+), line (\d+)\); no sentence says so, so the command is what was read\. This plan selects STRhub's (\S+) reference data\.$/,
+      /^Input: the documented command takes (BAM|FASTQ) \((.+), line (\d+)\); (?:no sentence says so, so the command is what was read|the input format was inferred from this invocation)\. This plan selects STRhub's (\S+) reference data\.$/,
     ))
   ) {
     return t("verified.engineText.caveats.inputFromCommand", {
@@ -628,10 +628,10 @@ export function localizeCaveatItem(item: string, t: Translate): string {
   }
   if (
     (m = item.match(
-      /^Input: no sentence in the README says what the tool takes; (\S+) is only a guess from mentions; it is not authorization to execute\.$/,
+      /^Input: (?:no sentence in the README says what the tool takes; (\S+) is only a guess from mentions; it is not authorization to execute|the automated profile did not establish a complete compatible input contract; (\S+) was detected, but this is not sufficient authorization to execute)\.$/,
     ))
   ) {
-    return t("verified.engineText.caveats.inputGuessed", { dataset: m[1] });
+    return t("verified.engineText.caveats.inputGuessed", { dataset: m[1] ?? m[2] });
   }
   if (
     item ===

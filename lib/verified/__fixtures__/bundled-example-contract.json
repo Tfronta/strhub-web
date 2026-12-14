@@ -1,0 +1,751 @@
+{
+  "schema": "strhub-verified/1",
+  "mode": "trial",
+  "tool": {
+    "contact": "https://github.com/fictional-lab/bundletest/issues",
+    "name": "bundletest",
+    "version": "eeeeeee"
+  },
+  "submission": {
+    "by": "third_party"
+  },
+  "source": {
+    "ref": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "repo": "https://github.com/fictional-lab/bundletest",
+    "ref_resolved": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  },
+  "environment": {
+    "dockerfile": "Dockerfile",
+    "os": [
+      "ubuntu-22.04"
+    ],
+    "source": "generated"
+  },
+  "generated": "2026-12-13T19:24:40+00:00",
+  "ci_run": "",
+  "run": {
+    "cmd": "python3 bundletest.py --signal examples/demo.fast5 --out calls.vcf",
+    "cwd": ".",
+    "effective_cmd": "cd '.' && touch /tmp/.strhub_mark && ( set -o pipefail; python3 bundletest.py --signal examples/demo.fast5 --out calls.vcf ); rc=$?; find . -xdev -type f -newer /tmp/.strhub_mark -size +0 ! -path './.git/*' ! -path './proc/*' ! -path './sys/*' ! -path './dev/*' ! -path './data/*' ! -path '*/__pycache__/*' ! -name '*.pyc' ! -name '*.pyo' 2>/dev/null | head -500 | while IFS= read -r f; do mkdir -p \"/data/out/$(dirname \"$f\")\" && cp \"$f\" \"/data/out/$f\"; done; exit $rc",
+    "step_outcome": "skipped"
+  },
+  "instrument": "documented",
+  "recipe": {
+    "origin": "proposed"
+  },
+  "gates": {
+    "available": true,
+    "installs": false,
+    "runs": false,
+    "io": false,
+    "content": false
+  },
+  "input_contract": {},
+  "level": "available",
+  "io_detail": {},
+  "content_detail": {},
+  "example_detail": null,
+  "datasets": [],
+  "scope": "Assessment of documented execution in the stated environment and output format. Concerns reproducible execution only; no claim of accuracy, casework fitness, or regulatory validation.",
+  "evidence": [
+    {
+      "claim": "install_method",
+      "kind": "tree",
+      "path": "pyproject.toml",
+      "text": "pip",
+      "url": "https://github.com/fictional-lab/bundletest/blob/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee/pyproject.toml"
+    },
+    {
+      "claim": "run_command",
+      "kind": "readme",
+      "path": "README.md",
+      "line": 7,
+      "text": "python3 bundletest.py --signal examples/demo.fast5 --out calls.vcf",
+      "url": "https://github.com/fictional-lab/bundletest/blob/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee/README.md#L7"
+    },
+    {
+      "claim": "example_data",
+      "kind": "tree",
+      "path": "examples/demo.fast5",
+      "text": "signal",
+      "url": "https://github.com/fictional-lab/bundletest/blob/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee/examples/demo.fast5"
+    }
+  ],
+  "repo_test_data": {
+    "known": true,
+    "present": true,
+    "count": 1,
+    "examples": [
+      "examples/demo.fast5"
+    ]
+  },
+  "caveats": {
+    "items": [
+      "Environment: no proven installation profile; STRhub did not manufacture installation steps.",
+      "Run command: the README's own command, unchanged (no mount substitutions applied); the capture wrapper is planned only if the procedure review passes."
+    ],
+    "source": "detect_recipe"
+  },
+  "rejected_procedure_review": {
+    "may_say_runs": false,
+    "status_code": "UNVERIFIED_INSUFFICIENT_DOCS",
+    "basis": "recipe",
+    "attribution": "strhub",
+    "blocker": "install_not_copyable",
+    "reason": "No repository document shows an installation this profile can transcribe literally; no missing step, dependency or choice was supplied by STRhub.",
+    "amendments": [
+      {
+        "code": "install_not_copyable",
+        "what": "No repository document shows an installation this profile can transcribe literally; no missing step, dependency or choice was supplied by STRhub."
+      }
+    ],
+    "inferences": {
+      "install": {
+        "evidence_source": "repo_file:pyproject.toml",
+        "verified": false
+      },
+      "run_command": {
+        "evidence_source": "README.md:L7",
+        "verified": true,
+        "kind": "doc",
+        "path": "README.md",
+        "document_sha256": "97c3fea246d743947d8cda9e3f02fab5b50810e50d92e91b8a3325cbc780342b"
+      },
+      "output": {
+        "verified": true,
+        "kind": "doc",
+        "path": "README.md",
+        "line": 7,
+        "end_line": 7,
+        "document_sha256": "97c3fea246d743947d8cda9e3f02fab5b50810e50d92e91b8a3325cbc780342b",
+        "evidence_source": "README.md:L7"
+      }
+    },
+    "unbacked_inferences": [
+      "install"
+    ],
+    "provenance": {
+      "from_upstream": {
+        "install": {
+          "method": "pip",
+          "evidence_source": "repo_file:pyproject.toml"
+        },
+        "command": {
+          "value": "python3 bundletest.py --signal examples/demo.fast5 --out calls.vcf",
+          "evidence_source": "README.md:L7"
+        },
+        "input_kind": null,
+        "supported_platforms": [],
+        "assembly": {
+          "declared": null,
+          "evidence_source": null
+        },
+        "regions_schema": null,
+        "output_format": {
+          "glob": "**/*.vcf*",
+          "evidence_source": "README.md:L7"
+        }
+      },
+      "derived": {
+        "command_rewrites": [],
+        "regions_layout_binding": null,
+        "single_sample_adaptation": null
+      },
+      "harness_choices": {
+        "dataset": null,
+        "platform": null,
+        "assembly": null,
+        "regions_layout": null,
+        "base_environment": null
+      }
+    },
+    "install_method": "pip",
+    "citable_install": false,
+    "input_type": null,
+    "output_glob": "**/*.vcf*",
+    "profile": "strhub-upstream-procedure/1",
+    "install_ready": false,
+    "example_ready": false,
+    "installation": {
+      "profile": "strhub-upstream-procedure/1",
+      "ready": false,
+      "method": "pip",
+      "reason": "No repository document shows an installation this profile can transcribe literally; no missing step, dependency or choice was supplied by STRhub.",
+      "gap": "commit"
+    },
+    "command_review": {
+      "profile": "strhub-upstream-procedure/1",
+      "cited": "python3 bundletest.py --signal examples/demo.fast5 --out calls.vcf",
+      "command": "python3 bundletest.py --signal examples/demo.fast5 --out calls.vcf",
+      "substitutions": [],
+      "read_bindings": [],
+      "limitations": [],
+      "expected": "python3 bundletest.py --signal examples/demo.fast5 --out calls.vcf",
+      "executed": "python3 bundletest.py --signal examples/demo.fast5 --out calls.vcf",
+      "cited_sha256": "6c0a7c7245ec6ce885461a8d456c423fe4b0e19922a1a3deb3dacdbe0604cc5d",
+      "executed_sha256": "6c0a7c7245ec6ce885461a8d456c423fe4b0e19922a1a3deb3dacdbe0604cc5d",
+      "citations": [
+        {
+          "repo": "https://github.com/fictional-lab/bundletest",
+          "ref": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "path": "README.md",
+          "line": 7,
+          "verified": true,
+          "document_sha256": "97c3fea246d743947d8cda9e3f02fab5b50810e50d92e91b8a3325cbc780342b",
+          "command_sha256": "6c0a7c7245ec6ce885461a8d456c423fe4b0e19922a1a3deb3dacdbe0604cc5d"
+        }
+      ]
+    },
+    "manifest_sha256": "30184b6d2d4887de6cf82a7b76029b9d6dd918b75cc804ae8b7b741df8be91eb",
+    "evidence_sha256": "830d4d0731e47fdbe782fa9bb6fca2018695da503994665411cc84048ed6cd7a",
+    "evidence": {
+      "schema": "strhub-procedure-evidence/1",
+      "manifest": {
+        "caveats": {
+          "items": [
+            "Environment: no proven installation profile; STRhub did not manufacture installation steps.",
+            "Run command: the README's own command, unchanged (no mount substitutions applied); the capture wrapper is planned only if the procedure review passes."
+          ],
+          "source": "detect_recipe"
+        },
+        "environment": {
+          "dockerfile": "Dockerfile",
+          "os": [
+            "ubuntu-22.04"
+          ],
+          "source": "generated"
+        },
+        "example": {
+          "cmd": "python3 bundletest.py --signal examples/demo.fast5 --out calls.vcf",
+          "cwd": "/opt/tool",
+          "source": "detected"
+        },
+        "inputs": {},
+        "outputs": [
+          {
+            "format": "vcf",
+            "min_records": 1,
+            "path": "**/*.vcf*"
+          }
+        ],
+        "recipe": {
+          "origin": "proposed"
+        },
+        "report": {
+          "slug": "bundletest"
+        },
+        "run": {
+          "cmd": "cd '.' && touch /tmp/.strhub_mark && ( set -o pipefail; python3 bundletest.py --signal examples/demo.fast5 --out calls.vcf ); rc=$?; find . -xdev -type f -newer /tmp/.strhub_mark -size +0 ! -path './.git/*' ! -path './proc/*' ! -path './sys/*' ! -path './dev/*' ! -path './data/*' ! -path '*/__pycache__/*' ! -name '*.pyc' ! -name '*.pyo' 2>/dev/null | head -500 | while IFS= read -r f; do mkdir -p \"/data/out/$(dirname \"$f\")\" && cp \"$f\" \"/data/out/$f\"; done; exit $rc",
+          "timeout_minutes": 20
+        },
+        "source": {
+          "ref": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "repo": "https://github.com/fictional-lab/bundletest"
+        },
+        "submission": {
+          "by": "third_party"
+        },
+        "tool": {
+          "contact": "https://github.com/fictional-lab/bundletest/issues",
+          "name": "bundletest",
+          "version": "eeeeeee"
+        }
+      },
+      "proposal": {
+        "build": {
+          "also_published": null,
+          "asset": null,
+          "candidates": [
+            {
+              "file": "pyproject.toml",
+              "method": "pip"
+            }
+          ],
+          "digest": null,
+          "dir": null,
+          "evidence_source": "repo_file:pyproject.toml",
+          "file": "pyproject.toml",
+          "image": null,
+          "method": "pip",
+          "package": null,
+          "readme_install_lines": [],
+          "readme_line": null,
+          "spec_list": false,
+          "ssh_urls_in": [],
+          "tag": null,
+          "then": [],
+          "url": null
+        },
+        "commands": [
+          {
+            "cmd": "python3 bundletest.py --signal examples/demo.fast5 --out calls.vcf",
+            "cohort_cmd": false,
+            "entry_point": false,
+            "evidence_source": "README.md:L7",
+            "file": "README.md",
+            "has_input_flag": false,
+            "has_output_flag": true,
+            "help_only": false,
+            "invokes": "bundletest.py",
+            "line": 7,
+            "main_verb": false,
+            "multi_sample_reads": false,
+            "named_in_tree": true,
+            "needs_external_aux": false,
+            "origin": "readme",
+            "piped": false,
+            "rst": false,
+            "single_sample_reads": false,
+            "source_rank": 0,
+            "subcommand": null,
+            "synopsis": false
+          }
+        ],
+        "dockerfile": null,
+        "docs_read": [],
+        "docs_text": "",
+        "evidence": [
+          {
+            "claim": "install_method",
+            "kind": "tree",
+            "path": "pyproject.toml",
+            "text": "pip",
+            "url": "https://github.com/fictional-lab/bundletest/blob/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee/pyproject.toml"
+          },
+          {
+            "claim": "run_command",
+            "kind": "readme",
+            "line": 7,
+            "path": "README.md",
+            "text": "python3 bundletest.py --signal examples/demo.fast5 --out calls.vcf",
+            "url": "https://github.com/fictional-lab/bundletest/blob/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee/README.md#L7"
+          },
+          {
+            "claim": "example_data",
+            "kind": "tree",
+            "path": "examples/demo.fast5",
+            "text": "signal",
+            "url": "https://github.com/fictional-lab/bundletest/blob/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee/examples/demo.fast5"
+          }
+        ],
+        "example": {
+          "cmd": "python3 bundletest.py --signal examples/demo.fast5 --out calls.vcf",
+          "cwd": "/opt/tool",
+          "evidence_source": "README.md:L7",
+          "inputs_in_repo": [
+            "bundletest.py",
+            "examples/demo.fast5"
+          ],
+          "source": "detected"
+        },
+        "example_data": [
+          {
+            "in_example_dir": true,
+            "kind": "signal",
+            "looks_like_output": false,
+            "path": "examples/demo.fast5",
+            "size": 0
+          }
+        ],
+        "inferences": {
+          "build": "repo_file:pyproject.toml",
+          "example": "README.md:L7",
+          "input_type": null,
+          "output": "README.md:L7",
+          "platform": null,
+          "regions": null,
+          "run_command": "README.md:L7",
+          "single_sample_bams": null
+        },
+        "input_type": {
+          "assembly": {
+            "against_hg38": null,
+            "declared": null,
+            "evidence_source": null,
+            "hg19_evidence_source": null,
+            "hg19_hits": 0,
+            "hg38_evidence_source": null,
+            "hg38_hits": 0,
+            "incompatible_with_hg38": false
+          },
+          "best": null,
+          "candidates": [],
+          "evidence_source": null,
+          "how": "counted",
+          "modality": null,
+          "modality_evidence_source": null,
+          "platform": null,
+          "platform_basis": null,
+          "platform_evidence_source": null,
+          "platform_how": "counted",
+          "signals": {
+            "bam": 0,
+            "ce": 0,
+            "fastq": 0,
+            "hg19": 0,
+            "hg38": 0,
+            "illumina": 0,
+            "long": 0,
+            "ont": 0,
+            "short": 0,
+            "snp": 0,
+            "ystr": 0
+          },
+          "statements": {
+            "against": [],
+            "determined": false,
+            "inputs": [],
+            "modality": [],
+            "platform": [],
+            "recommendation": null
+          },
+          "statements_file": null,
+          "supported_platforms": [],
+          "unsupported": null,
+          "warnings": []
+        },
+        "install_scripts": {},
+        "known_issues": [],
+        "limitations": [
+          "install_profile_unsupported"
+        ],
+        "option_roles": [],
+        "output": {
+          "evidence_source": "README.md:L7",
+          "format": "vcf",
+          "signals": {
+            "csv": 0,
+            "json": 0,
+            "tsv": 0,
+            "vcf": 2
+          }
+        },
+        "packaging": {
+          "executables": [],
+          "packages": []
+        },
+        "readme": {
+          "gaps": [
+            {
+              "item": "command_input",
+              "text": "The README's example commands do not show where the input file goes."
+            },
+            {
+              "item": "input",
+              "text": "The README does not say what kind of data the tool takes (FASTQ or BAM; Illumina or nanopore; reference build)."
+            }
+          ],
+          "name": "README.md",
+          "sufficient_to_attempt": true
+        },
+        "readme_name": "README.md",
+        "readme_text": "# bundletest\n\nCustom signal repeat analyzer.\n\n## Quickstart\n```bash\npython3 bundletest.py --signal examples/demo.fast5 --out calls.vcf\n```\n",
+        "ref": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "regions": {
+          "ambiguous": false,
+          "candidates": [],
+          "end_line": null,
+          "evidence_source": null,
+          "file": null,
+          "format": null,
+          "line": null,
+          "text": null
+        },
+        "registry": {
+          "bioconda": {},
+          "documented": []
+        },
+        "remote_requirements": {},
+        "repo": "https://github.com/fictional-lab/bundletest",
+        "schema": "strhub-verified/recipe-proposal/1",
+        "single_sample_bams": {
+          "allowed": false,
+          "evidence_source": null,
+          "file": null,
+          "line": null,
+          "multi_sample_required": false,
+          "paired_flags": [],
+          "text": null
+        },
+        "source_documents": [
+          {
+            "file": "README.md",
+            "origin": "readme",
+            "text": "# bundletest\n\nCustom signal repeat analyzer.\n\n## Quickstart\n```bash\npython3 bundletest.py --signal examples/demo.fast5 --out calls.vcf\n```\n"
+          }
+        ],
+        "tool_names": [
+          "bundletest",
+          "bundletest.py"
+        ],
+        "tree_paths": [
+          "README.md",
+          "pyproject.toml",
+          "bundletest.py",
+          "examples/demo.fast5"
+        ],
+        "tree_truncated": false,
+        "upstream_files": {}
+      },
+      "limitations": [
+        "install_profile_unsupported"
+      ],
+      "caveat_items": [
+        "Environment: no proven installation profile; STRhub did not manufacture installation steps.",
+        "Run command: the README's own command, unchanged (no mount substitutions applied); the capture wrapper is planned only if the procedure review passes."
+      ]
+    }
+  },
+  "procedure_review": {
+    "may_say_runs": false,
+    "install_ready": false,
+    "example_ready": false,
+    "basis": "strhub_infra",
+    "attribution": "strhub",
+    "blocker": "procedure_evidence_invalid",
+    "reason": "The procedure evidence belongs to a different effective manifest."
+  },
+  "procedure_validation": {
+    "schema": "strhub-procedure-evidence/1",
+    "valid": false,
+    "reason": "The procedure evidence belongs to a different effective manifest."
+  },
+  "verdict": {
+    "code": "undetermined",
+    "title": "Could not be determined",
+    "basis": "strhub_infra",
+    "reason": "The versioned procedure evidence is missing or unsupported.",
+    "readme_gaps": [],
+    "status_code": "UNVERIFIED_INSUFFICIENT_DOCS",
+    "failure_phase": "pre_execution",
+    "content_verified": false,
+    "output_status": "no_output",
+    "blockers": []
+  },
+  "output_verification": {
+    "io_passed": false,
+    "content_verified": false,
+    "status": "no_output",
+    "note": "No verified output file produced in this run.",
+    "note_es": "No se gener\u00f3 archivo de salida verificado en esta corrida."
+  },
+  "logs": {
+    "assisted-build": "trial-bundletest.log-assisted-build.txt",
+    "assisted-external": "trial-bundletest.log-assisted-external.txt",
+    "assisted-run-1": "trial-bundletest.log-assisted-run-1-bundled_example.txt"
+  },
+  "terminals": {
+    "assisted-build": "trial-bundletest.terminal-assisted-build.txt",
+    "assisted-external": "trial-bundletest.terminal-assisted-external.txt",
+    "assisted-run-1": "trial-bundletest.terminal-assisted-run-1-bundled_example.txt"
+  },
+  "assisted_run": {
+    "schema": "strhub-assisted-remediation/1",
+    "attempted": true,
+    "evaluated": true,
+    "passed": true,
+    "selection_mode": "single_run",
+    "level": "io",
+    "content_verified": false,
+    "gates": {
+      "available": true,
+      "installs": true,
+      "runs": true,
+      "io": true,
+      "content": false
+    },
+    "adjustments": [
+      {
+        "rule_id": "standard_manifest_in_root",
+        "category": "environment",
+        "what_failed_strict": "No literally copyable installation code block was admitted from README.md.",
+        "adjustment_applied": "Installed Python package in a clean virtualenv from root `pyproject.toml`.",
+        "author_fix": "Add a copyable installation block to README.md:\n`python3 -m venv .venv && source .venv/bin/activate && pip install .`."
+      }
+    ],
+    "execution_trace": {
+      "build": {
+        "planned": [
+          "python3 -m venv .strhub-venv",
+          "source .strhub-venv/bin/activate",
+          "python -m pip install ."
+        ],
+        "executed": true,
+        "reused_stage1_image": false,
+        "exit_code": 0,
+        "passed": true
+      },
+      "run": {
+        "planned": "python3 bundletest.py --signal examples/demo.fast5 --out calls.vcf",
+        "executed": true,
+        "exit_code": 0,
+        "passed": true,
+        "container_invocations": 1,
+        "attempts": [
+          {
+            "dataset": "bundled_example",
+            "command": "python3 bundletest.py --signal examples/demo.fast5 --out calls.vcf",
+            "exit_code": 0,
+            "runs": true,
+            "io_passed": true,
+            "content_passed": false,
+            "adopted": true,
+            "log": "trial-bundletest.log-assisted-run-1-bundled_example.txt",
+            "terminal": "trial-bundletest.terminal-assisted-run-1-bundled_example.txt"
+          }
+        ]
+      },
+      "io_verified": true,
+      "content_verified": false
+    },
+    "source_integrity": {
+      "tree_sha256_before": "689a7413d229b0b0dd7578303b656c354dd73b413556ef2d24f8c8e6878dd300",
+      "tree_sha256_after": "689a7413d229b0b0dd7578303b656c354dd73b413556ef2d24f8c8e6878dd300",
+      "checkout_unmodified": true,
+      "carrier_origin": "strhub_deterministic_dockerfile",
+      "scope": "host_checkout_only",
+      "strhub_source_patches_applied": false
+    },
+    "verified_commands": {
+      "extra_apt": [
+        "python3-dev"
+      ],
+      "git_https_rewrite": false,
+      "init_submodules": false,
+      "install": [
+        "python3 -m venv .strhub-venv",
+        "source .strhub-venv/bin/activate",
+        "python -m pip install ."
+      ],
+      "mkdir_dirs": [],
+      "run": "python3 bundletest.py --signal examples/demo.fast5 --out calls.vcf",
+      "dockerfile": "# Assisted remediation carrier: strhub-assisted-remediation/1 (Track 2 rehearsal).\nFROM ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb\nENV DEBIAN_FRONTEND=noninteractive\nRUN [\"bash\", \"-c\", \"echo 'APT::Get::Assume-Yes \\\"true\\\";' > /etc/apt/apt.conf.d/90strhub && apt-get update && apt-get install --no-install-recommends ca-certificates curl git build-essential python3 python3-pip python3-venv\"]\nRUN [\"bash\", \"-c\", \"apt-get update && apt-get install -y --no-install-recommends python3-dev\"]\nCOPY [\".\", \"/opt/tool\"]\nWORKDIR /opt/tool\nRUN [\"bash\", \"-lc\", \"set -eo pipefail\\npython3 -m venv .strhub-venv\\nsource .strhub-venv/bin/activate\\npython -m pip install .\\n\"]\nRUN [\"bash\", \"-c\", \"echo 'source /opt/tool/.strhub-venv/bin/activate' >> /etc/profile.d/zz-strhub-env.sh\"]\nRUN [\"bash\", \"-c\", \"echo 'export PATH=\\\"$PATH:/opt/tool:/opt/tool/bin:/opt/tool/build:/opt/tool/build/bin\\\"' >> /etc/profile.d/zz-strhub-path.sh\"]\nENTRYPOINT [\"/bin/bash\", \"-lc\"]\n"
+    },
+    "readme_suggestion": "## Installation\n\n```bash\nsudo apt-get update && sudo apt-get install -y python3-dev\ngit clone https://github.com/fictional-lab/bundletest\ncd bundletest\npython3 -m venv .strhub-venv\nsource .strhub-venv/bin/activate\npython -m pip install .\n```\n\n## Usage\n\n```bash\npython3 bundletest.py --signal examples/demo.fast5 --out calls.vcf\n```",
+    "execution_basis": "example",
+    "io_detail": {
+      "passed": true,
+      "outputs": [
+        {
+          "id": "calls",
+          "format": "vcf",
+          "passed": true,
+          "resolved": "calls.vcf"
+        }
+      ]
+    },
+    "content_detail": {},
+    "logs": {
+      "assisted-build": "trial-bundletest.log-assisted-build.txt",
+      "assisted-external": "trial-bundletest.log-assisted-external.txt"
+    },
+    "terminals": {
+      "assisted-build": "trial-bundletest.terminal-assisted-build.txt",
+      "assisted-external": "trial-bundletest.terminal-assisted-external.txt"
+    }
+  },
+  "needed_beyond_repo": [
+    "Base environment and assisted adjustments: STRhub ran the assisted verification on Ubuntu 22.04 with Ubuntu build packages (python3-dev). Unpinned system and package versions can vary over time."
+  ],
+  "recommendations": [
+    {
+      "code": "command_input",
+      "text": "The README's example commands do not show where the input file goes."
+    },
+    {
+      "code": "input",
+      "text": "The README does not say what kind of data the tool takes (FASTQ or BAM; Illumina or nanopore; reference build)."
+    }
+  ],
+  "step1": {
+    "code": "ours",
+    "headline": "STRhub could not attempt the documented run.",
+    "body": "The procedure evidence belongs to a different effective manifest. The limitation is ours. Nothing here is a finding about the tool.",
+    "missing": [],
+    "missing_text": [],
+    "guide": "docs/GUIA-PASO-1.md"
+  },
+  "certificate": {
+    "schema": "strhub-verified/certificate/1",
+    "label": "Runs with adjustments",
+    "reached": "not run",
+    "stages": [
+      {
+        "key": "available",
+        "label": "Source available",
+        "status": "FAIL"
+      },
+      {
+        "key": "installs",
+        "label": "Installation",
+        "status": "NOT ATTEMPTED"
+      },
+      {
+        "key": "runs",
+        "label": "End-to-end execution",
+        "status": "NOT ATTEMPTED"
+      },
+      {
+        "key": "output",
+        "label": "Output generated",
+        "status": "NOT ATTEMPTED"
+      },
+      {
+        "key": "content",
+        "label": "Plausible output",
+        "status": "NOT ATTEMPTED"
+      }
+    ],
+    "summary": {
+      "purpose": "Evaluate whether the tool installs, runs end-to-end, and produces structurally valid output.",
+      "result": "Runs with adjustments",
+      "reached": "not run, 0/5 gates passed",
+      "why": "The versioned procedure evidence is missing or unsupported.",
+      "scope": "Installation, execution, and output structure evaluation.",
+      "not_evaluated": [
+        "Genotype accuracy",
+        "Concordance",
+        "Forensic validity",
+        "Regulatory compliance"
+      ]
+    },
+    "conclusion": [
+      {
+        "title": "Procedure not established",
+        "body": "The recorded gate observations do not establish whether the documented procedure succeeded or failed."
+      },
+      {
+        "title": "Observations retained",
+        "body": "The supplied run and output observations remain in the report; they do not replace procedure evidence."
+      },
+      {
+        "title": "Verdict: Could not be determined",
+        "body": "The versioned procedure evidence is missing or unsupported."
+      },
+      {
+        "title": "Automated verification with adjustments",
+        "body": "Although the literal documented procedure did not complete unchanged, the automated assisted track executed the pinned commit end-to-end without source-code edits using 1 standard environment/CLI adjustment(s) and produced structurally valid output."
+      }
+    ],
+    "out_of_scope": [
+      "Genotype correctness or accuracy",
+      "Concordance against known truth sets",
+      "Sensitivity, specificity, or stutter performance",
+      "Allele calling accuracy or forensic casework suitability",
+      "Regulatory compliance or ISO accreditation",
+      "Multi-laboratory or multi-dataset reproducibility"
+    ],
+    "limitations": [
+      "Single reference dataset per input type",
+      "Single containerized environment (Docker / ubuntu-22.04)",
+      "No truth-set comparison or ground-truth genotypes",
+      "No accuracy or concordance assessment",
+      "No forensic or clinical validation of results"
+    ],
+    "scope": {
+      "statement": "Independent automated evaluation of reproducible execution. It checks whether the tool installs, runs end-to-end, and produces structurally valid output in a standardized environment.",
+      "not": "This is not an analytical validation. Genotype accuracy, concordance, forensic suitability, and regulatory compliance are out of scope.",
+      "disclaimer": "Each result is a dated snapshot, verified on the tool's public repository at a pinned commit. STRhub does not store tool source code."
+    }
+  }
+}

@@ -482,6 +482,14 @@ export function buildConstructiveFeedback({
     });
   }
 
+  if (skipCode === "multi_sample_reduction_unproven") {
+    pushUnique(items, {
+      id: "doc_multi_sample_unproven",
+      observed: t("verified.constructive.obsMultiSampleUnproven"),
+      suggestion: t("verified.constructive.sugMultiSampleUnproven"),
+    });
+  }
+
   if (skipCode === "custom_input_layout") {
     pushUnique(items, {
       id: "doc_custom_input_layout",

@@ -42,9 +42,16 @@ export function blockedBeforeRun(report: VerifiedReport): boolean {
 export function documentedRunExecuted(report: VerifiedReport | null | undefined): boolean {
   const gates = report?.gates;
   if (!gates?.installs) return false;
-  if (gates.runs) return true;
+  if (
+    gates.example === true ||
+    (report?.verdict?.basis === "example" &&
+      (report.verdict.code === "runs" || report.verdict.code === "fails"))
+  ) {
+    return true;
+  }
   const outcome = report?.run?.step_outcome;
-  if (outcome === "skipped") return false;
+  if (outcome === "skipped" || outcome === "cancelled") return false;
+  if (gates.runs) return true;
   if (outcome === "success" || outcome === "failure" || outcome === "pass" || outcome === "fail") return true;
   if (report?.verdict?.code !== "undetermined") return true;
   return (report?.diagnostics?.external?.length ?? 0) > 0;
@@ -53,9 +60,9 @@ export function documentedRunExecuted(report: VerifiedReport | null | undefined)
 /** A documented command ran, in Level 1 or in the assisted Level 2 track. */
 export function anyRunExecuted(report: VerifiedReport | null | undefined): boolean {
   const assisted = report?.assisted_run;
+  const executed = assisted?.execution_trace?.run?.executed;
   return documentedRunExecuted(report) ||
-    Boolean(assisted?.passed) ||
-    Boolean(assisted?.attempted && assisted?.gates?.installs);
+    (executed !== undefined ? executed : Boolean(assisted?.passed || assisted?.gates?.runs));
 }
 
 export function blockedGateOf(report: VerifiedReport): "installs" | "runs" | undefined {

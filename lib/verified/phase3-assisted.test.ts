@@ -378,11 +378,11 @@ describe("Phase 3 — Assisted track ('Corre con ajustes') & canonical report", 
 
     // Step 1 and Step 2 comparison boxes speak the exact same plain outcome language (zero "1/5 gates passed" and zero informal "docs"/"repo")
     expect(describeStep1Outcome(stoppedInstallReport, tEn)).toBe(
-      "Could not start · Missing copyable steps in documentation",
+      "Could not start · Procedure not established by the automated profile",
     );
     expect(describeStep1Outcome(stoppedInstallReport, tEn)).not.toContain("passed");
-    expect(tEn("verified.levels.scope2")).toBe("Automated · Unmodified repository");
-    expect(tEs("verified.levels.scope2")).toBe("Automático · Repositorio sin modificar");
+    expect(tEn("verified.levels.scope2")).toBe("Automated · No source patches");
+    expect(tEs("verified.levels.scope2")).toBe("Automático · Sin parches al código");
     expect(tEn("verified.assisted.dualStep2StoppedInstall", { count: "2" })).toBe(
       "Stopped during installation (2 adjustment(s) tried)",
     );

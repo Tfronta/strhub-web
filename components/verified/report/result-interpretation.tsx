@@ -239,11 +239,16 @@ export function buildResultInterpretation(
       signals.missingCmd ||
       allDiags.find((d) => d.id === "cmd_not_found")?.examples?.[0] ||
       "";
+    const isRelativeOrSlashPath = cmdName.includes("/");
     return [
       {
         title: t("verified.interp.exitCodeTitle", { code: "127" }),
         body: cmdName
-          ? t("verified.interp.exitCmdMissingNamedBody", { cmd: cmdName })
+          ? isRelativeOrSlashPath &&
+            t("verified.interp.exitCmdMissingPathBody", { cmd: cmdName }) !==
+              "verified.interp.exitCmdMissingPathBody"
+            ? t("verified.interp.exitCmdMissingPathBody", { cmd: cmdName })
+            : t("verified.interp.exitCmdMissingNamedBody", { cmd: cmdName })
           : t("verified.interp.exitCmdMissingBody"),
       },
       {

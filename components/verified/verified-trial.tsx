@@ -28,7 +28,12 @@ import {
 } from "@/lib/verified/certificate";
 import { step1For, type Step1Tone } from "@/lib/verified/step1";
 import { classifyManual } from "@/lib/verified/status-summary";
-import { FailurePhaseBadge, ReadmeTemplateAction, Step1BodyText } from "@/components/verified/report/verdict";
+import {
+  FailurePhaseBadge,
+  ReadmeTemplateAction,
+  ReadmeTemplatePreviewPanel,
+  Step1BodyText,
+} from "@/components/verified/report/verdict";
 import { InlineCodeText } from "@/components/verified/report/inline-code";
 import { ownerIssueUrl } from "@/lib/verified/trial-next-steps";
 import { LOG_LEGS } from "@/lib/verified/log-files";
@@ -52,6 +57,7 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
   const { t } = useLanguage();
   const [status, setStatus] = useState<TrialStatus | null>(null);
   const [fetchError, setFetchError] = useState<string | null>(null);
+  const [readmeTemplateOpen, setReadmeTemplateOpen] = useState(false);
   const startedAt = useRef(Date.now());
   const [now, setNow] = useState(Date.now());
 
@@ -331,106 +337,116 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
         <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
           {t("verified.trial.manualReview.nextStepsLead")}
         </p>
-        <div className="grid gap-4 md:grid-cols-2">
-        <div className="flex min-w-0 flex-col justify-between rounded-lg border bg-background/70 p-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              {t("verified.trial.manualReview.option1Tag")}
-            </p>
-            <h3 className="mt-2 text-base font-semibold">
-              {step1.code === "cannot_tell"
-                ? t("verified.trial.manualReview.option1Title")
-                : step1.code === "does_not_run"
-                  ? t("verified.trial.manualReview.option1FailsTitle")
-                  : t("verified.trial.manualReview.option1OursTitle")}
-            </h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-              {step1.code === "cannot_tell"
-                ? t("verified.trial.manualReview.option1DocsBody")
-                : step1.code === "does_not_run"
-                  ? t("verified.trial.manualReview.option1FailsBody")
-                  : t("verified.trial.manualReview.option1OursBody")}
-            </p>
-          </div>
-          <div className="mt-4 space-y-2">
-            <OptionGuideLink href={step1.guideHref} label={step1.guideLabel} />
-            {step1.code === "cannot_tell" && <ReadmeTemplateAction report={report} />}
-          </div>
-        </div>
-
-        {status?.existing?.manual ? (() => {
-          const manual = status.existing.manual;
-          const manualSummary = classifyManual({
-            level: manual.level,
-            verdict: manual.verdict,
-            errors_reported: manual.errors_reported,
-            instrument: "curated",
-          });
-          const manualPassed =
-            manualSummary?.kind === "pass" || manualSummary?.kind === "pass_errors";
-          return (
-            <div
-              className={`flex flex-col justify-between rounded-lg border p-4 ${
-                manualPassed
-                  ? "border-success/35 bg-success/5 dark:bg-success/10"
-                  : "border-warning/35 bg-warning/5 dark:bg-warning/10"
-              }`}
-            >
-              <div>
-                <p
-                  className={`text-xs font-semibold uppercase tracking-wide ${
-                    manualPassed
-                      ? "text-success"
-                      : "text-warning"
-                  }`}
-                >
-                  {t("verified.trial.existingManual.tag")}
-                </p>
-                <h3 className="mt-2 text-base font-semibold text-foreground">
-                  {manualPassed
-                    ? t("verified.trial.existingManual.passedTitle")
-                    : t("verified.trial.existingManual.reviewedTitle")}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                  {manualPassed
-                    ? t("verified.trial.existingManual.passedBody")
-                    : t("verified.trial.existingManual.reviewedBody")}
-                </p>
-              </div>
-              <div className="mt-4 flex flex-wrap items-center gap-3">
-                <Button
-                  asChild
-                  size="sm"
-                  variant="outline"
-                  className={
-                    manualPassed
-                      ? "border-success/30 bg-success/10 text-success hover:bg-success/15 hover:text-success dark:bg-success/20 dark:hover:bg-success/30"
-                      : "border-warning/30 bg-warning/10 text-warning hover:bg-warning/15 hover:text-warning dark:bg-warning/20 dark:hover:bg-warning/30"
-                  }
-                >
-                  <Link href={manual.href || status.existing.href}>
-                    <BookOpen className="mr-1.5 h-3.5 w-3.5" aria-hidden />
-                    {manualPassed
-                      ? t("verified.trial.existingManual.cta")
-                      : t("verified.trial.existingManual.ctaFailed")}
-                    <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden />
-                  </Link>
-                </Button>
-              </div>
+        <div className="grid gap-4 md:grid-cols-2 md:items-start">
+          <div className="flex min-w-0 flex-col justify-between rounded-lg border bg-background/70 p-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                {t("verified.trial.manualReview.option1Tag")}
+              </p>
+              <h3 className="mt-2 text-base font-semibold">
+                {step1.code === "cannot_tell"
+                  ? t("verified.trial.manualReview.option1Title")
+                  : step1.code === "does_not_run"
+                    ? t("verified.trial.manualReview.option1FailsTitle")
+                    : t("verified.trial.manualReview.option1OursTitle")}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                {step1.code === "cannot_tell"
+                  ? t("verified.trial.manualReview.option1DocsBody")
+                  : step1.code === "does_not_run"
+                    ? t("verified.trial.manualReview.option1FailsBody")
+                    : t("verified.trial.manualReview.option1OursBody")}
+              </p>
             </div>
-          );
-        })() : (
-          <ManualReviewCard
-            trialId={id}
-            toolName={report.tool.name}
-            repo={report.source.repo}
-            refSha={report.source.ref_resolved ?? report.source.ref ?? "HEAD"}
-            role={role}
-            reason={verdict?.reason ?? step1.headline}
-            ciRun={status?.runUrl ?? report.ci_run ?? undefined}
-          />
-        )}
+            <div className="mt-4 space-y-2">
+              <OptionGuideLink href={step1.guideHref} label={step1.guideLabel} />
+              {step1.code === "cannot_tell" && (
+                <ReadmeTemplateAction
+                  report={report}
+                  open={readmeTemplateOpen}
+                  onOpenChange={setReadmeTemplateOpen}
+                  inlinePreview={false}
+                />
+              )}
+            </div>
+          </div>
+
+          {status?.existing?.manual ? (() => {
+            const manual = status.existing.manual;
+            const manualSummary = classifyManual({
+              level: manual.level,
+              verdict: manual.verdict,
+              errors_reported: manual.errors_reported,
+              instrument: "curated",
+            });
+            const manualPassed =
+              manualSummary?.kind === "pass" || manualSummary?.kind === "pass_errors";
+            return (
+              <div
+                className={`flex flex-col justify-between rounded-lg border p-4 ${
+                  manualPassed
+                    ? "border-success/35 bg-success/5 dark:bg-success/10"
+                    : "border-warning/35 bg-warning/5 dark:bg-warning/10"
+                }`}
+              >
+                <div>
+                  <p
+                    className={`text-xs font-semibold uppercase tracking-wide ${
+                      manualPassed
+                        ? "text-success"
+                        : "text-warning"
+                    }`}
+                  >
+                    {t("verified.trial.existingManual.tag")}
+                  </p>
+                  <h3 className="mt-2 text-base font-semibold text-foreground">
+                    {manualPassed
+                      ? t("verified.trial.existingManual.passedTitle")
+                      : t("verified.trial.existingManual.reviewedTitle")}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    {manualPassed
+                      ? t("verified.trial.existingManual.passedBody")
+                      : t("verified.trial.existingManual.reviewedBody")}
+                  </p>
+                </div>
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <Button
+                    asChild
+                    size="sm"
+                    variant="outline"
+                    className={
+                      manualPassed
+                        ? "border-success/30 bg-success/10 text-success hover:bg-success/15 hover:text-success dark:bg-success/20 dark:hover:bg-success/30"
+                        : "border-warning/30 bg-warning/10 text-warning hover:bg-warning/15 hover:text-warning dark:bg-warning/20 dark:hover:bg-warning/30"
+                    }
+                  >
+                    <Link href={manual.href || status.existing.href}>
+                      <BookOpen className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+                      {manualPassed
+                        ? t("verified.trial.existingManual.cta")
+                        : t("verified.trial.existingManual.ctaFailed")}
+                      <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            );
+          })() : (
+            <ManualReviewCard
+              trialId={id}
+              toolName={report.tool.name}
+              repo={report.source.repo}
+              refSha={report.source.ref_resolved ?? report.source.ref ?? "HEAD"}
+              role={role}
+              reason={verdict?.reason ?? step1.headline}
+              ciRun={status?.runUrl ?? report.ci_run ?? undefined}
+            />
+          )}
         </div>
+        {step1.code === "cannot_tell" && readmeTemplateOpen && (
+          <ReadmeTemplatePreviewPanel report={report} />
+        )}
       </div>
     ) : null;
 

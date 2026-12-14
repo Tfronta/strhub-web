@@ -82,41 +82,81 @@ export function step1For(
  * missing blocks with explicit placeholders so the maintainer can fill them.
  */
 export function buildReadmeTemplate(
-  report: Pick<VerifiedReport, "tool" | "step1" | "evidence" | "io_detail" | "run">
+  report: Pick<VerifiedReport, "tool" | "step1" | "verdict" | "evidence" | "io_detail" | "run">
 ): string {
   const toolName = report.tool?.name || "mytool";
   const bin = toolName.toLowerCase().replace(/[^a-z0-9_-]/g, "") || "mytool";
-  const missing = new Set(report.step1?.missing ?? []);
-  const installEv = report.evidence?.find(
+  const gapItems = new Set((report.verdict?.readme_gaps ?? []).map((g) => g.item));
+  const missing = new Set([
+    ...(report.step1?.missing ?? []),
+    ...(gapItems.has("install") ? (["install"] as const) : []),
+    ...(gapItems.has("command") ? (["command"] as const) : []),
+    ...(gapItems.has("input") ? (["input"] as const) : []),
+    ...(gapItems.has("output") ? (["output"] as const) : []),
+  ]);
+
+  const evidence = report.evidence ?? [];
+  const installEv = evidence.find(
     (e) => e.claim === "install_method" || e.claim === "bioconda_package",
   );
-  const cmdEv = report.evidence?.find((e) => e.claim === "run_command");
+  const cmdEv = evidence.find((e) => e.claim === "run_command");
+  const envPath = evidence.find((e) =>
+    /(?:^|\/)(?:environment\.ya?ml|env\.ya?ml)$/i.test(e.path ?? ""),
+  )?.path;
+  const hasPyPkg = evidence.some((e) =>
+    /(?:^|\/)(?:pyproject\.toml|setup\.py)$/i.test(e.path ?? ""),
+  );
+  const hasCMake = evidence.some((e) => /(?:^|\/)CMakeLists\.txt$/i.test(e.path ?? ""));
+  const hasMakefile = evidence.some((e) => /(?:^|\/)Makefile$/i.test(e.path ?? ""));
+  const hasFsaEvidence = evidence.some((e) => /\.(?:fsa|hid)$/i.test(e.path ?? ""));
+
+  const rawDetectedCmd = (cmdEv?.text || report.run?.cmd || "")
+    .trim()
+    .replace(/^(?:\.\.\/)+/, "./");
+  const hasUsableCmd = Boolean(rawDetectedCmd && !rawDetectedCmd.startsWith("true"));
+  const cmdExtMatch = rawDetectedCmd.match(/\.(vcf\.gz|vcf|tsv|csv|json|txt)\b/i);
+
   const outSpec = report.io_detail?.outputs?.[0];
   const outFile =
     outSpec?.resolved ||
     (outSpec?.format && outSpec.format !== "text"
       ? `results/sample.${outSpec.format}`
-      : "results/sample.vcf");
+      : cmdExtMatch?.[1]
+        ? `results/sample.${cmdExtMatch[1].toLowerCase()}`
+        : "results/output.tsv");
 
-  const installBlock = missing.has("install")
-    ? `# TODO: replace with the exact commands to install ${toolName}\nconda env create -f environment.yml\nconda activate ${bin}\npip install .`
-    : installEv?.text
-      ? `# Detected in ${installEv.path}${installEv.line ? ` (line ${installEv.line})` : ""}:\n${installEv.text}`
-      : `# Build / install ${toolName}:\nconda env create -f environment.yml\nconda activate ${bin}`;
+  let installBlock: string;
+  if (!missing.has("install") && installEv?.text) {
+    installBlock = `# Detected in ${installEv.path}${installEv.line ? ` (line ${installEv.line})` : ""}:\n${installEv.text}`;
+  } else if (envPath) {
+    installBlock = `# TODO: confirm or complete the exact commands to build/install ${toolName}\nconda env create -f ${envPath}\nconda activate ${bin}${hasPyPkg ? "\npip install ." : ""}`;
+  } else if (hasPyPkg) {
+    installBlock = `# TODO: replace with the exact commands to install ${toolName}\npython3 -m venv .venv\nsource .venv/bin/activate\npip install .`;
+  } else if (hasCMake) {
+    installBlock = `# TODO: replace with the exact commands to compile ${toolName}\ncmake -B build -DCMAKE_BUILD_TYPE=Release\ncmake --build build -j2`;
+  } else if (hasMakefile) {
+    installBlock = `# TODO: replace with the exact commands to compile ${toolName}\nmake`;
+  } else {
+    installBlock = `# TODO: replace with the exact copyable commands to install or compile ${toolName} on Ubuntu 22.04\n# (for example: package/environment setup and build commands)`;
+  }
 
-  const cmdBlock = missing.has("command")
-    ? `# TODO: one concrete command for a single sample (no [optional] synopsis brackets):\n${bin} --bam example/sample.bam --ref hg38.fa --regions regions.bed --out ${outFile}`
-    : cmdEv?.text ||
-      report.run?.cmd ||
-      `${bin} --bam sample.bam --ref hg38.fa --out ${outFile}`;
+  const cmdBlock =
+    missing.has("command") || !hasUsableCmd
+      ? hasFsaEvidence
+        ? `# TODO: one concrete command-line invocation for a single sample:\n${bin} --input example/sample.fsa --out ${outFile}`
+        : `# TODO: one concrete command for a single sample (no [optional] synopsis brackets):\n${bin} --bam example/sample.bam --ref hg38.fa --out ${outFile}`
+      : rawDetectedCmd;
 
-  const inputLine = missing.has("input")
-    ? `- **Input** *(TODO: declare input format & genome assembly)*: Aligned BAM (\`hg38\`), reference FASTA (\`hg38.fa\`), and target regions (\`regions.bed\`). *(Optional: commit a small example slice under \`example/\` or \`test/\` so anyone can run the command above out of the box.)*`
-    : `- **Input**: Aligned reads (\`BAM\` / \`FASTQ\`, \`hg38\`) and reference FASTA (\`hg38.fa\`). *(Optional: committing a small test file under \`example/\` lets STRhub Verified and reviewers run the command above directly.)*`;
+  const inputLine = hasFsaEvidence
+    ? `- **Input**${missing.has("input") ? " *(TODO: declare expected input format)*" : ""}: Capillary electrophoresis signal files (\`.fsa\` / \`.hid\`).`
+    : missing.has("input")
+      ? `- **Input** *(TODO: declare sequencing platform, input format, and genome assembly)*: Aligned reads (\`BAM\` / \`FASTQ\`, \`hg38\`) and reference FASTA (\`hg38.fa\`). *(Optional: commit a small example slice under \`example/\` so anyone can run the command above out of the box.)*`
+      : `- **Input**: Aligned reads (\`BAM\` / \`FASTQ\`, \`hg38\`) and reference FASTA (\`hg38.fa\`). *(Optional: committing a small test file under \`example/\` lets reviewers and STRhub Verified run the command above directly.)*`;
 
-  const outputLine = missing.has("output")
-    ? `- **Output** *(TODO: name the output file explicitly)*: Writes \`${outFile}\` in the output directory.`
-    : `- **Output**: Writes \`${outFile}\`.`;
+  const outputLine =
+    missing.has("output") || !outSpec?.resolved
+      ? `- **Output** *(TODO: name the output file explicitly)*: Writes \`${outFile}\`.`
+      : `- **Output**: Writes \`${outFile}\`.`;
 
   return [
     `## Installation`,

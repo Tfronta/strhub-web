@@ -7,7 +7,7 @@ import { buildConstructiveFeedback } from "./constructive-feedback";
 import { deriveReadmeCheck } from "@/components/verified/report/findings";
 import { localizeAssistedAdjustment } from "./localize-assisted";
 import { localizeBlocker } from "./certificate";
-import { step1For } from "./step1";
+import { buildReadmeTemplate, step1For } from "./step1";
 import enVerified from "@/lib/i18n/locales/en/verified";
 import esVerified from "@/lib/i18n/locales/es/verified";
 import ptVerified from "@/lib/i18n/locales/pt/verified";
@@ -328,6 +328,7 @@ describe("Adversarial methodological contracts (H4, H6, H8, H9, Stage 3 SHA)", (
         "verified.trial.step1.body.installed_cannot_run",
         "verified.engineText.blockers.documented_file_missing.what",
         "verified.engineText.blockers.documented_external_download.what",
+        "verified.interp.exitCmdMissingPathBody",
       ]) {
         const val = t(k);
         expect(val, `${lang}:${k}`).not.toBe(k);
@@ -335,5 +336,104 @@ describe("Adversarial methodological contracts (H4, H6, H8, H9, Stage 3 SHA)", (
         expect(val, `${lang}:${k} ampersand`).not.toContain("&");
       }
     }
+  });
+
+  it("H12: buildReadmeTemplate avoids inventing environment.yml/pip/BAM-VCF on non-Python or capillary repos and strips ../ prefixes", () => {
+    const fsaTemplate = buildReadmeTemplate({
+      tool: { name: "CapillaryTool", version: "1.0" },
+      step1: {
+        code: "cannot_tell",
+        headline: "Cannot tell",
+        body: "Nothing was executed.",
+        missing: ["command"],
+        missing_text: ["One command"],
+        guide: "",
+      },
+      verdict: {
+        code: "undetermined",
+        title: "Could not start",
+        reason: "Missing setup",
+        readme_gaps: [
+          { item: "install", text: "No install" },
+          { item: "command", text: "No command" },
+          { item: "input", text: "No input" },
+        ],
+      },
+      evidence: [
+        {
+          claim: "example_data",
+          kind: "tree",
+          path: "docs/samples/positive_control.fsa",
+          url: "https://github.com/example-org/CapillaryTool/blob/main/docs/samples/positive_control.fsa",
+        },
+      ],
+    });
+    expect(fsaTemplate).not.toContain("conda env create -f environment.yml");
+    expect(fsaTemplate).not.toContain("pip install .");
+    expect(fsaTemplate).not.toContain("sample.vcf");
+    expect(fsaTemplate).toContain(".fsa");
+
+    const relCmdTemplate = buildReadmeTemplate({
+      tool: { name: "KmerCall", version: "0.6" },
+      step1: {
+        code: "cannot_tell",
+        headline: "Cannot tell",
+        body: "Nothing was executed.",
+        missing: ["install"],
+        missing_text: ["Installation, copyable"],
+        guide: "",
+      },
+      evidence: [
+        {
+          claim: "run_command",
+          kind: "readme",
+          path: "docs/test.rst",
+          line: 34,
+          url: "https://github.com/example-org/KmerCall/blob/main/docs/test.rst#L34",
+          text: "../kmercall call -o single/demo demo.bam single/demo.bin",
+        },
+      ],
+    });
+    expect(relCmdTemplate).not.toContain("pip install .");
+    expect(relCmdTemplate).not.toContain("../kmercall");
+    expect(relCmdTemplate).toContain("./kmercall call");
+  });
+
+  it("H13: primary binary exit 127 suppresses contradictory environment.yml sufficiency claim", () => {
+    const rep = syntheticReport("undetermined");
+    rep.assisted_run = {
+      attempted: true,
+      evaluated: true,
+      passed: false,
+      level: "installs",
+      gates: { available: true, installs: true, runs: false, io: false, content: false },
+      adjustments: [
+        {
+          rule_id: "standard_manifest_in_root",
+          category: "environment",
+          what_failed_strict: "No literally copyable installation code block was admitted from README.md.",
+          adjustment_applied: "Built Conda environment directly from root `environment.yml` shipped in the commit.",
+          author_fix: "Add a copyable installation block to README.md:\n`conda env create -n tool -f environment.yml && conda activate tool`.",
+        },
+      ],
+      verified_commands: {
+        install: ["conda env create --name strhub_assisted --file=environment.yml"],
+        run: "../kmercall call -o out /data/in/input.bam out.bin",
+      },
+    };
+    const runLog = "/bin/bash: line 1: ../kmercall: No such file or directory\n\n[exit 127]\n";
+    const diag = buildReviewerDiagnostic(rep.assisted_run!, "", runLog, "en");
+    expect(diag?.primaryBinaryMissing).toBe(true);
+
+    const fb = buildConstructiveFeedback({
+      report: rep,
+      buildLogText: "",
+      runLogText: runLog,
+      t: tEn,
+      language: "en",
+    });
+    const ids = fb.items.map((i) => i.id);
+    expect(ids).toContain("rev_missing_invoked_executable");
+    expect(ids).not.toContain("adj_standard_manifest_in_root");
   });
 });

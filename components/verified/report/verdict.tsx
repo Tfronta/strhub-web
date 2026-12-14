@@ -110,10 +110,41 @@ const STEP1_BORDER: Record<Step1Tone, string> = {
   grey: "border-l-4 border-l-muted-foreground/40",
 };
 
-export function ReadmeTemplateAction({ report }: { report: VerifiedReport }) {
+export function ReadmeTemplatePreviewPanel({ report }: { report: VerifiedReport }) {
   const { t } = useLanguage();
-  const [open, setOpen] = useState(false);
+  const snippet = buildReadmeTemplate(report);
+  return (
+    <div className="rounded-lg border bg-muted/50 p-3.5 sm:p-4">
+      <p className="mb-2.5 text-sm text-muted-foreground">
+        {t("verified.trial.step1.templateHint")}
+      </p>
+      <pre className="overflow-x-auto rounded-md border bg-background p-3.5 text-xs sm:text-sm leading-relaxed">
+        <code>{snippet}</code>
+      </pre>
+    </div>
+  );
+}
+
+export function ReadmeTemplateAction({
+  report,
+  open: controlledOpen,
+  onOpenChange,
+  inlinePreview = true,
+}: {
+  report: VerifiedReport;
+  open?: boolean;
+  onOpenChange?: (next: boolean) => void;
+  inlinePreview?: boolean;
+}) {
+  const { t } = useLanguage();
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const isControlled = typeof controlledOpen === "boolean";
+  const open = isControlled ? controlledOpen : uncontrolledOpen;
+  const setOpen = (next: boolean) => {
+    if (!isControlled) setUncontrolledOpen(next);
+    onOpenChange?.(next);
+  };
   const snippet = buildReadmeTemplate(report);
 
   async function copySnippet() {
@@ -127,9 +158,9 @@ export function ReadmeTemplateAction({ report }: { report: VerifiedReport }) {
   }
 
   return (
-    <div className="mt-3">
+    <div className={inlinePreview ? "mt-3" : ""}>
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" variant="secondary" size="sm" onClick={copySnippet}>
+        <Button type="button" variant="outline" size="sm" onClick={copySnippet}>
           {copied ? (
             <>
               <Check className="mr-1.5 h-3.5 w-3.5 text-success" />
@@ -142,19 +173,14 @@ export function ReadmeTemplateAction({ report }: { report: VerifiedReport }) {
             </>
           )}
         </Button>
-        <Button type="button" variant="ghost" size="sm" onClick={() => setOpen((v) => !v)}>
+        <Button type="button" variant="ghost" size="sm" onClick={() => setOpen(!open)}>
           <FileCode2 className="mr-1.5 h-3.5 w-3.5" />
           {open ? t("verified.trial.step1.hideTemplate") : t("verified.trial.step1.showTemplate")}
         </Button>
       </div>
-      {open && (
-        <div className="mt-3 rounded-md border bg-muted/60 p-3 sm:p-4">
-          <p className="mb-2 text-sm text-muted-foreground">
-            {t("verified.trial.step1.templateHint")}
-          </p>
-          <pre className="overflow-x-auto rounded bg-background p-3 text-xs sm:text-sm leading-relaxed">
-            <code>{snippet}</code>
-          </pre>
+      {inlinePreview && open && (
+        <div className="mt-3">
+          <ReadmeTemplatePreviewPanel report={report} />
         </div>
       )}
     </div>

@@ -665,6 +665,7 @@ export default {
       exitSegfaultBody: "Return code `exit 139` indicates an unexpected memory access fault (segmentation fault) during data processing.",
       exitCmdMissingBody: "Return code `exit 127` indicates that the primary executable or a required dependency binary was not available in the environment at runtime.",
       exitCmdMissingNamedBody: "Return code `exit 127` indicates that the required executable `{cmd}` was not installed or accessible in `PATH` after the setup steps.",
+      exitCmdMissingPathBody: "Return code `exit 127` indicates that the invoked executable path `{cmd}` did not exist relative to the repository working directory after the setup steps (either the binary was not compiled or the relative path points outside the checkout).",
       noOutputExitTitle: "Output validation after process completion",
       noOutputExitBody: "The command completed without a runtime error code, without generating a non-empty output file in the declared format.",
       causeTitle: "Identified technical cause",

@@ -227,18 +227,7 @@ export function buildConstructiveFeedback({
   if (assistedAttempted || code === "fails") {
     const items: ConstructiveSuggestionItem[] = [];
 
-    // 4a. Any Level 2 adjustments that already unblocked earlier stages remain useful documentation upgrades
-    for (const rawAdj of assisted?.adjustments ?? []) {
-      if (rawAdj.rule_id === "custom_config_diagnostic_run") continue;
-      const adj = localizeAssistedAdjustment(rawAdj, lang);
-      pushUnique(items, {
-        id: `adj_${adj.rule_id}`,
-        observed: adj.what_failed_strict,
-        suggestion: adj.author_fix,
-      });
-    }
-
-    // 4b. Structured log-level diagnosis via buildReviewerDiagnostic (works for both Run 2 and synthesized Run 1 view)
+    // Structured log-level diagnosis via buildReviewerDiagnostic (works for both Run 2 and synthesized Run 1 view)
     const diagTarget: VerifiedAssistedRun = assisted?.attempted
       ? assisted
       : {
@@ -257,6 +246,28 @@ export function buildConstructiveFeedback({
       runLogText,
       language,
     );
+
+    // 4a. Any Level 2 adjustments that already unblocked earlier stages remain useful documentation upgrades,
+    // except an auxiliary Conda manifest adjustment when runtime immediately failed with exit 127 because the
+    // primary executable itself was never compiled or installed by that manifest.
+    for (const rawAdj of assisted?.adjustments ?? []) {
+      if (rawAdj.rule_id === "custom_config_diagnostic_run") continue;
+      if (
+        revDiag?.primaryBinaryMissing &&
+        rawAdj.rule_id === "standard_manifest_in_root" &&
+        !/exit 127|compilation step/i.test(rawAdj.author_fix ?? "")
+      ) {
+        continue;
+      }
+      const adj = localizeAssistedAdjustment(rawAdj, lang);
+      pushUnique(items, {
+        id: `adj_${adj.rule_id}`,
+        observed: adj.what_failed_strict,
+        suggestion: adj.author_fix,
+      });
+    }
+
+    // 4b. Append concrete log-derived findings
     for (const f of revDiag?.findings ?? []) {
       pushUnique(items, {
         id: `rev_${f.id}`,

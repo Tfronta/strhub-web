@@ -8,6 +8,7 @@ export interface ReviewerFinding {
 
 export interface ReviewerDiagnosticResult {
   installPassed: boolean;
+  primaryBinaryMissing?: boolean;
   findings: ReviewerFinding[];
 }
 
@@ -400,7 +401,12 @@ export function buildReviewerDiagnostic(
     if (wm[1]) missingHelpers.push(wm[1]);
   }
   const helpers = uniqueStrings(missingHelpers, 4);
+  const firstRunToken = (runCmd.trim().split(/\s+/)[0] ?? "").split("/").pop() ?? "";
+  let primaryBinaryMissing = false;
   if (helpers.length > 0) {
+    if (firstRunToken && helpers.some((h) => h === firstRunToken)) {
+      primaryBinaryMissing = true;
+    }
     const hList = helpers.map((h) => `\`${h}\``).join(", ");
     findings.push({
       id: "missing_helper_binary",
@@ -425,6 +431,7 @@ export function buildReviewerDiagnostic(
       /(?:\/bin\/(?:ba)?sh|(?:\b|^)(?:ba)?sh):\s*(?:line \d+:\s*|\d+:\s*)?([^\s:'"`]+\/[^\s:'"`]+):\s*No such file or directory/i,
     );
     if (mSlashExe?.[1]) {
+      primaryBinaryMissing = true;
       const invokedPath = stripContainerPrefix(mSlashExe[1]);
       const exeBase = invokedPath.split("/").pop() || invokedPath;
       findings.push({
@@ -526,5 +533,5 @@ export function buildReviewerDiagnostic(
     });
   }
 
-  return { installPassed, findings: findings.slice(0, 2) };
+  return { installPassed, primaryBinaryMissing, findings: findings.slice(0, 2) };
 }

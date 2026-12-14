@@ -665,6 +665,7 @@ export default {
       exitSegfaultBody: "El código `exit 139` indica un fallo de acceso a memoria durante el procesamiento de los datos.",
       exitCmdMissingBody: "El código `exit 127` indica que el ejecutable principal o una dependencia requerida no se encontraba disponible en el entorno al iniciar el análisis.",
       exitCmdMissingNamedBody: "El código `exit 127` indica que el ejecutable requerido (`{cmd}`) no quedó instalado o accesible en `PATH` tras los pasos de preparación.",
+      exitCmdMissingPathBody: "El código `exit 127` indica que la ruta de ejecutable invocada (`{cmd}`) no existía respecto del directorio raíz del repositorio tras los pasos de preparación (ya sea porque el binario no fue compilado o porque la ruta relativa apunta fuera del repositorio).",
       noOutputExitTitle: "Validación de salida tras finalizar el proceso",
       noOutputExitBody: "El comando finalizó sin reportar código de error en consola, pero no generó un archivo de resultados no vacío en el formato declarado.",
       causeTitle: "Causa técnica identificada",

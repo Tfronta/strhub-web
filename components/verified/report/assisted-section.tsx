@@ -332,9 +332,28 @@ export function AssistedVerificationSection({
         : assisted.skip_reason || t("verified.assisted.skip_default");
 
   const detectedManifest = detectEvaluatedManifest(evidence);
-  const localizedAdjustments = (assisted.adjustments ?? []).map((rawAdj) =>
-    localizeAssistedAdjustment(rawAdj, language),
-  );
+  const localizedAdjustments = (assisted.adjustments ?? []).map((rawAdj) => {
+    const loc = localizeAssistedAdjustment(rawAdj, language);
+    if (
+      reviewerDiag?.primaryBinaryMissing &&
+      rawAdj.rule_id === "standard_manifest_in_root" &&
+      /conda env create/i.test(rawAdj.author_fix ?? "") &&
+      !/exit 127|compilation step/i.test(rawAdj.author_fix ?? "")
+    ) {
+      const mEf = (rawAdj.adjustment_applied ?? "").match(/`([^`]+\.ya?ml)`/i);
+      const ef = mEf?.[1] ?? "environment.yml";
+      return {
+        ...loc,
+        author_fix:
+          language === "es"
+            ? `Incluí el ejecutable principal o su herramienta de compilación en \`${ef}\`, o documentá el paso de compilación luego de \`conda activate\` en \`README.md\`.`
+            : language === "pt"
+              ? `Inclua o executável principal ou sua ferramenta de compilação em \`${ef}\`, ou documente a etapa de compilação após \`conda activate\` no \`README.md\`.`
+              : `Include the primary executable or build toolchain in \`${ef}\`, or document the compilation step after \`conda activate\` in \`README.md\`.`,
+      };
+    }
+    return loc;
+  });
 
   const envCheckSummary = strictInstallPassed
     ? t("verified.assisted.thisRunEnvPassedStage1")
@@ -562,7 +581,7 @@ export function AssistedVerificationSection({
             </span>
           </div>
 
-          {reviewerDiag.installPassed && installOnlySteps.length > 0 && (
+          {reviewerDiag.installPassed && !reviewerDiag.primaryBinaryMissing && installOnlySteps.length > 0 && (
             <div className="space-y-2.5">
               <div>
                 <p className="text-sm font-semibold text-foreground">

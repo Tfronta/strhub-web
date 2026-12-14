@@ -10,6 +10,7 @@ import { classifyManual } from "@/lib/verified/status-summary";
 import { blockedBeforeInstall, blockedGateOf, documentedRunExecuted } from "@/lib/verified/gate-state";
 import { DATASET_PROVENANCE } from "@/lib/verified/dataset-provenance";
 import type { VerifiedReport } from "@/types/verified";
+import { isCliMappingBoundary } from "./result-interpretation";
 
 function resolveDatasetDescription(
   report: VerifiedReport | null | undefined,
@@ -124,8 +125,25 @@ export function buildHumanConclusion(
     workBody = t("verified.humanConclusion.workAssistedStoppedInstall");
     docsBody = t("verified.humanConclusion.docsAssistedStoppedInstall");
   } else if (isOurs) {
-    workBody = t("verified.humanConclusion.workOurs");
-    docsBody = t("verified.humanConclusion.docsOurs");
+    if (isCliMappingBoundary(report)) {
+      workBody =
+        gates.installs &&
+        t("verified.humanConclusion.workInstalledCliBoundary") !==
+          "verified.humanConclusion.workInstalledCliBoundary"
+          ? t("verified.humanConclusion.workInstalledCliBoundary")
+          : t("verified.humanConclusion.workCliBoundary") !==
+              "verified.humanConclusion.workCliBoundary"
+            ? t("verified.humanConclusion.workCliBoundary")
+            : t("verified.humanConclusion.workOurs");
+      docsBody =
+        t("verified.humanConclusion.docsCliBoundary") !==
+        "verified.humanConclusion.docsCliBoundary"
+          ? t("verified.humanConclusion.docsCliBoundary")
+          : t("verified.humanConclusion.docsOurs");
+    } else {
+      workBody = t("verified.humanConclusion.workOurs");
+      docsBody = t("verified.humanConclusion.docsOurs");
+    }
   } else if (code === "undetermined" && gates.installs && !documentedRunExecuted(report)) {
     // Installed, then stopped before the documented command ran: neither a
     // failed run nor missing setup steps.

@@ -7,6 +7,23 @@ import type { VerifiedReport } from "@/types/verified";
 import type { PlatformOverride, TrialRole } from "@/lib/verified/trial";
 import { isStrictRuns } from "@/lib/verified/badge";
 import { repoSlugOf } from "@/lib/verified/repo-url";
+import { isNonShellCommandSnippet } from "@/lib/verified/step1";
+
+function isNonShellLibraryReport(report: VerifiedReport): boolean {
+  if (report.assisted_run?.skip_reason_code === "no_run_command") return true;
+  const skipReason = report.assisted_run?.skip_reason ?? "";
+  const verdictReason = report.verdict?.reason ?? "";
+  if (
+    /interactive library function call|non-shell API/i.test(skipReason) ||
+    /interactive library function call|non-shell API/i.test(verdictReason)
+  ) {
+    return true;
+  }
+  const cmdEv = report.evidence?.find((e) => e.claim === "run_command");
+  const rawCmd = (cmdEv?.text || report.run?.cmd || "").trim();
+  if (rawCmd && isNonShellCommandSnippet(rawCmd)) return true;
+  return false;
+}
 
 /**
  * Pure check: true when Level 1 stopped because the documented command takes
@@ -17,6 +34,7 @@ export function needsPlatformSelection(report: VerifiedReport): boolean {
   const passed1 = isStrictRuns(report);
   if (passed1 || report.assisted_run?.passed) return false;
   if (report.assisted_run?.platform_override) return false;
+  if (isNonShellLibraryReport(report)) return false;
   if (
     report.instrument === "curated" ||
     report.environment?.source === "prepared" ||

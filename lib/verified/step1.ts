@@ -76,6 +76,20 @@ export function step1For(
 }
 
 /**
+ * True when an extracted invocation line is an interactive library expression
+ * (such as an R assignment `res <- fn(` or an unclosed function call from `.Rmd`)
+ * rather than a runnable shell CLI command.
+ */
+export function isNonShellCommandSnippet(cmd: string): boolean {
+  const trimmed = cmd.trim();
+  if (!trimmed) return false;
+  return (
+    /\s<-\s/.test(trimmed) ||
+    /^[A-Za-z][\w.]*\s*(?:(?:<-|=)\s*[A-Za-z][\w.]*\s*)?\([^)]*$/.test(trimmed)
+  );
+}
+
+/**
  * Build a ready-to-paste Markdown snippet containing the 4 blocks from
  * docs/GUIA-PASO-1.md (Install, Quick run command, Input, Output).
  * Pre-fills any block already detected in `report.evidence` and marks
@@ -113,7 +127,11 @@ export function buildReadmeTemplate(
   const rawDetectedCmd = (cmdEv?.text || report.run?.cmd || "")
     .trim()
     .replace(/^(?:\.\.\/)+/, "./");
-  const hasUsableCmd = Boolean(rawDetectedCmd && !rawDetectedCmd.startsWith("true"));
+  const hasUsableCmd = Boolean(
+    rawDetectedCmd &&
+      !rawDetectedCmd.startsWith("true") &&
+      !isNonShellCommandSnippet(rawDetectedCmd),
+  );
   const cmdExtMatch = rawDetectedCmd.match(/\.(vcf\.gz|vcf|tsv|csv|json|txt)\b/i);
 
   const outSpec = report.io_detail?.outputs?.[0];

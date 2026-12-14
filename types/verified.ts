@@ -454,6 +454,22 @@ export interface VerifiedEvidenceReview {
   recovered_evidence_note: string;
 }
 
+export interface VerifiedForkProvenance {
+  is_fork?: boolean;
+  parent?: string;
+  parent_url?: string;
+  base_branch?: string;
+  merge_base?: string;
+  ahead_by?: number;
+  behind_by?: number;
+  files_changed?: number;
+  truncated?: boolean;
+  counts?: { documentation?: number; data?: number; code?: number };
+  changed?: { documentation?: string[]; data?: string[]; code?: string[] };
+  kind?: "documentation_only" | "documentation_and_data" | "code" | string;
+  compare_url?: string;
+}
+
 export interface VerifiedReport {
   record_type?: "execution";
   schema: string;
@@ -481,6 +497,8 @@ export interface VerifiedReport {
     ref_resolved?: string;
     /** When the pinned commit was made (committer date). Absent on older reports. */
     committed?: string;
+    /** Fork relationship and diff summary against parent repo when evaluated commit comes from a GitHub fork. */
+    fork?: VerifiedForkProvenance | null;
   };
   environment: {
     dockerfile?: string;
@@ -547,6 +565,7 @@ export interface VerifiedReport {
     install_ready?: boolean;
     may_say_runs?: boolean;
     blocker?: string | null;
+    status_code?: string | null;
     installation?: {
       ready?: boolean;
       gap?: string | null;

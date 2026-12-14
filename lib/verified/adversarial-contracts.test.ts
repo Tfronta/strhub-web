@@ -8,6 +8,9 @@ import { deriveReadmeCheck } from "@/components/verified/report/findings";
 import { localizeAssistedAdjustment } from "./localize-assisted";
 import { localizeBlocker } from "./certificate";
 import { buildReadmeTemplate, step1For } from "./step1";
+import { needsPlatformSelection } from "@/components/verified/report/platform-selector-card";
+import { buildResultInterpretation } from "@/components/verified/report/result-interpretation";
+import { buildHumanConclusion } from "@/components/verified/report/human-conclusion";
 import enVerified from "@/lib/i18n/locales/en/verified";
 import esVerified from "@/lib/i18n/locales/es/verified";
 import ptVerified from "@/lib/i18n/locales/pt/verified";
@@ -435,5 +438,64 @@ describe("Adversarial methodological contracts (H4, H6, H8, H9, Stage 3 SHA)", (
     const ids = fb.items.map((i) => i.id);
     expect(ids).toContain("rev_missing_invoked_executable");
     expect(ids).not.toContain("adj_standard_manifest_in_root");
+  });
+
+  it("H14: non-shell R library expressions suppress PlatformSelectorCard and Bash snippet injection", () => {
+    const rep = syntheticReport("undetermined");
+    rep.assisted_run = {
+      attempted: false,
+      evaluated: true,
+      passed: false,
+      level: "none",
+      gates: { available: false, installs: false, runs: false, io: false, content: false },
+      adjustments: [],
+      skip_reason_code: "platform_undeclared",
+      skip_reason: "Automated Run 2 was evaluated and paused because the sequencing platform is undeclared.",
+    };
+    rep.evidence = [
+      {
+        claim: "run_command",
+        kind: "doc",
+        path: "doc/scoring.Rmd",
+        line: 42,
+        url: "https://github.com/fictional-lab/novel/blob/main/doc/scoring.Rmd#L42",
+        text: "str_score <- read_score (",
+      },
+    ];
+    expect(needsPlatformSelection(rep)).toBe(false);
+
+    const tmpl = buildReadmeTemplate(rep);
+    expect(tmpl).not.toContain("str_score <- read_score (");
+    expect(tmpl).toContain("# TODO: one concrete command");
+  });
+
+  it("H15: FAILED_AMBIGUOUS_CLI renders CLI mapping boundary instead of GPU/GUI/license claims", () => {
+    const rep = syntheticReport("out_of_scope");
+    rep.gates = { none: false, available: true, installs: true, runs: false, io: false, content: false };
+    rep.verdict = {
+      code: "out_of_scope",
+      basis: "scope",
+      status_code: "FAILED_AMBIGUOUS_CLI",
+      title: "Outside automated scope",
+      reason: "Multiple read inputs cannot be mapped to a single shared sample.",
+    };
+    rep.step1 = {
+      code: "ours",
+      headline: "Outside STRhub's scope",
+      body: "Outside scope.",
+      missing: [],
+      missing_text: [],
+      guide: "",
+    };
+
+    const interp = buildResultInterpretation(rep, "", tEn);
+    expect(interp[0].body).toContain("Multiple read inputs cannot be mapped to a single shared sample");
+    expect(interp[0].body).not.toContain("GPU");
+    expect(interp[0].body).not.toContain("graphical interface");
+
+    const concl = buildHumanConclusion(rep, false, tEn);
+    expect(concl.items[0].body).toContain("installed cleanly");
+    expect(concl.items[0].body).toContain("mapped unambiguously");
+    expect(concl.items[0].body).not.toContain("special hardware");
   });
 });

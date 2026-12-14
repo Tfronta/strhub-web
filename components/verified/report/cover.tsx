@@ -160,6 +160,18 @@ export function Cover({
     .filter(Boolean)
     .join(" · ");
 
+  const fork = report.source?.fork?.is_fork ? report.source.fork : null;
+  const forkParentUrl =
+    fork?.parent_url || (fork?.parent ? `https://github.com/${fork.parent}` : "");
+  const forkFilesChanged = String(fork?.files_changed ?? 0);
+  const forkSummaryText = fork
+    ? fork.kind === "code" || (fork.counts?.code ?? 0) > 0
+      ? t("verified.certificate.cover.forkCodeBody", { count: forkFilesChanged })
+      : fork.kind === "documentation_and_data" || (fork.counts?.data ?? 0) > 0
+        ? t("verified.certificate.cover.forkDocDataBody", { count: forkFilesChanged })
+        : t("verified.certificate.cover.forkDocOnlyBody", { count: forkFilesChanged })
+    : "";
+
   const rows: KvRow[] = [
     { label: t("verified.certificate.cover.date"), value: formatDate(report.generated, language) },
     ...(repo
@@ -167,15 +179,45 @@ export function Cover({
           {
             label: t("verified.certificate.cover.repository"),
             value: (
-              <a
-                href={repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 break-all font-medium text-primary hover:underline"
-              >
-                <span>{repo}</span>
-                <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-              </a>
+              <div className="space-y-1">
+                <a
+                  href={repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 break-all font-medium text-primary hover:underline"
+                >
+                  <span>{repo}</span>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                </a>
+                {fork?.parent && (
+                  <p className="text-xs leading-relaxed text-muted-foreground">
+                    <span>{t("verified.certificate.cover.forkOfLead")} </span>
+                    <a
+                      href={forkParentUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-foreground underline underline-offset-2 hover:text-primary"
+                    >
+                      {fork.parent}
+                    </a>
+                    {forkSummaryText ? <span>. {forkSummaryText}</span> : null}
+                    {fork.compare_url && (
+                      <>
+                        {" "}
+                        <a
+                          href={fork.compare_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-0.5 font-medium text-primary hover:underline"
+                        >
+                          <span>{t("verified.certificate.cover.forkCompare")}</span>
+                          <ExternalLink className="h-3 w-3 shrink-0" />
+                        </a>
+                      </>
+                    )}
+                  </p>
+                )}
+              </div>
             ),
           },
         ]

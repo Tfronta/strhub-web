@@ -128,6 +128,17 @@ function collectDiagnostics(report: VerifiedReport): VerifiedDiagnostic[] {
   return out;
 }
 
+export function isCliMappingBoundary(report: VerifiedReport): boolean {
+  const v = report.verdict;
+  return (
+    v?.status_code === "FAILED_AMBIGUOUS_CLI" ||
+    report.procedure_review?.status_code === "FAILED_AMBIGUOUS_CLI" ||
+    /cannot be mapped to a single shared sample|outside the closed input substitution table|cannot establish that the cited command reads the declared reference input|input list cardinality is not changed/i.test(
+      v?.reason ?? "",
+    )
+  );
+}
+
 export function buildResultInterpretation(
   report: VerifiedReport,
   terminalText: string,
@@ -346,10 +357,18 @@ export function buildResultInterpretation(
 
   // 7. No container executed: technical boundary of our test runner vs missing public setup steps
   if (isOurs) {
+    const cliBoundary = isCliMappingBoundary(report);
+    const rawOursCause = (localizeVerdictReason(v?.reason, t) ?? v?.reason ?? "").trim();
     return [
       {
         title: t("verified.interp.notExecutedTitle"),
-        body: t("verified.interp.notExecutedOursBody"),
+        body: cliBoundary
+          ? rawOursCause &&
+            t("verified.interp.notExecutedCliBoundaryDetectedBody", { cause: rawOursCause }) !==
+              "verified.interp.notExecutedCliBoundaryDetectedBody"
+            ? t("verified.interp.notExecutedCliBoundaryDetectedBody", { cause: rawOursCause })
+            : t("verified.interp.notExecutedCliBoundaryBody")
+          : t("verified.interp.notExecutedOursBody"),
       },
       {
         title: t("verified.interp.reviewerTitle"),

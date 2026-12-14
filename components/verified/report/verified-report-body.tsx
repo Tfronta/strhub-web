@@ -273,12 +273,14 @@ export function VerifiedReportBody({
       ? terminalOutputSummary(
           report.io_detail?.outputs?.[0],
           report.content_detail?.outputs?.[0]?.stats,
+          report.content_detail?.outputs?.[0]?.resolved,
         )
       : null;
   const assistedTerminalOutput = report.assisted_run?.passed
     ? terminalOutputSummary(
         report.assisted_run?.io_detail?.outputs?.[0],
         report.assisted_run?.content_detail?.outputs?.[0]?.stats,
+        report.assisted_run?.content_detail?.outputs?.[0]?.resolved,
       )
     : null;
   const hasRun1Annex = Boolean(
@@ -566,6 +568,7 @@ export function VerifiedReportBody({
                   <OutputContent
                     stats={report.content_detail?.outputs?.[0]?.stats}
                     io={report.io_detail?.outputs?.[0]}
+                    contentResolved={report.content_detail?.outputs?.[0]?.resolved}
                     panelLoci={data.provenance.length === 1 ? data.provenance[0].loci : undefined}
                     outputVerification={report.output_verification}
                     verdict={report.verdict}
@@ -707,6 +710,7 @@ export function VerifiedReportBody({
                     <OutputContent
                       stats={report.content_detail?.outputs?.[0]?.stats}
                       io={report.io_detail?.outputs?.[0]}
+                      contentResolved={report.content_detail?.outputs?.[0]?.resolved}
                       panelLoci={data.provenance.length === 1 ? data.provenance[0].loci : undefined}
                       outputVerification={report.output_verification}
                       verdict={report.verdict}

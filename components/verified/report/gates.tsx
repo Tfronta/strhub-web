@@ -62,7 +62,7 @@ export function GatesLadder({
             {t("verified.gate.state.pass")}
           </Badge>
         ) : (
-          <Badge variant="secondary" className="bg-muted text-muted-foreground font-normal text-xs sm:text-sm">
+          <Badge variant="outline" className="border-border bg-muted text-muted-foreground hover:bg-muted font-normal text-xs sm:text-sm">
             {t("verified.gate.state.skipped")}
           </Badge>
         )}
@@ -119,12 +119,12 @@ export function GatesLadder({
                   </Badge>
                 )}
                 {state === "not-reached" && (
-                  <Badge variant="secondary" className="bg-muted text-muted-foreground font-normal text-xs sm:text-sm">
+                  <Badge variant="outline" className="border-border bg-muted text-muted-foreground hover:bg-muted font-normal text-xs sm:text-sm">
                     {t("verified.gate.state.skipped")}
                   </Badge>
                 )}
                 {state === "blocked" && (
-                  <Badge variant="secondary" className="border-border bg-muted text-muted-foreground font-medium text-xs sm:text-sm">
+                  <Badge variant="outline" className="border-border bg-muted text-muted-foreground hover:bg-muted font-medium text-xs sm:text-sm">
                     {t("verified.gate.state.blocked")}
                   </Badge>
                 )}

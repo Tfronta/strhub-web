@@ -187,7 +187,10 @@ export interface VerifiedAssistedRun {
   readme_suggestion?: string;
   io_detail?: { passed?: boolean; outputs?: VerifiedIoOutput[] } | null;
   example_detail?: { applicable?: boolean; passed?: boolean; reason?: string } | null;
-  content_detail?: { passed?: boolean; outputs?: { stats?: VerifiedContentStats }[] };
+  content_detail?: {
+    passed?: boolean;
+    outputs?: { path?: string; resolved?: string; passed?: boolean; stats?: VerifiedContentStats }[];
+  };
   output_preview?: VerifiedOutputPreview | null;
   diagnostics?: Record<string, VerifiedDiagnostic[]>;
   logs?: Record<string, string>;
@@ -638,7 +641,10 @@ export interface VerifiedReport {
     diagnostics?: VerifiedDiagnostic[];
     faults?: ("author" | "strhub" | "harness")[];
   } | null;
-  content_detail?: { passed?: boolean; outputs?: { stats?: VerifiedContentStats }[] };
+  content_detail?: {
+    passed?: boolean;
+    outputs?: { path?: string; resolved?: string; passed?: boolean; stats?: VerifiedContentStats }[];
+  };
   output_verification?: VerifiedOutputVerification | null;
   output_preview?: VerifiedOutputPreview | null;
   assisted_run?: VerifiedAssistedRun | null;

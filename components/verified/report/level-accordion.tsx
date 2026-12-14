@@ -253,6 +253,7 @@ export function ManualLevelBody({
             <OutputContent
               stats={run.content_detail?.outputs?.[0]?.stats}
               io={run.io_detail?.outputs?.[0]}
+              contentResolved={run.content_detail?.outputs?.[0]?.resolved}
               panelLoci={panelLoci}
               outputVerification={run.output_verification}
               verdict={run.verdict}

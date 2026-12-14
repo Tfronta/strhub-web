@@ -182,7 +182,9 @@ export function AsItIsOpening({ report, children }: { report: VerifiedReport; ch
           ),
         }
       : report.step1;
-  const step1 = step1For(rawStep1, t);
+  const step1 = step1For(rawStep1, t, {
+    installPassed: Boolean(report.gates?.installs),
+  });
   const meaning = v
     ? v.code === "undetermined" && step1?.code === "ours"
       ? "undeterminedOurs"

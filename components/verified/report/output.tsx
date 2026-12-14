@@ -139,6 +139,7 @@ function Stat({ label, value, detail }: { label: string; value: string; detail?:
 export function OutputContent({
   stats,
   io,
+  contentResolved,
   panelLoci,
   outputVerification,
   verdict,
@@ -149,6 +150,8 @@ export function OutputContent({
   stats: VerifiedContentStats | undefined;
   /** The Expected IO gate's record of the same file, when the gate ran. */
   io?: VerifiedIoOutput;
+  /** Primary output file resolved by the Plausible Content gate, preferred when present. */
+  contentResolved?: string | null;
   /** The loci of STRhub's reference panel, to name what was not called. */
   panelLoci?: string[];
   outputVerification?: VerifiedOutputVerification | null;
@@ -173,9 +176,14 @@ export function OutputContent({
 
   const checks = ioChecks(io);
   const vcfFiles = vcfFileEvidence(io);
+  const resolvedPrimary = contentResolved?.trim() || null;
   const outputFile = vcfFiles.length > 1
     ? vcfFiles.map((file) => file.resolved).join(", ")
-    : io?.resolved ?? io?.path;
+    : resolvedPrimary ?? io?.resolved ?? io?.path;
+  const alignedPreview =
+    resolvedPrimary && stats && outputPreview && outputPreview.file !== resolvedPrimary
+      ? null
+      : outputPreview;
   const format = io?.format?.toUpperCase();
 
   const statusCallout = contentUnverified ? (
@@ -256,7 +264,7 @@ export function OutputContent({
             <p className="italic">{t("verified.content.noOutputGenerated")}</p>
           </div>
         ) : null}
-        <OutputPreviewCard preview={outputPreview} />
+        <OutputPreviewCard preview={alignedPreview} />
         <SliceScopeNoteCard note={sliceScopeNote} />
       </>
     );
@@ -310,7 +318,7 @@ export function OutputContent({
           </div>
         )}
       </div>
-      <OutputPreviewCard preview={outputPreview} />
+      <OutputPreviewCard preview={alignedPreview} />
       <SliceScopeNoteCard note={sliceScopeNote} />
     </>
   );

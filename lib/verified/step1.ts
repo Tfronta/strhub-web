@@ -45,13 +45,28 @@ export const GUIDE_URL = "/verified/requirements";
 
 type Translate = (key: string, params?: Record<string, string>) => string;
 
-export function step1For(step1: VerifiedStep1 | null | undefined, t: Translate): Step1Display | null {
+export function step1For(
+  step1: VerifiedStep1 | null | undefined,
+  t: Translate,
+  options?: { installPassed?: boolean },
+): Step1Display | null {
   if (!step1?.code || step1.code === "none") return null;
   const blocks: VerifiedStep1Block[] = step1.missing ?? [];
+  const useInstalledVariant = step1.code === "cannot_tell" && options?.installPassed === true;
+  const installedHeadlineKey = "verified.trial.step1.headline.installed_cannot_run";
+  const installedBodyKey = "verified.trial.step1.body.installed_cannot_run";
+  const headline =
+    useInstalledVariant && t(installedHeadlineKey) !== installedHeadlineKey
+      ? t(installedHeadlineKey)
+      : t(`verified.trial.step1.headline.${step1.code}`);
+  const body =
+    useInstalledVariant && t(installedBodyKey) !== installedBodyKey
+      ? t(installedBodyKey)
+      : t(`verified.trial.step1.body.${step1.code}`);
   return {
     code: step1.code,
-    headline: t(`verified.trial.step1.headline.${step1.code}`),
-    body: t(`verified.trial.step1.body.${step1.code}`),
+    headline,
+    body,
     missing: blocks.map((b) => t(`verified.trial.step1.blocks.${b}`)),
     missingTitle: t("verified.trial.step1.missingTitle"),
     guideHref: GUIDE_URL,

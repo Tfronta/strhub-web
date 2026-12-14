@@ -96,12 +96,14 @@ export interface TerminalOutputSummary {
 export function terminalOutputSummary(
   io: VerifiedIoOutput | undefined,
   stats: VerifiedContentStats | undefined,
+  contentResolved?: string | null,
 ): TerminalOutputSummary | null {
   const vcfFiles = vcfFileEvidence(io);
+  const resolvedPrimary = contentResolved?.trim() || null;
   const file =
     vcfFiles.length > 1
       ? vcfFiles.map((f) => f.resolved ?? f.path).filter(Boolean).join(", ")
-      : io?.resolved ?? io?.path;
+      : resolvedPrimary ?? io?.resolved ?? io?.path;
   if (!file) return null;
 
   const records =

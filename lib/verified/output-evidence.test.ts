@@ -103,4 +103,25 @@ describe("terminal output summary", () => {
   it("returns null when no output file was recorded", () => {
     expect(terminalOutputSummary(undefined, { rows: 10 })).toBeNull();
   });
+
+  it("prefers contentResolved primary summary table over an auxiliary io.resolved glob match", () => {
+    expect(
+      terminalOutputSummary(
+        {
+          path: "**/*.t[sx][vt]",
+          resolved: "out_dir/details/chr19/phased_reads.txt",
+          passed: true,
+          records: 49,
+        },
+        { rows: 20, distinct_str_loci: 20 },
+        "out_dir/sample.summary.tsv",
+      ),
+    ).toEqual({
+      file: "out_dir/sample.summary.tsv",
+      passed: true,
+      records: 20,
+      strLoci: 20,
+      snps: undefined,
+    });
+  });
 });

@@ -598,7 +598,7 @@ export default {
       showDockerfile: "Ver Dockerfile del contenedor de verificación",
       hideDockerfile: "Ocultar Dockerfile del contenedor de verificación",
       readmeSuggestionLabel: "Bloque sugerido para pegar en README.md",
-      readmeSuggestionHint: "Al incorporar este bloque en README.md, los próximos commits pasarán directamente en el Paso 1 como «Corre según su documentación».",
+      readmeSuggestionHint: "Plantilla sugerida a partir de la invocación verificada en la Corrida 2. Para aprobar el Paso 1 directamente como «Corre según su documentación», acompañá este comando en hg38 con la declaración explícita de formatos de entrada/salida (o incluí un pequeño archivo de ejemplo autocontenido en el repositorio).",
       outputHeading: "Salida generada y verificada",
       trialCalloutTag: "Paso 2 ejecutado · Corre con ajustes",
       trialCalloutBody: "STRhub ejecutó automáticamente el Paso 2 con ajustes de documentación sugeridos (sin tocar código fuente) y validó la salida.",
@@ -646,6 +646,7 @@ export default {
       run2PlannedCmd: "Comando planificado para el contenedor (Corrida 2 · no ejecutado porque se detuvo la instalación)",
       run2PlannedNote: "Preparado sin modificar ningún archivo del código fuente; no llegó a ejecutarse porque el contenedor falló al instalarse.",
       run2Dockerfile: "Dockerfile del contenedor de evaluación (Corrida 2)",
+      run2ReusedStage1Image: "La Corrida 2 reutilizó sin cambios la imagen del contenedor verificada en la Corrida 1; no se ejecutó una segunda compilación de Docker.",
       gateFindingsHeading: "Registro técnico de compuertas",
       gateFindingsRun1Heading: "Registro técnico de compuertas (Nivel 1 · estrictamente según lo documentado)",
     },
@@ -1271,12 +1272,14 @@ export default {
           runs: "Así como está documentado, corre.",
           does_not_run: "Así como está documentado, no corre.",
           cannot_tell: "Así como está documentado, un tercero no puede saber cómo correrla.",
+          installed_cannot_run: "La instalación documentada funcionó; el comando de ejemplo no pudo ejecutarse sin ajustes.",
           ours: "STRhub no pudo intentar la corrida documentada.",
         },
         body: {
           runs: "Un tercero instaló la herramienta con los pasos que este commit enuncia y corrió el comando que escribe, y apareció el archivo de salida que ese comando nombra. No dice nada sobre la exactitud de los genotipos ni sobre concordancia con el panel de referencia.",
           does_not_run: "Eso no significa que la herramienta no funcione. Significa que un tercero, siguiendo la documentación del repositorio (README y documentos enlazados) en este commit, no puede ejecutar de inicio a fin. Sugerimos corregir la documentación, o el paso en el que se rompió, y volver a probar con el link sobre el commit nuevo.",
           cannot_tell: "No se ejecutó nada. Eso no significa que la herramienta no funcione: falta en la documentación del repositorio (README, documentos enlazados y archivos de entorno) de este commit lo que la guía pide. Sugerimos agregarlo y volver a probar con el link sobre el commit nuevo.",
+          installed_cannot_run: "Los pasos de instalación documentados se completaron limpiamente en un contenedor aislado; solo se omitió el comando de ejecución. Eso no significa que la herramienta no funcione: para correr el comando tal como está escrito faltan datos o detalles no incluidos en el repositorio en este commit. Sugerimos agregarlo y volver a probar con el link sobre el commit nuevo.",
           ours: "La evaluación se detuvo por una limitación de STRhub. El motivo figura en este informe.",
         },
         missingTitle: "Lo que falta, por los bloques que pide la guía",
@@ -1498,7 +1501,10 @@ export default {
           what: "El archivo de regiones del repositorio lista loci fuera de las coordenadas cubiertas por la muestra de referencia de STRhub, y el repositorio no incluye un BAM de muestra para esos loci.",
         },
         documented_file_missing: {
-          what: "El comando del README apunta a un archivo en el repositorio que no existe en este commit.",
+          what: "El comando documentado referencia un archivo de entrada o auxiliar que no viene incluido en el repositorio en este commit (por ejemplo una ruta local o un archivo descargado externamente), por lo que el contenedor sin red no puede ejecutarlo sin ajustes.",
+        },
+        documented_external_download: {
+          what: "El ejemplo documentado descarga archivos de prueba externos por red antes de ejecutarse; el contenedor sin red de STRhub evalúa únicamente el contenido fijado en el commit sin descargar archivos externos.",
         },
         regions_format_unknown: {
           what: "El comando requiere un archivo de configuración de regiones o loci en un formato que STRhub no tiene prearmado, y el repositorio no incluye uno.",

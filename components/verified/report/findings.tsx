@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, Check, Minus, ExternalLink, AlertTriangle, Info, XCircle, LifeBuoy } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import { useHeaded } from "./certificate";
+import { InlineCodeText } from "./inline-code";
 import { cn } from "@/lib/utils";
 import type { VerifiedReport, VerifiedDiagnostic, VerifiedReadmeCheck } from "@/types/verified";
 import { summarizeErrors, externalLegNoteKeys, installFaultKey } from "@/lib/verified/diagnostics";
@@ -516,7 +517,7 @@ export function AuthorKnownIssues({ items }: { items: VerifiedReport["author_kno
               </span>
             </p>
             <blockquote className="mt-1 border-l-2 pl-3 text-sm text-muted-foreground">
-              {k.text}{k.truncated ? "…" : ""}
+              <InlineCodeText text={k.text} />{k.truncated ? "…" : ""}
             </blockquote>
           </div>
         ))}
@@ -563,7 +564,7 @@ export function EvidenceList({ evidence }: { evidence: VerifiedReport["evidence"
                 </a>
                 {quote && (COMMAND_CLAIMS.has(e.claim)
                   ? <code className="mt-1.5 block break-words rounded bg-muted px-2 py-1 text-sm text-muted-foreground">{quote}</code>
-                  : <blockquote className="mt-1.5 border-l-2 pl-3 text-base italic text-muted-foreground">{quote}</blockquote>
+                  : <blockquote className="mt-1.5 border-l-2 pl-3 text-base italic text-muted-foreground"><InlineCodeText text={quote} /></blockquote>
                 )}
               </div>
             </li>

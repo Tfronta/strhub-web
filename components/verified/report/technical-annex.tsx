@@ -131,6 +131,18 @@ export function TechnicalAnnex({
 
   const assisted = report.assisted_run;
   const assistedVc = assisted?.verified_commands;
+  const reusedStage1Image =
+    assisted?.execution_trace?.build?.reused_stage1_image === true;
+  const run2ContainerCmd = assistedVc?.run
+    ? assistedVc.mkdir_dirs?.length &&
+      !assistedVc.run.trimStart().startsWith("mkdir -p ")
+      ? `mkdir -p ${assistedVc.mkdir_dirs.join(" ")} && ${assistedVc.run}`
+      : assistedVc.run
+    : "";
+  const effectiveAssistedLogs =
+    reusedStage1Image && assistedLogs.some((l) => l.leg === "assisted-external")
+      ? assistedLogs.filter((l) => l.leg !== "assisted-build")
+      : assistedLogs;
   const preferredAssistedLeg =
     assisted?.gates?.installs === false ? "assisted-build" : "assisted-external";
   const strictPassed = isStrictRuns(report);
@@ -231,14 +243,14 @@ export function TechnicalAnnex({
             <h3 className="text-base font-semibold text-foreground">
               {t("verified.annex.run2Heading")}
             </h3>
-            {assistedVc?.run && (
+            {run2ContainerCmd && (
               <AnnexCodeCard
                 label={
                   assisted.gates?.installs
                     ? t("verified.annex.run2ContainerCmd")
                     : t("verified.annex.run2PlannedCmd")
                 }
-                code={assistedVc.run}
+                code={run2ContainerCmd}
                 note={
                   assisted.gates?.installs
                     ? t("verified.annex.run2ContainerNote")
@@ -246,15 +258,19 @@ export function TechnicalAnnex({
                 }
               />
             )}
-            {assistedVc?.dockerfile && (
+            {reusedStage1Image ? (
+              <p className="rounded-lg border border-border bg-background px-4 py-3 text-sm text-muted-foreground">
+                {t("verified.annex.run2ReusedStage1Image")}
+              </p>
+            ) : assistedVc?.dockerfile ? (
               <AnnexCodeCard
                 label={t("verified.annex.run2Dockerfile")}
                 code={assistedVc.dockerfile}
               />
-            )}
-            {assistedLogs.length > 0 && open && (
+            ) : null}
+            {effectiveAssistedLogs.length > 0 && open && (
               <RecordedTerminal
-                logs={assistedLogs}
+                logs={effectiveAssistedLogs}
                 preferredLeg={preferredAssistedLeg}
                 preflight={false}
                 outputSummary={assistedOutputSummary}

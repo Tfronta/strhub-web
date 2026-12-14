@@ -84,7 +84,51 @@ function toLocalUserCommand(rawCmd: string): string {
     .replace(/\/data\/ref\/hg38\.fa\b/g, "hg38.fa")
     .replace(/\/data\/in\/regions\.bed\b/g, "regions.bed")
     .replace(/\/data\/in\/regions\.json\b/g, "variant_catalog.json")
-    .replace(/\/data\/in\/regions\.tsv\b/g, "regions.tsv");
+    .replace(/\/data\/in\/regions\.tsv\b/g, "regions.tsv")
+    .replace(/\/data\/in\/([A-Za-z0-9._-]+)/g, "$1")
+    .replace(/\/data\/ref\/([A-Za-z0-9._-]+)/g, "$1")
+    .replace(/\/data\/out\/([A-Za-z0-9._/-]+)/g, "$1")
+    .replace(/\/data\/out\b/g, "results");
+}
+
+function formatMaintainerReadmeSuggestion(assisted: VerifiedAssistedRun): string {
+  const raw = assisted.readme_suggestion ?? "";
+  if (!raw) return "";
+  const verifiedRun = assisted.verified_commands?.run?.trim();
+  const normalizedRun =
+    verifiedRun && assisted.execution_basis !== "example"
+      ? toLocalUserCommand(verifiedRun)
+      : null;
+
+  let inUsageFence = false;
+  let seenUsageHeading = false;
+  return raw
+    .split("\n")
+    .map((ln) => {
+      if (/^##\s+Usage\b/i.test(ln.trim())) {
+        seenUsageHeading = true;
+        return ln;
+      }
+      if (seenUsageHeading && ln.trim().startsWith("```")) {
+        inUsageFence = !inUsageFence;
+        return ln;
+      }
+      if (
+        ln.startsWith("#") ||
+        ln.startsWith("```") ||
+        ln.startsWith("sudo ") ||
+        ln.startsWith("git ") ||
+        ln.startsWith("cd ") ||
+        ln.startsWith("mkdir ")
+      ) {
+        return ln;
+      }
+      if (inUsageFence && normalizedRun) {
+        return normalizedRun;
+      }
+      return toLocalUserCommand(ln);
+    })
+    .join("\n");
 }
 
 function extractNamedPlaceholders(raw?: string | null): string {
@@ -495,19 +539,7 @@ export function AssistedVerificationSection({
           {showReadmeBlock && assisted.readme_suggestion && (
             <CopyBlock
               label={t("verified.assisted.readmeSuggestionLabel")}
-              code={assisted.readme_suggestion
-                .split("\n")
-                .map((ln) =>
-                  ln.startsWith("#") ||
-                  ln.startsWith("```") ||
-                  ln.startsWith("sudo ") ||
-                  ln.startsWith("git ") ||
-                  ln.startsWith("cd ") ||
-                  ln.startsWith("mkdir ")
-                    ? ln
-                    : toLocalUserCommand(ln),
-                )
-                .join("\n")}
+              code={formatMaintainerReadmeSuggestion(assisted)}
               hint={t("verified.assisted.readmeSuggestionHint")}
             />
           )}
@@ -652,6 +684,7 @@ export function AssistedVerificationSection({
           <OutputContent
             stats={assistedStats}
             io={assistedIo}
+            contentResolved={assisted.content_detail?.outputs?.[0]?.resolved}
             panelLoci={panelLoci}
             outputVerification={outputVerif}
             gates={assisted.gates as Record<VerifiedLevel, boolean>}

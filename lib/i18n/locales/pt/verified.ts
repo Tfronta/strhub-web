@@ -598,7 +598,7 @@ export default {
       showDockerfile: "Mostrar Dockerfile do contêiner de verificação",
       hideDockerfile: "Ocultar Dockerfile do contêiner de verificação",
       readmeSuggestionLabel: "Bloco sugerido para colar no README.md",
-      readmeSuggestionHint: "Ao adicionar este bloco ao README.md, os próximos commits passarão diretamente no Passo 1 como «Roda conforme a documentação».",
+      readmeSuggestionHint: "Modelo sugerido a partir da invocação verificada na Execução 2. Para aprovar o Passo 1 diretamente como «Roda conforme a documentação», acompanhe este comando em hg38 com a declaração explícita dos formatos de entrada/saída (ou inclua um pequeno arquivo de exemplo autocontido no repositório).",
       outputHeading: "Saída gerada e verificada",
       trialCalloutTag: "Passo 2 executado · Executa com ajustes",
       trialCalloutBody: "O STRhub executou automaticamente o Passo 2 com ajustes de documentação sugeridos (sem patches ao código-fonte aplicados pelo STRhub) e validou a saída.",
@@ -646,6 +646,7 @@ export default {
       run2PlannedCmd: "Comando planejado para o contêiner (Execução 2 · não executado porque a instalação parou)",
       run2PlannedNote: "Preparado sem patches ao código-fonte aplicados pelo STRhub; não chegou a ser executado porque o contêiner parou na instalação.",
       run2Dockerfile: "Dockerfile do contêiner de avaliação (Execução 2)",
+      run2ReusedStage1Image: "A Execução 2 reutilizou sem alterações a imagem do contêiner verificada na Execução 1; nenhuma segunda compilação do Docker foi executada.",
       gateFindingsHeading: "Registro técnico dos portões",
       gateFindingsRun1Heading: "Registro técnico dos portões (Nível 1 · estritamente conforme documentado)",
     },
@@ -1271,12 +1272,14 @@ export default {
           runs: "Como está documentado, executa.",
           does_not_run: "Como está documentado, não executa.",
           cannot_tell: "Como está documentado, um terceiro não consegue saber como executá-la.",
+          installed_cannot_run: "A instalação documentada funcionou; o comando de exemplo não pôde ser executado sem ajustes.",
           ours: "O STRhub não pôde tentar a execução documentada.",
         },
         body: {
           runs: "Um terceiro instalou a ferramenta com os passos que este commit enuncia e executou o comando que ele escreve, e o arquivo de saída que esse comando nomeia apareceu. Isso não diz nada sobre a exatidão dos genótipos nem sobre concordância com o painel de referência.",
           does_not_run: "Isso não significa que a ferramenta não funcione. Significa que um terceiro, seguindo a documentação do repositório (README e documentos vinculados) neste commit, não consegue executar do início ao fim. Sugerimos corrigir a documentação, ou o passo em que falhou, e testar o link novamente no commit novo.",
           cannot_tell: "Nada foi executado. Isso não significa que a ferramenta não funcione: falta na documentação do repositório (README, documentos vinculados e arquivos de ambiente) deste commit o que o guia pede. Sugerimos adicioná-lo e testar o link novamente no commit novo.",
+          installed_cannot_run: "Os passos de instalação documentados foram concluídos de forma limpa em um contêiner isolado; apenas o comando de execução foi omitido. Isso não significa que a ferramenta não funcione: executar o comando exatamente como escrito exige dados ou detalhes não incluídos no repositório neste commit. Sugerimos adicioná-lo e testar o link novamente no commit novo.",
           ours: "A avaliação parou devido a uma limitação do STRhub. O motivo está neste relatório.",
         },
         missingTitle: "O que falta, pelos blocos que o guia pede",
@@ -1498,7 +1501,10 @@ export default {
           what: "O arquivo de regiões do repositório lista loci fora das coordenadas cobertas pela amostra de referência do STRhub, e o repositório não inclui um BAM de amostra para esses loci.",
         },
         documented_file_missing: {
-          what: "O comando no README aponta para um arquivo no repositório que não está presente neste commit.",
+          what: "O comando documentado referencia um arquivo de entrada ou auxiliar que não está incluído no repositório neste commit (por exemplo um caminho local ou arquivo baixado externamente), de modo que o contêiner offline não pode executá-lo sem ajustes.",
+        },
+        documented_external_download: {
+          what: "O exemplo documentado baixa arquivos de teste externos pela rede antes da execução; o contêiner offline do STRhub avalia estritamente o conteúdo fixado no commit sem baixar arquivos externos.",
         },
         regions_format_unknown: {
           what: "O comando precisa de um arquivo de configuração de regiões ou loci em um formato que o STRhub não possui pré-construído, e o repositório não inclui um.",

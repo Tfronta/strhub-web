@@ -598,7 +598,7 @@ export default {
       showDockerfile: "Show verification container Dockerfile",
       hideDockerfile: "Hide verification container Dockerfile",
       readmeSuggestionLabel: "Ready-to-paste README.md block for the maintainer",
-      readmeSuggestionHint: "Adding this block to README.md allows future commits to pass Step 1 directly as 'Runs as documented'.",
+      readmeSuggestionHint: "Suggested template based on the verified Run 2 invocation. To pass Step 1 directly as 'Runs as documented', pair this hg38 command with declared input/output formats (or include a small self-contained test slice in the repository).",
       outputHeading: "Generated and verified output",
       trialCalloutTag: "Step 2 executed · Runs with adjustments",
       trialCalloutBody: "STRhub automatically executed Step 2 with suggested documentation adjustments (with no source patches applied by STRhub) and validated the output.",
@@ -646,6 +646,7 @@ export default {
       run2PlannedCmd: "Planned command for the container (Run 2 · not executed because installation stopped)",
       run2PlannedNote: "Prepared with no source patches applied by STRhub; not executed because the container build stopped during installation.",
       run2Dockerfile: "Evaluator container Dockerfile (Run 2)",
+      run2ReusedStage1Image: "Run 2 reused the verified Run 1 container image unchanged; no second Docker build was executed.",
       gateFindingsHeading: "Technical gate findings record",
       gateFindingsRun1Heading: "Technical gate findings record (Level 1 · strictly as documented)",
     },
@@ -1271,12 +1272,14 @@ export default {
           runs: "As documented, it runs.",
           does_not_run: "As documented, it does not run.",
           cannot_tell: "As documented, a third party cannot tell how to run it.",
+          installed_cannot_run: "The documented installation succeeded; the example command could not run unamended.",
           ours: "STRhub could not attempt the documented run.",
         },
         body: {
           runs: "A third party installed the tool with the steps this commit states and ran the command it writes, and the output file that command names appeared. This says nothing about genotype accuracy or concordance on any reference panel.",
           does_not_run: "That does not mean the tool does not work. It means a third party following the repository documentation (README and linked documentation) at this commit cannot run it from start to finish. We suggest updating the documentation, or the step where it broke, so you can try the link again on the new commit.",
           cannot_tell: "Nothing was executed. That does not mean the tool does not work: what the guide asks for is missing from the repository documentation (README, linked documentation, and build files) at this commit. We suggest adding it so you can try the link again on the new commit.",
+          installed_cannot_run: "The documented installation steps completed cleanly in an isolated container; only the runtime command was skipped. That does not mean the tool does not work: running the documented command unamended requires data or details not bundled in the repository checkout at this commit. We suggest adding it so you can try the link again on the new commit.",
           ours: "STRhub reached a limit in its evaluator. See the reason recorded in this report.",
         },
         missingTitle: "What is missing, by the blocks the guide asks for",
@@ -1498,7 +1501,10 @@ export default {
           what: "The regions file in the repository lists loci outside the coordinates STRhub's reference sample covers, and the repository does not include a sample BAM for those loci.",
         },
         documented_file_missing: {
-          what: "The command in the README points to a file in the repository that is not there at this commit.",
+          what: "The documented command references an input or auxiliary file that is not bundled in the repository checkout at this commit (such as a local path or externally downloaded archive), so the offline container cannot run it unamended.",
+        },
+        documented_external_download: {
+          what: "The documented example fetches external test files over the network before running; STRhub's offline verification container runs strictly from the pinned commit without downloading external archives.",
         },
         regions_format_unknown: {
           what: "The command needs a regions or locus configuration file in a format STRhub does not have pre-built, and the repository does not ship one.",

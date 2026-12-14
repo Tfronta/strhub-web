@@ -6,6 +6,8 @@ import { buildReviewerDiagnostic } from "./reviewer-diagnostic";
 import { buildConstructiveFeedback } from "./constructive-feedback";
 import { deriveReadmeCheck } from "@/components/verified/report/findings";
 import { localizeAssistedAdjustment } from "./localize-assisted";
+import { localizeBlocker } from "./certificate";
+import { step1For } from "./step1";
 import enVerified from "@/lib/i18n/locales/en/verified";
 import esVerified from "@/lib/i18n/locales/es/verified";
 import ptVerified from "@/lib/i18n/locales/pt/verified";
@@ -292,5 +294,46 @@ describe("Adversarial methodological contracts (H4, H6, H8, H9, Stage 3 SHA)", (
     expect(rc?.checks.install.present).toBe(false);
     expect(rc?.checks.install.partial).toBe(true);
     expect(rc?.checks.command.present).toBe(false);
+  });
+
+  it("H11: step1For distinguishes installed_cannot_run from unexecuted cannot_tell across EN/ES/PT with clean typography", () => {
+    const mkT = (bundle: Record<string, unknown>) => (key: string) => lookupKey(bundle, key);
+    const rawStep1 = {
+      code: "cannot_tell" as const,
+      headline: "As documented, a third party cannot tell how to run it.",
+      body: "Nothing was executed.",
+      missing: ["input" as const],
+      missing_text: ["The declared input"],
+      guide: "",
+    };
+
+    for (const [lang, bundle] of [
+      ["en", enVerified],
+      ["es", esVerified],
+      ["pt", ptVerified],
+    ] as const) {
+      const t = mkT(bundle as unknown as Record<string, unknown>);
+      const unexecuted = step1For(rawStep1, t, { installPassed: false });
+      const installed = step1For(rawStep1, t, { installPassed: true });
+      expect(unexecuted?.headline).not.toBe(installed?.headline);
+      expect(installed?.body).not.toMatch(/Nothing was executed|No se ejecutó nada|Nada foi executado/);
+
+      const extBlocker = localizeBlocker({ code: "documented_external_download", what: "" }, t);
+      expect(extBlocker.length).toBeGreaterThan(20);
+
+      for (const k of [
+        "verified.assisted.readmeSuggestionHint",
+        "verified.annex.run2ReusedStage1Image",
+        "verified.trial.step1.headline.installed_cannot_run",
+        "verified.trial.step1.body.installed_cannot_run",
+        "verified.engineText.blockers.documented_file_missing.what",
+        "verified.engineText.blockers.documented_external_download.what",
+      ]) {
+        const val = t(k);
+        expect(val, `${lang}:${k}`).not.toBe(k);
+        expect(val, `${lang}:${k} em-dash`).not.toContain("—");
+        expect(val, `${lang}:${k} ampersand`).not.toContain("&");
+      }
+    }
   });
 });

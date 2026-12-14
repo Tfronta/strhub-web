@@ -124,7 +124,9 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
           ),
         }
       : report?.step1;
-  const step1 = step1For(rawStep1, t);
+  const step1 = step1For(rawStep1, t, {
+    installPassed: Boolean(report?.gates?.installs),
+  });
   const step1Diagnostics = [
     ...(report?.install_detail?.diagnostics ?? []),
     ...actionableDiagnostics(report?.diagnostics, false),

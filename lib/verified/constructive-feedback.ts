@@ -417,11 +417,18 @@ export function buildConstructiveFeedback({
     });
   }
 
-  if (
+  const hasNoCommand = Boolean(
     skipCode === "no_run_command" ||
-    blockerCodes.has("no_command") ||
-    gapItems.has("command")
-  ) {
+      blockerCodes.has("no_command") ||
+      gapItems.has("command"),
+  );
+  const hasDocumentedCommand = Boolean(
+    !hasNoCommand &&
+      report.run?.cmd &&
+      !report.run.cmd.trim().startsWith("true"),
+  );
+
+  if (hasNoCommand) {
     pushUnique(items, {
       id: "doc_missing_command",
       observed: gates.installs
@@ -440,8 +447,12 @@ export function buildConstructiveFeedback({
   );
 
   if (
-    skipCode === "platform_undeclared" ||
-    (gapItems.has("input") && readsFormatKnown && !report.input_contract?.type)
+    !hasNoCommand &&
+    (skipCode === "platform_undeclared" ||
+      (hasDocumentedCommand &&
+        gapItems.has("input") &&
+        readsFormatKnown &&
+        !report.input_contract?.type))
   ) {
     pushUnique(items, {
       id: "doc_platform_undeclared",

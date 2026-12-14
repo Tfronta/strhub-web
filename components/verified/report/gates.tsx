@@ -124,7 +124,7 @@ export function GatesLadder({
                   </Badge>
                 )}
                 {state === "blocked" && (
-                  <Badge variant="secondary" className="text-xs">
+                  <Badge variant="secondary" className="border-border bg-muted text-muted-foreground font-medium text-xs sm:text-sm">
                     {t("verified.gate.state.blocked")}
                   </Badge>
                 )}

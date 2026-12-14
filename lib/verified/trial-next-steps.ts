@@ -8,12 +8,17 @@ export function ownerIssueUrl(report: TrialReport, blocker: TrialBlocker, trialU
   if (!m) return null;
   const ref = report.source.ref_resolved ?? report.source.ref ?? "";
   const runId = report.ci_run?.match(/\/runs\/(\d+)/)?.[1];
+  const isPublicUrl = Boolean(
+    trialUrl &&
+      /^https?:\/\//i.test(trialUrl) &&
+      !/^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?(?:\/|$)/i.test(trialUrl),
+  );
   const body = [
     blocker.ask_owner.body,
     "",
     `Commit tried: \`${ref}\``,
     runId ? `Run: ${ENGINE_RUNS}/${runId}` : null,
-    `Result page: ${trialUrl}`,
+    isPublicUrl ? `Result page: ${trialUrl}` : null,
     "",
     "Filed by a reader of STRhub Verified, which rehearses forensic STR tools in a clean container from their public source. " +
       "The check concerns reproducible execution only and makes no claim about accuracy.",

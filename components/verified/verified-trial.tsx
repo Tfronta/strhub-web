@@ -243,17 +243,41 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
                   </ul>
                 </div>
               )}
-              {step1.code !== "ours" && issueBlockers.some((b) => b.localizedWhat !== localizedReason) && (
-                <ul className="list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
-                  {issueBlockers
-                    .filter((b) => b.localizedWhat !== localizedReason)
-                    .map((b) => (
+              {(() => {
+                const gapItemSet = new Set((verdict?.readme_gaps ?? []).map((g) => g.item));
+                const hasInstallListed =
+                  (rawStep1?.missing ?? []).includes("install") || gapItemSet.has("install");
+                const hasCommandListed =
+                  (rawStep1?.missing ?? []).includes("command") || gapItemSet.has("command");
+                const hasInputListed =
+                  (rawStep1?.missing ?? []).includes("input") || gapItemSet.has("input");
+                const extraBlockers = issueBlockers.filter((b) => {
+                  if (b.localizedWhat === localizedReason) return false;
+                  if (
+                    hasInstallListed &&
+                    (b.code === "install_method_unknown" || b.code === "install_not_copyable")
+                  ) {
+                    return false;
+                  }
+                  if (hasCommandListed && b.code === "no_command") return false;
+                  if (
+                    hasInputListed &&
+                    (b.code === "no_reference_dataset" || b.code === "input_undetermined")
+                  ) {
+                    return false;
+                  }
+                  return true;
+                });
+                return step1.code !== "ours" && extraBlockers.length > 0 ? (
+                  <ul className="list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
+                    {extraBlockers.map((b) => (
                       <li key={b.code} className="break-words [overflow-wrap:anywhere]">
                         {b.localizedWhat}
                       </li>
                     ))}
-                </ul>
-              )}
+                  </ul>
+                ) : null;
+              })()}
             </div>
           )}
 

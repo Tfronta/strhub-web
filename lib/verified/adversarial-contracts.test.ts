@@ -3,6 +3,8 @@ import { badgeFor, isStrictRuns, unifiedReportBadge } from "./badge";
 import { normalizeTrialReport } from "./trial";
 import { shaMatches } from "./existing-match";
 import { buildReviewerDiagnostic } from "./reviewer-diagnostic";
+import { buildConstructiveFeedback } from "./constructive-feedback";
+import { deriveReadmeCheck } from "@/components/verified/report/findings";
 import { localizeAssistedAdjustment } from "./localize-assisted";
 import enVerified from "@/lib/i18n/locales/en/verified";
 import esVerified from "@/lib/i18n/locales/es/verified";
@@ -210,5 +212,85 @@ describe("Adversarial methodological contracts (H4, H6, H8, H9, Stage 3 SHA)", (
     const ptDump = JSON.stringify(ptVerified);
     expect(esDump).not.toContain("no presenta fallas");
     expect(ptDump).not.toContain("sem falhas");
+  });
+
+  it("H10: pre-execution reports with no command never claim a documented command reads data or mark install fully green", () => {
+    const rep = syntheticReport("undetermined");
+    rep.level = "available";
+    rep.gates = { none: false, available: true, installs: false, runs: false, io: false, content: false };
+    rep.run = { cmd: "true  # no command found in the README; nothing to run", step_outcome: "skipped" };
+    rep.verdict = {
+      code: "undetermined",
+      title: "Could not start (missing steps)",
+      reason:
+        "STRhub could not work out how to install or run this tool from its repository. The repository documentation (README, linked documentation, and build files) does not say enough for a third party to run it.",
+      readme_gaps: [
+        { item: "command", text: "Example command missing" },
+        { item: "input", text: "Input data missing" },
+      ],
+      blockers: [
+        {
+          code: "install_not_copyable",
+          what: "No repository document shows an installation this profile can transcribe literally.",
+          ask_owner: { title: "Install", body: "Please add install commands." },
+        },
+        {
+          code: "no_command",
+          what: "The README does not give a complete command-line invocation to run.",
+          ask_owner: { title: "Command", body: "Please add an example command." },
+        },
+      ],
+    };
+    rep.step1 = {
+      code: "cannot_tell",
+      headline: "As documented, a third party cannot tell how to run it.",
+      body: "Nothing was executed.",
+      missing: ["install"],
+      missing_text: ["Installation, copyable"],
+      guide: "",
+    };
+    rep.procedure_review = {
+      install_ready: false,
+      may_say_runs: false,
+      installation: { gap: "commit", reason: "No copyable install block." },
+      evidence: {
+        proposal: {
+          input_type: {
+            best: null,
+            how: "counted",
+            signals: { fastq: 3, bam: 1 },
+          },
+        },
+      },
+    };
+    rep.evidence = [
+      { claim: "install_method", kind: "tree", path: "Makefile", url: "https://github.com/fictional-lab/novel/blob/main/Makefile" },
+      { claim: "example_data", kind: "tree", path: "examples/s1.fq.gz", url: "https://github.com/fictional-lab/novel/blob/main/examples/s1.fq.gz" },
+    ];
+    rep.assisted_run = {
+      attempted: false,
+      evaluated: true,
+      passed: false,
+      level: "available",
+      adjustments: [],
+      skip_reason_code: "no_run_command",
+      skip_reason: "No concrete command-line invocation was found in the public documentation at this commit.",
+      gates: { available: true, installs: false, runs: false, io: false, content: false },
+    };
+
+    const fb = buildConstructiveFeedback({ report: rep, t: tEn });
+    const ids = fb?.items.map((x) => x.id) ?? [];
+    expect(ids).toContain("doc_missing_install");
+    expect(ids).toContain("doc_missing_command");
+    expect(ids).toContain("doc_input_undetermined");
+    expect(ids).not.toContain("doc_platform_undeclared");
+    for (const item of fb?.items ?? []) {
+      expect(item.observed).not.toContain("The documented command reads sequencing data");
+    }
+
+    const rc = deriveReadmeCheck(rep);
+    expect(rc?.checks.install.present).toBe(false);
+    expect(rc?.checks.install.partial).toBe(true);
+    expect(rc?.checks.command.present).toBe(false);
   });
 });

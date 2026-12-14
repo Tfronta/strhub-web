@@ -27,4 +27,16 @@ describe("trial next steps", () => {
     expect(body).toContain("actions/runs/34881617486");
     expect(body).toContain("https://strhub.app/verified/trial/tr_x");
   });
+
+  it("omits localhost result-page URLs from public GitHub issue drafts", () => {
+    const url = ownerIssueUrl(report, {
+      code: "no_command",
+      what: "missing command",
+      ask_owner: { title: "Document a runnable example command", body: "Please." },
+    }, "http://localhost:3001/verified/trial/tr_local");
+    const body = decodeURIComponent(url!.split("&body=")[1]);
+    expect(body).not.toContain("localhost");
+    expect(body).not.toContain("Result page:");
+    expect(body).toContain("actions/runs/34881617486");
+  });
 });

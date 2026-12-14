@@ -329,17 +329,25 @@ export function deriveReadmeCheck(report: VerifiedReport): VerifiedReadmeCheck |
   ]);
   const claims = new Set(ev.map((e) => e.claim));
 
+  const installBlockedByDocs =
+    !report.gates?.installs &&
+    (missingSet.has("install") ||
+      (report.procedure_review?.install_ready === false &&
+        report.procedure_review?.installation?.gap !== "strhub"));
   const installOk =
     Boolean(report.gates?.installs) ||
-    (claims.has("install_method") && !missingSet.has("install"));
+    (claims.has("install_method") && !installBlockedByDocs);
   const installPartial =
     !installOk &&
-    (claims.has("published_image") ||
+    (claims.has("install_method") ||
+      claims.has("published_image") ||
       claims.has("bioconda_package") ||
       claims.has("fallback_environment") ||
       Boolean(
         report.verdict?.reason &&
-          /outside this profile|non-Debian|multiple/i.test(report.verdict.reason),
+          /outside this profile|non-Debian|multiple|leaves the repository|enters a directory|reads a file/i.test(
+            report.verdict.reason,
+          ),
       ));
   const commandOk =
     claims.has("run_command") ||

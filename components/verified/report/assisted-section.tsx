@@ -399,9 +399,11 @@ export function AssistedVerificationSection({
                 )}
               </div>
             )}
-            <p className="text-sm font-medium text-muted-foreground pt-0.5">
-              {t("verified.assisted.readOnlyGuarantee")}
-            </p>
+            {assisted.attempted && (
+              <p className="text-sm font-medium text-muted-foreground pt-0.5">
+                {t("verified.assisted.readOnlyGuarantee")}
+              </p>
+            )}
           </div>
         </div>
       </div>

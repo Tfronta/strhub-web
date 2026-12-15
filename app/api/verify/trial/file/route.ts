@@ -6,9 +6,6 @@
  * immediately without waiting for a new CI workflow run.
  */
 import { type NextRequest, NextResponse } from "next/server";
-import { getVerifiedIndex, getVerifiedReportAt } from "@/lib/verified";
-import { findExistingCommitMatch } from "@/lib/verified/existing-match";
-import { repoSlugOf } from "@/lib/verified/repo-url";
 import { getTrial, getTrialFile, TRIAL_ID_RE, type TrialStatus } from "@/lib/verified/trial";
 import { isTrialFileName } from "@/lib/verified/log-files";
 
@@ -74,23 +71,6 @@ async function renderDevExecutivePdf(
         }
       }
 
-      let manualPath = "";
-      if (trial.report.source?.repo) {
-        const rSlug = repoSlugOf(trial.report.source.repo);
-        const sha = trial.report.source.ref_resolved ?? trial.report.source.ref ?? "";
-        if (rSlug && sha) {
-          const idx = await getVerifiedIndex({ fresh: false }).catch(() => null);
-          const match = idx ? findExistingCommitMatch(idx, rSlug, sha) : null;
-          if (match?.manual?.reportPath) {
-            const mRep = await getVerifiedReportAt(match.manual.reportPath).catch(() => null);
-            if (mRep && mRep.record_type !== "editorial_review") {
-              manualPath = path.join(tmpDir, "manual.json");
-              await fs.writeFile(manualPath, JSON.stringify(mRep), "utf-8");
-            }
-          }
-        }
-      }
-
       const outPdf = path.join(tmpDir, "executive.pdf");
       const args = [
         script,
@@ -105,9 +85,6 @@ async function renderDevExecutivePdf(
         "--out",
         outPdf,
       ];
-      if (manualPath) {
-        args.push("--manual-report", manualPath);
-      }
       await execFileAsync(pyBin, args, { cwd: tmpDir, timeout: 20_000 });
       return new Uint8Array(await fs.readFile(outPdf));
     } finally {

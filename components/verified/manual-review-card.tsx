@@ -15,6 +15,7 @@ interface ManualReviewCardProps {
   role: TrialRole;
   reason: string;
   ciRun?: string;
+  onOpenChange?: (open: boolean) => void;
 }
 
 export function ManualReviewCard({
@@ -25,9 +26,15 @@ export function ManualReviewCard({
   role,
   reason,
   ciRun,
+  onOpenChange,
 }: ManualReviewCardProps) {
   const { t } = useLanguage();
-  const [open, setOpen] = useState(false);
+  const [open, setOpenState] = useState(false);
+
+  function setOpen(next: boolean) {
+    setOpenState(next);
+    onOpenChange?.(next);
+  }
   const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
   const [website, setWebsite] = useState("");
@@ -75,7 +82,7 @@ export function ManualReviewCard({
   }
 
   return (
-    <div className="flex flex-col justify-between rounded-lg border border-info/30 bg-info/5 p-4 dark:bg-info/10">
+    <div className="flex h-full flex-col justify-between rounded-lg border border-info/30 bg-info/5 p-4 dark:bg-info/10">
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-info">

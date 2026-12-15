@@ -134,9 +134,19 @@ export function isNonShellLibraryCall(report: VerifiedReport): boolean {
   ) {
     return true;
   }
-  const cmdEv = report.evidence?.find((e) => e.claim === "run_command");
+  const ev = report.evidence ?? [];
+  const cmdEv = ev.find((e) => e.claim === "run_command");
   const rawCmd = (cmdEv?.text || report.run?.cmd || "").trim();
-  return Boolean(rawCmd && isNonShellCommandSnippet(rawCmd));
+  if (rawCmd && isNonShellCommandSnippet(rawCmd)) {
+    return true;
+  }
+  const hasRDescription = ev.some(
+    (e) =>
+      e.claim === "install_method" &&
+      (e.path ?? "").endsWith("DESCRIPTION") &&
+      (e.text ?? "").trim().toLowerCase() === "r",
+  );
+  return Boolean(hasRDescription && (!rawCmd || isNonShellCommandSnippet(rawCmd)));
 }
 
 /**

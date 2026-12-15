@@ -64,6 +64,7 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
   const [status, setStatus] = useState<TrialStatus | null>(null);
   const [fetchError, setFetchError] = useState<string | null>(null);
   const [readmeTemplateOpen, setReadmeTemplateOpen] = useState(false);
+  const [manualFormOpen, setManualFormOpen] = useState(false);
   const startedAt = useRef(Date.now());
   const [now, setNow] = useState(Date.now());
 
@@ -356,8 +357,8 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
         <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
           {t("verified.trial.manualReview.nextStepsLead")}
         </p>
-        <div className="grid gap-4 md:grid-cols-2 md:items-start">
-          <div className="flex min-w-0 flex-col justify-between rounded-lg border bg-background/70 p-4">
+        <div className={`grid gap-4 md:grid-cols-2 ${manualFormOpen ? "md:items-start" : "md:items-stretch"}`}>
+          <div className="flex h-full min-w-0 flex-col justify-between rounded-lg border bg-background/70 p-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 {t("verified.trial.manualReview.option1Tag")}
@@ -402,7 +403,7 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
               manualSummary?.kind === "pass" || manualSummary?.kind === "pass_errors";
             return (
               <div
-                className={`flex flex-col justify-between rounded-lg border p-4 ${
+                className={`flex h-full flex-col justify-between rounded-lg border p-4 ${
                   manualPassed
                     ? "border-success/35 bg-success/5 dark:bg-success/10"
                     : "border-warning/35 bg-warning/5 dark:bg-warning/10"
@@ -460,6 +461,7 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
               role={role}
               reason={verdict?.reason ?? step1.headline}
               ciRun={status?.runUrl ?? report.ci_run ?? undefined}
+              onOpenChange={setManualFormOpen}
             />
           )}
         </div>

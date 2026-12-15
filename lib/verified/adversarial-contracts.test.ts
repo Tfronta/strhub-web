@@ -498,4 +498,98 @@ describe("Adversarial methodological contracts (H4, H6, H8, H9, Stage 3 SHA)", (
     expect(concl.items[0].body).toContain("mapped unambiguously");
     expect(concl.items[0].body).not.toContain("special hardware");
   });
+
+  it("H16: unifiedReportBadge separates missing docs/synopses, CLI mapping pauses, and genuine scope boundaries", () => {
+    // 1) Pre-fix or synopsis/missing-install record must NOT show Outside automated scope
+    const synRep = syntheticReport("undetermined");
+    synRep.verdict = {
+      code: "undetermined",
+      basis: "scope",
+      title: "Could not be determined",
+      reason: "No repository document shows an installation this profile can transcribe literally; no missing step, dependency or choice was supplied by STRhub.",
+    };
+    synRep.step1 = {
+      code: "ours",
+      headline: "Old ours",
+      body: "Old body",
+      missing: [],
+      missing_text: [],
+      guide: "",
+    };
+    synRep.assisted_run = {
+      attempted: false,
+      evaluated: true,
+      passed: false,
+      level: "none",
+      gates: { available: true, installs: false, runs: false, io: false, content: false },
+      adjustments: [],
+      skip_reason_code: "unresolved_placeholders",
+      skip_reason: "Documented command still carries values to fill in (`<command>`).",
+    };
+    expect(unifiedReportBadge(synRep, null, false, tEn)).toEqual({
+      label: "Could not start (missing steps)",
+      tone: "red",
+    });
+
+    // 2) Concrete CLI flag collision -> Automated CLI mapping paused (grey), NOT Outside automated scope
+    const cliRep = syntheticReport("undetermined");
+    cliRep.gates = { none: false, available: true, installs: true, runs: false, io: false, content: false };
+    cliRep.verdict = {
+      code: "undetermined",
+      basis: "scope",
+      status_code: "FAILED_AMBIGUOUS_CLI",
+      title: "Could not be determined",
+      reason: "Multiple read inputs cannot be mapped to a single shared sample.",
+    };
+    cliRep.step1 = {
+      code: "ours",
+      headline: "Stopped.",
+      body: "The limitation is ours.",
+      missing: [],
+      missing_text: [],
+      guide: "",
+    };
+    expect(unifiedReportBadge(cliRep, null, false, tEn)).toEqual({
+      label: "Automated CLI mapping paused",
+      tone: "grey",
+    });
+
+    // 3) Genuine unsupported modality (FAST5 signal) -> Outside automated scope (grey)
+    const fast5Rep = syntheticReport("undetermined");
+    fast5Rep.verdict = {
+      code: "undetermined",
+      basis: "recipe",
+      title: "Could not be determined",
+      reason: "STRhub holds no reference sample of the kind this procedure reads.",
+    };
+    fast5Rep.step1 = {
+      code: "ours",
+      headline: "Scope.",
+      body: "The limitation is ours.",
+      missing: [],
+      missing_text: [],
+      guide: "",
+    };
+    fast5Rep.procedure_review = {
+      blocker: "missing_input",
+      evidence: { proposal: { input_type: { best: null, unsupported: { kinds: ["signal"] } } } },
+    };
+    fast5Rep.assisted_run = {
+      attempted: false,
+      evaluated: true,
+      passed: false,
+      level: "none",
+      gates: { available: true, installs: false, runs: false, io: false, content: false },
+      adjustments: [],
+      skip_reason_code: "unsupported_input_type",
+      skip_reason: "No public single-sample reference dataset is registered for raw nanopore signal data (FAST5/POD5).",
+    };
+    expect(unifiedReportBadge(fast5Rep, null, false, tEn)).toEqual({
+      label: "Outside automated scope",
+      tone: "grey",
+    });
+    const interpFast5 = buildResultInterpretation(fast5Rep, "", tEn);
+    expect(interpFast5[0].body).toContain("FAST5/POD5");
+    expect(interpFast5[0].body).not.toContain("GPU hardware");
+  });
 });

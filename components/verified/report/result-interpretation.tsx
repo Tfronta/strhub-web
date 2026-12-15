@@ -3,7 +3,13 @@
 import { useEffect, useState } from "react";
 import { Info } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
-import { hasUndeterminedInputGap, isStrictRuns } from "@/lib/verified/badge";
+import {
+  hasUndeterminedInputGap,
+  isCliMappingPause,
+  isGenuineScopeBoundary,
+  isNonShellLibraryCall,
+  isStrictRuns,
+} from "@/lib/verified/badge";
 import { hasReportedErrors } from "@/lib/verified/diagnostics";
 import { localizeVerdictReason } from "@/lib/verified/certificate";
 import { classifyManual } from "@/lib/verified/status-summary";
@@ -128,16 +134,7 @@ function collectDiagnostics(report: VerifiedReport): VerifiedDiagnostic[] {
   return out;
 }
 
-export function isCliMappingBoundary(report: VerifiedReport): boolean {
-  const v = report.verdict;
-  return (
-    v?.status_code === "FAILED_AMBIGUOUS_CLI" ||
-    report.procedure_review?.status_code === "FAILED_AMBIGUOUS_CLI" ||
-    /cannot be mapped to a single shared sample|outside the closed input substitution table|cannot establish that the cited command reads the declared reference input|input list cardinality is not changed/i.test(
-      v?.reason ?? "",
-    )
-  );
-}
+export const isCliMappingBoundary = isCliMappingPause;
 
 export function buildResultInterpretation(
   report: VerifiedReport,
@@ -157,21 +154,8 @@ export function buildResultInterpretation(
   const effectiveRuns = Boolean(effectiveGates.runs);
   const effectiveIo = Boolean(effectiveGates.io);
 
-  const installBlocked = blockedBeforeInstall(report);
-  const procUnestablished = blockedGateOf(report) !== null;
-  const isOurs =
-    !hasUndeterminedInputGap(report) &&
-    (report.step1?.code === "ours" ||
-      code === "out_of_scope" ||
-      v?.basis === "strhub_infra" ||
-      v?.basis === "scope" ||
-      v?.basis === "strhub" ||
-      (!strictRuns &&
-        !assistedPassed &&
-        !assistedAttempted &&
-        code !== "fails" &&
-        (installBlocked || procUnestablished) &&
-        report.step1?.code !== "cannot_tell"));
+  const cliPause = isCliMappingPause(report);
+  const isOurs = isGenuineScopeBoundary(report);
 
   const signals = extractTerminalSignals(terminalText);
   const allDiags = collectDiagnostics(report);
@@ -355,20 +339,63 @@ export function buildResultInterpretation(
     return baseItems;
   }
 
-  // 7. No container executed: technical boundary of our test runner vs missing public setup steps
-  if (isOurs) {
-    const cliBoundary = isCliMappingBoundary(report);
-    const rawOursCause = (localizeVerdictReason(v?.reason, t) ?? v?.reason ?? "").trim();
+  // 7. No container executed: CLI mapping pause, genuine runner/modality scope boundary, or missing public setup steps
+  if (cliPause) {
+    const rawCliCause = (localizeVerdictReason(v?.reason, t) ?? v?.reason ?? "").trim();
     return [
       {
         title: t("verified.interp.notExecutedTitle"),
-        body: cliBoundary
-          ? rawOursCause &&
-            t("verified.interp.notExecutedCliBoundaryDetectedBody", { cause: rawOursCause }) !==
-              "verified.interp.notExecutedCliBoundaryDetectedBody"
-            ? t("verified.interp.notExecutedCliBoundaryDetectedBody", { cause: rawOursCause })
-            : t("verified.interp.notExecutedCliBoundaryBody")
-          : t("verified.interp.notExecutedOursBody"),
+        body:
+          rawCliCause &&
+          t("verified.interp.notExecutedCliBoundaryDetectedBody", { cause: rawCliCause }) !==
+            "verified.interp.notExecutedCliBoundaryDetectedBody"
+            ? t("verified.interp.notExecutedCliBoundaryDetectedBody", { cause: rawCliCause })
+            : t("verified.interp.notExecutedCliBoundaryBody"),
+      },
+      {
+        title: t("verified.interp.reviewerTitle"),
+        body: t("verified.interp.reviewerCeilingBody"),
+      },
+    ];
+  }
+
+  if (isOurs) {
+    const rawOursCause = (localizeVerdictReason(v?.reason, t) ?? v?.reason ?? "").trim();
+    const skipCodeOurs = assisted?.skip_reason_code ?? "";
+    const skipReasonOurs = (assisted?.skip_reason ?? "").trim();
+    const unsupKinds =
+      report.procedure_review?.evidence?.proposal?.input_type?.unsupported?.kinds ?? [];
+    const isModalityOrDockerignore =
+      unsupKinds.length > 0 ||
+      report.procedure_review?.blocker === "missing_input" ||
+      skipCodeOurs === "unsupported_input_type" ||
+      skipCodeOurs === "dockerignore_present" ||
+      /no reference sample|no public single-sample reference dataset|\.dockerignore/i.test(
+        `${v?.reason ?? ""} ${skipReasonOurs}`,
+      );
+    const scopeCause = skipReasonOurs || rawOursCause;
+
+    let oursBody: string;
+    if (
+      isNonShellLibraryCall(report) &&
+      t("verified.interp.notExecutedNonCliBody") !== "verified.interp.notExecutedNonCliBody"
+    ) {
+      oursBody = t("verified.interp.notExecutedNonCliBody");
+    } else if (
+      isModalityOrDockerignore &&
+      scopeCause &&
+      t("verified.interp.notExecutedDetectedScopeBody", { cause: scopeCause }) !==
+        "verified.interp.notExecutedDetectedScopeBody"
+    ) {
+      oursBody = t("verified.interp.notExecutedDetectedScopeBody", { cause: scopeCause });
+    } else {
+      oursBody = t("verified.interp.notExecutedOursBody");
+    }
+
+    return [
+      {
+        title: t("verified.interp.notExecutedTitle"),
+        body: oursBody,
       },
       {
         title: t("verified.interp.reviewerTitle"),

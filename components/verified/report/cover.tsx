@@ -14,7 +14,13 @@ import { AlertTriangle, ArrowDown, ArrowRight, ArrowUpRight, Check, ClipboardChe
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/language-context";
 import type { VerifiedCertificate, VerifiedReport } from "@/types/verified";
-import { hasUndeterminedInputGap, isStrictRuns, TONE, type BadgeDisplay } from "@/lib/verified/badge";
+import {
+  isCliMappingPause,
+  isGenuineScopeBoundary,
+  isStrictRuns,
+  TONE,
+  type BadgeDisplay,
+} from "@/lib/verified/badge";
 import { classifyManual } from "@/lib/verified/status-summary";
 import { formatDate } from "@/lib/verified/format-date";
 import { GUIDE_URL } from "@/lib/verified/step1";
@@ -43,14 +49,13 @@ export function describeStep1Outcome(
   if (passed) {
     return t("verified.assisted.dualStep1Passed");
   }
-  if (
-    !hasUndeterminedInputGap(report) &&
-    (code === "out_of_scope" ||
-      step1Code === "ours" ||
-      report.verdict?.basis === "strhub_infra" ||
-      report.verdict?.basis === "scope" ||
-      report.verdict?.basis === "strhub")
-  ) {
+  if (isCliMappingPause(report)) {
+    const k = gates.installs
+      ? "verified.assisted.dualStep1InstalledCliPaused"
+      : "verified.assisted.dualStep1CliMappingPaused";
+    return t(k) !== k ? t(k) : t("verified.assisted.dualStep1ScopeBoundary");
+  }
+  if (isGenuineScopeBoundary(report)) {
     return t("verified.assisted.dualStep1ScopeBoundary");
   }
   if (code === "undetermined" || step1Code === "cannot_tell") {

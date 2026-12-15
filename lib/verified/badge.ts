@@ -25,6 +25,7 @@ import {
   type VerifiedVerdictCode,
 } from "@/types/verified";
 import { classifyManual } from "./status-summary";
+import { isNonShellCommandSnippet } from "./step1";
 
 export type BadgeTone = "green" | "tealSoft" | "amber" | "red" | "grey";
 
@@ -115,6 +116,170 @@ export function hasUndeterminedInputGap(report: VerifiedReport): boolean {
 }
 
 /**
+ * True when the evaluated repository documents an interactive library or R
+ * function call rather than a standalone shell CLI executable.
+ */
+export function isNonShellLibraryCall(report: VerifiedReport): boolean {
+  const skipReason = report.assisted_run?.skip_reason ?? "";
+  const verdictReason = report.verdict?.reason ?? "";
+  if (
+    /interactive library function call|non-shell API/i.test(skipReason) ||
+    /interactive library function call|non-shell API/i.test(verdictReason)
+  ) {
+    return true;
+  }
+  const cmdEv = report.evidence?.find((e) => e.claim === "run_command");
+  const rawCmd = (cmdEv?.text || report.run?.cmd || "").trim();
+  return Boolean(rawCmd && isNonShellCommandSnippet(rawCmd));
+}
+
+/**
+ * True when a pre-fix report record set `basis: "scope"` or `step1.code: "ours"`
+ * solely because of an undocumented literal source build, an HTML comment in
+ * README.md, or a usage synopsis with unresolved `<...>` / `[...]` placeholders.
+ */
+export function hasPreFixFalseScopeGap(report: VerifiedReport): boolean {
+  if (isNonShellLibraryCall(report)) return false;
+  const skipCode = report.assisted_run?.skip_reason_code ?? "";
+  if (
+    skipCode === "unresolved_placeholders" ||
+    skipCode === "no_run_command" ||
+    skipCode === "no_standard_installer" ||
+    skipCode === "platform_undeclared" ||
+    skipCode === "input_undetermined"
+  ) {
+    return true;
+  }
+  const vReason = report.verdict?.reason ?? "";
+  if (
+    /^No repository document shows an installation this profile can transcribe literally/i.test(
+      vReason.trim(),
+    ) &&
+    !/\.dockerignore/i.test(vReason) &&
+    skipCode !== "dockerignore_present"
+  ) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * True when pre-execution paused on a concrete CLI command solely because
+ * automated single-sample flag substitution could not map its arguments without
+ * guessing (distinct from missing documentation, non-CLI libraries, unsupported
+ * input modalities, or hardware/GUI/license boundaries).
+ */
+export function isCliMappingPause(report: VerifiedReport): boolean {
+  if (hasUndeterminedInputGap(report) || hasPreFixFalseScopeGap(report)) {
+    return false;
+  }
+  if (isNonShellLibraryCall(report)) {
+    return false;
+  }
+  if (
+    isStrictRuns(report) ||
+    Boolean(report.assisted_run?.passed) ||
+    Boolean(report.assisted_run?.attempted)
+  ) {
+    return false;
+  }
+  const v = report.verdict;
+  const statusCode = v?.status_code ?? report.procedure_review?.status_code;
+  if (
+    v?.code === "fails" ||
+    report.step1?.code === "cannot_tell" ||
+    (v?.code === "out_of_scope" && statusCode !== "FAILED_AMBIGUOUS_CLI")
+  ) {
+    return false;
+  }
+  const skipCode = report.assisted_run?.skip_reason_code ?? "";
+  if (
+    skipCode === "unsupported_input_type" ||
+    skipCode === "hardware_or_license" ||
+    skipCode === "runner_resource_boundary" ||
+    skipCode === "dockerignore_present"
+  ) {
+    return false;
+  }
+  const blocker = report.procedure_review?.blocker ?? "";
+  if (blocker === "missing_input" || blocker === "install_profile_unsupported") {
+    return false;
+  }
+  const vReason = v?.reason ?? "";
+  const sReason = report.assisted_run?.skip_reason ?? "";
+  if (/\.dockerignore/i.test(vReason) || /\.dockerignore/i.test(sReason)) {
+    return false;
+  }
+  if (statusCode === "FAILED_AMBIGUOUS_CLI") {
+    return true;
+  }
+  if (
+    [
+      "command_profile_unsupported",
+      "input_not_substituted",
+      "prerequisite_profile_unsupported",
+      "working_directory_changed",
+      "command_changed",
+      "flag_injected",
+      "flag_dropped",
+    ].includes(blocker)
+  ) {
+    return true;
+  }
+  return /cannot be mapped to a single shared sample|outside the closed input substitution table|cannot establish that the cited command reads|input list cardinality is not changed/i.test(
+    vReason,
+  );
+}
+
+/**
+ * Authoritative predicate for `"Outside automated scope"`:
+ * true ONLY for genuine runner infrastructure limits (GPU, GUI, OS, license,
+ * runtime network, `.dockerignore` build exclusion), unsupported input/cohort
+ * modalities (FAST5/POD5, `.fsa`/`.hid`, VCF-only, mandatory cohort/trio), or
+ * interactive non-CLI library packages when not flagged as missing docs.
+ */
+export function isGenuineScopeBoundary(report: VerifiedReport): boolean {
+  if (
+    isStrictRuns(report) ||
+    Boolean(report.assisted_run?.passed) ||
+    Boolean(report.assisted_run?.attempted) ||
+    report.verdict?.code === "fails"
+  ) {
+    return false;
+  }
+  if (
+    hasUndeterminedInputGap(report) ||
+    hasPreFixFalseScopeGap(report) ||
+    isCliMappingPause(report)
+  ) {
+    return false;
+  }
+  const skipCode = report.assisted_run?.skip_reason_code ?? "";
+  if (
+    skipCode === "unsupported_input_type" ||
+    skipCode === "hardware_or_license" ||
+    skipCode === "runner_resource_boundary" ||
+    skipCode === "dockerignore_present"
+  ) {
+    return true;
+  }
+  if (isNonShellLibraryCall(report) && report.step1?.code !== "cannot_tell") {
+    return true;
+  }
+  if (report.step1?.code === "cannot_tell") {
+    return false;
+  }
+  return (
+    report.verdict?.code === "out_of_scope" ||
+    report.procedure_review?.blocker === "missing_input" ||
+    report.step1?.code === "ours" ||
+    report.verdict?.basis === "strhub_infra" ||
+    report.verdict?.basis === "scope" ||
+    report.verdict?.basis === "strhub"
+  );
+}
+
+/**
  * Authoritative Stage 1 pass check matching catalog `badgeFor` and Python `_strict_runs`:
  * when `verdict.code` is present, it governs (`code === "runs"`); `gates.runs && gates.io`
  * is consulted only on legacy records from before `verdict` was emitted.
@@ -186,14 +351,15 @@ export function unifiedReportBadge(
       : { label: t("verified.unifiedHeadline.autoSetupFailed"), tone: "red" };
   }
 
-  if (
-    !hasUndeterminedInputGap(report) &&
-    (report.verdict?.code === "out_of_scope" ||
-      report.step1?.code === "ours" ||
-      report.verdict?.basis === "strhub_infra" ||
-      report.verdict?.basis === "scope" ||
-      report.verdict?.basis === "strhub")
-  ) {
+  if (isCliMappingPause(report)) {
+    const cliKey = "verified.unifiedHeadline.cliMappingPaused";
+    return {
+      label: t(cliKey) !== cliKey ? t(cliKey) : t("verified.unifiedHeadline.outOfScope"),
+      tone: "grey",
+    };
+  }
+
+  if (isGenuineScopeBoundary(report)) {
     return { label: t("verified.unifiedHeadline.outOfScope"), tone: "grey" };
   }
 

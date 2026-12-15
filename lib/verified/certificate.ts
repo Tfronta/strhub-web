@@ -7,7 +7,7 @@
  */
 import type { VerifiedCertificate, VerifiedReport } from "@/types/verified";
 import { VERIFIED_LEVELS } from "@/types/verified";
-import { blockedBeforeInstall } from "./gate-state";
+import { anyRunExecuted, blockedBeforeInstall } from "./gate-state";
 
 export const PURPOSE = "Evaluate whether the tool installs, runs end-to-end, and produces structurally valid output.";
 export const EXEC_SCOPE = "Installation, execution, and output structure evaluation.";
@@ -27,11 +27,12 @@ export const OUT_OF_SCOPE = [
   "Multi-laboratory or multi-dataset reproducibility",
 ];
 export const LIMITATIONS = [
-  "Single reference dataset per input type",
+  "Single reference dataset slice per input type (not a multi-dataset benchmark)",
   "Single containerized environment (Docker / ubuntu-22.04)",
+  "No comparative benchmarking or performance ranking across competing tools",
   "No truth-set comparison or ground-truth genotypes",
-  "No accuracy or concordance assessment",
-  "No forensic or clinical validation of results",
+  "No genotype accuracy, allele-calling correctness, or concordance assessment",
+  "No forensic casework suitability, clinical validation, or regulatory compliance (SWGDAM, ISFG, ISO/IEC 17025)",
 ];
 
 const GATES = ["available", "installs", "runs", "io", "content"] as const;
@@ -1071,9 +1072,11 @@ export function certificateOf(
       t("verified.certificate.limitationItems.item3"),
       t("verified.certificate.limitationItems.item4"),
       t("verified.certificate.limitationItems.item5"),
-      ...(report.gates?.installs || report.assisted_run?.passed
+      t("verified.certificate.limitationItems.item6"),
+      t("verified.certificate.limitationItems.item7"),
+      ...(anyRunExecuted(report) || report.assisted_run?.passed
         ? []
-        : [t("verified.certificate.limitationItems.item6")]),
+        : [t("verified.certificate.limitationItems.itemNotExecuted")]),
     ],
     scope: {
       statement: t("verified.trial.scope1"),

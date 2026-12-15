@@ -617,9 +617,12 @@ export function VerifiedReportBody({
 
             <Section n={next()} title={t("verified.certificate.section.scope")}>
               <WhatWasVerified gates={report.gates} verdictCode={report.verdict?.code} />
-              <BoxedList lead={t("verified.certificate.text.scopeManual")} items={certificate.limitations} />
+              <BoxedList
+                lead={t("verified.certificate.text.scopeManual")}
+                items={certificate.limitations}
+                footer={certificate.scope.disclaimer}
+              />
               <div className="mt-3 space-y-2 text-sm text-muted-foreground">
-                <p className="leading-relaxed">{certificate.scope.disclaimer}</p>
                 <p>
                   <Link
                     href="/verified/how-to-read#manual"
@@ -957,11 +960,14 @@ export function VerifiedReportBody({
               />
             </Section>
 
-            {/* Section 7: STRhub Scope and Methodological Disclaimer (below Conclusion) */}
-            <Section n={next()} title={t("verified.certificate.section.scopeDisclaimer")}>
-              <BoxedList lead={t("verified.certificate.text.scopeExec")} items={certificate.limitations} />
+            {/* Scope and Limitations (visible non-benchmarking and non-validation statement) */}
+            <Section n={next()} title={t("verified.certificate.section.scope")}>
+              <BoxedList
+                lead={t("verified.certificate.text.scopeExec")}
+                items={certificate.limitations}
+                footer={certificate.scope.disclaimer}
+              />
               <div className="mt-3 space-y-2 text-sm text-muted-foreground">
-                <p className="leading-relaxed">{certificate.scope.disclaimer}</p>
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
                   <Link
                     href={GUIDE_URL}

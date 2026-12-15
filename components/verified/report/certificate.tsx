@@ -67,14 +67,24 @@ export function KvTable({ rows, labelWidth = "12.5rem" }: { rows: KvRow[]; label
   );
 }
 
-/** A grey box with an optional lead and a dashed list. */
-export function BoxedList({ lead, items, tone = "grey" }: { lead?: string; items: string[]; tone?: "grey" | "teal" }) {
+/** A grey box with an optional lead, a dashed list, and an optional closing note. */
+export function BoxedList({
+  lead,
+  items,
+  footer,
+  tone = "grey",
+}: {
+  lead?: string;
+  items: string[];
+  footer?: ReactNode;
+  tone?: "grey" | "teal";
+}) {
   return (
     <div className={tone === "teal"
       ? "mt-4 rounded-lg border border-primary/30 bg-primary/5 p-4 sm:p-5 text-base leading-relaxed dark:border-border dark:bg-muted/35"
       : "mt-4 rounded-lg border border-border bg-muted/40 p-4 sm:p-5 text-base leading-relaxed"}>
       {lead && <p>{lead}</p>}
-      <ul className={lead ? "mt-2 space-y-1.5" : "space-y-1.5"}>
+      <ul className={lead ? "mt-2.5 space-y-1.5" : "space-y-1.5"}>
         {items.map((item) => (
           <li key={item} className="flex gap-2 text-muted-foreground">
             <span aria-hidden="true">&ndash;</span>
@@ -82,6 +92,7 @@ export function BoxedList({ lead, items, tone = "grey" }: { lead?: string; items
           </li>
         ))}
       </ul>
+      {footer && <p className="mt-3 text-muted-foreground">{footer}</p>}
     </div>
   );
 }

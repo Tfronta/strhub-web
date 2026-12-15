@@ -694,11 +694,16 @@ describe("Adversarial methodological contracts (H4, H6, H8, H9, Stage 3 SHA)", (
       const scopeExec = lookupKey(dict as unknown as Record<string, unknown>, "verified.certificate.text.scopeExec");
       const skipNonCli = lookupKey(dict as unknown as Record<string, unknown>, "verified.assisted.skip_non_cli_library");
       const capBody = lookupKey(dict as unknown as Record<string, unknown>, "verified.interp.notExecutedCapillaryBody");
-      for (const s of [scopeNote, scopeExec, skipNonCli, capBody]) {
+      const lim3 = lookupKey(dict as unknown as Record<string, unknown>, "verified.certificate.limitationItems.item3");
+      const lim5 = lookupKey(dict as unknown as Record<string, unknown>, "verified.certificate.limitationItems.item5");
+      const lim6 = lookupKey(dict as unknown as Record<string, unknown>, "verified.certificate.limitationItems.item6");
+      const limNotExec = lookupKey(dict as unknown as Record<string, unknown>, "verified.certificate.limitationItems.itemNotExecuted");
+      for (const s of [scopeNote, scopeExec, skipNonCli, capBody, lim3, lim5, lim6, limNotExec]) {
         expect(s).not.toContain("verified.");
         expect(s).not.toContain("—");
         expect(s).not.toContain("&");
       }
+      expect(lim3.toLowerCase()).toContain("benchmarking");
       expect(scopeNote).toMatch(/MPS\/NGS/);
       expect(scopeNote).toMatch(/\.fsa\/\.hid/);
     }

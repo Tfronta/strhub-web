@@ -19,7 +19,13 @@ import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/language-context";
 import { PageTitle } from "@/components/page-title";
 import type { TrialRole, TrialStatus } from "@/lib/verified/trial";
-import { hasUndeterminedInputGap, VERDICT_TONE } from "@/lib/verified/badge";
+import {
+  hasPreFixFalseScopeGap,
+  hasUndeterminedInputGap,
+  isCapillaryFsaReport,
+  isNonShellLibraryCall,
+  VERDICT_TONE,
+} from "@/lib/verified/badge";
 import { extraGateRowsFor } from "@/lib/verified/extra-gates";
 import {
   localizeBlocker,
@@ -113,23 +119,33 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
   // a report written before the engine carried it, and then the verdict leads
   // as it always did.
   const undeterminedInput = report ? hasUndeterminedInputGap(report) : false;
+  const falseScopeGap = report ? hasPreFixFalseScopeGap(report) : false;
+  const isNonCliLib = report ? isNonShellLibraryCall(report) : false;
+  const isCapillaryFsa = report ? isCapillaryFsaReport(report) : false;
   const rawStep1 =
-    undeterminedInput && report?.step1?.code === "ours"
+    (isNonCliLib || isCapillaryFsa) && report?.step1?.code === "cannot_tell"
       ? {
           ...report.step1,
-          code: "cannot_tell" as const,
-          missing: Array.from(
-            new Set([
-              ...(report.step1.missing ?? []),
-              ...(report.procedure_review?.install_ready === false &&
-              report.procedure_review?.installation?.gap === "commit"
-                ? (["install"] as const)
-                : []),
-              "input" as const,
-            ]),
-          ),
+          code: "ours" as const,
+          missing: [],
+          missing_text: [],
         }
-      : report?.step1;
+      : (undeterminedInput || falseScopeGap) && report?.step1?.code === "ours"
+        ? {
+            ...report.step1,
+            code: "cannot_tell" as const,
+            missing: Array.from(
+              new Set([
+                ...(report.step1.missing ?? []),
+                ...(report.procedure_review?.install_ready === false &&
+                report.procedure_review?.installation?.gap === "commit"
+                  ? (["install"] as const)
+                  : []),
+                ...(undeterminedInput ? (["input"] as const) : []),
+              ]),
+            ),
+          }
+        : report?.step1;
   const step1 = step1For(rawStep1, t, {
     installPassed: Boolean(report?.gates?.installs),
   });
@@ -137,11 +153,14 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
     ...(report?.install_detail?.diagnostics ?? []),
     ...actionableDiagnostics(report?.diagnostics, false),
   ];
-  const localizedReason =
-    undeterminedInput &&
-    /holds no reference sample|no public reference sample/i.test(verdict?.reason ?? "")
-      ? t("verified.constructive.obsInputUndetermined")
-      : (localizeVerdictReason(verdict?.reason, t) ?? verdict?.reason);
+  const localizedReason = isNonCliLib
+    ? t("verified.interp.notExecutedNonCliBody")
+    : isCapillaryFsa
+      ? t("verified.interp.notExecutedCapillaryBody")
+      : undeterminedInput &&
+          /holds no reference sample|no public reference sample/i.test(verdict?.reason ?? "")
+        ? t("verified.constructive.obsInputUndetermined")
+        : (localizeVerdictReason(verdict?.reason, t) ?? verdict?.reason);
   const installNeverAttempted = report?.procedure_review?.install_ready === false;
   const issueBlockers = (verdict?.blockers ?? [])
     .filter((b) => {

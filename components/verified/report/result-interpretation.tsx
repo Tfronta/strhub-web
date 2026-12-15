@@ -5,6 +5,7 @@ import { Info } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import {
   hasUndeterminedInputGap,
+  isCapillaryFsaReport,
   isCliMappingPause,
   isGenuineScopeBoundary,
   isNonShellLibraryCall,
@@ -381,6 +382,12 @@ export function buildResultInterpretation(
       t("verified.interp.notExecutedNonCliBody") !== "verified.interp.notExecutedNonCliBody"
     ) {
       oursBody = t("verified.interp.notExecutedNonCliBody");
+    } else if (
+      isCapillaryFsaReport(report) &&
+      t("verified.interp.notExecutedCapillaryBody") !==
+        "verified.interp.notExecutedCapillaryBody"
+    ) {
+      oursBody = t("verified.interp.notExecutedCapillaryBody");
     } else if (
       isModalityOrDockerignore &&
       scopeCause &&

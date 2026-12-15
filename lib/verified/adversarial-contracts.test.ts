@@ -592,4 +592,115 @@ describe("Adversarial methodological contracts (H4, H6, H8, H9, Stage 3 SHA)", (
     expect(interpFast5[0].body).toContain("FAST5/POD5");
     expect(interpFast5[0].body).not.toContain("GPU hardware");
   });
+
+  it("H17: interactive R libraries and capillary (.fsa/.hid) tools render Outside automated scope with FSI Genetics scope alignment", () => {
+    // 1) Interactive R library package (both new non_cli_library and cached R expression reports)
+    const rLibRep = syntheticReport("undetermined");
+    rLibRep.gates = { none: false, available: true, installs: false, runs: false, io: false, content: false };
+    rLibRep.input_contract = {};
+    rLibRep.verdict = {
+      code: "undetermined",
+      basis: "readme",
+      title: "Could not be determined",
+      reason: "STRhub could not work out how to install or run this tool from its repository.",
+    };
+    rLibRep.step1 = {
+      code: "cannot_tell",
+      headline: "Cannot tell",
+      body: "Nothing was executed.",
+      missing: ["install"],
+      missing_text: ["Installation, copyable"],
+      guide: "",
+    };
+    rLibRep.assisted_run = {
+      attempted: false,
+      evaluated: true,
+      passed: false,
+      level: "none",
+      gates: { available: true, installs: false, runs: false, io: false, content: false },
+      adjustments: [],
+      skip_reason_code: "platform_undeclared",
+      skip_reason: "Sequencing platform undeclared.",
+    };
+    rLibRep.evidence = [
+      {
+        claim: "run_command",
+        kind: "doc",
+        path: "vignettes/ex_scoring.Rmd",
+        line: 30,
+        url: "https://github.com/fictional-lab/rpkg/blob/main/vignettes/ex_scoring.Rmd#L30",
+        text: "score_obj <- read_score (",
+      },
+    ];
+    expect(unifiedReportBadge(rLibRep, null, false, tEn)).toEqual({
+      label: "Outside automated scope",
+      tone: "grey",
+    });
+    const interpRLib = buildResultInterpretation(rLibRep, "", tEn);
+    expect(interpRLib[0].body).toContain("interactive library");
+    const fbRLib = buildConstructiveFeedback({ report: rLibRep, t: tEn, language: "en" });
+    expect(fbRLib.tone).toBe("scope");
+    expect(fbRLib.items).toEqual([]);
+
+    // 2) Capillary electrophoresis (.fsa/.hid) repository (both new unsupported.kinds=['fsa'] and cached example_data .fsa)
+    const fsaRep = syntheticReport("undetermined");
+    fsaRep.gates = { none: false, available: true, installs: false, runs: false, io: false, content: false };
+    fsaRep.input_contract = {};
+    fsaRep.verdict = {
+      code: "undetermined",
+      basis: "readme",
+      title: "Could not be determined",
+      reason: "No runnable command.",
+    };
+    fsaRep.step1 = {
+      code: "cannot_tell",
+      headline: "Cannot tell",
+      body: "Nothing was executed.",
+      missing: ["install", "command"],
+      missing_text: ["Installation, copyable", "One command"],
+      guide: "",
+    };
+    fsaRep.assisted_run = {
+      attempted: false,
+      evaluated: true,
+      passed: false,
+      level: "none",
+      gates: { available: true, installs: false, runs: false, io: false, content: false },
+      adjustments: [],
+      skip_reason_code: "no_run_command",
+      skip_reason: "No command found.",
+    };
+    fsaRep.evidence = [
+      {
+        claim: "example_data",
+        kind: "tree",
+        path: "samples/ladder_control.fsa",
+        url: "https://github.com/fictional-lab/ce-tool/blob/main/samples/ladder_control.fsa",
+      },
+    ];
+    expect(unifiedReportBadge(fsaRep, null, false, tEn)).toEqual({
+      label: "Outside automated scope",
+      tone: "grey",
+    });
+    const interpFsa = buildResultInterpretation(fsaRep, "", tEn);
+    expect(interpFsa[0].body).toContain("capillary electrophoresis");
+    const fbFsa = buildConstructiveFeedback({ report: fsaRep, t: tEn, language: "en" });
+    expect(fbFsa.tone).toBe("scope");
+    expect(fbFsa.items).toEqual([]);
+
+    // 3) Locale parity and typography guardrails (zero em-dashes, zero ampersands) across EN, ES, PT
+    for (const dict of [enVerified, esVerified, ptVerified]) {
+      const scopeNote = lookupKey(dict as unknown as Record<string, unknown>, "verified.trial.manualReview.scopeNote");
+      const scopeExec = lookupKey(dict as unknown as Record<string, unknown>, "verified.certificate.text.scopeExec");
+      const skipNonCli = lookupKey(dict as unknown as Record<string, unknown>, "verified.assisted.skip_non_cli_library");
+      const capBody = lookupKey(dict as unknown as Record<string, unknown>, "verified.interp.notExecutedCapillaryBody");
+      for (const s of [scopeNote, scopeExec, skipNonCli, capBody]) {
+        expect(s).not.toContain("verified.");
+        expect(s).not.toContain("—");
+        expect(s).not.toContain("&");
+      }
+      expect(scopeNote).toMatch(/MPS\/NGS/);
+      expect(scopeNote).toMatch(/\.fsa\/\.hid/);
+    }
+  });
 });

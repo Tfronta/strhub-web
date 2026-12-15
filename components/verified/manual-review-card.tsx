@@ -106,15 +106,20 @@ export function ManualReviewCard({
             </p>
           </div>
         ) : !open ? (
-          <Button
-            type="button"
-            size="sm"
-            className="w-full sm:w-auto"
-            onClick={() => setOpen(true)}
-          >
-            <Send className="mr-1.5 h-3.5 w-3.5" />
-            {t("verified.trial.manualReview.cta")}
-          </Button>
+          <div>
+            <Button
+              type="button"
+              size="sm"
+              className="w-full sm:w-auto"
+              onClick={() => setOpen(true)}
+            >
+              <Send className="mr-1.5 h-3.5 w-3.5" />
+              {t("verified.trial.manualReview.cta")}
+            </Button>
+            <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
+              {t("verified.trial.manualReview.scopeNote")}
+            </p>
+          </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3 pt-1">
             {/* Honeypot */}
@@ -187,6 +192,9 @@ export function ManualReviewCard({
                 {t("verified.trial.manualReview.cancel")}
               </Button>
             </div>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              {t("verified.trial.manualReview.scopeNote")}
+            </p>
           </form>
         )}
       </div>

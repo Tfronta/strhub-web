@@ -120,11 +120,17 @@ export function hasUndeterminedInputGap(report: VerifiedReport): boolean {
  * function call rather than a standalone shell CLI executable.
  */
 export function isNonShellLibraryCall(report: VerifiedReport): boolean {
+  if (
+    report.procedure_review?.blocker === "non_shell_api" ||
+    report.assisted_run?.skip_reason_code === "non_cli_library"
+  ) {
+    return true;
+  }
   const skipReason = report.assisted_run?.skip_reason ?? "";
   const verdictReason = report.verdict?.reason ?? "";
   if (
-    /interactive library function call|non-shell API/i.test(skipReason) ||
-    /interactive library function call|non-shell API/i.test(verdictReason)
+    /interactive library|R function API|non-shell API/i.test(skipReason) ||
+    /interactive library|R function API|non-shell API/i.test(verdictReason)
   ) {
     return true;
   }
@@ -134,12 +140,38 @@ export function isNonShellLibraryCall(report: VerifiedReport): boolean {
 }
 
 /**
+ * True when the repository is a capillary electrophoresis (`.fsa`/`.hid`) tool
+ * rather than an MPS/NGS sequencing-read (`BAM`/`CRAM`/`FASTQ`) CLI tool.
+ */
+export function isCapillaryFsaReport(report: VerifiedReport): boolean {
+  const unsupKinds =
+    report.procedure_review?.evidence?.proposal?.input_type?.unsupported?.kinds ?? [];
+  if (unsupKinds.includes("fsa")) return true;
+  const skipReason = report.assisted_run?.skip_reason ?? "";
+  const verdictReason = report.verdict?.reason ?? "";
+  if (/capillary electrophoresis|\.fsa\/\.hid/i.test(`${skipReason} ${verdictReason}`)) {
+    return true;
+  }
+  if (report.input_contract?.type) return false;
+  const ev = report.evidence ?? [];
+  const hasFsaFiles = ev.some(
+    (e) => e.claim === "example_data" && /\.(?:fsa|hid)$/i.test(e.path ?? ""),
+  );
+  const hasNgsReadFiles = ev.some(
+    (e) =>
+      e.claim === "example_data" &&
+      /\.(?:bam|cram|f(?:ast)?q)(?:\.gz)?$/i.test(e.path ?? ""),
+  );
+  return hasFsaFiles && !hasNgsReadFiles;
+}
+
+/**
  * True when a pre-fix report record set `basis: "scope"` or `step1.code: "ours"`
  * solely because of an undocumented literal source build, an HTML comment in
  * README.md, or a usage synopsis with unresolved `<...>` / `[...]` placeholders.
  */
 export function hasPreFixFalseScopeGap(report: VerifiedReport): boolean {
-  if (isNonShellLibraryCall(report)) return false;
+  if (isNonShellLibraryCall(report) || isCapillaryFsaReport(report)) return false;
   const skipCode = report.assisted_run?.skip_reason_code ?? "";
   if (
     skipCode === "unresolved_placeholders" ||
@@ -151,12 +183,19 @@ export function hasPreFixFalseScopeGap(report: VerifiedReport): boolean {
     return true;
   }
   const vReason = report.verdict?.reason ?? "";
+  const isGenuineScopeSkip =
+    !hasUndeterminedInputGap(report) &&
+    (skipCode === "unsupported_input_type" ||
+      skipCode === "non_cli_library" ||
+      skipCode === "hardware_or_license" ||
+      skipCode === "runner_resource_boundary" ||
+      skipCode === "dockerignore_present");
   if (
+    !isGenuineScopeSkip &&
     /^No repository document shows an installation this profile can transcribe literally/i.test(
       vReason.trim(),
     ) &&
-    !/\.dockerignore/i.test(vReason) &&
-    skipCode !== "dockerignore_present"
+    !/\.dockerignore/i.test(vReason)
   ) {
     return true;
   }
@@ -173,7 +212,7 @@ export function isCliMappingPause(report: VerifiedReport): boolean {
   if (hasUndeterminedInputGap(report) || hasPreFixFalseScopeGap(report)) {
     return false;
   }
-  if (isNonShellLibraryCall(report)) {
+  if (isNonShellLibraryCall(report) || isCapillaryFsaReport(report)) {
     return false;
   }
   if (
@@ -195,6 +234,7 @@ export function isCliMappingPause(report: VerifiedReport): boolean {
   const skipCode = report.assisted_run?.skip_reason_code ?? "";
   if (
     skipCode === "unsupported_input_type" ||
+    skipCode === "non_cli_library" ||
     skipCode === "hardware_or_license" ||
     skipCode === "runner_resource_boundary" ||
     skipCode === "dockerignore_present"
@@ -202,7 +242,11 @@ export function isCliMappingPause(report: VerifiedReport): boolean {
     return false;
   }
   const blocker = report.procedure_review?.blocker ?? "";
-  if (blocker === "missing_input" || blocker === "install_profile_unsupported") {
+  if (
+    blocker === "missing_input" ||
+    blocker === "non_shell_api" ||
+    blocker === "install_profile_unsupported"
+  ) {
     return false;
   }
   const vReason = v?.reason ?? "";
@@ -247,6 +291,9 @@ export function isGenuineScopeBoundary(report: VerifiedReport): boolean {
   ) {
     return false;
   }
+  if (isNonShellLibraryCall(report) || isCapillaryFsaReport(report)) {
+    return true;
+  }
   if (
     hasUndeterminedInputGap(report) ||
     hasPreFixFalseScopeGap(report) ||
@@ -257,13 +304,11 @@ export function isGenuineScopeBoundary(report: VerifiedReport): boolean {
   const skipCode = report.assisted_run?.skip_reason_code ?? "";
   if (
     skipCode === "unsupported_input_type" ||
+    skipCode === "non_cli_library" ||
     skipCode === "hardware_or_license" ||
     skipCode === "runner_resource_boundary" ||
     skipCode === "dockerignore_present"
   ) {
-    return true;
-  }
-  if (isNonShellLibraryCall(report) && report.step1?.code !== "cannot_tell") {
     return true;
   }
   if (report.step1?.code === "cannot_tell") {

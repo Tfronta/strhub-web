@@ -1,4 +1,10 @@
-import { hasUndeterminedInputGap, isStrictRuns } from "./badge";
+import {
+  hasUndeterminedInputGap,
+  isCapillaryFsaReport,
+  isGenuineScopeBoundary,
+  isNonShellLibraryCall,
+  isStrictRuns,
+} from "./badge";
 import { hasReportedErrors } from "./diagnostics";
 import { localizeVerdictReason } from "./certificate";
 import { blockedBeforeInstall, blockedGateOf } from "./gate-state";
@@ -136,22 +142,18 @@ export function buildConstructiveFeedback({
   const hasWarnings = hasReportedErrors(report.diagnostics);
 
   const undeterminedInput = hasUndeterminedInputGap(report);
+  const nonCliLib = isNonShellLibraryCall(report);
+  const capillaryFsa = isCapillaryFsaReport(report);
   const isScopeBoundary =
-    !undeterminedInput &&
-    (skipCode === "unsupported_input_type" ||
-      skipCode === "runner_resource_boundary" ||
-      report.step1?.code === "ours" ||
-      code === "out_of_scope" ||
-      v?.basis === "strhub_infra" ||
-      v?.basis === "scope" ||
-      v?.basis === "strhub" ||
-      (!strictRuns &&
-        !assistedPassed &&
-        !assistedAttempted &&
-        code !== "fails" &&
-        (installBlocked || procUnestablished) &&
-        report.step1?.code !== "cannot_tell" &&
-        !skipCode));
+    isGenuineScopeBoundary(report) ||
+    (!undeterminedInput &&
+      !strictRuns &&
+      !assistedPassed &&
+      !assistedAttempted &&
+      code !== "fails" &&
+      (installBlocked || procUnestablished) &&
+      report.step1?.code !== "cannot_tell" &&
+      !skipCode);
 
   // 1. Clean Level 1 pass: celebrate reproducibility and attach only optional gentle tips
   if (strictRuns) {
@@ -179,12 +181,17 @@ export function buildConstructiveFeedback({
   }
 
   // 2. Scope boundary of the automated runner: explicitly affirm no defect or change suggested
-  if (isScopeBoundary && skipCode !== "no_run_command") {
-    const skipKey = skipCode ? `verified.assisted.skip_${skipCode}` : "";
-    const scopeDetail =
-      (skipKey && t(skipKey) !== skipKey ? t(skipKey) : "") ||
-      (localizeVerdictReason(v?.reason, t) ?? v?.reason ?? "").trim() ||
-      t("verified.constructive.leadScopeFallback");
+  if (isScopeBoundary && (nonCliLib || capillaryFsa || skipCode !== "no_run_command")) {
+    const skipKey = nonCliLib
+      ? "verified.assisted.skip_non_cli_library"
+      : skipCode
+        ? `verified.assisted.skip_${skipCode}`
+        : "";
+    const scopeDetail = capillaryFsa
+      ? t("verified.interp.notExecutedCapillaryBody")
+      : (skipKey && t(skipKey) !== skipKey ? t(skipKey) : "") ||
+        (localizeVerdictReason(v?.reason, t) ?? v?.reason ?? "").trim() ||
+        t("verified.constructive.leadScopeFallback");
     return {
       tone: "scope",
       eyebrow: t("verified.constructive.eyebrowScope"),

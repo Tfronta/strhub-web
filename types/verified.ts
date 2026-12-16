@@ -251,8 +251,11 @@ export interface VerifiedVersionEntry {
   label?: string;
   verdict?: string | null;
   verdict_basis?: string | null;
+  assisted_attempted?: boolean;
   assisted_runs?: boolean;
   assisted_level?: VerifiedLevel | null;
+  out_of_scope?: boolean;
+  cli_mapping_paused?: boolean;
   content_verified?: boolean;
   errors_reported?: boolean;
   contract_valid?: boolean;
@@ -290,8 +293,11 @@ export interface VerifiedIndexEntry {
   sha?: string | null;
   verdict?: string | null;
   verdict_basis?: string | null;
+  assisted_attempted?: boolean;
   assisted_runs?: boolean;
   assisted_level?: VerifiedLevel | null;
+  out_of_scope?: boolean;
+  cli_mapping_paused?: boolean;
   content_verified?: boolean;
   // index/3: the commit's own date, and every commit verified, newest first.
   committed?: string | null;

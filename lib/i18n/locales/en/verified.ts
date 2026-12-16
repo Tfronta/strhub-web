@@ -450,7 +450,8 @@ export default {
         passAdjusted: "Runs with adjustments ({passed}/{total})",
         fail: "Stopped during setup",
         undetermined: "Could not start (missing steps)",
-        outOfScope: "Could not start (outside runner)",
+        cliPaused: "CLI mapping paused",
+        outOfScope: "Outside automated scope",
         none: "Not run",
       },
       manual: {
@@ -473,6 +474,7 @@ export default {
         manual: "Manual",
         fail: "Stopped with error",
         undetermined: "Missing steps",
+        out_of_scope: "Outside scope",
       },
     },
     levels: {

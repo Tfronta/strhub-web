@@ -30,6 +30,40 @@ describe("status-summary", () => {
       kind: "out_of_scope",
       gatesPassed: 1,
     });
+    expect(
+      classifyAuto({ level: "available", verdict: "undetermined", out_of_scope: true }),
+    ).toEqual({
+      kind: "out_of_scope",
+      gatesPassed: 1,
+    });
+    expect(
+      classifyAuto({ level: "installs", verdict: "undetermined", cli_mapping_paused: true }),
+    ).toEqual({
+      kind: "cli_paused",
+      gatesPassed: 2,
+    });
+    expect(
+      classifyAuto({
+        level: "available",
+        verdict: "undetermined",
+        assisted_attempted: true,
+        assisted_level: "installs",
+      }),
+    ).toEqual({
+      kind: "fail",
+      gatesPassed: 2,
+    });
+    expect(
+      classifyAuto({
+        level: "available",
+        verdict: "undetermined",
+        assisted_attempted: true,
+        assisted_level: "available",
+      }),
+    ).toEqual({
+      kind: "fail",
+      gatesPassed: 1,
+    });
     expect(classifyAuto({ level: "content", instrument: "curated" })).toEqual({
       kind: "none",
       gatesPassed: 0,
@@ -119,5 +153,10 @@ describe("status-summary", () => {
 
     expect(matchesCatalogFilter("fail", autoFail, null)).toBe(true);
     expect(matchesCatalogFilter("undetermined", autoFail, null)).toBe(false);
+
+    const autoScope = { level: "available" as const, verdict: "undetermined", out_of_scope: true };
+    expect(matchesCatalogFilter("out_of_scope", autoScope, null)).toBe(true);
+    expect(matchesCatalogFilter("undetermined", autoScope, null)).toBe(false);
+    expect(matchesCatalogFilter("verified", autoScope, null)).toBe(false);
   });
 });

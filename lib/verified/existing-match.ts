@@ -12,8 +12,11 @@ export interface ExistingRunSnapshot {
   level: VerifiedLevel;
   verdict: string | null;
   errors_reported: boolean;
+  assisted_attempted?: boolean;
   assisted_runs?: boolean;
   assisted_level?: VerifiedLevel | null;
+  out_of_scope?: boolean;
+  cli_mapping_paused?: boolean;
   sha?: string | null;
   generated?: string | null;
   href: string;
@@ -156,12 +159,11 @@ export function findExistingCommitMatch(
           level: autoRow.level,
           verdict: autoRow.verdict,
           errors_reported: autoRow.errors_reported,
-          ...(autoRow.assisted_runs
-            ? {
-                assisted_runs: true,
-                ...(autoRow.assisted_level ? { assisted_level: autoRow.assisted_level } : {}),
-              }
-            : {}),
+          ...(autoRow.assisted_attempted ? { assisted_attempted: true } : {}),
+          ...(autoRow.assisted_runs ? { assisted_runs: true } : {}),
+          ...(autoRow.assisted_level ? { assisted_level: autoRow.assisted_level } : {}),
+          ...(autoRow.out_of_scope ? { out_of_scope: true } : {}),
+          ...(autoRow.cli_mapping_paused ? { cli_mapping_paused: true } : {}),
           href: rowHref(autoRow),
         }
       : null,
@@ -220,12 +222,11 @@ export function findExistingRepoMatch(
           level: autoRow.level,
           verdict: autoRow.verdict,
           errors_reported: autoRow.errors_reported,
-          ...(autoRow.assisted_runs
-            ? {
-                assisted_runs: true,
-                ...(autoRow.assisted_level ? { assisted_level: autoRow.assisted_level } : {}),
-              }
-            : {}),
+          ...(autoRow.assisted_attempted ? { assisted_attempted: true } : {}),
+          ...(autoRow.assisted_runs ? { assisted_runs: true } : {}),
+          ...(autoRow.assisted_level ? { assisted_level: autoRow.assisted_level } : {}),
+          ...(autoRow.out_of_scope ? { out_of_scope: true } : {}),
+          ...(autoRow.cli_mapping_paused ? { cli_mapping_paused: true } : {}),
           href: rowHref(autoRow),
         }
       : null,

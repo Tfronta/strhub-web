@@ -100,8 +100,11 @@ export function ExistingEvaluationBanner({
                     level: match.auto.level,
                     verdict: match.auto.verdict,
                     errors_reported: match.auto.errors_reported,
+                    assisted_attempted: match.auto.assisted_attempted,
                     assisted_runs: match.auto.assisted_runs,
                     assisted_level: match.auto.assisted_level,
+                    out_of_scope: match.auto.out_of_scope,
+                    cli_mapping_paused: match.auto.cli_mapping_paused,
                     instrument: "documented",
                   }
                 : null

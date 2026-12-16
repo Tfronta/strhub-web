@@ -36,8 +36,11 @@ export interface HistoryRow {
   level: VerifiedLevel;
   verdict: string | null;
   verdict_basis?: string | null;
+  assisted_attempted?: boolean;
   assisted_runs?: boolean;
   assisted_level?: VerifiedLevel | null;
+  out_of_scope?: boolean;
+  cli_mapping_paused?: boolean;
   content_verified?: boolean;
   errors_reported: boolean;
   contract_valid?: boolean;
@@ -73,8 +76,11 @@ function rowOf(entry: VerifiedIndexEntry, v: VerifiedVersionEntry, isAlias: bool
     level: v.level,
     verdict: v.verdict ?? null,
     verdict_basis: v.verdict_basis ?? entry.verdict_basis ?? null,
+    assisted_attempted: v.assisted_attempted ?? (isAlias ? entry.assisted_attempted : undefined) ?? false,
     assisted_runs: v.assisted_runs ?? entry.assisted_runs ?? false,
     assisted_level: v.assisted_level ?? entry.assisted_level ?? null,
+    out_of_scope: v.out_of_scope ?? (isAlias ? entry.out_of_scope : undefined) ?? false,
+    cli_mapping_paused: v.cli_mapping_paused ?? (isAlias ? entry.cli_mapping_paused : undefined) ?? false,
     content_verified: v.content_verified ?? entry.content_verified,
     errors_reported: v.errors_reported ?? false,
     contract_valid: v.contract_valid ?? (isAlias ? entry.contract_valid : undefined),
@@ -109,8 +115,11 @@ export function rowsOf(entry: VerifiedIndexEntry): HistoryRow[] {
         label: entry.label,
         verdict: entry.verdict,
         verdict_basis: entry.verdict_basis,
+        assisted_attempted: entry.assisted_attempted,
         assisted_runs: entry.assisted_runs,
         assisted_level: entry.assisted_level,
+        out_of_scope: entry.out_of_scope,
+        cli_mapping_paused: entry.cli_mapping_paused,
         content_verified: entry.content_verified,
         errors_reported: entry.errors_reported,
         contract_valid: entry.contract_valid,

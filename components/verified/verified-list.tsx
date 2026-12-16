@@ -224,6 +224,7 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
       manual: 0,
       fail: 0,
       undetermined: 0,
+      out_of_scope: 0,
     };
     for (const g of groups) {
       if (matchesCatalogFilter("verified", g.autoRow, g.manualRow)) counts.verified++;
@@ -232,6 +233,7 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
       if (matchesCatalogFilter("manual", g.autoRow, g.manualRow)) counts.manual++;
       if (matchesCatalogFilter("fail", g.autoRow, g.manualRow)) counts.fail++;
       if (matchesCatalogFilter("undetermined", g.autoRow, g.manualRow)) counts.undetermined++;
+      if (matchesCatalogFilter("out_of_scope", g.autoRow, g.manualRow)) counts.out_of_scope++;
     }
     return counts;
   }, [groups]);
@@ -242,8 +244,9 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
     base.push("manual");
     if (filterCounts.fail > 0) base.push("fail");
     base.push("undetermined");
+    if (filterCounts.out_of_scope > 0) base.push("out_of_scope");
     return base;
-  }, [filterCounts.assisted, filterCounts.fail]);
+  }, [filterCounts.assisted, filterCounts.fail, filterCounts.out_of_scope]);
 
   const filteredGroups = useMemo(() => {
     const needle = query.trim().toLowerCase();

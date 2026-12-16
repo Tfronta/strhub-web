@@ -14,14 +14,17 @@ import {
 const NON_RUNNING_STYLE =
   "border-destructive/30 bg-destructive/10 text-destructive dark:bg-destructive/20";
 
+const NEUTRAL_STYLE = "border-border bg-muted text-muted-foreground";
+
 const AUTO_STYLE: Record<AutoStatusSummary["kind"], string> = {
   pass: "border-success/30 bg-success/10 text-success dark:bg-success/20",
   pass_errors: "border-warning/30 bg-warning/10 text-warning dark:bg-warning/20",
   pass_adjusted: "border-warning/30 bg-warning/10 text-warning dark:bg-warning/20",
   fail: NON_RUNNING_STYLE,
   undetermined: NON_RUNNING_STYLE,
-  out_of_scope: NON_RUNNING_STYLE,
-  invalid: "border-border bg-muted text-muted-foreground",
+  cli_paused: NEUTRAL_STYLE,
+  out_of_scope: NEUTRAL_STYLE,
+  invalid: NEUTRAL_STYLE,
   none: NON_RUNNING_STYLE,
 };
 
@@ -73,7 +76,7 @@ export function VerificationStatusTags({
       : "px-2 py-0.5 text-[11px] gap-1.5";
 
   const autoIconState =
-    auto.kind === "invalid"
+    auto.kind === "invalid" || auto.kind === "out_of_scope" || auto.kind === "cli_paused"
       ? "neutral"
       : auto.kind === "pass" || auto.kind === "pass_errors" || auto.kind === "pass_adjusted"
         ? "pass"
@@ -97,6 +100,8 @@ export function VerificationStatusTags({
         return stoppedStageOutcome(auto.gatesPassed);
       case "undetermined":
         return t("verified.statusTag.auto.undetermined");
+      case "cli_paused":
+        return t("verified.statusTag.auto.cliPaused");
       case "out_of_scope":
         return t("verified.statusTag.auto.outOfScope");
       case "invalid":

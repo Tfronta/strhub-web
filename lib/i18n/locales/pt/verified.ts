@@ -450,7 +450,8 @@ export default {
         passAdjusted: "Executa com ajustes ({passed}/{total})",
         fail: "Parou na instalação",
         undetermined: "Não iniciou (faltam passos)",
-        outOfScope: "Não iniciou (fora do ambiente)",
+        cliPaused: "Mapeamento CLI pausado",
+        outOfScope: "Fora do escopo automático",
         none: "Sem teste",
       },
       manual: {
@@ -473,6 +474,7 @@ export default {
         manual: "Manual",
         fail: "Parou com erro",
         undetermined: "Faltam passos",
+        out_of_scope: "Fora do escopo",
       },
     },
     levels: {

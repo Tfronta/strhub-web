@@ -20,8 +20,11 @@ export interface StatusRowInput {
   verdict?: string | null;
   errors_reported?: boolean;
   instrument?: VerifiedInstrument | null;
+  assisted_attempted?: boolean;
   assisted_runs?: boolean;
   assisted_level?: VerifiedLevel | null;
+  out_of_scope?: boolean;
+  cli_mapping_paused?: boolean;
 }
 
 export type AutoStatusKind =
@@ -30,6 +33,7 @@ export type AutoStatusKind =
   | "pass_adjusted"
   | "fail"
   | "undetermined"
+  | "cli_paused"
   | "out_of_scope"
   | "invalid"
   | "none";
@@ -53,7 +57,8 @@ export type CatalogFilter =
   | "assisted"
   | "manual"
   | "fail"
-  | "undetermined";
+  | "undetermined"
+  | "out_of_scope";
 
 function isPassingRun(row: StatusRowInput): boolean {
   if (row.verdict) return row.verdict === "runs";
@@ -83,11 +88,22 @@ export function classifyAuto(
       gatesPassed: assistedGates,
     };
   }
+  const s2Attempted = Boolean(row.assisted_attempted || row.assisted_level != null);
+  if (s2Attempted || row.verdict === "fails") {
+    const effLevel = s2Attempted ? (row.assisted_level ?? row.level) : row.level;
+    return {
+      kind: "fail",
+      gatesPassed: LEVEL_RANK[effLevel] ?? 0,
+    };
+  }
+  if (row.cli_mapping_paused) {
+    return { kind: "cli_paused", gatesPassed };
+  }
+  if (row.out_of_scope || row.verdict === "out_of_scope") {
+    return { kind: "out_of_scope", gatesPassed };
+  }
   if (row.verdict === "undetermined") {
     return { kind: "undetermined", gatesPassed };
-  }
-  if (row.verdict === "out_of_scope") {
-    return { kind: "out_of_scope", gatesPassed };
   }
   return { kind: "fail", gatesPassed };
 }
@@ -158,10 +174,12 @@ export function matchesCatalogFilter(
     case "undetermined":
       return (
         (auto.kind === "undetermined" ||
-          auto.kind === "out_of_scope" ||
+          auto.kind === "cli_paused" ||
           auto.kind === "invalid" ||
           auto.kind === "none") &&
         manual === null
       );
+    case "out_of_scope":
+      return auto.kind === "out_of_scope" && manual === null;
   }
 }

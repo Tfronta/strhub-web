@@ -83,10 +83,17 @@ export function step1For(
 export function isNonShellCommandSnippet(cmd: string): boolean {
   const trimmed = cmd.trim();
   if (!trimmed) return false;
-  return (
-    /\s<-\s/.test(trimmed) ||
-    /^[A-Za-z][\w.]*\s*(?:(?:<-|=)\s*[A-Za-z][\w.]*\s*)?\([^)]*$/.test(trimmed)
-  );
+  if (/\s<-\s/.test(trimmed)) return true;
+  if (/^[A-Za-z_.][A-Za-z0-9_.$]*\s+=\s+[A-Za-z_.][A-Za-z0-9_.:]*\s*\(/.test(trimmed)) {
+    return true;
+  }
+  if (
+    /^[A-Za-z_.][A-Za-z0-9_.]*\s*\(/.test(trimmed) &&
+    !/^(?:Rscript|R|python3?|perl|bash|sh)\b/.test(trimmed)
+  ) {
+    return true;
+  }
+  return /^[A-Za-z][\w.]*\s*(?:(?:<-|=)\s*[A-Za-z][\w.]*\s*)?\([^)]*$/.test(trimmed);
 }
 
 /**

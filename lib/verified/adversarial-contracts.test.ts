@@ -642,6 +642,26 @@ describe("Adversarial methodological contracts (H4, H6, H8, H9, Stage 3 SHA)", (
     expect(fbRLib.tone).toBe("scope");
     expect(fbRLib.items).toEqual([]);
 
+    // Also recognizes spaced `=` R function-call assignments from RMarkdown vignettes
+    const rEqRep = {
+      ...rLibRep,
+      evidence: [
+        { claim: "install_method", kind: "tree", path: "DESCRIPTION", url: "", text: "r" },
+        {
+          claim: "run_command",
+          kind: "doc",
+          path: "doc/tutorial.Rmd",
+          line: 18,
+          url: "",
+          text: "resObj = inferProfile(evidData, popFreq, refData)",
+        },
+      ],
+    } as VerifiedReport;
+    expect(unifiedReportBadge(rEqRep, null, false, tEn)).toEqual({
+      label: "Outside automated scope",
+      tone: "grey",
+    });
+
     // 2) Capillary electrophoresis (.fsa/.hid) repository (both new unsupported.kinds=['fsa'] and cached example_data .fsa)
     const fsaRep = syntheticReport("undetermined");
     fsaRep.gates = { none: false, available: true, installs: false, runs: false, io: false, content: false };

@@ -7,6 +7,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useLanguage } from "@/contexts/language-context";
 import { PageTitle } from "@/components/page-title";
 import type { VerifiedIndex, VerifiedIndexEntry } from "@/types/verified";
@@ -31,6 +38,7 @@ import {
   classifyAuto,
   classifyManual,
   matchesCatalogFilter,
+  primaryOutcomeCategory,
   rankToolGroup,
   type CatalogFilter,
 } from "@/lib/verified/status-summary";
@@ -218,35 +226,31 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
   const filterCounts = useMemo(() => {
     const counts: Record<CatalogFilter, number> = {
       all: groups.length,
-      verified: 0,
       auto: 0,
       assisted: 0,
-      manual: 0,
+      manual_pass: 0,
       fail: 0,
       undetermined: 0,
       out_of_scope: 0,
     };
     for (const g of groups) {
-      if (matchesCatalogFilter("verified", g.autoRow, g.manualRow)) counts.verified++;
-      if (matchesCatalogFilter("auto", g.autoRow, g.manualRow)) counts.auto++;
-      if (matchesCatalogFilter("assisted", g.autoRow, g.manualRow)) counts.assisted++;
-      if (matchesCatalogFilter("manual", g.autoRow, g.manualRow)) counts.manual++;
-      if (matchesCatalogFilter("fail", g.autoRow, g.manualRow)) counts.fail++;
-      if (matchesCatalogFilter("undetermined", g.autoRow, g.manualRow)) counts.undetermined++;
-      if (matchesCatalogFilter("out_of_scope", g.autoRow, g.manualRow)) counts.out_of_scope++;
+      counts[primaryOutcomeCategory(g.autoRow, g.manualRow)]++;
     }
     return counts;
   }, [groups]);
 
-  const filterChips: CatalogFilter[] = useMemo(() => {
-    const base: CatalogFilter[] = ["all", "verified", "auto"];
-    if (filterCounts.assisted > 0) base.push("assisted");
-    base.push("manual");
-    if (filterCounts.fail > 0) base.push("fail");
-    base.push("undetermined");
-    if (filterCounts.out_of_scope > 0) base.push("out_of_scope");
-    return base;
-  }, [filterCounts.assisted, filterCounts.fail, filterCounts.out_of_scope]);
+  const filterOptions: CatalogFilter[] = useMemo(() => {
+    const ordered: CatalogFilter[] = [
+      "all",
+      "auto",
+      "assisted",
+      "manual_pass",
+      "fail",
+      "undetermined",
+      "out_of_scope",
+    ];
+    return ordered.filter((opt) => opt === "all" || filterCounts[opt] > 0);
+  }, [filterCounts]);
 
   const filteredGroups = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -339,8 +343,8 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
         ) : (
           <>
             {groups.length > 0 && (
-              <div className="mt-8 flex flex-col gap-3">
-                <div className="relative max-w-md">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="relative w-full sm:max-w-md">
                   <Search
                     className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
                     aria-hidden
@@ -365,41 +369,36 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
                   )}
                 </div>
 
-                <div
-                  className="flex flex-wrap items-center gap-2"
-                  role="tablist"
-                  aria-label={t("verified.catalog.filterAria")}
-                >
-                  {filterChips.map((chip) => {
-                    const active = filter === chip;
-                    return (
-                      <button
-                        key={chip}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setFilter(chip)}
-                        className={cn(
-                          "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors",
-                          active
-                            ? "border-primary bg-primary text-primary-foreground"
-                            : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground",
-                        )}
-                      >
-                        <span>{t(`verified.catalog.filter.${chip}`)}</span>
-                        <span
-                          className={cn(
-                            "rounded-full px-1.5 py-0 text-[10px] tabular-nums",
-                            active
-                              ? "bg-primary-foreground/20 text-primary-foreground"
-                              : "bg-muted text-muted-foreground",
-                          )}
-                        >
-                          {filterCounts[chip]}
-                        </span>
-                      </button>
-                    );
-                  })}
+                <div className="flex items-center gap-2">
+                  <Select
+                    value={filter}
+                    onValueChange={(val) => setFilter(val as CatalogFilter)}
+                  >
+                    <SelectTrigger
+                      className="w-full sm:w-[270px]"
+                      aria-label={t("verified.catalog.filterAria")}
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {filterOptions.map((opt) => (
+                        <SelectItem key={opt} value={opt}>
+                          {t(`verified.catalog.filter.${opt}`)} ({filterCounts[opt]})
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {filter !== "all" && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setFilter("all")}
+                      className="shrink-0 text-xs text-muted-foreground hover:text-foreground"
+                    >
+                      {t("verified.catalog.clearFilters")}
+                    </Button>
+                  )}
                 </div>
               </div>
             )}

@@ -120,10 +120,21 @@ describe("status-summary", () => {
     expect(manualFail).toBeGreaterThan(undetermined);
   });
 
-  it("matches catalogue filter chips accurately", () => {
+  it("partitions every tool into one mutually-exclusive outcome filter category", () => {
     const autoPass = { level: "content" as const, verdict: "runs" };
+    const autoAdjusted = {
+      level: "installs" as const,
+      verdict: "undetermined",
+      assisted_runs: true,
+      assisted_level: "content" as const,
+    };
     const autoFail = { level: "available" as const, verdict: "fails" };
     const autoUndet = { level: "available" as const, verdict: "undetermined" };
+    const autoScope = {
+      level: "available" as const,
+      verdict: "undetermined",
+      out_of_scope: true,
+    };
     const manualPass = {
       level: "content" as const,
       verdict: "runs",
@@ -135,28 +146,33 @@ describe("status-summary", () => {
       instrument: "curated" as const,
     };
 
-    expect(matchesCatalogFilter("verified", autoPass, null)).toBe(true);
-    expect(matchesCatalogFilter("auto", autoPass, null)).toBe(true);
-    expect(matchesCatalogFilter("manual", autoPass, null)).toBe(false);
+    const categories = [
+      "auto",
+      "assisted",
+      "manual_pass",
+      "fail",
+      "undetermined",
+      "out_of_scope",
+    ] as const;
 
-    expect(matchesCatalogFilter("verified", autoUndet, manualPass)).toBe(true);
-    expect(matchesCatalogFilter("manual", autoUndet, manualPass)).toBe(true);
-    expect(matchesCatalogFilter("undetermined", autoUndet, manualPass)).toBe(false);
+    const cases = [
+      { auto: autoPass, manual: null, expected: "auto" },
+      { auto: autoAdjusted, manual: null, expected: "assisted" },
+      { auto: autoUndet, manual: manualPass, expected: "manual_pass" },
+      // Automated setup failure rescued by Stage 3 manual pass belongs ONLY to manual_pass (never fail)
+      { auto: autoFail, manual: manualPass, expected: "manual_pass" },
+      { auto: autoUndet, manual: manualFail, expected: "fail" },
+      { auto: autoFail, manual: null, expected: "fail" },
+      { auto: autoUndet, manual: null, expected: "undetermined" },
+      { auto: autoScope, manual: null, expected: "out_of_scope" },
+    ] as const;
 
-    expect(matchesCatalogFilter("verified", autoUndet, manualFail)).toBe(false);
-    expect(matchesCatalogFilter("manual", autoUndet, manualFail)).toBe(true);
-    expect(matchesCatalogFilter("fail", autoUndet, manualFail)).toBe(true);
-    expect(matchesCatalogFilter("undetermined", autoUndet, manualFail)).toBe(false);
-
-    expect(matchesCatalogFilter("undetermined", autoUndet, null)).toBe(true);
-    expect(matchesCatalogFilter("verified", autoUndet, null)).toBe(false);
-
-    expect(matchesCatalogFilter("fail", autoFail, null)).toBe(true);
-    expect(matchesCatalogFilter("undetermined", autoFail, null)).toBe(false);
-
-    const autoScope = { level: "available" as const, verdict: "undetermined", out_of_scope: true };
-    expect(matchesCatalogFilter("out_of_scope", autoScope, null)).toBe(true);
-    expect(matchesCatalogFilter("undetermined", autoScope, null)).toBe(false);
-    expect(matchesCatalogFilter("verified", autoScope, null)).toBe(false);
+    for (const c of cases) {
+      expect(matchesCatalogFilter("all", c.auto, c.manual)).toBe(true);
+      const matched = categories.filter((cat) =>
+        matchesCatalogFilter(cat, c.auto, c.manual),
+      );
+      expect(matched).toEqual([c.expected]);
+    }
   });
 });

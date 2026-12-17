@@ -52,13 +52,14 @@ export interface ManualStatusSummary {
 
 export type CatalogFilter =
   | "all"
-  | "verified"
   | "auto"
   | "assisted"
-  | "manual"
+  | "manual_pass"
   | "fail"
   | "undetermined"
   | "out_of_scope";
+
+export type PrimaryOutcomeCategory = Exclude<CatalogFilter, "all">;
 
 function isPassingRun(row: StatusRowInput): boolean {
   if (row.verdict) return row.verdict === "runs";
@@ -147,39 +148,39 @@ export function rankToolGroup(
   return 100 + auto.gatesPassed;
 }
 
+/**
+ * Mutually-exclusive highest outcome category reached across the 3 stages.
+ * Every tool belongs to exactly one category so filter counts sum to `All`.
+ */
+export function primaryOutcomeCategory(
+  autoRow: StatusRowInput | null | undefined,
+  manualRow: StatusRowInput | null | undefined,
+): PrimaryOutcomeCategory {
+  const auto = classifyAuto(autoRow);
+  const manual = classifyManual(manualRow);
+  if (auto.kind === "pass" || auto.kind === "pass_errors") {
+    return "auto";
+  }
+  if (auto.kind === "pass_adjusted") {
+    return "assisted";
+  }
+  if (manual?.kind === "pass" || manual?.kind === "pass_errors") {
+    return "manual_pass";
+  }
+  if (auto.kind === "fail" || manual?.kind === "fail") {
+    return "fail";
+  }
+  if (auto.kind === "out_of_scope") {
+    return "out_of_scope";
+  }
+  return "undetermined";
+}
+
 export function matchesCatalogFilter(
   filter: CatalogFilter,
   autoRow: StatusRowInput | null | undefined,
   manualRow: StatusRowInput | null | undefined,
 ): boolean {
   if (filter === "all") return true;
-  const auto = classifyAuto(autoRow);
-  const manual = classifyManual(manualRow);
-  const autoPassed = auto.kind === "pass" || auto.kind === "pass_errors";
-  const assistedPassed = auto.kind === "pass_adjusted";
-  const manualPassed =
-    manual?.kind === "pass" || manual?.kind === "pass_errors";
-
-  switch (filter) {
-    case "verified":
-      return autoPassed || assistedPassed || manualPassed;
-    case "auto":
-      return autoPassed;
-    case "assisted":
-      return assistedPassed;
-    case "manual":
-      return manual !== null;
-    case "fail":
-      return auto.kind === "fail" || manual?.kind === "fail";
-    case "undetermined":
-      return (
-        (auto.kind === "undetermined" ||
-          auto.kind === "cli_paused" ||
-          auto.kind === "invalid" ||
-          auto.kind === "none") &&
-        manual === null
-      );
-    case "out_of_scope":
-      return auto.kind === "out_of_scope" && manual === null;
-  }
+  return primaryOutcomeCategory(autoRow, manualRow) === filter;
 }

@@ -102,9 +102,9 @@ describe("Phase 3 — Assisted track ('Corre con ajustes') & canonical report", 
       rankToolGroup({ level: "available", verdict: "undetermined" }, manualPass),
     ).toBeGreaterThan(rankToolGroup(autoFail, null));
 
-    expect(matchesCatalogFilter("verified", autoAdjusted, null)).toBe(true);
     expect(matchesCatalogFilter("assisted", autoAdjusted, null)).toBe(true);
     expect(matchesCatalogFilter("auto", autoAdjusted, null)).toBe(false);
+    expect(matchesCatalogFilter("manual_pass", autoAdjusted, null)).toBe(false);
     expect(matchesCatalogFilter("undetermined", autoAdjusted, null)).toBe(false);
   });
 

@@ -44,6 +44,7 @@ import { InlineCodeText } from "@/components/verified/report/inline-code";
 import { ownerIssueUrl } from "@/lib/verified/trial-next-steps";
 import { LOG_LEGS } from "@/lib/verified/log-files";
 import { ManualReviewCard } from "./manual-review-card";
+import { PublishTrialCard } from "./publish-trial-card";
 import { actionableDiagnostics, getDiagnosticText } from "./report/findings";
 import { VerifiedReportBody, type ReportLog, type ExtraGateRow } from "./report/verified-report-body";
 
@@ -654,6 +655,15 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
             }
             strictDockerfile={status?.recipe?.dockerfile}
             repoDockerfile={repoDockerfile}
+          />
+          <PublishTrialCard
+            trialId={id}
+            eligibility={status?.publishEligibility}
+            existingPublishedHref={
+              status?.existing?.auto
+                ? status.existing.auto.href || status.existing.href
+                : null
+            }
           />
           <p className="mb-10 flex flex-wrap gap-4 px-4 text-base">
             {status?.runUrl && (

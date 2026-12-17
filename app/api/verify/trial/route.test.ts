@@ -4,7 +4,6 @@ import { POST as approve } from "../approve/route";
 import { GET as savedConfigurations, POST as autoConfig } from "../autoconfig/route";
 import { GET as repoContext } from "../repo-context/route";
 import { POST as submitRecipe } from "../submit/route";
-import { POST as publishTrial } from "./publish/route";
 import { POST as startTrial } from "./route";
 
 vi.mock("jsonwebtoken", () => ({ default: { sign: () => "test-app-jwt" } }));
@@ -45,7 +44,6 @@ describe("Verified recipe retirement", () => {
       repoContext(),
       submitRecipe(),
       approve(),
-      publishTrial(),
     ]);
     for (const reply of replies) {
       expect(reply.status).toBe(410);

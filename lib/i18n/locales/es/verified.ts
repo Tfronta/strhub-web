@@ -1171,6 +1171,7 @@ export default {
         user: "alguien intentando correrla",
       },
       cta: "Iniciar la prueba",
+      rerunAnywayCta: "Volver a ejecutar desde cero igualmente",
       starting: "Iniciando…",
       howItWorks: "Qué pasa",
       steps: {
@@ -1383,6 +1384,20 @@ export default {
         "Evaluación automática e independiente de ejecución reproducible. Evalúa si la herramienta instala, corre de punta a punta y produce salida estructuralmente válida en un entorno estandarizado.",
       scope2:
         "No es una validación analítica. La exactitud de los genotipos, la concordancia, la aptitud forense y el cumplimiento regulatorio quedan fuera de alcance.",
+      publishCard: {
+        eyebrow: "CORRIDA PRIVADA DE 30 DÍAS · ARCHIVO PÚBLICO OPCIONAL",
+        title: "¿Publicar este resultado en el catálogo de STRhub Verified?",
+        body: "Las pruebas son privadas por 30 días por defecto para que los autores puedan ajustar su documentación con tranquilidad. Cuando quieras dejar constancia pública de este commit (haya pasado, se haya detenido con error o le falten pasos), podés publicar su informe web permanente y su PDF en el catálogo sin volver a correr el contenedor.",
+        publishCta: "Publicar en el catálogo público",
+        keepPrivateCta: "Mantener privado (30 días)",
+        keptPrivateNote: "Mantenido como prueba privada por 30 días.",
+        publishLaterLink: "Publicar en el catálogo público",
+        publishing: "Publicando informe permanente y PDF en el catálogo (unos 15 segundos)...",
+        publishedTitle: "Publicado en el catálogo de STRhub Verified",
+        publishedBody: "Este commit ya cuenta con su informe público permanente y PDF en el catálogo, evitando re-ejecuciones innecesarias.",
+        openPublishedCta: "Abrir informe permanente",
+        errorGeneric: "No se pudo publicar el informe en este momento. Intentá nuevamente en unos instantes.",
+      },
     },
     check: {
       title: "¿Es mi entorno, o la herramienta?",

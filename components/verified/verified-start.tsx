@@ -124,15 +124,26 @@ export function ExistingEvaluationBanner({
             size="sm"
           />
           <div className="flex flex-wrap items-center gap-3 pt-0.5">
-            <Link
-              href={match.href}
-              className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
-            >
-              {match.manual
-                ? t("verified.start.existing.viewReportAndGuide")
-                : t("verified.start.existing.viewReport")}
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+            {isExactCommit ? (
+              <Button asChild size="sm">
+                <Link href={match.href}>
+                  {match.manual
+                    ? t("verified.start.existing.viewReportAndGuide")
+                    : t("verified.start.existing.viewReport")}
+                  <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                </Link>
+              </Button>
+            ) : (
+              <Link
+                href={match.href}
+                className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+              >
+                {match.manual
+                  ? t("verified.start.existing.viewReportAndGuide")
+                  : t("verified.start.existing.viewReport")}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            )}
             {match.manual && match.manual.href !== match.href && (
               <Link
                 href={match.manual.href}
@@ -395,9 +406,17 @@ export function VerifiedStart({
         )}
 
         <div className="flex flex-wrap items-center gap-4">
-          <Button type="submit" disabled={busy || !repo.trim()}>
+          <Button
+            type="submit"
+            variant={resolved?.existing ? "outline" : "default"}
+            disabled={busy || !repo.trim()}
+          >
             {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            {busy ? t("verified.start.starting") : t("verified.start.cta")}
+            {busy
+              ? t("verified.start.starting")
+              : resolved?.existing
+                ? t("verified.start.rerunAnywayCta")
+                : t("verified.start.cta")}
           </Button>
           <p className="text-sm text-muted-foreground">{t("verified.start.noPublish")}</p>
         </div>

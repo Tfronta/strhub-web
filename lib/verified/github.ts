@@ -21,6 +21,8 @@ export const ENGINE_REPO =
 export const ENGINE_BRANCH = process.env.VERIFIED_ENGINE_BRANCH || "main";
 export const WORKFLOW_FILE =
   process.env.VERIFIED_WORKFLOW_FILE || "verify.yml";
+export const PROMOTE_WORKFLOW_FILE =
+  process.env.VERIFIED_PROMOTE_WORKFLOW_FILE || "promote_trial.yml";
 
 export class GitHubConfigError extends Error {}
 
@@ -362,6 +364,38 @@ export interface WorkflowRun {
   html_url: string;
   created_at: string;
   run_started_at?: string;
+}
+
+/** Find a completed or running trial-promotion workflow run by trial_id. */
+export async function findPromoteRunByTrialId(
+  trialId: string
+): Promise<WorkflowRun | null> {
+  const data = await gh<{ workflow_runs: WorkflowRun[] }>(
+    `/repos/${ENGINE_REPO}/actions/workflows/${PROMOTE_WORKFLOW_FILE}/runs?event=workflow_dispatch&per_page=30`
+  );
+  const match = data.workflow_runs.find((r) => r.name?.includes(`[${trialId}]`));
+  return match ?? null;
+}
+
+/** Promote a completed 30-day trial artifact to gh-pages without re-running Docker. */
+export async function dispatchPromoteTrial({
+  trialId,
+}: {
+  trialId: string;
+}): Promise<void> {
+  assertWritable(`promote trial ${trialId}`);
+  await gh(
+    `/repos/${ENGINE_REPO}/actions/workflows/${PROMOTE_WORKFLOW_FILE}/dispatches`,
+    {
+      method: "POST",
+      body: JSON.stringify({
+        ref: ENGINE_BRANCH,
+        inputs: {
+          trial_id: trialId,
+        },
+      }),
+    }
+  );
 }
 
 /**

@@ -27,6 +27,7 @@ import {
 } from "./github";
 import type { VerifiedReport, VerifiedBlocker, VerifiedVerdict } from "@/types/verified";
 import type { ExistingCatalogMatch, PriorManualMatch } from "./existing-match";
+import type { PublishEligibilityResult } from "./publish-eligibility";
 
 export const TRIAL_ROLES = ["owner", "reviewer", "user"] as const;
 export type TrialRole = (typeof TRIAL_ROLES)[number];
@@ -86,6 +87,8 @@ export interface TrialStatus {
   priorManual?: PriorManualMatch | null;
   /** Full published manual verification report for this exact commit, when available. */
   manualReport?: VerifiedReport | null;
+  /** Opt-in public catalogue eligibility for this completed trial, evaluated against live index.json. */
+  publishEligibility?: PublishEligibilityResult | null;
 }
 
 /** Trial dispatch ids are distinguishable from verification ones (sv_…). */

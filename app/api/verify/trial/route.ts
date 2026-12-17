@@ -13,6 +13,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getVerifiedIndex } from "@/lib/verified";
 import { findExistingCommitMatch, findPriorManualMatch } from "@/lib/verified/existing-match";
+import { checkPublishEligibility } from "@/lib/verified/publish-eligibility";
 import { repoSlugOf } from "@/lib/verified/repo-url";
 import { githubRepoUrl, SHA_OR_TAG } from "@/lib/verified/submission";
 import {
@@ -121,26 +122,34 @@ export async function GET(request: NextRequest) {
     const status = await getTrial(id);
     let existing = null;
     let priorManual = null;
-    if (status.state === "completed" && status.report?.source?.repo) {
-      const slug = repoSlugOf(status.report.source.repo);
-      const sha = status.report.source.ref_resolved ?? status.report.source.ref ?? "";
-      if (slug && sha) {
-        try {
-          const index = await getVerifiedIndex({ fresh: false });
+    let publishEligibility = null;
+    if (status.state === "completed" && status.report) {
+      const slug = status.report.source?.repo ? repoSlugOf(status.report.source.repo) : null;
+      const sha = status.report.source?.ref_resolved ?? status.report.source?.ref ?? "";
+      let index = null;
+      try {
+        index = await getVerifiedIndex({ fresh: false });
+        if (slug && sha) {
           existing = findExistingCommitMatch(index, slug, sha);
           if (!existing?.manual) {
             priorManual = findPriorManualMatch(index, slug, sha);
           }
-        } catch {
-          // Non-blocking lookup: never break trial polling if index fetch fails.
         }
+      } catch {
+        // Non-blocking lookup: never break trial polling if index fetch fails.
       }
+      publishEligibility = checkPublishEligibility({
+        report: status.report,
+        recipe: status.recipe,
+        index,
+      });
     }
     return NextResponse.json({
       ok: true,
       ...status,
       ...(existing ? { existing } : {}),
       ...(priorManual ? { priorManual } : {}),
+      ...(publishEligibility ? { publishEligibility } : {}),
     });
   } catch (e) {
     if (e instanceof GitHubConfigError) {

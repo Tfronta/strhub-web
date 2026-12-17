@@ -1171,6 +1171,7 @@ export default {
         user: "trying to run it",
       },
       cta: "Start the test run",
+      rerunAnywayCta: "Re-run from scratch anyway",
       starting: "Starting…",
       howItWorks: "What happens",
       steps: {
@@ -1381,8 +1382,22 @@ export default {
       scopeTitle: "Scope of this report",
       scope1:
         "Independent automated evaluation of reproducible execution. It checks whether the tool installs, runs end-to-end, and produces structurally valid output in a standardized environment.",
-      scope2:
+        scope2:
         "This is not an analytical validation. Genotype accuracy, concordance, forensic suitability, and regulatory compliance are out of scope.",
+      publishCard: {
+        eyebrow: "PRIVATE 30-DAY RUN · OPTIONAL PUBLIC ARCHIVE",
+        title: "Publish this result to the STRhub Verified catalogue?",
+        body: "Test runs stay private for 30 days by default so authors can iterate freely. When you are ready to archive this commit (whether it passed, stopped with an error, or paused on missing steps), you can publish its permanent web report and PDF to the public catalogue without re-running the container.",
+        publishCta: "Publish to public catalogue",
+        keepPrivateCta: "Keep private (30 days)",
+        keptPrivateNote: "Kept as a private 30-day test run.",
+        publishLaterLink: "Publish to public catalogue",
+        publishing: "Publishing permanent report and PDF to the catalogue (around 15 seconds)...",
+        publishedTitle: "Published in the STRhub Verified catalogue",
+        publishedBody: "This commit now has a permanent public report and PDF in the catalogue, helping others avoid redundant re-runs.",
+        openPublishedCta: "Open permanent report",
+        errorGeneric: "Could not publish this report right now. Please try again in a moment.",
+      },
     },
     check: {
       title: "Is it my setup, or the tool?",

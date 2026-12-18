@@ -67,4 +67,21 @@ describe("STRhub Verified site integration", () => {
       expect(entry?.title, lang).toBe("STRhub Verified");
     }
   });
+
+  it("defines academic citation and non-redundant footer labels in all three languages", () => {
+    for (const lang of langs) {
+      expect(translate(lang, "about.citation.reference"), lang).toContain(
+        "10.1007/s00414-026-04056-w"
+      );
+      expect(translate(lang, "about.citation.reference"), lang).toContain(
+        "International Journal of Legal Medicine"
+      );
+      expect(translate(lang, "home.footer.citeJournal"), lang).toBe(
+        "International Journal of Legal Medicine (2026)"
+      );
+      expect(translate(lang, "home.explore.datasets.title"), lang).not.toBe(
+        "home.explore.datasets.title"
+      );
+    }
+  });
 });

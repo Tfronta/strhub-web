@@ -63,6 +63,16 @@ about: {
   github: "GitHub",
   twitter: "Twitter",
   collaboration: "Colaboração",
+  citation: {
+    label: "Como citar o STRhub",
+    intro:
+      "Se você utilizar o STRhub em sua pesquisa, estudos de validação ou ensino, por favor cite nossa publicação científica:",
+    reference:
+      "Frontanilla, T. S., Kobachuk, L. d'A. G., Ayala, J., Mendes-Junior, C. T. (2026). STRhub: an open-access educational platform for CE and NGS STR data exploration in forensic genetics. International Journal of Legal Medicine. https://doi.org/10.1007/s00414-026-04056-w",
+    copy: "Copiar citação",
+    copied: "Copiada",
+    readPaper: "Ver artigo",
+  },
   collaborationText:
     "O STRhub é um projeto de código aberto. Damos as boas-vindas a contribuições de pesquisadores, desenvolvedores e instituições de todo o mundo.",
   contribute: "Contribuir",

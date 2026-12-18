@@ -3,21 +3,19 @@
 import type React from "react";
 
 import {
-  Search,
-  Database,
+  ArrowRight,
   BarChart3,
-  FileText,
-  Eye,
-  Globe2,
   BookOpen,
-  Users,
-  Wrench,
-  Heart,
-  Layers,
-  Beaker,
+  Database,
+  Eye,
+  FileText,
   Grid3x3,
+  Layers,
+  Search,
   ShieldCheck,
+  Wrench,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -30,6 +28,115 @@ import { useLanguage } from "@/contexts/language-context";
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+
+type ExploreModule = {
+  id: string;
+  href: string;
+  icon: LucideIcon;
+  titleKey: string;
+  descriptionKey: string;
+};
+
+const CORE_3X3_MODULES: ExploreModule[] = [
+  {
+    id: "catalog",
+    href: "/catalog",
+    icon: Database,
+    titleKey: "home.explore.catalog.title",
+    descriptionKey: "home.explore.catalog.description",
+  },
+  {
+    id: "mixProfiles",
+    href: "/mix-profiles",
+    icon: Layers,
+    titleKey: "home.explore.mixProfiles.title",
+    descriptionKey: "home.explore.mixProfiles.description",
+  },
+  {
+    id: "motifExplorer",
+    href: "/tools/str-motif-explorer",
+    icon: Grid3x3,
+    titleKey: "home.explore.motifExplorer.title",
+    descriptionKey: "home.explore.motifExplorer.description",
+  },
+  {
+    id: "verified",
+    href: "/verified",
+    icon: ShieldCheck,
+    titleKey: "home.explore.verified.title",
+    descriptionKey: "home.explore.verified.description",
+  },
+  {
+    id: "datasets",
+    href: "/datasets",
+    icon: BarChart3,
+    titleKey: "home.explore.datasets.title",
+    descriptionKey: "home.explore.datasets.description",
+  },
+  {
+    id: "tools",
+    href: "/tools",
+    icon: Wrench,
+    titleKey: "home.explore.tools.title",
+    descriptionKey: "home.explore.tools.description",
+  },
+  {
+    id: "basics",
+    href: "/basics",
+    icon: BookOpen,
+    titleKey: "home.explore.basics.title",
+    descriptionKey: "home.explore.basics.description",
+  },
+  {
+    id: "igvViewer",
+    href: "/tools/igv-viewer",
+    icon: Eye,
+    titleKey: "home.explore.igvViewer.title",
+    descriptionKey: "home.explore.igvViewer.description",
+  },
+  {
+    id: "fastaGenerator",
+    href: "/tools/fasta-generator",
+    icon: FileText,
+    titleKey: "home.explore.fastaGenerator.title",
+    descriptionKey: "home.explore.fastaGenerator.description",
+  },
+];
+
+function UniformCard({
+  item,
+  t,
+}: {
+  item: ExploreModule;
+  t: (key: string) => string;
+}) {
+  return (
+    <Link href={item.href} className="block h-full">
+      <Card className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-0 bg-gradient-to-br from-card to-card/50 h-full">
+        <CardHeader className="h-full flex flex-col justify-start">
+          <div className="flex items-start justify-between mb-4">
+            <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center shrink-0">
+              <item.icon
+                className="h-6 w-6 text-primary-foreground"
+                aria-hidden
+              />
+            </div>
+            <ArrowRight
+              className="h-4 w-4 mt-1 text-muted-foreground/30 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-primary"
+              aria-hidden
+            />
+          </div>
+          <CardTitle className="group-hover:text-primary transition-colors">
+            {t(item.titleKey)}
+          </CardTitle>
+          <CardDescription className="leading-relaxed">
+            {t(item.descriptionKey)}
+          </CardDescription>
+        </CardHeader>
+      </Card>
+    </Link>
+  );
+}
 
 export default function HomePageClient() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -44,7 +151,7 @@ export default function HomePageClient() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="flex flex-col bg-background">
       {/* Hero Section */}
       <section className="relative py-20 px-4 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-accent/5 to-secondary/10" />
@@ -84,268 +191,20 @@ export default function HomePageClient() {
         </div>
       </section>
 
-      {/* Explore STRhub Section */}
+      {/* Explore STRhub: single uniform 3x3 grid */}
       <section className="py-16 px-4 bg-muted/30">
         <div className="container mx-auto">
           <h2 className="text-3xl font-bold text-center mb-12">
             {t("home.exploreSectionTitle")}
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* 1. Foundations */}
-            <Link href="/basics">
-              <Card className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-0 bg-gradient-to-br from-card to-card/50 h-full">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                    <BookOpen className="h-6 w-6 text-primary-foreground" />
-                  </div>
-                  <CardTitle>{t("home.explore.basics.title")}</CardTitle>
-                  <CardDescription>
-                    {t("home.explore.basics.description")}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-            </Link>
 
-            {/* 2. Catalog */}
-            <Link href="/catalog">
-              <Card className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-0 bg-gradient-to-br from-card to-card/50 h-full">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                    <Database className="h-6 w-6 text-primary-foreground" />
-                  </div>
-                  <CardTitle>{t("home.explore.catalog.title")}</CardTitle>
-                  <CardDescription>
-                    {t("home.explore.catalog.description")}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-            </Link>
-
-            {/* 3. Mix Profiles - NEW */}
-            <Link href="/mix-profiles">
-              <Card className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-0 bg-gradient-to-br from-card to-card/50 h-full">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                    <Layers className="h-6 w-6 text-primary-foreground" />
-                  </div>
-                  <CardTitle>{t("home.explore.mixProfiles.title")}</CardTitle>
-                  <CardDescription>
-                    {t("home.explore.mixProfiles.description")}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-            </Link>
-
-            {/* 4. Tools & Pipelines */}
-            <Link href="/tools">
-              <Card className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-0 bg-gradient-to-br from-card to-card/50 h-full">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                    <Wrench className="h-6 w-6 text-primary-foreground" />
-                  </div>
-                  <CardTitle>{t("home.explore.tools.title")}</CardTitle>
-                  <CardDescription>
-                    {t("home.explore.tools.description")}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-            </Link>
-
-            {/* 5. STRhub Verified */}
-            <Link href="/verified">
-              <Card className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-0 bg-gradient-to-br from-card to-card/50 h-full">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                    <ShieldCheck className="h-6 w-6 text-primary-foreground" />
-                  </div>
-                  <CardTitle>{t("home.explore.verified.title")}</CardTitle>
-                  <CardDescription>
-                    {t("home.explore.verified.description")}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-            </Link>
-
-            {/* 5. FASTA Generator */}
-            <Link href="/tools/fasta-generator">
-              <Card className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-0 bg-gradient-to-br from-card to-card/50 h-full">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                    <FileText className="h-6 w-6 text-primary-foreground" />
-                  </div>
-                  <CardTitle>
-                    {t("home.explore.fastaGenerator.title")}
-                  </CardTitle>
-                  <CardDescription>
-                    {t("home.explore.fastaGenerator.description")}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-            </Link>
-
-            {/* 6. IGV Viewer */}
-            <Link href="/tools/igv-viewer">
-              <Card className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-0 bg-gradient-to-br from-card to-card/50 h-full">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                    <Eye className="h-6 w-6 text-primary-foreground" />
-                  </div>
-                  <CardTitle>{t("home.explore.igvViewer.title")}</CardTitle>
-                  <CardDescription>
-                    {t("home.explore.igvViewer.description")}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-            </Link>
-
-            {/* 7. Projects */}
-            <Link href="/projects">
-              <Card className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-0 bg-gradient-to-br from-card to-card/50 h-full">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                    <Globe2 className="h-6 w-6 text-primary-foreground" />
-                  </div>
-                  <CardTitle>{t("home.explore.projects.title")}</CardTitle>
-                  <CardDescription>
-                    {t("home.explore.projects.description")}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-            </Link>
-
-            {/* 8. STR Motif Explorer */}
-            <Link href="/tools/str-motif-explorer">
-              <Card className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-0 bg-gradient-to-br from-card to-card/50 h-full">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                    <Grid3x3 className="h-6 w-6 text-primary-foreground" />
-                  </div>
-                  <CardTitle>{t("home.explore.motifExplorer.title")}</CardTitle>
-                  <CardDescription>
-                    {t("home.explore.motifExplorer.description")}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-            </Link>
-
-            {/* 9. About */}
-            <Link href="/about">
-              <Card className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-0 bg-gradient-to-br from-card to-card/50 h-full">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                    <Heart className="h-6 w-6 text-primary-foreground" />
-                  </div>
-                  <CardTitle>{t("home.explore.about.title")}</CardTitle>
-                  <CardDescription>
-                    {t("home.explore.about.description")}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-            </Link>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
+            {CORE_3X3_MODULES.map((item) => (
+              <UniformCard key={item.id} item={item} t={t} />
+            ))}
           </div>
         </div>
       </section>
-
-      {/* Platform Features */}
-      <section className="py-16 px-4">
-        <div className="container mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-12">
-            {t("home.featuresSectionTitle")}
-          </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* 1. Integrated STR Database */}
-            <Card className="group hover:shadow-lg transition-all duration-300 border-0 bg-gradient-to-br from-card to-card/50 h-full">
-              <CardHeader>
-                <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                  <Database className="h-6 w-6 text-primary-foreground" />
-                </div>
-                <CardTitle>
-                  {t("home.features.integratedDatabase.title")}
-                </CardTitle>
-                <CardDescription>
-                  {t("home.features.integratedDatabase.description")}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            {/* 2. Visualization Suite */}
-            <Card className="group hover:shadow-lg transition-all duration-300 border-0 bg-gradient-to-br from-card to-card/50 h-full">
-              <CardHeader>
-                <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                  <BarChart3 className="h-6 w-6 text-primary-foreground" />
-                </div>
-                <CardTitle>
-                  {t("home.features.visualizationSuite.title")}
-                </CardTitle>
-                <CardDescription>
-                  {t("home.features.visualizationSuite.description")}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            {/* 3. Mixture Simulation Engine */}
-            <Card className="group hover:shadow-lg transition-all duration-300 border-0 bg-gradient-to-br from-card to-card/50 h-full">
-              <CardHeader>
-                <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                  <Beaker className="h-6 w-6 text-primary-foreground" />
-                </div>
-                <CardTitle>
-                  {t("home.features.mixtureSimulation.title")}
-                </CardTitle>
-                <CardDescription>
-                  {t("home.features.mixtureSimulation.description")}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            {/* 4. FASTA & Metadata Generator */}
-            <Card className="group hover:shadow-lg transition-all duration-300 border-0 bg-gradient-to-br from-card to-card/50 h-full">
-              <CardHeader>
-                <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                  <FileText className="h-6 w-6 text-primary-foreground" />
-                </div>
-                <CardTitle>{t("home.features.fastaMetadata.title")}</CardTitle>
-                <CardDescription>
-                  {t("home.features.fastaMetadata.description")}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            {/* 5. Educational Resources */}
-            <Card className="group hover:shadow-lg transition-all duration-300 border-0 bg-gradient-to-br from-card to-card/50 h-full">
-              <CardHeader>
-                <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                  <BookOpen className="h-6 w-6 text-primary-foreground" />
-                </div>
-                <CardTitle>
-                  {t("home.features.educationalResources.title")}
-                </CardTitle>
-                <CardDescription>
-                  {t("home.features.educationalResources.description")}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            {/* 6. Community & Collaboration */}
-            <Link href="/about#get-involved">
-              <Card className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-0 bg-gradient-to-br from-card to-card/50 h-full">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                    <Users className="h-6 w-6 text-primary-foreground" />
-                  </div>
-                  <CardTitle>
-                    {t("home.features.communityCollaboration.title")}
-                  </CardTitle>
-                  <CardDescription>
-                    {t("home.features.communityCollaboration.description")}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-            </Link>
-          </div>
-        </div>
-      </section>
-
     </div>
   );
 }

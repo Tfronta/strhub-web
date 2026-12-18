@@ -9,6 +9,16 @@ about: {
     "The project aims to bridge analytical technologies, interpretation frameworks, and educational gaps by integrating STR information derived from both capillary electrophoresis (CE) and next-generation sequencing (NGS). STRhub provides reliable tools, curated datasets, and learning resources that support researchers, students, and laboratories worldwide in navigating the complexity of STR analysis.",
   missionP3:
     "Our goal is to foster a global, collaborative environment where knowledge, technology, and transparency come together to strengthen forensic genetics research and education.",
+  citation: {
+    label: "How to cite STRhub",
+    intro:
+      "If you use STRhub in your research, validation studies, or teaching, please cite our peer-reviewed publication:",
+    reference:
+      "Frontanilla, T. S., Kobachuk, L. d'A. G., Ayala, J., Mendes-Junior, C. T. (2026). STRhub: an open-access educational platform for CE and NGS STR data exploration in forensic genetics. International Journal of Legal Medicine. https://doi.org/10.1007/s00414-026-04056-w",
+    copy: "Copy citation",
+    copied: "Copied",
+    readPaper: "View article",
+  },
   team: "Our Team",
   teamP1:
     "STRhub is developed and led by **Dr. Tamara Frontanilla**.",

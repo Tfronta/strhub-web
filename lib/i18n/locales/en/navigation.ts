@@ -77,6 +77,11 @@ home: {
       description:
         "Browse STR markers with complete genomic context, population data, allele frequencies, variant structures and advanced analysis features.",
     },
+    datasets: {
+      title: "Frequencies and Datasets",
+      description:
+        "Explore population allele frequencies across cohorts and download tables in Excel, CSV, and JSON",
+    },
     mixProfiles: {
       title: "Mix Profiles",
       description: "Simulate, visualize, and compare STR mixture profiles for CE and NGS data",
@@ -157,6 +162,10 @@ home: {
     joinDiscussion: "Join the discussion",
     mission: "Advancing genetic research through collaborative science.",
     community: "Built for the global research community",
+    citeLabel: "How to cite STRhub:",
+    citeJournal: "International Journal of Legal Medicine (2026)",
+    referenceProjects: "Reference projects",
+    contactCollaborate: "Contact and collaborate",
   },
 },
 } as const

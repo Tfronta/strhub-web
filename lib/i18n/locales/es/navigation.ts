@@ -78,6 +78,11 @@ home: {
       description:
         "Explora marcadores STR con contexto genómico completo, datos poblacionales, frecuencias alélicas, estructuras variantes y herramientas avanzadas de análisis.",
     },
+    datasets: {
+      title: "Frecuencias y Datasets",
+      description:
+        "Explore frecuencias alélicas poblacionales por cohorte y descargue tablas en Excel, CSV y JSON",
+    },
     mixProfiles: {
       title: "Perfiles de Mezclas",
       description: "Simule, visualice y compare perfiles de mezclas STR para datos CE y NGS",
@@ -160,6 +165,10 @@ home: {
     mission:
       "Impulsando la investigación genética mediante ciencia colaborativa.",
     community: "Creado para la comunidad global de investigación",
+    citeLabel: "Cómo citar STRhub:",
+    citeJournal: "International Journal of Legal Medicine (2026)",
+    referenceProjects: "Proyectos de referencia",
+    contactCollaborate: "Contacto y colaboración",
   },
 },
 } as const

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { toolsDetailsData } from "./toolsDetailsData";
+import { buildToolCards } from "./toolsCatalogUi";
+import { buildSearchIndex } from "@/lib/searchIndex";
 import { translate, type Language } from "@/lib/translations";
 
 // STRspy README: long reads from ONT and PacBio; fastq (raw reads, usually ONT)
@@ -20,6 +22,49 @@ describe("STRspy profile", () => {
       expect(translate(lang, key), lang).not.toBe(key);
       expect(translate(lang, key), lang).toMatch(/PacBio/);
       expect(translate(lang, "marker.tools.strspy.notes"), lang).toMatch(/PacBio/);
+    }
+  });
+});
+
+describe("STRhub Verified site integration", () => {
+  const langs: Language[] = ["en", "es", "pt"];
+
+  it("keeps the brand label Verified in nav across all three languages", () => {
+    for (const lang of langs) {
+      expect(translate(lang, "nav.verified"), lang).toBe("Verified");
+      expect(translate(lang, "home.explore.verified.title"), lang).toBe("STRhub Verified");
+      expect(translate(lang, "home.explore.verified.description"), lang).not.toBe(
+        "home.explore.verified.description"
+      );
+      expect(translate(lang, "tools.common.verifiedReport"), lang).not.toBe(
+        "tools.common.verifiedReport"
+      );
+    }
+  });
+
+  it("cross-links evaluated catalog tools to their published Verified reports", () => {
+    const cards = buildToolCards((key) => translate("en", key));
+    const linked = Object.fromEntries(
+      cards.filter((c) => c.verifiedReport).map((c) => [c.id, c.verifiedReport])
+    );
+    expect(linked).toEqual({
+      fdstools: "/verified/fdstools",
+      hipstr: "/verified/hipstr",
+      longtr: "/verified/longtr-ont",
+      strspy: "/verified/strspy-ont",
+      gangstr: "/verified/gangstr",
+      straitrazor: "/verified/straitrazor",
+      toastr: "/verified/toastr",
+      strkit: "/verified/strkit-ont",
+    });
+  });
+
+  it("registers STRhub Verified in the global search index in every language", () => {
+    for (const lang of langs) {
+      const items = buildSearchIndex((key) => translate(lang, key), lang);
+      const entry = items.find((item) => item.type === "page" && item.id === "verified");
+      expect(entry?.href, lang).toBe("/verified");
+      expect(entry?.title, lang).toBe("STRhub Verified");
     }
   });
 });

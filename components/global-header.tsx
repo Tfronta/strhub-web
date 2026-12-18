@@ -114,6 +114,7 @@ const NAV: NavEntry[] = [
       },
     ],
   },
+  { kind: "link", href: "/verified", labelKey: "nav.verified" },
   { kind: "link", href: "/mix-profiles", labelKey: "nav.mixProfiles" },
   { kind: "link", href: "/about", labelKey: "nav.about" },
 ];

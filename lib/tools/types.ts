@@ -32,6 +32,8 @@ export interface ToolCard {
   websiteLabel?: string;
   /** STRhub tutorial page for this tool. */
   tutorial?: string;
+  /** STRhub Verified report path for this tool. */
+  verifiedReport?: string;
 }
 
 /** NGS-only view for marker Tools tab. Not derived from frequency data. */

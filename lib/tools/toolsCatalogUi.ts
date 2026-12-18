@@ -68,6 +68,7 @@ export function buildToolCards(t: (key: string) => string): ToolCard[] {
       websiteLabel: t("tools.fdstools.buttons.website"),
       github: "https://github.com/Jerrythafast/FDSTools",
       publication: "https://doi.org/10.1016/j.fsigen.2016.11.007",
+      verifiedReport: "/verified/fdstools",
     },
     {
       id: "hipstr",
@@ -93,6 +94,7 @@ export function buildToolCards(t: (key: string) => string): ToolCard[] {
       // version, HipSTR-Web, both from its repository page.
       website: "https://github.com/HipSTR-UI/hipstr-ui",
       websiteLabel: t("tools.hipstr.buttons.ui"),
+      verifiedReport: "/verified/hipstr",
     },
     {
       id: "longtr",
@@ -112,6 +114,7 @@ export function buildToolCards(t: (key: string) => string): ToolCard[] {
       output: "bgzipped VCF",
       github: "https://github.com/gymrek-lab/LongTR",
       publication: "https://doi.org/10.1186/s13059-024-03319-2",
+      verifiedReport: "/verified/longtr-ont",
     },
     {
       id: "strspy",
@@ -131,6 +134,7 @@ export function buildToolCards(t: (key: string) => string): ToolCard[] {
       output: "TXT/TSV tables",
       github: "https://github.com/unique379r/strspy/tree/main",
       publication: "https://pubmed.ncbi.nlm.nih.gov/34837788/",
+      verifiedReport: "/verified/strspy-ont",
     },
     {
       id: "gangstr",
@@ -149,6 +153,7 @@ export function buildToolCards(t: (key: string) => string): ToolCard[] {
       output: "VCF",
       github: "https://github.com/gymreklab/GangSTR",
       publication: "https://pubmed.ncbi.nlm.nih.gov/31194863/",
+      verifiedReport: "/verified/gangstr",
     },
     {
       id: "straitrazor",
@@ -173,6 +178,7 @@ export function buildToolCards(t: (key: string) => string): ToolCard[] {
       websiteLabel: hasOnlineStraitRazor
         ? t("tools.straitrazor.buttons.online")
         : undefined,
+      verifiedReport: "/verified/straitrazor",
     },
     {
       id: "toastr",
@@ -191,6 +197,7 @@ export function buildToolCards(t: (key: string) => string): ToolCard[] {
       output: "Interactive allele calls and PDF reports",
       github: "https://github.com/labconowl/toastr",
       publication: "https://www.fsigenetics.com/article/S1872-4973(18)30063-2/fulltext",
+      verifiedReport: "/verified/toastr",
     },
     {
       id: "nanomnt",
@@ -229,6 +236,7 @@ export function buildToolCards(t: (key: string) => string): ToolCard[] {
       output: "Tabular (TSV/CSV/TXT)",
       github: "https://github.com/davidlougheed/strkit",
       publication: "https://doi.org/10.1101/2025.03.25.645269",
+      verifiedReport: "/verified/strkit-ont",
     },
     {
       id: "nastra",

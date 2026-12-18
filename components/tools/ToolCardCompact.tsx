@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, Github, FileText, GraduationCap } from "lucide-react";
+import { ExternalLink, Github, FileText, GraduationCap, ShieldCheck } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -206,6 +206,19 @@ export function ToolCardCompact({
                     </Link>
                   </Button>
                 )}
+                {card.verifiedReport && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="text-xs h-7 py-1.5 px-2.5"
+                    asChild
+                  >
+                    <Link href={card.verifiedReport}>
+                      <ShieldCheck className="h-3.5 w-3.5 mr-1" />
+                      {t("tools.common.verifiedReport")}
+                    </Link>
+                  </Button>
+                )}
                 {card.github && (
                   <Button
                     size="sm"
@@ -267,6 +280,14 @@ export function ToolCardCompact({
                   <Link href={card.tutorial}>
                     <GraduationCap className="h-4 w-4 mr-1" />
                     {t("tools.common.tutorial")}
+                  </Link>
+                </Button>
+              )}
+              {card.verifiedReport && (
+                <Button size="sm" variant="outline" asChild>
+                  <Link href={card.verifiedReport}>
+                    <ShieldCheck className="h-4 w-4 mr-1" />
+                    {t("tools.common.verifiedReport")}
                   </Link>
                 </Button>
               )}

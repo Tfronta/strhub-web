@@ -29,6 +29,7 @@ tools: {
     hideDetails: "Hide details",
     detailsNotCurated: "Details not yet curated.",
     tutorial: "Tutorial",
+    verifiedReport: "Verified report",
   },
   badges: {
     technology: {

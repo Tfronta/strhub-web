@@ -163,6 +163,13 @@ export function buildSearchIndex(t: (key: string) => string, language: Language 
       href: "/tools",
     },
     {
+      id: "verified",
+      title: t("home.explore.verified.title"),
+      description: t("home.explore.verified.description"),
+      tags: ["verified", "reproducibility", "audit", "docker", "validation", "ngs", "str"],
+      href: "/verified",
+    },
+    {
       id: "mix-profiles",
       title: t("nav.mixProfiles"),
       description: t("home.explore.mixProfiles.description"),

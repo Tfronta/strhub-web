@@ -16,6 +16,7 @@ import {
   Layers,
   Beaker,
   Grid3x3,
+  ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -145,6 +146,21 @@ export default function HomePageClient() {
                   <CardTitle>{t("home.explore.tools.title")}</CardTitle>
                   <CardDescription>
                     {t("home.explore.tools.description")}
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
+
+            {/* 5. STRhub Verified */}
+            <Link href="/verified">
+              <Card className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-0 bg-gradient-to-br from-card to-card/50 h-full">
+                <CardHeader>
+                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
+                    <ShieldCheck className="h-6 w-6 text-primary-foreground" />
+                  </div>
+                  <CardTitle>{t("home.explore.verified.title")}</CardTitle>
+                  <CardDescription>
+                    {t("home.explore.verified.description")}
                   </CardDescription>
                 </CardHeader>
               </Card>

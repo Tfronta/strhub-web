@@ -86,6 +86,11 @@ home: {
       description:
         "Tools and analysis workflows for STR marker genotyping and evaluation.",
     },
+    verified: {
+      title: "STRhub Verified",
+      description:
+        "Containerized reproducibility evaluation and audit reports for STR analysis software",
+    },
     fastaGenerator: {
       title: "FASTA Generator",
       description: "Simplified motif-based STR sequence constructs with GRCh38 reference flanks",

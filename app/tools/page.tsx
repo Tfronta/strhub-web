@@ -7,9 +7,15 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { ExternalLink, Github, Info, FileText, Filter, Eye, Dna, Search, GraduationCap } from "lucide-react";
+import { ExternalLink, Github, Info, FileText, Filter, Eye, Dna, Search, GraduationCap, ShieldCheck } from "lucide-react";
 
 const BUILT_IN_TOOLS = [
+  {
+    href: "/verified",
+    icon: ShieldCheck,
+    titleKey: "home.explore.verified.title",
+    descriptionKey: "home.explore.verified.description",
+  },
   {
     href: "/tools/igv-viewer",
     icon: Eye,
@@ -145,7 +151,7 @@ export default function ToolsPage() {
           <p className="text-sm text-muted-foreground mb-4">
             {t("tools.builtIn.description")}
           </p>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {BUILT_IN_TOOLS.map((tool) => (
               <Link key={tool.href} href={tool.href} className="group">
                 <Card className="h-full border-0 bg-gradient-to-br from-card to-card/50 transition-all duration-300 hover:shadow-lg hover:from-primary/5 hover:to-accent/5">

@@ -11,7 +11,7 @@ nav: {
   mixProfiles: "Mezclas",
   globalFrequencies: "Frecuencias Globales",
   datasets: "Datos",
-  verified: "Verificadas",
+  verified: "Verified",
   menu: {
     exploreFrequencies: "Explorar frecuencias",
     exploreFrequenciesDesc: "Gráficos por población y dataset",
@@ -86,6 +86,11 @@ home: {
       title: "Herramientas y Pipelines",
       description:
         "Herramientas y flujos de análisis para el genotipado y evaluación de marcadores STRs.",
+    },
+    verified: {
+      title: "STRhub Verified",
+      description:
+        "Evaluación de reproducibilidad en contenedores y reportes auditables para software de análisis STR",
     },
     fastaGenerator: {
       title: "Generador FASTA",

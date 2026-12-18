@@ -9,6 +9,7 @@ const FOOTER_LINKS = [
   { href: "/catalog", labelKey: "nav.catalog" },
   { href: "/datasets", labelKey: "nav.datasets" },
   { href: "/tools", labelKey: "nav.tools" },
+  { href: "/verified", labelKey: "nav.verified" },
   { href: "/mix-profiles", labelKey: "nav.mixProfiles" },
   { href: "/basics", labelKey: "nav.basics" },
   { href: "/about", labelKey: "nav.about" },

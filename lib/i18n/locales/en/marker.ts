@@ -408,6 +408,22 @@ marker: {
     kitPartialLegend:
       "Kit range does not cover the whole ISFG minimum range of this locus ({range}), according to the kit ranges in the FSSG. Bases of the minimum range outside a kit's range are not sequenced by that kit; bases filled in from the reference should be identified as such.",
     fssgNotesLabel: "Notes from the FSSG",
+    variantsLabel: "Known variants in the locus and its flanks (FSSG, {gnomad})",
+    variantsIntro:
+      "SNPs and indels the FSSG lists in its sheet \"Variant Frequencies\" for the ISFG minimum range and its flanks, with the alternate allele frequency in the five gnomAD population groups the FSSG gives. GRCh38 coordinates, forward strand; for an insertion, the two reference bases it falls between.",
+    variantColId: "rsID",
+    variantColPosition: "Position (GRCh38)",
+    variantColChange: "Reference>alternate",
+    variantColRegion: "Location",
+    variantColNote: "FSSG note",
+    variantRegion: {
+      before: "5′ flank",
+      minimum: "ISFG minimum range",
+      after: "3′ flank",
+    },
+    variantNoRs: "no rsID",
+    variantMinorOnly: "For this variant the FSSG gives only the minor allele frequency.",
+    variantNoFrequency: "The FSSG gives no frequencies for this variant.",
     ceEquivalentLabel: "CE equivalent of the GRCh38 reference (FSSG)",
     crossReferenceLabel: "Sequence given by reference in the FSSG",
     crossReferenceNote:

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { Grid3x3, Settings } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -26,6 +27,10 @@ import { MotifStructure } from "./components/MotifStructure";
 import { HARMONIZED_NOMENCLATURE } from "@/lib/nomenclatureHarmonization";
 import { InfoTip } from "@/components/InfoTip";
 import { useTrackEvent } from "@/hooks/use-track-event";
+import variantCounts from "@/data/fssg_variant_counts.json";
+import { fssgVariantsAnchor, markerIdOfFssgLocus } from "@/lib/fssgMarkerPages";
+
+const VARIANT_COUNTS = variantCounts.counts as Record<string, number>;
 
 // Read a nested string from the active locale, falling back to English.
 function useStrings() {
@@ -203,10 +208,10 @@ export default function MotifExplorerPage() {
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     {t("help.general")}
                   </p>
-                  <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                     {t("scientificNote")}
                   </p>
-                  <div className="mt-3 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                  <div className="mt-3 flex items-center justify-between gap-2 text-sm text-muted-foreground">
                     <span className="italic">
                       {t("sourceLabel")}:{" "}
                       {t("sourceValue")
@@ -217,7 +222,6 @@ export default function MotifExplorerPage() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="text-xs"
                       asChild
                     >
                       <a
@@ -252,7 +256,27 @@ export default function MotifExplorerPage() {
                       nomenclatureNote={nomenclatureNote}
                       referenceName={referenceNameOf(selectedMarkerId)}
                     />
-                    <div className="flex items-start gap-1.5 border-t pt-4 text-xs leading-relaxed text-muted-foreground">
+                    {VARIANT_COUNTS[selectedMarkerId] && markerIdOfFssgLocus(selectedMarkerId) ? (
+                      <div className="space-y-2 border-t pt-4">
+                        <h3 className="text-base font-semibold text-foreground">
+                          {t("variants.title")}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-muted-foreground">
+                          {t("variants.description")
+                            .replace("{count}", String(VARIANT_COUNTS[selectedMarkerId]))
+                            .replace("{marker}", selectedMarkerId)
+                            .replace("{gnomad}", variantCounts.gnomad)}
+                        </p>
+                        <Button variant="outline" size="sm" asChild>
+                          <Link
+                            href={`/marker/${markerIdOfFssgLocus(selectedMarkerId)}#${fssgVariantsAnchor(selectedMarkerId)}`}
+                          >
+                            {t("variants.button").replace("{marker}", selectedMarkerId)}
+                          </Link>
+                        </Button>
+                      </div>
+                    ) : null}
+                    <div className="flex items-start gap-1.5 border-t pt-4 text-sm leading-relaxed text-muted-foreground">
                       <span>{t("kits.note")}</span>
                       <InfoTip term="kitRange" />
                     </div>

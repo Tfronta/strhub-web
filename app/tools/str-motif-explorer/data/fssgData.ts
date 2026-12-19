@@ -1,8 +1,8 @@
 // FSSG-derived motif data for the STR Motif Explorer.
 //
-// Source: FSSG v6.1 (STRidER; distributed as FSSG_v6-1_beta.xlsx), sheet
-// "Common Locus Information". FSSG_SOURCE (lib/fssgSource.ts) holds the access
-// date and hash.
+// Source: FSSG v7.0 (STRidER; distributed as FSSG_v7.0.xlsx), sheet
+// "Common Locus Information", extracted by scripts/fssg-extract.py. FSSG_SOURCE
+// (lib/fssgSource.ts) holds the access date and hash.
 // Extracted per marker: the ISFG minimum range and full range (GRCh38, 1-based
 // inclusive), the CE equivalent, the STRNaming-formatted canonical bracketing
 // (2024 onward), the historical 2016-2023 bracketing, the reference sequence

@@ -1,6 +1,6 @@
 {
  "source": {
-  "fssg": "FSSG v6.1 (STRidER; distributed as FSSG_v6-1_beta.xlsx), sheet \"Common Locus Information\", column \"STRNaming Formatted ISFG Minimum Range for Common Alleles\": the first form listed, verbatim.",
+  "fssg": "FSSG v7.0 (STRidER; distributed as FSSG_v7.0.xlsx), sheet \"Common Locus Information\", column \"STRNaming Formatted ISFG Minimum Range for Common Alleles\": the first form listed, verbatim.",
   "use": "Shown as the repeat structure on marker pages and the Catalog for the markers the FSSG covers, instead of the STRbase motif in historical notation. Kept in sync with data/fssg_motif_data.json by lib/markerMotif.test.ts (the marker-to-FSSG-row mapping is lib/marker-summary.ts fssgFor; multi-copy loci use the first row that has its own template)."
  },
  "byMarker": {

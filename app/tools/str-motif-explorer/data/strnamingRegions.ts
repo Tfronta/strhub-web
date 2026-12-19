@@ -1,6 +1,6 @@
-// The repeat region STRidER marks in the FSSG grid row "STRNaming Bracketing of
-// ISFG Minimum Range" (cells left unnumbered between the -n..-1 and +1..+n
-// flank numbers), as offsets into the minimum-range sequence. Provenance in
+// The repeat region STRidER marks in the FSSG grid row "STRNaming Bracketing"
+// (the cells outlined in bold inside the ISFG minimum range), as offsets into
+// the minimum-range sequence. Provenance in
 // data/fssg_strnaming_regions.json. Used to say, per locus, whether the region
 // of the STRNaming name agrees with STRidER's grid.
 

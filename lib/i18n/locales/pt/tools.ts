@@ -567,7 +567,7 @@ motifExplorerPage: {
     title: "Configuração",
     markerLabel: "Marcador STR",
     emptyState: "Selecione um marcador no painel de configuração.",
-    unknownMarker: "\"{marker}\" não está entre os marcadores mostrados aqui (linhas da FSSG v6.1 com sequência própria), por isso é mostrado CSF1PO.",
+    unknownMarker: "\"{marker}\" não está entre os marcadores mostrados aqui (linhas da FSSG v7.0 com sequência própria), por isso é mostrado CSF1PO.",
   },
   help: {
     general:
@@ -600,7 +600,7 @@ motifExplorerPage: {
     variantIupac:
       "O FSSG marca esta posição como um SNP conhecido ({code} = {bases}).",
     variantFrequency:
-      "{rs}: frequência de {alt} entre {min} e {max} nos cinco grupos de populações do gnomAD v3.1.2 que o FSSG apresenta.",
+      "{rs}: frequência de {alt} entre {min} e {max} nos cinco grupos de populações do gnomAD v4.1.0 que o FSSG apresenta.",
     templateNote:
       "Modelo do STRidER para os alelos comuns deste locus, tal como aparece no FSSG. [n] indica um bloco cujo número de repetições varia entre alelos. Não é um nome de alelo: um nome STRNaming completo começa com o alelo CE (por exemplo CE13_) e indica o número de cada bloco, como no alelo de referência abaixo.",
     referenceNameLabel:
@@ -632,9 +632,9 @@ motifExplorerPage: {
     strnamingNote:
       "Os blocos e seus números são os do nome STRNaming 1.2.1 do alelo de referência indicado acima; o resto do ISFG minimum range é flanco.",
     gridAgrees:
-      "Esta região repetitiva é exatamente a que o STRidER marca na linha do FSSG \"STRNaming Bracketing of ISFG Minimum Range\".",
+      "Esta região repetitiva é exatamente a que o STRidER marca na linha do FSSG \"STRNaming Bracketing\".",
     gridDiffers:
-      "A linha do FSSG \"STRNaming Bracketing of ISFG Minimum Range\" do STRidER marca as posições {grid} do minimum range como região repetitiva, enquanto o nome STRNaming cobre as posições {name}.",
+      "A linha do FSSG \"STRNaming Bracketing\" do STRidER marca as posições {grid} do minimum range como região repetitiva, enquanto o nome STRNaming cobre as posições {name}.",
     noFlank5:
       "Em {marker} o ISFG minimum range começa na primeira base da região repetitiva; não há flanco 5' dentro do intervalo.",
     noFlank3:
@@ -644,6 +644,12 @@ motifExplorerPage: {
     hoverHint:
       "Passe o cursor ou toque em um bloco do nome ou da sequência: ele se ilumina nos dois.",
     detailsSummary: "Fontes e notas",
+  },
+  variants: {
+    title: "Variantes conhecidas (FSSG)",
+    description:
+      "O FSSG lista {count} SNPs e indels para {marker} no seu minimum range e nos seus flancos, com as suas frequências do {gnomad}. As variantes acima são apenas as que os modelos do STRidER nomeiam; a tabela completa está na página do marcador.",
+    button: "Ver a tabela de variantes de {marker}",
   },
   kits: {
     note: "Muitos kits MPS sequenciam uma janela mais ampla que o ISFG minimum range, mas nem todos o cobrem por completo, então compare cada intervalo de kit com o minimum range. A saída bruta pode parecer maior ou menor, enquanto os nomes sobre o minimum range permanecem comparáveis.",

@@ -1,16 +1,16 @@
 {
  "source": {
-  "fssg": "FSSG v6.1 (STRidER; distributed as FSSG_v6-1_beta.xlsx, SHA-256 acf2fa7f16e911474152e52654e77c160d7b34f3d7a72e158def303fff9449e1), sheets 'Common Use A-STRs' and 'Common Use XY-STRs', row 'STRNaming Bracketing of ISFG Minimum Range'.",
-  "fields": "start/end: 0-based, end-exclusive offsets into the ISFG minimum-range sequence of the cells STRidER leaves unnumbered in that row (the repeat region); the numbered cells around them are the flanks (-n..-1 and +1..+n). sheet/row locate the grid row (1-based Excel row).",
-  "generated": "2026-10-04",
+  "fssg": "FSSG v7.0 (STRidER; distributed as FSSG_v7.0.xlsx), SHA-256 e258ed7a56cf207ad26dc211a825eb02192828a2685b755f1cf0cbd62b909fa9, sheets 'Common Use A-STRs' and 'Common Use XY-STRs', row 'STRNaming Bracketing'.",
+  "fields": "start/end: 0-based, end-exclusive offsets into the ISFG minimum-range sequence, from the first to the last cell STRidER outlines in bold in that row inside the minimum range (the FSSG Read Me: bold outlining marks the sequence included in STRNaming bracketing when the ISFG minimum range is input). sheet/row locate the grid row (1-based Excel row).",
+  "generated": "2026-12-19",
   "flankIupac": "Row 'Flanking SNP IUPAC codes' of the same grids: the IUPAC code STRidER writes over a flank base inside the ISFG minimum range, keyed by the flank position used in STRNaming variant suffixes (-n..-1 before the repeat region of the reference name, +1..+n after it).",
-  "templateVariantFrequencies": "FSSG sheet 'Variant Frequencies' (gnomAD v3.1.2): for template variants that match a substitution row exactly (same coordinate, reference and alternate base), the rsID and the alternate-allele frequency in the five gnomAD population groups the FSSG lists. When the FSSG gives only one set of five values (minor allele frequency) and does not note that the reference allele is the minor allele, those values are the alternate-allele frequencies."
+  "templateVariantFrequencies": "FSSG sheet 'Variant Frequencies' (gnomAD v4.1.0): for template variants that match a substitution row exactly (same coordinate, reference and alternate base), the rsID and the alternate-allele frequency in the five gnomAD population groups the FSSG lists. When the FSSG gives only one set of five values (minor allele frequency), those values are the alternate-allele frequencies."
  },
  "regions": {
   "D1S1677": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 11,
+    "row": 10,
     "start": 4,
     "end": 72
    }
@@ -26,7 +26,7 @@
   "TPOX": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 35,
+    "row": 36,
     "start": 4,
     "end": 36
    }
@@ -34,7 +34,7 @@
   "D2S441": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 47,
+    "row": 49,
     "start": 4,
     "end": 52
    }
@@ -42,7 +42,7 @@
   "D2S1776": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 59,
+    "row": 62,
     "start": 4,
     "end": 48
    }
@@ -50,7 +50,7 @@
   "D2S1338": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 71,
+    "row": 75,
     "start": 4,
     "end": 96
    }
@@ -58,7 +58,7 @@
   "D3S1358": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 83,
+    "row": 88,
     "start": 4,
     "end": 68
    }
@@ -66,7 +66,7 @@
   "D3S4529": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 95,
+    "row": 101,
     "start": 10,
     "end": 62
    }
@@ -74,7 +74,7 @@
   "D4S2408": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 107,
+    "row": 114,
     "start": 4,
     "end": 40
    }
@@ -82,7 +82,7 @@
   "FGA": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 119,
+    "row": 127,
     "start": 0,
     "end": 92
    }
@@ -90,7 +90,7 @@
   "D5S2800": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 131,
+    "row": 140,
     "start": 5,
     "end": 65
    }
@@ -98,7 +98,7 @@
   "D5S818": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 143,
+    "row": 153,
     "start": 5,
     "end": 49
    }
@@ -106,7 +106,7 @@
   "CSF1PO": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 155,
+    "row": 166,
     "start": 7,
     "end": 59
    }
@@ -114,7 +114,7 @@
   "SE33": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 167,
+    "row": 179,
     "start": 19,
     "end": 157
    }
@@ -122,7 +122,7 @@
   "D6S1043": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 179,
+    "row": 192,
     "start": 4,
     "end": 52
    }
@@ -130,7 +130,7 @@
   "D6S474": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 191,
+    "row": 205,
     "start": 5,
     "end": 73
    }
@@ -138,7 +138,7 @@
   "D7S820": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 203,
+    "row": 218,
     "start": 5,
     "end": 77
    }
@@ -146,7 +146,7 @@
   "D8S1179": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 215,
+    "row": 231,
     "start": 4,
     "end": 56
    }
@@ -154,7 +154,7 @@
   "D9S1122": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 227,
+    "row": 244,
     "start": 6,
     "end": 62
    }
@@ -162,7 +162,7 @@
   "D10S1248": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 239,
+    "row": 257,
     "start": 5,
     "end": 57
    }
@@ -170,7 +170,7 @@
   "TH01": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 251,
+    "row": 270,
     "start": 4,
     "end": 32
    }
@@ -178,7 +178,7 @@
   "vWA": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 263,
+    "row": 283,
     "start": 4,
     "end": 92
    }
@@ -186,7 +186,7 @@
   "D12S391": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 275,
+    "row": 296,
     "start": 8,
     "end": 84
    }
@@ -194,7 +194,7 @@
   "D12ATA63": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 287,
+    "row": 309,
     "start": 4,
     "end": 43
    }
@@ -202,7 +202,7 @@
   "D13S317": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 299,
+    "row": 322,
     "start": 4,
     "end": 68
    }
@@ -210,7 +210,7 @@
   "D14S1434": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 311,
+    "row": 335,
     "start": 4,
     "end": 56
    }
@@ -218,7 +218,7 @@
   "Penta E": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 323,
+    "row": 348,
     "start": 4,
     "end": 29
    }
@@ -226,7 +226,7 @@
   "D16S539": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 335,
+    "row": 361,
     "start": 4,
     "end": 48
    }
@@ -234,7 +234,7 @@
   "D17S1301": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 347,
+    "row": 374,
     "start": 4,
     "end": 52
    }
@@ -242,7 +242,7 @@
   "D18S51": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 359,
+    "row": 387,
     "start": 5,
     "end": 94
    }
@@ -250,7 +250,7 @@
   "D19S433": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 371,
+    "row": 400,
     "start": 22,
     "end": 74
    }
@@ -258,7 +258,7 @@
   "D20S482": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 383,
+    "row": 413,
     "start": 4,
     "end": 60
    }
@@ -266,7 +266,7 @@
   "D21S11": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 395,
+    "row": 426,
     "start": 4,
     "end": 133
    }
@@ -274,7 +274,7 @@
   "Penta D": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 407,
+    "row": 439,
     "start": 11,
     "end": 90
    }
@@ -282,7 +282,7 @@
   "D22S1045": [
    {
     "sheet": "Common Use A-STRs",
-    "row": 419,
+    "row": 452,
     "start": 4,
     "end": 55
    }
@@ -290,7 +290,7 @@
   "DYS393": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 11,
+    "row": 10,
     "start": 4,
     "end": 52
    }
@@ -306,7 +306,7 @@
   "DYS456": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 33,
+    "row": 34,
     "start": 4,
     "end": 64
    }
@@ -314,7 +314,7 @@
   "DYS570": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 44,
+    "row": 46,
     "start": 4,
     "end": 72
    }
@@ -322,7 +322,7 @@
   "DYS576": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 55,
+    "row": 58,
     "start": 4,
     "end": 72
    }
@@ -330,7 +330,7 @@
   "DYS522": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 66,
+    "row": 70,
     "start": 4,
     "end": 44
    }
@@ -338,7 +338,7 @@
   "DYS458": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 77,
+    "row": 82,
     "start": 8,
     "end": 72
    }
@@ -346,7 +346,7 @@
   "DYS481": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 88,
+    "row": 106,
     "start": 9,
     "end": 75
    }
@@ -354,7 +354,7 @@
   "DYS627": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 99,
+    "row": 118,
     "start": 6,
     "end": 116
    }
@@ -362,7 +362,7 @@
   "DYS19": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 110,
+    "row": 130,
     "start": 2,
     "end": 70
    }
@@ -370,7 +370,7 @@
   "DYS391": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 121,
+    "row": 142,
     "start": 6,
     "end": 58
    }
@@ -378,7 +378,7 @@
   "DYS635": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 132,
+    "row": 154,
     "start": 4,
     "end": 96
    }
@@ -386,7 +386,7 @@
   "DYS437": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 143,
+    "row": 166,
     "start": 4,
     "end": 64
    }
@@ -394,7 +394,7 @@
   "DYS439": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 154,
+    "row": 178,
     "start": 4,
     "end": 52
    }
@@ -402,21 +402,15 @@
   "DYS389I": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 166,
-    "start": 1,
-    "end": 61
-   },
-   {
-    "sheet": "Common Use XY-STRs",
-    "row": 167,
-    "start": 1,
-    "end": 61
+    "row": 191,
+    "start": 0,
+    "end": 56
    }
   ],
   "DYS438": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 182,
+    "row": 209,
     "start": 4,
     "end": 64
    }
@@ -424,7 +418,7 @@
   "DYS612": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 193,
+    "row": 221,
     "start": 4,
     "end": 112
    }
@@ -432,7 +426,7 @@
   "DYS390": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 204,
+    "row": 233,
     "start": 4,
     "end": 108
    }
@@ -440,7 +434,7 @@
   "DYS643": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 215,
+    "row": 257,
     "start": 4,
     "end": 59
    }
@@ -448,7 +442,7 @@
   "DYS533": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 226,
+    "row": 269,
     "start": 4,
     "end": 52
    }
@@ -456,7 +450,7 @@
   "Y-GATA-H4": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 237,
+    "row": 281,
     "start": 4,
     "end": 52
    }
@@ -464,23 +458,23 @@
   "DYS385 b": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 248,
-    "start": 0,
+    "row": 293,
+    "start": 8,
     "end": 81
    }
   ],
   "DYS461": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 271,
-    "start": 9,
+    "row": 318,
+    "start": 8,
     "end": 52
    }
   ],
   "DYS549": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 282,
+    "row": 330,
     "start": 4,
     "end": 56
    }
@@ -488,7 +482,7 @@
   "DYS392": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 293,
+    "row": 342,
     "start": 4,
     "end": 43
    }
@@ -496,7 +490,7 @@
   "DYS448": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 304,
+    "row": 354,
     "start": 4,
     "end": 164
    }
@@ -504,7 +498,7 @@
   "DYF387S1 fragment 1": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 316,
+    "row": 367,
     "start": 0,
     "end": 148
    }
@@ -512,7 +506,7 @@
   "DXS10135": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 339,
+    "row": 392,
     "start": 9,
     "end": 101
    }
@@ -520,7 +514,7 @@
   "DXS8378": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 350,
+    "row": 404,
     "start": 6,
     "end": 46
    }
@@ -528,7 +522,7 @@
   "DXS7132": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 361,
+    "row": 416,
     "start": 4,
     "end": 60
    }
@@ -536,7 +530,7 @@
   "DXS10074": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 372,
+    "row": 428,
     "start": 4,
     "end": 91
    }
@@ -544,7 +538,7 @@
   "DXS10103": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 383,
+    "row": 440,
     "start": 14,
     "end": 86
    }
@@ -552,7 +546,7 @@
   "HPRTB": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 394,
+    "row": 452,
     "start": 18,
     "end": 74
    }
@@ -560,7 +554,7 @@
   "DXS7423": [
    {
     "sheet": "Common Use XY-STRs",
-    "row": 405,
+    "row": 464,
     "start": 4,
     "end": 72
    }
@@ -644,7 +638,7 @@
     "rs": "rs73801920",
     "alt": "A",
     "min": 0.0311,
-    "max": 0.0473,
+    "max": 0.0472,
     "populations": [
      "African/African American",
      "East Asian",
@@ -654,9 +648,9 @@
     ],
     "altFrequencies": [
      0.0336,
-     0.0473,
+     0.0472,
      0.0359,
-     0.0417,
+     0.0416,
      0.0311
     ],
     "fssgNote": null
@@ -666,8 +660,8 @@
    "-4C>T": {
     "rs": "rs9362477",
     "alt": "T",
-    "min": 0.3601,
-    "max": 0.6187,
+    "min": 0.3595,
+    "max": 0.619,
     "populations": [
      "African/African American",
      "East Asian",
@@ -676,11 +670,11 @@
      "South Asian"
     ],
     "altFrequencies": [
-     0.6187,
-     0.3601,
-     0.4357,
-     0.5025,
-     0.5237
+     0.619,
+     0.3595,
+     0.4356,
+     0.503,
+     0.5239
     ],
     "fssgNote": "Reference allele is minor allele"
    }

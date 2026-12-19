@@ -567,7 +567,7 @@ motifExplorerPage: {
     title: "Configuration",
     markerLabel: "STR marker",
     emptyState: "Please select a marker from the configuration panel.",
-    unknownMarker: "\"{marker}\" is not one of the markers shown here (FSSG v6.1 rows with their own sequence), so CSF1PO is shown.",
+    unknownMarker: "\"{marker}\" is not one of the markers shown here (FSSG v7.0 rows with their own sequence), so CSF1PO is shown.",
   },
   help: {
     general:
@@ -600,7 +600,7 @@ motifExplorerPage: {
     variantIupac:
       "The FSSG marks this position as a known SNP ({code} = {bases}).",
     variantFrequency:
-      "{rs}: {alt} frequency {min} to {max} across the five gnomAD v3.1.2 population groups in the FSSG.",
+      "{rs}: {alt} frequency {min} to {max} across the five gnomAD v4.1.0 population groups in the FSSG.",
     templateNote:
       "STRidER's template for the common alleles of this locus, as written in the FSSG. [n] marks a block whose repeat count varies between alleles. It is not an allele name: a full STRNaming name starts with the CE allele (for example CE13_) and gives the count of every block, as in the reference allele below.",
     referenceNameLabel:
@@ -632,9 +632,9 @@ motifExplorerPage: {
     strnamingNote:
       "Blocks and counts are those of the STRNaming 1.2.1 name of the reference allele shown above; the rest of the ISFG minimum range is flank.",
     gridAgrees:
-      "This repeat region is exactly the one STRidER marks in the FSSG row \"STRNaming Bracketing of ISFG Minimum Range\".",
+      "This repeat region is exactly the one STRidER marks in the FSSG row \"STRNaming Bracketing\".",
     gridDiffers:
-      "STRidER's FSSG row \"STRNaming Bracketing of ISFG Minimum Range\" marks positions {grid} of the minimum range as the repeat region, while the STRNaming name covers positions {name}.",
+      "STRidER's FSSG row \"STRNaming Bracketing\" marks positions {grid} of the minimum range as the repeat region, while the STRNaming name covers positions {name}.",
     noFlank5:
       "In {marker} the ISFG minimum range starts at the first base of the repeat region; there is no 5' flank inside the range.",
     noFlank3:
@@ -644,6 +644,12 @@ motifExplorerPage: {
     hoverHint:
       "Hover over or tap a block of the name or the sequence: it lights up in both.",
     detailsSummary: "Sources and notes",
+  },
+  variants: {
+    title: "Known variants (FSSG)",
+    description:
+      "The FSSG lists {count} SNPs and indels for {marker} in its minimum range and flanks, with their {gnomad} frequencies. The variants above are only those that STRidER's templates name; the full table is on the marker page.",
+    button: "See the variant table of {marker}",
   },
   kits: {
     note: "Many MPS kits sequence a wider window than the ISFG minimum range, but not all of them cover it completely, so compare each kit range with the minimum range. Raw kit output can look longer or shorter, while names over the minimum range stay comparable.",

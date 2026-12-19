@@ -85,9 +85,9 @@ export type MotifStructureStrings = {
 };
 
 const BADGE =
-  "inline-flex items-center rounded-full bg-primary/15 px-2 py-0.5 font-sans text-[0.7rem] font-medium text-primary";
+  "inline-flex items-center rounded-full bg-primary/15 px-2 py-0.5 font-sans text-xs font-medium text-primary";
 const VARIANT_CHIP =
-  "inline-flex cursor-help items-center rounded-md border border-dashed border-slate-400 bg-slate-100 px-1.5 py-0.5 text-xs text-slate-600 dark:border-slate-500 dark:bg-slate-800 dark:text-slate-300";
+  "inline-flex cursor-help items-center rounded-md border border-dashed border-slate-400 bg-slate-100 px-1.5 py-0.5 text-sm text-slate-600 dark:border-slate-500 dark:bg-slate-800 dark:text-slate-300";
 
 // The "_"-separated flanking variants of a template, each with a tooltip that
 // spells it out against GRCh38.
@@ -132,7 +132,7 @@ function BracketingPills({
       {parsed.blocks.map((b: CanonBlock, idx) => (
         <span key={idx} className={NAME_CHIP}>
           {b.motif}
-          <sub className="text-[0.65rem] font-semibold opacity-80">
+          <sub className="text-xs font-semibold opacity-80">
             [{b.countRaw}]
           </sub>
         </span>
@@ -275,7 +275,7 @@ export function MotifStructure({
             </span>
             <InfoTip term="minimumRange" />
             {min ? (
-              <span className="font-mono text-xs">
+              <span className="font-mono text-sm">
                 {min.chrom}:{min.start.toLocaleString()}-
                 {min.end.toLocaleString()} ({min.length} bp)
               </span>
@@ -283,7 +283,7 @@ export function MotifStructure({
           </span>
           {nomenclatureNote ? (
             <NomenclatureNote
-              className="basis-full text-xs leading-relaxed text-slate-500 dark:text-slate-400"
+              className="basis-full text-sm leading-relaxed text-slate-500 dark:text-slate-400"
               text={nomenclatureNote}
             />
           ) : null}
@@ -327,7 +327,7 @@ export function MotifStructure({
           ) : null}
 
           {/* The reference sequence over the minimum range */}
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <div className="text-sm font-medium text-slate-500 dark:text-slate-400">
             {strings.sequenceTitle}
           </div>
           <div className="mt-1 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-900/50">
@@ -386,7 +386,7 @@ export function MotifStructure({
           {layout ? (
             <p
               aria-live="polite"
-              className="mt-2 min-h-[1.25rem] text-[13px] text-slate-600 dark:text-slate-300"
+              className="mt-2 min-h-[1.25rem] text-sm text-slate-600 dark:text-slate-300"
             >
               {activeBlock ? (
                 <>
@@ -413,7 +413,7 @@ export function MotifStructure({
             {strings.canonicalTitle}
             <InfoTip term="canonicalMotif" />
           </div>
-          <p className="mb-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+          <p className="mb-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
             {strings.canonicalSubtitle}
           </p>
           <BracketingPills
@@ -423,7 +423,7 @@ export function MotifStructure({
           />
           {altForms.length > 0 ? (
             <div className="mt-2">
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
                 {strings.canonicalAltForms}:
               </p>
               <ul className="mt-1 space-y-0.5">
@@ -432,7 +432,7 @@ export function MotifStructure({
                   return (
                     <li
                       key={i}
-                      className="flex flex-wrap items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-slate-400"
+                      className="flex flex-wrap items-center gap-1.5 font-mono text-sm text-slate-500 dark:text-slate-400"
                     >
                       <span className="break-all">
                         {cut === -1 ? f : f.slice(0, cut)}
@@ -440,7 +440,7 @@ export function MotifStructure({
                       <VariantChips
                         suffix={cut === -1 ? null : f.slice(cut + 1)}
                         variantTip={variantTip}
-                        className={`${VARIANT_CHIP} py-0 text-[0.7rem]`}
+                        className={`${VARIANT_CHIP} py-0 text-xs`}
                       />
                       {referenceForm === i + 1 ? (
                         <span className={BADGE}>{strings.referenceBadge}</span>
@@ -464,7 +464,7 @@ export function MotifStructure({
               <span className="inline-block max-w-full break-all rounded-md border border-slate-300 bg-slate-50 px-2 py-1 font-mono text-sm text-slate-600 dark:border-slate-600 dark:bg-slate-800/60 dark:text-slate-300">
                 {marker.historicalBracketing}
               </span>
-              <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
                 {strings.historicalNote}
               </p>
             </>
@@ -476,8 +476,8 @@ export function MotifStructure({
         </div>
 
         {/* Sources and notes, in one place */}
-        <details className="rounded-lg border border-slate-200 px-3 py-2 text-[13px] leading-relaxed text-slate-600 dark:border-slate-700 dark:text-slate-300">
-          <summary className="cursor-pointer select-none text-xs font-medium text-slate-500 dark:text-slate-400">
+        <details className="rounded-lg border border-slate-200 px-3 py-2 text-sm leading-relaxed text-slate-600 dark:border-slate-700 dark:text-slate-300">
+          <summary className="cursor-pointer select-none text-sm font-medium text-slate-500 dark:text-slate-400">
             {strings.detailsSummary}
           </summary>
           <div className="mt-2 space-y-2">

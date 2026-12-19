@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/tooltip";
 import type { FssgComponentSummary, MarkerSummary } from "@/lib/marker-summary";
 import { FSSG_SOURCE } from "@/lib/fssgSource";
+import { fssgVariantsAnchor } from "@/lib/fssgMarkerPages";
 
 type Translate = (key: string, params?: Record<string, string>) => string;
 
@@ -32,6 +33,19 @@ const POPSTR_URL = "http://spsmart.cesga.es/";
 /** Fixed locale so server and client render the same digits (no hydration drift). */
 const formatInt = (n: number) => n.toLocaleString("en-US");
 const formatFreq = (f: number) => f.toFixed(3);
+/** Four decimals, as the Motif Explorer shows FSSG frequencies; a nonzero value below that is not shown as 0. */
+const formatVariantFreq = (f: number) =>
+  f === 0 ? "0" : f < 0.00005 ? "<0.0001" : f.toFixed(4);
+
+// gnomAD's own codes for the population groups the FSSG heads in full; the full
+// heading stays as the column's title.
+const GNOMAD_GROUP_CODES: Record<string, string> = {
+  "African/African American": "AFR",
+  "East Asian": "EAS",
+  "European (non-Finnish)": "NFE",
+  "Latino/Admixed American": "AMR",
+  "South Asian": "SAS",
+};
 
 function populationName(pop: string, t: Translate): string {
   const key = `marker.populationLabels.${pop}`;
@@ -86,13 +100,21 @@ export function MarkerSummaryDescription({
 type Scoped = (key: string, params?: Record<string, string>) => string;
 
 /** The fields of one FSSG row. */
-function FssgComponentFields({ component, s }: { component: FssgComponentSummary; s: Scoped }) {
+function FssgComponentFields({
+  component,
+  variantSource,
+  s,
+}: {
+  component: FssgComponentSummary;
+  variantSource: { gnomad: string; populations: string[] };
+  s: Scoped;
+}) {
   const pointers = component.crossReference;
   return (
     <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
       {component.canonicalBracketing.length > 0 && (
         <div className="space-y-1 sm:col-span-2">
-          <Label className="text-xs font-normal text-muted-foreground">
+          <Label className="text-sm font-semibold text-foreground">
             {s("canonicalLabel")}
           </Label>
           <div className="flex flex-wrap gap-1">
@@ -100,7 +122,7 @@ function FssgComponentFields({ component, s }: { component: FssgComponentSummary
               <Badge
                 key={form}
                 variant="outline"
-                className="font-mono text-xs font-normal px-2 py-0.5 border-muted-foreground/20"
+                className="font-mono text-sm font-normal px-2 py-0.5 border-muted-foreground/20"
               >
                 {form}
               </Badge>
@@ -111,7 +133,7 @@ function FssgComponentFields({ component, s }: { component: FssgComponentSummary
       {component.referenceName && (
         <div className="space-y-1 sm:col-span-2">
           <div className="flex items-center gap-1">
-            <Label className="text-xs font-normal text-muted-foreground">
+            <Label className="text-sm font-semibold text-foreground">
               {s("referenceNameLabel")}
             </Label>
             <InfoTip term="strnamingName" />
@@ -125,7 +147,7 @@ function FssgComponentFields({ component, s }: { component: FssgComponentSummary
           their CE equivalent is the FSSG's own value. */}
       {!component.referenceName && component.ce && (
         <div className="space-y-1">
-          <Label className="text-xs font-normal text-muted-foreground">
+          <Label className="text-sm font-semibold text-foreground">
             {s("ceEquivalentLabel")}
           </Label>
           <p className="text-sm font-mono text-foreground">{component.ce}</p>
@@ -133,7 +155,7 @@ function FssgComponentFields({ component, s }: { component: FssgComponentSummary
       )}
       {pointers && (
         <div className="space-y-1 sm:col-span-2">
-          <Label className="text-xs font-normal text-muted-foreground">
+          <Label className="text-sm font-semibold text-foreground">
             {s("crossReferenceLabel")}
           </Label>
           <p className="text-sm text-foreground">
@@ -142,12 +164,12 @@ function FssgComponentFields({ component, s }: { component: FssgComponentSummary
               .map((pointer) => `“${pointer}”`)
               .join(" · ")}
           </p>
-          <p className="text-xs text-muted-foreground">{s("crossReferenceNote")}</p>
+          <p className="text-sm text-muted-foreground">{s("crossReferenceNote")}</p>
         </div>
       )}
       {component.historicalBracketing && (
         <div className="space-y-1">
-          <Label className="text-xs font-normal text-muted-foreground">
+          <Label className="text-sm font-semibold text-foreground">
             {s("historicalLabel")}
           </Label>
           <p className="text-sm font-mono text-foreground">
@@ -157,7 +179,7 @@ function FssgComponentFields({ component, s }: { component: FssgComponentSummary
       )}
       {component.minimumRange && (
         <div className="space-y-1">
-          <Label className="text-xs font-normal text-muted-foreground">
+          <Label className="text-sm font-semibold text-foreground">
             {s("minimumRangeLabel")}
           </Label>
           <p className="text-sm text-foreground">
@@ -171,7 +193,7 @@ function FssgComponentFields({ component, s }: { component: FssgComponentSummary
       )}
       {component.kits.length > 0 && (
         <div className="space-y-1 sm:col-span-2">
-          <Label className="text-xs font-normal text-muted-foreground">
+          <Label className="text-sm font-semibold text-foreground">
             {s("kitsLabel")}
           </Label>
           <TooltipProvider delayDuration={100}>
@@ -186,8 +208,8 @@ function FssgComponentFields({ component, s }: { component: FssgComponentSummary
                           variant="secondary"
                           className={
                             partial
-                              ? "cursor-help gap-1 text-xs font-normal px-2 py-0.5 bg-amber-50 text-amber-900 border border-amber-300 dark:bg-amber-950/30 dark:text-amber-200 dark:border-amber-800"
-                              : "cursor-help text-xs font-normal px-2 py-0.5 bg-muted text-foreground border-0"
+                              ? "cursor-help gap-1 text-sm font-normal px-2 py-0.5 bg-amber-50 text-amber-900 border border-amber-300 dark:bg-amber-950/30 dark:text-amber-200 dark:border-amber-800"
+                              : "cursor-help text-sm font-normal px-2 py-0.5 bg-muted text-foreground border-0"
                           }
                         >
                           {partial && <CircleDashed className="h-3 w-3 shrink-0" aria-hidden />}
@@ -196,7 +218,7 @@ function FssgComponentFields({ component, s }: { component: FssgComponentSummary
                           {partial && <span className="sr-only">{` (${s("kitPartialMinimum")})`}</span>}
                         </Badge>
                       </TooltipTrigger>
-                      <TooltipContent className="text-xs max-w-sm">
+                      <TooltipContent className="text-sm max-w-sm">
                         <p>
                           {s("kitRange", {
                             chrom: kit.chrom,
@@ -238,7 +260,7 @@ function FssgComponentFields({ component, s }: { component: FssgComponentSummary
             </ul>
           </TooltipProvider>
           {component.minimumRange && component.kits.some((kit) => kit.coversMinimum === false) && (
-            <p className="flex items-start gap-1.5 pt-1 text-xs text-muted-foreground leading-relaxed">
+            <p className="flex items-start gap-1.5 pt-1 text-sm text-muted-foreground leading-relaxed">
               <CircleDashed className="mt-0.5 h-3 w-3 shrink-0 text-amber-700 dark:text-amber-300" aria-hidden />
               <span>
                 {s("kitPartialLegend", {
@@ -251,12 +273,95 @@ function FssgComponentFields({ component, s }: { component: FssgComponentSummary
       )}
       {component.notes && (
         <div className="space-y-1 sm:col-span-2">
-          <Label className="text-xs font-normal text-muted-foreground">
+          <Label className="text-sm font-semibold text-foreground">
             {s("fssgNotesLabel")}
           </Label>
           <p className="text-sm text-foreground" lang="en">
             {component.notes}
           </p>
+        </div>
+      )}
+      {component.variants.length > 0 && (
+        <div id={fssgVariantsAnchor(component.locus)} className="scroll-mt-28 space-y-1 sm:col-span-2">
+          <Label className="text-sm font-semibold text-foreground">
+            {s("variantsLabel", { gnomad: variantSource.gnomad })}
+          </Label>
+          <p className="text-sm text-muted-foreground leading-relaxed">{s("variantsIntro")}</p>
+          <div className="border border-border rounded-md overflow-hidden">
+            <div className="max-h-80 overflow-auto">
+              <table className="w-full text-sm">
+                <caption className="sr-only">
+                  {s("variantsLabel", { gnomad: variantSource.gnomad })}
+                </caption>
+                <thead className="sticky top-0 z-10 bg-background border-b border-border">
+                  <tr>
+                    {(["variantColId", "variantColPosition", "variantColChange", "variantColRegion"] as const).map(
+                      (key) => (
+                        <th key={key} scope="col" className="text-left px-3 py-2 font-semibold text-muted-foreground whitespace-nowrap">
+                          {s(key)}
+                        </th>
+                      )
+                    )}
+                    {variantSource.populations.map((pop) => (
+                      <th key={pop} scope="col" className="text-right px-3 py-2 font-semibold text-muted-foreground">
+                        <abbr className="no-underline" title={pop}>
+                          {GNOMAD_GROUP_CODES[pop] ?? pop}
+                        </abbr>
+                      </th>
+                    ))}
+                    <th scope="col" className="text-left px-3 py-2 font-semibold text-muted-foreground">
+                      {s("variantColNote")}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {component.variants.map((v, index) => (
+                    <tr
+                      key={`${v.start}-${v.end}-${v.ref}-${v.alt}`}
+                      className={index % 2 === 0 ? "bg-background" : "bg-muted/10"}
+                    >
+                      <th scope="row" className="text-left px-3 py-1.5 font-mono font-normal text-foreground whitespace-nowrap">
+                        {v.rs ?? <span className="font-sans text-muted-foreground">{s("variantNoRs")}</span>}
+                      </th>
+                      <td className="px-3 py-1.5 font-mono text-foreground whitespace-nowrap">
+                        {v.chrom}:{formatInt(v.start)}
+                        {v.end !== v.start ? `-${formatInt(v.end)}` : ""}
+                      </td>
+                      <td className="px-3 py-1.5 font-mono text-foreground break-all">
+                        {v.ref ?? "-"}&gt;{v.alt ?? "-"}
+                      </td>
+                      <td className="px-3 py-1.5 text-foreground whitespace-nowrap">
+                        {v.region ? s(`variantRegion.${v.region}`) : ""}
+                      </td>
+                      {variantSource.populations.map((pop, i) => (
+                        <td key={pop} className="text-right px-3 py-1.5 font-mono text-foreground whitespace-nowrap">
+                          {v.frequencies ? (
+                            <>
+                              {formatVariantFreq(v.frequencies[i])}
+                              {v.frequencyOf === "minor" && <sup>†</sup>}
+                            </>
+                          ) : (
+                            <span className="text-muted-foreground" title={s("variantNoFrequency")}>
+                              –
+                            </span>
+                          )}
+                        </td>
+                      ))}
+                      <td className="min-w-[18rem] px-3 py-1.5 text-foreground" lang="en">
+                        {v.note}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          {component.variants.some((v) => v.frequencyOf === "minor") && (
+            <p className="text-sm text-muted-foreground">† {s("variantMinorOnly")}</p>
+          )}
+          {component.variants.some((v) => !v.frequencies) && (
+            <p className="text-sm text-muted-foreground">– {s("variantNoFrequency")}</p>
+          )}
         </div>
       )}
     </div>
@@ -265,7 +370,8 @@ function FssgComponentFields({ component, s }: { component: FssgComponentSummary
 
 function StructureCard({ summary, t }: { summary: MarkerSummary; t: Translate }) {
   const components = summary.fssg?.components ?? [];
-  if (components.length === 0) return null;
+  if (!summary.fssg || components.length === 0) return null;
+  const variantSource = summary.fssg.variantSource;
   const s: Scoped = (key, params) => t(`marker.summary.${key}`, params);
   // "{strider}" stays in the string so the publisher can be rendered as a link.
   const [sourceBefore, sourceAfter = ""] = s("structureSource", {
@@ -276,11 +382,11 @@ function StructureCard({ summary, t }: { summary: MarkerSummary; t: Translate })
   return (
     <Card className="border rounded-md shadow-none bg-card">
       <CardHeader className="pb-3 px-4">
-        <CardTitle className="flex items-center gap-2 text-sm font-semibold text-foreground">
+        <CardTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
           <Waypoints className="h-4 w-4 text-muted-foreground" />
           {s("structureTitle")}
         </CardTitle>
-        <CardDescription className="text-xs font-normal mt-1">
+        <CardDescription className="text-sm font-normal mt-1">
           {sourceBefore}
           <a
             href={FSSG_SOURCE.url}
@@ -293,7 +399,7 @@ function StructureCard({ summary, t }: { summary: MarkerSummary; t: Translate })
           {sourceAfter}
         </CardDescription>
         {multiCopy && (
-          <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+          <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
             {s("multiCopyIntro", { copies: components.map((c) => c.locus).join(", ") })}
           </p>
         )}
@@ -307,10 +413,15 @@ function StructureCard({ summary, t }: { summary: MarkerSummary; t: Translate })
               className={i > 0 ? "border-t pt-4 space-y-3" : "space-y-3"}
             >
               <h3 className="text-sm font-semibold text-foreground">{component.locus}</h3>
-              <FssgComponentFields component={component} s={s} />
+              <FssgComponentFields component={component} variantSource={variantSource} s={s} />
             </section>
           ) : (
-            <FssgComponentFields key={component.locus} component={component} s={s} />
+            <FssgComponentFields
+              key={component.locus}
+              component={component}
+              variantSource={variantSource}
+              s={s}
+            />
           )
         )}
       </CardContent>

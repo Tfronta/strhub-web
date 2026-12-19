@@ -1,0 +1,7197 @@
+{
+ "source": {
+  "fssg": "FSSG v7.0 (STRidER; distributed as FSSG_v7.0.xlsx), SHA-256 e258ed7a56cf207ad26dc211a825eb02192828a2685b755f1cf0cbd62b909fa9, sheet 'Variant Frequencies'.",
+  "frequencies": "Minor Allele Frequency (MAF) from gnomAD v4.1.0",
+  "populations": [
+   "African/African American",
+   "East Asian",
+   "European (non-Finnish)",
+   "Latino/Admixed American",
+   "South Asian"
+  ],
+  "sampleSizes": [
+   "2N=40994",
+   "2N=5122",
+   "2N=67748",
+   "2N=15164",
+   "2N=4736",
+   "2N=133764 (numbers based on rs4847015, may vary by locus)"
+  ],
+  "criteria": [
+   {
+    "region": "100bp flank or maximum kit range (whichever is greater)",
+    "criteria": "All variants in gnomAD which reach frequency threshold 0.0010. Lower frequency variants with suggested mobility-shift effects were manually entered."
+   },
+   {
+    "region": "Minimum range",
+    "criteria": "Substitutions in gnomAD which reach frequency threshold 0.0010. Indels which result in extension of the minimum range or common allele motifs (see \"Common Locus Information\" table, column G) were manually entered."
+   },
+   {
+    "region": "Historical repeat",
+    "criteria": "Variants not taken from gnomAD. Variants which result in common allele motifs (see \"Common Locus Information\" table, column G) were manually entered."
+   },
+   {
+    "region": "Note on Indel formatting",
+    "criteria": "In this table, indels are formatted to match the locus layouts on the \"Common Use\" tabs. For example, GATA/- deletion has a coordinate range corresponding to the four bases deleted from the reference sequence, and -/GATA insertion has a coordinate range corresponding to the two bases in the reference sequence flanking the insertion. gnomAD (and other resources) anchor indels from the 5'-most present base, and give that base position rather than a range, for example AGATA/A, with the deletion position given as the reference genome coordinate of the 5'-most A."
+   }
+  ],
+  "rs": "rsID as the sheet writes it; null where the sheet writes NA.",
+  "coordinates": "GRCh38, 1-based. For an insertion the sheet gives the two reference bases it falls between; for a deletion, the deleted bases.",
+  "notPublished": {
+   "DYS449": 1,
+   "DYS518": 2
+  },
+  "stopBeforeStart": [
+   {
+    "locus": "DYS505",
+    "rs": "rs2051848876",
+    "start": 3772942,
+    "sheetStop": 377946,
+    "stop": 3772946
+   }
+  ]
+ },
+ "variants": {
+  "D1S1677": [
+   {
+    "rs": "rs550119817",
+    "type": "Substitution",
+    "chrom": "chr1",
+    "start": 163589929,
+    "end": 163589929,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0.00115964437572477,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.00115964437572477,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs569239965",
+    "type": "Substitution",
+    "chrom": "chr1",
+    "start": 163589982,
+    "end": 163589982,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     4.81649166746941e-05,
+     0,
+     1.47067474557326e-05,
+     0,
+     0.00145469659185369
+    ],
+    "alternateAlleleFrequencies": [
+     4.81649166746941e-05,
+     0,
+     1.47067474557326e-05,
+     0,
+     0.00145469659185369
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs200715559",
+    "type": "Substitution",
+    "chrom": "chr1",
+    "start": 163590089,
+    "end": 163590089,
+    "ref": "A",
+    "alt": "C",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.00125815837068491,
+     0.000277623542476402,
+     0.000722297756628144,
+     0.000212449543233482,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00125815837068491,
+     0.000277623542476402,
+     0.000722297756628144,
+     0.000212449543233482,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs144973277",
+    "type": "Substitution",
+    "chrom": "chr1",
+    "start": 163590103,
+    "end": 163590103,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.0142428390901432,
+     0,
+     1.50879628232596e-05,
+     0.00185370027092542,
+     0.000218340611353711
+    ],
+    "alternateAlleleFrequencies": [
+     0.0142428390901432,
+     0,
+     1.50879628232596e-05,
+     0.00185370027092542,
+     0.000218340611353711
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs548984340",
+    "type": "Substitution",
+    "chrom": "chr1",
+    "start": 163590159,
+    "end": 163590159,
+    "ref": "G",
+    "alt": "C",
+    "iupac": "S",
+    "minorAlleleFrequencies": [
+     0.000218903536508245,
+     0,
+     0.00104596346493812,
+     0.000131960939561889,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.000218903536508245,
+     0,
+     0.00104596346493812,
+     0.000131960939561889,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "D1S1656": [
+   {
+    "rs": "rs76300799",
+    "type": "Substitution",
+    "chrom": "chr1",
+    "start": 230769517,
+    "end": 230769517,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.00252646775745909,
+     0,
+     0.0133296102521897,
+     0.00176424464192368,
+     0.0132505175983436
+    ],
+    "alternateAlleleFrequencies": [
+     0.00252646775745909,
+     0,
+     0.0133296102521897,
+     0.00176424464192368,
+     0.0132505175983436
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs541123499",
+    "type": "Substitution",
+    "chrom": "chr1",
+    "start": 230769566,
+    "end": 230769566,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.0010351966873706
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.0010351966873706
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs4847015",
+    "type": "Substitution",
+    "chrom": "chr1",
+    "start": 230769689,
+    "end": 230769689,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.195443235595452,
+     0.11557985162046,
+     0.338902993446301,
+     0.284489580585597,
+     0.0941722972972973
+    ],
+    "alternateAlleleFrequencies": [
+     0.195443235595452,
+     0.11557985162046,
+     0.338902993446301,
+     0.284489580585597,
+     0.0941722972972973
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs992912240",
+    "type": "Substitution",
+    "chrom": "chr1",
+    "start": 230769698,
+    "end": 230769698,
+    "ref": "C",
+    "alt": "A",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00104558762024257
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00104558762024257
+    ],
+    "note": null
+   }
+  ],
+  "TPOX": [
+   {
+    "rs": "rs13422969",
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 1489544,
+    "end": 1489544,
+    "ref": "C",
+    "alt": "A",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.141649812193007,
+     0,
+     0.000514478906364839,
+     0.0124934589220303,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.141649812193007,
+     0,
+     0.000514478906364839,
+     0.0124934589220303,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs115644759",
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 1489556,
+    "end": 1489556,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.0346179753656658,
+     0,
+     0.000396872060206961,
+     0.00300771544396495,
+     0.00020703933747412
+    ],
+    "alternateAlleleFrequencies": [
+     0.0346179753656658,
+     0,
+     0.000396872060206961,
+     0.00300771544396495,
+     0.00020703933747412
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs145426142",
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 1489557,
+    "end": 1489557,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.00512487368269092,
+     0,
+     7.35056305312987e-05,
+     0.000784211214220363,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00512487368269092,
+     0,
+     7.35056305312987e-05,
+     0.000784211214220363,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs149212737",
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 1489601,
+    "end": 1489601,
+    "ref": "G",
+    "alt": "T",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0.00165977099971134,
+     0.000386100386100386,
+     0.00899682465012348,
+     0.00614700496991891,
+     0.00932449233319519
+    ],
+    "alternateAlleleFrequencies": [
+     0.00165977099971134,
+     0.000386100386100386,
+     0.00899682465012348,
+     0.00614700496991891,
+     0.00932449233319519
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1573400312",
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 1489685,
+    "end": 1489685,
+    "ref": "T",
+    "alt": "A",
+    "iupac": "W",
+    "minorAlleleFrequencies": null,
+    "alternateAlleleFrequencies": null,
+    "note": "rs number is from dbSNP, not in gnomAD, reported as a del TGTT in STRSeq (e.g. OL410602.1)"
+   },
+   {
+    "rs": "rs1573400336",
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 1489686,
+    "end": 1489686,
+    "ref": "T",
+    "alt": "A",
+    "iupac": "W",
+    "minorAlleleFrequencies": null,
+    "alternateAlleleFrequencies": null,
+    "note": "rs number is from dbSNP, not in gnomAD, reported as a del TGTT in STRSeq (e.g. OL410602.1)"
+   },
+   {
+    "rs": "rs115970091",
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 1489760,
+    "end": 1489760,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.000432858791843016,
+     0.000193199381761978,
+     0.00415980714957667,
+     0.000195950359242325,
+     0.00103476821192052
+    ],
+    "alternateAlleleFrequencies": [
+     0.000432858791843016,
+     0.000193199381761978,
+     0.00415980714957667,
+     0.000195950359242325,
+     0.00103476821192052
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs143245666",
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 1489788,
+    "end": 1489788,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.000192381685263562,
+     0,
+     0.00167548500881834,
+     0.000130684788290642,
+     0.000829531314807133
+    ],
+    "alternateAlleleFrequencies": [
+     0.000192381685263562,
+     0,
+     0.00167548500881834,
+     0.000130684788290642,
+     0.000829531314807133
+    ],
+    "note": null
+   }
+  ],
+  "D2S441": [
+   {
+    "rs": null,
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 68011921,
+    "end": 68011921,
+    "ref": "G",
+    "alt": "C",
+    "iupac": "S",
+    "minorAlleleFrequencies": null,
+    "alternateAlleleFrequencies": null,
+    "note": "Unnamed mobility-shift SNP causing x.2 (-2bp) CE fragment, not in gnomAD"
+   },
+   {
+    "rs": "rs74640515",
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 68011922,
+    "end": 68011922,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.00639318060735215,
+     0.123346303501945,
+     0.0272574659833892,
+     0.0509478672985782,
+     0.0600840336134453
+    ],
+    "alternateAlleleFrequencies": [
+     0.00639318060735215,
+     0.123346303501945,
+     0.0272574659833892,
+     0.0509478672985782,
+     0.0600840336134453
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs79534691",
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 68012066,
+    "end": 68012066,
+    "ref": "A",
+    "alt": "C",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.28757127669856,
+     0.185306594677979,
+     0.0822056833558863,
+     0.127719528178243,
+     0.109128630705394
+    ],
+    "alternateAlleleFrequencies": [
+     0.28757127669856,
+     0.185306594677979,
+     0.0822056833558863,
+     0.127719528178243,
+     0.109128630705394
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs531683013",
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 68012074,
+    "end": 68012074,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.0033208800332088
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.0033208800332088
+    ],
+    "note": null
+   }
+  ],
+  "D2S1776": [
+   {
+    "rs": "rs116248616",
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 168788836,
+    "end": 168788836,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.0185844968704862,
+     0,
+     0.0176697145209184,
+     0.0123642548737406,
+     0.0273631840796019
+    ],
+    "alternateAlleleFrequencies": [
+     0.0185844968704862,
+     0,
+     0.0176697145209184,
+     0.0123642548737406,
+     0.0273631840796019
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs528606674",
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 168788941,
+    "end": 168788941,
+    "ref": "G",
+    "alt": "C",
+    "iupac": "S",
+    "minorAlleleFrequencies": [
+     0,
+     0.0013949780789159,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.0013949780789159,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs115323374",
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 168788968,
+    "end": 168788968,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.0286189603626193,
+     0,
+     5.88200694076819e-05,
+     0.00346904045032072,
+     0.000207296849087893
+    ],
+    "alternateAlleleFrequencies": [
+     0.0286189603626193,
+     0,
+     5.88200694076819e-05,
+     0.00346904045032072,
+     0.000207296849087893
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs530679277",
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 168788999,
+    "end": 168788999,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.00546619148526295,
+     0,
+     0,
+     0.000261437908496732,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00546619148526295,
+     0,
+     0,
+     0.000261437908496732,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs3856426",
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 168789014,
+    "end": 168789014,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.271171301660872,
+     0.0333462582396277,
+     0.382227453288215,
+     0.279328876654869,
+     0.19243557772236
+    ],
+    "alternateAlleleFrequencies": [
+     0.728828698339127,
+     0.966653741760372,
+     0.617772546711784,
+     0.72067112334513,
+     0.807564422277639
+    ],
+    "note": "Reference allele is minor allele"
+   }
+  ],
+  "D2S1338": [
+   {
+    "rs": "rs6736691",
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 218014824,
+    "end": 218014824,
+    "ref": "C",
+    "alt": "A",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.20686589281304,
+     0.111767020857929,
+     0.312694047724651,
+     0.278102189781021,
+     0.119469026548672
+    ],
+    "alternateAlleleFrequencies": [
+     0.20686589281304,
+     0.111767020857929,
+     0.312694047724651,
+     0.278102189781021,
+     0.119469026548672
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs79091181",
+    "type": "Substitution",
+    "chrom": "chr2",
+    "start": 218015030,
+    "end": 218015030,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.0644158473105841,
+     0,
+     0.000308841696570386,
+     0.00752322386497448,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.0644158473105841,
+     0,
+     0.000308841696570386,
+     0.00752322386497448,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "D3S1358": [
+   {
+    "rs": "rs527379704",
+    "type": "Substitution",
+    "chrom": "chr3",
+    "start": 45540641,
+    "end": 45540641,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0,
+     0.0013503086419753,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.0013503086419753,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs984832026",
+    "type": "Substitution",
+    "chrom": "chr3",
+    "start": 45540861,
+    "end": 45540861,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     4.82951801410219e-05,
+     0.00134667179684494,
+     1.46985330863979e-05,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     4.82951801410219e-05,
+     0.00134667179684494,
+     1.46985330863979e-05,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs148778580",
+    "type": "Substitution",
+    "chrom": "chr3",
+    "start": 45540884,
+    "end": 45540884,
+    "ref": "C",
+    "alt": "A",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.00187843175031307,
+     0,
+     0.00786718428327745,
+     0.000719236301817706,
+     0.00103820598006644
+    ],
+    "alternateAlleleFrequencies": [
+     0.00187843175031307,
+     0,
+     0.00786718428327745,
+     0.000719236301817706,
+     0.00103820598006644
+    ],
+    "note": null
+   }
+  ],
+  "D3S4529": [
+   {
+    "rs": "rs556700941",
+    "type": "Substitution",
+    "chrom": "chr3",
+    "start": 85803474,
+    "end": 85803474,
+    "ref": "G",
+    "alt": "T",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0.00475984422327996,
+     0,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00475984422327996,
+     0,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs544453261",
+    "type": "Indel",
+    "chrom": "chr3",
+    "start": 85803477,
+    "end": 85803480,
+    "ref": "ACAG",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     5.571e-05,
+     0,
+     0,
+     7.323e-05,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     5.571e-05,
+     0,
+     0,
+     7.323e-05,
+     0
+    ],
+    "note": "Indel results in extension of minimum range"
+   },
+   {
+    "rs": "rs188602030",
+    "type": "Substitution",
+    "chrom": "chr3",
+    "start": 85803482,
+    "end": 85803482,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.003944,
+     0,
+     0,
+     0.0004259,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.003944,
+     0,
+     0,
+     0.0004259,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs149466976",
+    "type": "Substitution",
+    "chrom": "chr3",
+    "start": 85803544,
+    "end": 85803544,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     5.27732334160114e-05,
+     0.0158902916848062,
+     1.58077774264938e-05,
+     0.000289017341040462,
+     0.000226346763241285
+    ],
+    "alternateAlleleFrequencies": [
+     5.27732334160114e-05,
+     0.0158902916848062,
+     1.58077774264938e-05,
+     0.000289017341040462,
+     0.000226346763241285
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs374464356",
+    "type": "Substitution",
+    "chrom": "chr3",
+    "start": 85803577,
+    "end": 85803577,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     2.40778195126649e-05,
+     0.0131782945736434,
+     1.47032876551196e-05,
+     6.55479811221814e-05,
+     0.00124947938359017
+    ],
+    "alternateAlleleFrequencies": [
+     2.40778195126649e-05,
+     0.0131782945736434,
+     1.47032876551196e-05,
+     6.55479811221814e-05,
+     0.00124947938359017
+    ],
+    "note": null
+   }
+  ],
+  "D4S2408": [
+   {
+    "rs": "rs546077483",
+    "type": "Indel",
+    "chrom": "chr4",
+    "start": 31302870,
+    "end": 31302875,
+    "ref": "TTGAAG",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     9.62834585018293e-05,
+     0,
+     0.000617392838243076,
+     0.000261574679571017,
+     0.00144987572493786
+    ],
+    "alternateAlleleFrequencies": [
+     9.62834585018293e-05,
+     0,
+     0.000617392838243076,
+     0.000261574679571017,
+     0.00144987572493786
+    ],
+    "note": null
+   }
+  ],
+  "D5S2800": [
+   {
+    "rs": "rs258112",
+    "type": "Substitution",
+    "chrom": "chr5",
+    "start": 59403063,
+    "end": 59403063,
+    "ref": "A",
+    "alt": "C",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.150926551491168,
+     0.394808213870592,
+     0.253724093264248,
+     0.212842712842712,
+     0.284554537885095
+    ],
+    "alternateAlleleFrequencies": [
+     0.150926551491168,
+     0.394808213870592,
+     0.253724093264248,
+     0.212842712842712,
+     0.284554537885095
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs114741549",
+    "type": "Substitution",
+    "chrom": "chr5",
+    "start": 59403067,
+    "end": 59403067,
+    "ref": "C",
+    "alt": "G",
+    "iupac": "S",
+    "minorAlleleFrequencies": [
+     0.00149606679214323,
+     0,
+     0,
+     6.556517178075e-05,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00149606679214323,
+     0,
+     0,
+     6.556517178075e-05,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs62357468",
+    "type": "Substitution",
+    "chrom": "chr5",
+    "start": 59403121,
+    "end": 59403121,
+    "ref": "G",
+    "alt": "C",
+    "iupac": "S",
+    "minorAlleleFrequencies": [
+     0.269898980040017,
+     0.095163806552262,
+     0.112425511829606,
+     0.149423764737051,
+     0.137362637362637
+    ],
+    "alternateAlleleFrequencies": [
+     0.269898980040017,
+     0.095163806552262,
+     0.112425511829606,
+     0.149423764737051,
+     0.137362637362637
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs12187142",
+    "type": "Substitution",
+    "chrom": "chr5",
+    "start": 59403211,
+    "end": 59403211,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.321106259097525,
+     0.0942479595802565,
+     0.112755928708204,
+     0.152596975673898,
+     0.135316296606619
+    ],
+    "alternateAlleleFrequencies": [
+     0.321106259097525,
+     0.0942479595802565,
+     0.112755928708204,
+     0.152596975673898,
+     0.135316296606619
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs371238286",
+    "type": "Substitution",
+    "chrom": "chr5",
+    "start": 59403236,
+    "end": 59403236,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0.000386697602474864,
+     0,
+     0,
+     0.0010482180293501
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.000386697602474864,
+     0,
+     0,
+     0.0010482180293501
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs541059477",
+    "type": "Substitution",
+    "chrom": "chr5",
+    "start": 59403268,
+    "end": 59403268,
+    "ref": "T",
+    "alt": "A",
+    "iupac": "W",
+    "minorAlleleFrequencies": [
+     0,
+     0.00212437234453456,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.00212437234453456,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "D5S818": [
+   {
+    "rs": "rs572677825",
+    "type": "Substitution",
+    "chrom": "chr5",
+    "start": 123775452,
+    "end": 123775452,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.000601568891669474,
+     0,
+     1.47045848895685e-05,
+     0,
+     0.00766998341625207
+    ],
+    "alternateAlleleFrequencies": [
+     0.000601568891669474,
+     0,
+     1.47045848895685e-05,
+     0,
+     0.00766998341625207
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs182073376",
+    "type": "Substitution",
+    "chrom": "chr5",
+    "start": 123775520,
+    "end": 123775520,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.00074770863482875,
+     0,
+     0.00442686119363473,
+     0.00183174146277639,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00074770863482875,
+     0,
+     0.00442686119363473,
+     0.00183174146277639,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs73801920",
+    "type": "Substitution",
+    "chrom": "chr5",
+    "start": 123775552,
+    "end": 123775552,
+    "ref": "C",
+    "alt": "A",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.0336225026288117,
+     0.0471738206544836,
+     0.0359096276959413,
+     0.0416068866571018,
+     0.0311049210770659
+    ],
+    "alternateAlleleFrequencies": [
+     0.0336225026288117,
+     0.0471738206544836,
+     0.0359096276959413,
+     0.0416068866571018,
+     0.0311049210770659
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs541272009",
+    "type": "Substitution",
+    "chrom": "chr5",
+    "start": 123775611,
+    "end": 123775611,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.00652654298782054,
+     0.000199760287654814,
+     6.03300051280504e-05,
+     0.000204053870221738,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00652654298782054,
+     0.000199760287654814,
+     6.03300051280504e-05,
+     0.000204053870221738,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs25768",
+    "type": "Substitution",
+    "chrom": "chr5",
+    "start": 123775612,
+    "end": 123775612,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.174711310817992,
+     0.0579822187862388,
+     0.238249499352102,
+     0.176736566186107,
+     0.140033291718684
+    ],
+    "alternateAlleleFrequencies": [
+     0.825288689182007,
+     0.942017781213761,
+     0.761750500647897,
+     0.823263433813892,
+     0.859966708281315
+    ],
+    "note": "Reference allele is minor allele"
+   },
+   {
+    "rs": "rs146841551",
+    "type": "Substitution",
+    "chrom": "chr5",
+    "start": 123775657,
+    "end": 123775657,
+    "ref": "T",
+    "alt": "G",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0.0248315688161693,
+     0,
+     4.41085658834945e-05,
+     0.0034654112723944,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.0248315688161693,
+     0,
+     4.41085658834945e-05,
+     0.0034654112723944,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "CSF1PO": [
+   {
+    "rs": "rs140751340",
+    "type": "Substitution",
+    "chrom": "chr5",
+    "start": 150076461,
+    "end": 150076461,
+    "ref": "C",
+    "alt": "A",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.00137177512514439,
+     0,
+     0.00410197600564573,
+     0.00450744708649072,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00137177512514439,
+     0,
+     0.00410197600564573,
+     0.00450744708649072,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "SE33": [
+   {
+    "rs": "rs538356456",
+    "type": "Substitution",
+    "chrom": "chr6",
+    "start": 88277035,
+    "end": 88277035,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.001036
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.001036
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs549958510",
+    "type": "Substitution",
+    "chrom": "chr6",
+    "start": 88277060,
+    "end": 88277060,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     6.54e-05,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     6.54e-05,
+     0
+    ],
+    "note": "Suggested mobility-shift effect"
+   },
+   {
+    "rs": "rs189881506",
+    "type": "Substitution",
+    "chrom": "chr6",
+    "start": 88277061,
+    "end": 88277061,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.0103017867829357,
+     0,
+     8.49309794240547e-05,
+     0.000760051683514478,
+     9.24470740501063e-05
+    ],
+    "alternateAlleleFrequencies": [
+     0.0103017867829357,
+     0,
+     8.49309794240547e-05,
+     0.000760051683514478,
+     9.24470740501063e-05
+    ],
+    "note": "Suggested mobility-shift effect"
+   },
+   {
+    "rs": "rs538644460",
+    "type": "Substitution",
+    "chrom": "chr6",
+    "start": 88277068,
+    "end": 88277068,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     4.823e-05,
+     0.0007713,
+     5.879e-05,
+     6.545e-05,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     4.823e-05,
+     0.0007713,
+     5.879e-05,
+     6.545e-05,
+     0
+    ],
+    "note": "Suggested mobility-shift effect"
+   },
+   {
+    "rs": "rs1328724446",
+    "type": "Indel",
+    "chrom": "chr6",
+    "start": 88277129,
+    "end": 88277130,
+    "ref": "-",
+    "alt": "TCTT",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.001297,
+     0,
+     0.000135,
+     0.0002031,
+     0.0002221
+    ],
+    "alternateAlleleFrequencies": [
+     0.001297,
+     0,
+     0.000135,
+     0.0002031,
+     0.0002221
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1398972754",
+    "type": "Substitution",
+    "chrom": "chr6",
+    "start": 88277132,
+    "end": 88277132,
+    "ref": "T",
+    "alt": "G",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0.000970694277526116,
+     0,
+     0.00254009724943755,
+     0.00339761248852157,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.000970694277526116,
+     0,
+     0.00254009724943755,
+     0.00339761248852157,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1453967589",
+    "type": "Substitution",
+    "chrom": "chr6",
+    "start": 88277133,
+    "end": 88277133,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.000990192380233874,
+     0,
+     0.00261512014922643,
+     0.00344506517690875,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.000990192380233874,
+     0,
+     0.00261512014922643,
+     0.00344506517690875,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1235452068",
+    "type": "Indel",
+    "chrom": "chr6",
+    "start": 88277137,
+    "end": 88277140,
+    "ref": "TTCC",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.004861,
+     0.0002504,
+     0.002213,
+     0.002017,
+     0.001074
+    ],
+    "alternateAlleleFrequencies": [
+     0.004861,
+     0.0002504,
+     0.002213,
+     0.002017,
+     0.001074
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs9362477",
+    "type": "Substitution",
+    "chrom": "chr6",
+    "start": 88277140,
+    "end": 88277140,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.380974019031326,
+     0.359531046461137,
+     0.435601477424695,
+     0.496980589503953,
+     0.4760663507109
+    ],
+    "alternateAlleleFrequencies": [
+     0.619025980968673,
+     0.359531046461137,
+     0.435601477424695,
+     0.503019410496046,
+     0.523933649289099
+    ],
+    "note": "Reference allele is minor allele"
+   },
+   {
+    "rs": "rs1351779587",
+    "type": "Indel",
+    "chrom": "chr6",
+    "start": 88277246,
+    "end": 88277247,
+    "ref": "-",
+    "alt": "TT",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.000919,
+     0.001649,
+     0.004895,
+     0.002519,
+     0.001792
+    ],
+    "alternateAlleleFrequencies": [
+     0.000919,
+     0.001649,
+     0.004895,
+     0.002519,
+     0.001792
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs151261950",
+    "type": "Indel",
+    "chrom": "chr6",
+    "start": 88277261,
+    "end": 88277264,
+    "ref": "TCTT",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.001171,
+     0.0004374,
+     0.00437,
+     0.003736,
+     0.006614
+    ],
+    "alternateAlleleFrequencies": [
+     0.001171,
+     0.0004374,
+     0.00437,
+     0.003736,
+     0.006614
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1562036961",
+    "type": "Indel",
+    "chrom": "chr6",
+    "start": 88277261,
+    "end": 88277274,
+    "ref": "TCTTTCTTTCTTTT",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.0014,
+     0,
+     1.63e-05,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.0014,
+     0,
+     1.63e-05,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1371483225",
+    "type": "Indel",
+    "chrom": "chr6",
+    "start": 88277313,
+    "end": 88277316,
+    "ref": "TCTT",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.0215652173913043,
+     0.00059311981020166,
+     0.000224349386778342,
+     0.00203307129303334,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.0215652173913043,
+     0.00059311981020166,
+     0.000224349386778342,
+     0.00203307129303334,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs532575828",
+    "type": "Substitution",
+    "chrom": "chr6",
+    "start": 88277316,
+    "end": 88277316,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.000101858925388337,
+     0,
+     0,
+     0.00185160693030022,
+     0.000209907640638119
+    ],
+    "alternateAlleleFrequencies": [
+     0.000101858925388337,
+     0,
+     0,
+     0.00185160693030022,
+     0.000209907640638119
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs369314007",
+    "type": "Indel",
+    "chrom": "chr6",
+    "start": 88277355,
+    "end": 88277358,
+    "ref": "TTTT",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.0210477081384471,
+     0,
+     4.63922308477406e-05,
+     0.00190651037988984,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.0210477081384471,
+     0,
+     4.63922308477406e-05,
+     0.00190651037988984,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs117037774",
+    "type": "Substitution",
+    "chrom": "chr6",
+    "start": 88277361,
+    "end": 88277361,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.000966974114846771,
+     0.000395569620253164,
+     0.005997334517992,
+     0.00471825289835535,
+     0.00256191289496157
+    ],
+    "alternateAlleleFrequencies": [
+     0.000966974114846771,
+     0.000395569620253164,
+     0.005997334517992,
+     0.00471825289835535,
+     0.00256191289496157
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs561197564",
+    "type": "Substitution",
+    "chrom": "chr6",
+    "start": 88277364,
+    "end": 88277364,
+    "ref": "A",
+    "alt": "C",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.00036590857914884,
+     0,
+     0.00174028214131707,
+     0.000396636522290972,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00036590857914884,
+     0,
+     0.00174028214131707,
+     0.000396636522290972,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs555263075",
+    "type": "Substitution",
+    "chrom": "chr6",
+    "start": 88277379,
+    "end": 88277379,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.00197598029152124,
+     0,
+     8.96030584510618e-05,
+     0.000706613906161673,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00197598029152124,
+     0,
+     8.96030584510618e-05,
+     0.000706613906161673,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "D6S1043": [
+   {
+    "rs": "rs529713981",
+    "type": "Substitution",
+    "chrom": "chr6",
+    "start": 91740273,
+    "end": 91740273,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0.00225563909774436,
+     0,
+     0,
+     0.000910746812386156
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.00225563909774436,
+     0,
+     0,
+     0.000910746812386156
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1041788439",
+    "type": "Substitution",
+    "chrom": "chr6",
+    "start": 91740301,
+    "end": 91740301,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     6.40656031776539e-05,
+     0,
+     5.07545509914055e-05,
+     0.00171762281003091,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     6.40656031776539e-05,
+     0,
+     5.07545509914055e-05,
+     0.00171762281003091,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "D6S474": [
+   {
+    "rs": "rs150600674",
+    "type": "Substitution",
+    "chrom": "chr6",
+    "start": 112557862,
+    "end": 112557862,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.0126927004814472,
+     0,
+     2.94178213161533e-05,
+     0.00236998025016458,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.0126927004814472,
+     0,
+     2.94178213161533e-05,
+     0.00236998025016458,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs62414880",
+    "type": "Substitution",
+    "chrom": "chr6",
+    "start": 112558039,
+    "end": 112558039,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.0114931380631395,
+     0.000773395204949729,
+     0.0673882989675559,
+     0.0392993045532082,
+     0.0358921161825726
+    ],
+    "alternateAlleleFrequencies": [
+     0.0114931380631395,
+     0.000773395204949729,
+     0.0673882989675559,
+     0.0392993045532082,
+     0.0358921161825726
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs79311907",
+    "type": "Substitution",
+    "chrom": "chr6",
+    "start": 112558052,
+    "end": 112558052,
+    "ref": "A",
+    "alt": "C",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.00128497308829947,
+     0.12305900621118,
+     5.88166098106105e-05,
+     0.00124492202856768,
+     0.0159486329743164
+    ],
+    "alternateAlleleFrequencies": [
+     0.00128497308829947,
+     0.12305900621118,
+     5.88166098106105e-05,
+     0.00124492202856768,
+     0.0159486329743164
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs144658340",
+    "type": "Substitution",
+    "chrom": "chr6",
+    "start": 112558075,
+    "end": 112558075,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.00128622045333203,
+     0,
+     0,
+     0.0001311303435615,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00128622045333203,
+     0,
+     0,
+     0.0001311303435615,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "D7S820": [
+   {
+    "rs": "rs59186128",
+    "type": "Substitution",
+    "chrom": "chr7",
+    "start": 84160110,
+    "end": 84160110,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.168333574914238,
+     0.0216299729625337,
+     0.0188557140755993,
+     0.0277340676632572,
+     0.0729987557030277
+    ],
+    "alternateAlleleFrequencies": [
+     0.168333574914238,
+     0.0216299729625337,
+     0.0188557140755993,
+     0.0277340676632572,
+     0.0729987557030277
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs7786079",
+    "type": "Substitution",
+    "chrom": "chr7",
+    "start": 84160161,
+    "end": 84160161,
+    "ref": "A",
+    "alt": "C",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.168227683097571,
+     0.0346094354215003,
+     0.0189084279244839,
+     0.0335254059717129,
+     0.0733830845771144
+    ],
+    "alternateAlleleFrequencies": [
+     0.168227683097571,
+     0.0346094354215003,
+     0.0189084279244839,
+     0.0335254059717129,
+     0.0733830845771144
+    ],
+    "note": null
+   },
+   {
+    "rs": "r897512434",
+    "type": "Indel",
+    "chrom": "chr7",
+    "start": 84160203,
+    "end": 84160203,
+    "ref": "T",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": null,
+    "alternateAlleleFrequencies": null,
+    "note": "Indel results in extension of minimum range, not in gnomAD"
+   },
+   {
+    "rs": "rs540346880",
+    "type": "Indel",
+    "chrom": "chr7",
+    "start": 84160203,
+    "end": 84160204,
+    "ref": "-",
+    "alt": "A",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.0003172,
+     0,
+     0.0002954,
+     0.0001344,
+     0.00105
+    ],
+    "alternateAlleleFrequencies": [
+     0.0003172,
+     0,
+     0.0002954,
+     0.0001344,
+     0.00105
+    ],
+    "note": "Indel results in extension of minimum range"
+   },
+   {
+    "rs": "rs7789995",
+    "type": "Substitution",
+    "chrom": "chr7",
+    "start": 84160204,
+    "end": 84160204,
+    "ref": "T",
+    "alt": "A",
+    "iupac": "W",
+    "minorAlleleFrequencies": [
+     0.0328925141174767,
+     0.0592105263157894,
+     0.11575354557759,
+     0.0776552448470526,
+     0.0949999999999999
+    ],
+    "alternateAlleleFrequencies": [
+     0.967107485882523,
+     0.94078947368421,
+     0.884246454422409,
+     0.922344755152947,
+     0.905
+    ],
+    "note": "Reference allele is minor allele"
+   },
+   {
+    "rs": "rs1259806300",
+    "type": "Indel",
+    "chrom": "chr7",
+    "start": 84160214,
+    "end": 84160215,
+    "ref": "TA",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0,
+     0.0002009,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.0002009,
+     0,
+     0,
+     0
+    ],
+    "note": "Indel results in extension of minimum range"
+   },
+   {
+    "rs": "rs16887642",
+    "type": "Substitution",
+    "chrom": "chr7",
+    "start": 84160286,
+    "end": 84160286,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.152536196676707,
+     0.192951713395638,
+     0.058925834217663,
+     0.0506337470293108,
+     0.144924496644295
+    ],
+    "alternateAlleleFrequencies": [
+     0.152536196676707,
+     0.192951713395638,
+     0.058925834217663,
+     0.0506337470293108,
+     0.144924496644295
+    ],
+    "note": null
+   }
+  ],
+  "D8S1179": [
+   {
+    "rs": "rs10106698",
+    "type": "Substitution",
+    "chrom": "chr8",
+    "start": 124894768,
+    "end": 124894768,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.10086260903089,
+     0,
+     0.000338096078085494,
+     0.0103907985884198,
+     0.00082815734989648
+    ],
+    "alternateAlleleFrequencies": [
+     0.10086260903089,
+     0,
+     0.000338096078085494,
+     0.0103907985884198,
+     0.00082815734989648
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs543077406",
+    "type": "Substitution",
+    "chrom": "chr8",
+    "start": 124894786,
+    "end": 124894786,
+    "ref": "G",
+    "alt": "T",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00145228215767634
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00145228215767634
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs116377919",
+    "type": "Substitution",
+    "chrom": "chr8",
+    "start": 124894824,
+    "end": 124894824,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.0113274848163501,
+     0,
+     1.47019906495339e-05,
+     0.000785443120827333,
+     0.000208246563931695
+    ],
+    "alternateAlleleFrequencies": [
+     0.0113274848163501,
+     0,
+     1.47019906495339e-05,
+     0.000785443120827333,
+     0.000208246563931695
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs182593664",
+    "type": "Substitution",
+    "chrom": "chr8",
+    "start": 124894972,
+    "end": 124894972,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     2.4156923374239e-05,
+     0.0108191653786707,
+     0,
+     0.000196360780206833,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     2.4156923374239e-05,
+     0.0108191653786707,
+     0,
+     0.000196360780206833,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs138862078",
+    "type": "Substitution",
+    "chrom": "chr8",
+    "start": 124894983,
+    "end": 124894983,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.000385821075476247,
+     0.000193050193050193,
+     0.00145592517426983,
+     0.00995676667103367,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.000385821075476247,
+     0.000193050193050193,
+     0.00145592517426983,
+     0.00995676667103367,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "D9S1122": [
+   {
+    "rs": "rs4509408",
+    "type": "Substitution",
+    "chrom": "chr9",
+    "start": 77073738,
+    "end": 77073738,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.0275692840646651,
+     0.000386249517188103,
+     0.0742935278030993,
+     0.0371630463229521,
+     0.0416839485690584
+    ],
+    "alternateAlleleFrequencies": [
+     0.0275692840646651,
+     0.000386249517188103,
+     0.0742935278030993,
+     0.0371630463229521,
+     0.0416839485690584
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs138576262",
+    "type": "Substitution",
+    "chrom": "chr9",
+    "start": 77073760,
+    "end": 77073760,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.0436469680902342,
+     0,
+     0.000102910908556306,
+     0.00510805500982318,
+     0.000414937759336099
+    ],
+    "alternateAlleleFrequencies": [
+     0.0436469680902342,
+     0,
+     0.000102910908556306,
+     0.00510805500982318,
+     0.000414937759336099
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs149309595",
+    "type": "Substitution",
+    "chrom": "chr9",
+    "start": 77073812,
+    "end": 77073812,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.00224547204263929,
+     0,
+     0,
+     0.000270233752195649,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00224547204263929,
+     0,
+     0,
+     0.000270233752195649,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs754976988",
+    "type": "Indel",
+    "chrom": "chr9",
+    "start": 77073816,
+    "end": 77073817,
+    "ref": "TG",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": null,
+    "alternateAlleleFrequencies": null,
+    "note": "Alternate allele results in x.2 microvariant, not in gnomAD"
+   },
+   {
+    "rs": "rs147376054",
+    "type": "Substitution",
+    "chrom": "chr9",
+    "start": 77073889,
+    "end": 77073889,
+    "ref": "T",
+    "alt": "G",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0.000675252013697969,
+     0,
+     0.00396019197361834,
+     0.00630666141111549,
+     0.000625521267723102
+    ],
+    "alternateAlleleFrequencies": [
+     0.000675252013697969,
+     0,
+     0.00396019197361834,
+     0.00630666141111549,
+     0.000625521267723102
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs547070932",
+    "type": "Substitution",
+    "chrom": "chr9",
+    "start": 77073934,
+    "end": 77073934,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0.000470491369423942,
+     0.00242305173542894,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0.000470491369423942,
+     0.00242305173542894,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs138021361",
+    "type": "Substitution",
+    "chrom": "chr9",
+    "start": 77073964,
+    "end": 77073964,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.00180592342884661,
+     0,
+     0,
+     0.00013089005235602,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00180592342884661,
+     0,
+     0,
+     0.00013089005235602,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "D10S1248": [
+   {
+    "rs": "rs957077673",
+    "type": "Substitution",
+    "chrom": "chr10",
+    "start": 129294176,
+    "end": 129294176,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00146198830409356
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00146198830409356
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs550031837",
+    "type": "Substitution",
+    "chrom": "chr10",
+    "start": 129294319,
+    "end": 129294319,
+    "ref": "G",
+    "alt": "T",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0.00302751404766518,
+     0,
+     1.47714851251144e-05,
+     0.000198150594451783,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00302751404766518,
+     0,
+     1.47714851251144e-05,
+     0.000198150594451783,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs531980552",
+    "type": "Substitution",
+    "chrom": "chr10",
+    "start": 129294322,
+    "end": 129294322,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.000242107301956227,
+     0,
+     0.000988783943329398,
+     0.000592885375494071,
+     0.0109612141652613
+    ],
+    "alternateAlleleFrequencies": [
+     0.000242107301956227,
+     0,
+     0.000988783943329398,
+     0.000592885375494071,
+     0.0109612141652613
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs2246512",
+    "type": "Substitution",
+    "chrom": "chr10",
+    "start": 129294365,
+    "end": 129294365,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.115801909538046,
+     0.316802800466744,
+     0.126169461606354,
+     0.115927814829344,
+     0.0852390852390851
+    ],
+    "alternateAlleleFrequencies": [
+     0.884198090461953,
+     0.683197199533255,
+     0.873830538393645,
+     0.884072185170655,
+     0.914760914760914
+    ],
+    "note": "Reference allele is minor allele"
+   }
+  ],
+  "TH01": [
+   {
+    "rs": "rs535300047",
+    "type": "Substitution",
+    "chrom": "chr11",
+    "start": 2170983,
+    "end": 2170983,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0,
+     0.000965996908809891,
+     0,
+     0,
+     0.00103820598006644
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.000965996908809891,
+     0,
+     0,
+     0.00103820598006644
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs182361352",
+    "type": "Substitution",
+    "chrom": "chr11",
+    "start": 2171007,
+    "end": 2171007,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.000481904486530769,
+     0.00115785411038209,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.000481904486530769,
+     0.00115785411038209,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs78458204",
+    "type": "Indel",
+    "chrom": "chr11",
+    "start": 2171100,
+    "end": 2171100,
+    "ref": "A",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.09544,
+     0.04246,
+     0.3273,
+     0.2168,
+     0.1459
+    ],
+    "alternateAlleleFrequencies": [
+     0.09544,
+     0.04246,
+     0.3273,
+     0.2168,
+     0.1459
+    ],
+    "note": "Alternate allele results in x.3 microvariant, dbSNP and gnomAD show different placement"
+   },
+   {
+    "rs": "rs369097987",
+    "type": "Substitution",
+    "chrom": "chr11",
+    "start": 2171219,
+    "end": 2171219,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0,
+     0.0198289269051321,
+     4.41345220231264e-05,
+     0.000327139492279507,
+     0.000207813798836242
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.0198289269051321,
+     4.41345220231264e-05,
+     0.000327139492279507,
+     0.000207813798836242
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs79373318",
+    "type": "Substitution",
+    "chrom": "chr11",
+    "start": 2171244,
+    "end": 2171244,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.102729468599033,
+     0.000194476857253986,
+     0.000529614264277517,
+     0.0116400732409102,
+     0.000415800415800415
+    ],
+    "alternateAlleleFrequencies": [
+     0.102729468599033,
+     0.000194476857253986,
+     0.000529614264277517,
+     0.0116400732409102,
+     0.000415800415800415
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs112257019",
+    "type": "Substitution",
+    "chrom": "chr11",
+    "start": 2171251,
+    "end": 2171251,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.000192836137492166,
+     0,
+     0.00061773790263274,
+     0.0025523560209424,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.000192836137492166,
+     0,
+     0.00061773790263274,
+     0.0025523560209424,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "vWA": [
+   {
+    "rs": "rs216870",
+    "type": "Substitution",
+    "chrom": "chr12",
+    "start": 5983882,
+    "end": 5983882,
+    "ref": "T",
+    "alt": "A",
+    "iupac": "W",
+    "minorAlleleFrequencies": [
+     0.45283522672104,
+     0.334181675802662,
+     0.349886500987588,
+     0.315495732107682,
+     0.394616026711185
+    ],
+    "alternateAlleleFrequencies": [
+     0.45283522672104,
+     0.665818324197337,
+     0.650113499012411,
+     0.684504267892317,
+     0.605383973288814
+    ],
+    "note": "Reference allele is minor allele for East Asian, European, Admixed, and South Asian"
+   },
+   {
+    "rs": "rs147179658",
+    "type": "Substitution",
+    "chrom": "chr12",
+    "start": 5983895,
+    "end": 5983895,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.00161921794190149,
+     0.000389105058365758,
+     0.00806784052764854,
+     0.0124032025200157,
+     0.0418575593502707
+    ],
+    "alternateAlleleFrequencies": [
+     0.00161921794190149,
+     0.000389105058365758,
+     0.00806784052764854,
+     0.0124032025200157,
+     0.0418575593502707
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs140632025",
+    "type": "Substitution",
+    "chrom": "chr12",
+    "start": 5983936,
+    "end": 5983936,
+    "ref": "T",
+    "alt": "A",
+    "iupac": "W",
+    "minorAlleleFrequencies": [
+     0.0101034992607195,
+     0,
+     1.48051640412175e-05,
+     0.000465549348230912,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.0101034992607195,
+     0,
+     1.48051640412175e-05,
+     0.000465549348230912,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs75219269",
+    "type": "Substitution",
+    "chrom": "chr12",
+    "start": 5983970,
+    "end": 5983970,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.0299282578434521,
+     0.263383735185942,
+     0.0882533259763349,
+     0.0719675398633257,
+     0.137471264367816
+    ],
+    "alternateAlleleFrequencies": [
+     0.0299282578434521,
+     0.263383735185942,
+     0.0882533259763349,
+     0.0719675398633257,
+     0.137471264367816
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs199970098",
+    "type": "Substitution",
+    "chrom": "chr12",
+    "start": 5983974,
+    "end": 5983974,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.0002,
+     0,
+     0.0001,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.0002,
+     0,
+     0.0001,
+     0,
+     0
+    ],
+    "note": "SNP observed multiple times in STRSeq, results in extension of minimum range"
+   },
+   {
+    "rs": "rs11063969",
+    "type": "Substitution",
+    "chrom": "chr12",
+    "start": 5984116,
+    "end": 5984116,
+    "ref": "A",
+    "alt": "T",
+    "iupac": "W",
+    "minorAlleleFrequencies": [
+     0.026951583405525,
+     0.250386996904024,
+     0.0847375385972651,
+     0.0663091812712529,
+     0.124169435215946
+    ],
+    "alternateAlleleFrequencies": [
+     0.026951583405525,
+     0.250386996904024,
+     0.0847375385972651,
+     0.0663091812712529,
+     0.124169435215946
+    ],
+    "note": "rs11063969, rs11063970, and rs11063971 have nearly identical allele proportions"
+   },
+   {
+    "rs": "rs11063970",
+    "type": "Substitution",
+    "chrom": "chr12",
+    "start": 5984121,
+    "end": 5984121,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.0269541778975741,
+     0.250193498452012,
+     0.0846959181272791,
+     0.066331198536139,
+     0.124481327800829
+    ],
+    "alternateAlleleFrequencies": [
+     0.0269541778975741,
+     0.250193498452012,
+     0.0846959181272791,
+     0.066331198536139,
+     0.124481327800829
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs11063971",
+    "type": "Substitution",
+    "chrom": "chr12",
+    "start": 5984134,
+    "end": 5984134,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.0269249278152069,
+     0.250193498452012,
+     0.0847058823529411,
+     0.0663965494706574,
+     0.12422102201911
+    ],
+    "alternateAlleleFrequencies": [
+     0.0269249278152069,
+     0.250193498452012,
+     0.0847058823529411,
+     0.0663965494706574,
+     0.12422102201911
+    ],
+    "note": null
+   }
+  ],
+  "D12S391": [
+   {
+    "rs": "rs151120608",
+    "type": "Substitution",
+    "chrom": "chr12",
+    "start": 12296914,
+    "end": 12296914,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.000120400693507994,
+     0.0145067698259187,
+     0,
+     6.556517178075e-05,
+     0.00124584717607973
+    ],
+    "alternateAlleleFrequencies": [
+     0.000120400693507994,
+     0.0145067698259187,
+     0,
+     6.556517178075e-05,
+     0.00124584717607973
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs115233810",
+    "type": "Substitution",
+    "chrom": "chr12",
+    "start": 12296916,
+    "end": 12296916,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.00186594290699365,
+     0,
+     0,
+     0,
+     0.000208768267223382
+    ],
+    "alternateAlleleFrequencies": [
+     0.00186594290699365,
+     0,
+     0,
+     0,
+     0.000208768267223382
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1233409646",
+    "type": "Indel",
+    "chrom": "chr12",
+    "start": 12297014,
+    "end": 12297015,
+    "ref": "-",
+    "alt": "TAGG",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.0003997,
+     0.001009,
+     0.003373,
+     0.002344,
+     0.001605
+    ],
+    "alternateAlleleFrequencies": [
+     0.0003997,
+     0.001009,
+     0.003373,
+     0.002344,
+     0.001605
+    ],
+    "note": "Indel results in extension of minimum range"
+   },
+   {
+    "rs": "rs77312049",
+    "type": "Substitution",
+    "chrom": "chr12",
+    "start": 12297095,
+    "end": 12297095,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.1148,
+     0.1418,
+     0.3159,
+     0.1917,
+     0.2853
+    ],
+    "alternateAlleleFrequencies": [
+     0.1148,
+     0.1418,
+     0.3159,
+     0.1917,
+     0.2853
+    ],
+    "note": "Alternate allele results in the appearance of an additional repeat"
+   },
+   {
+    "rs": "rs138635218",
+    "type": "Substitution",
+    "chrom": "chr12",
+    "start": 12297179,
+    "end": 12297179,
+    "ref": "C",
+    "alt": "G",
+    "iupac": "S",
+    "minorAlleleFrequencies": [
+     0.0131990943687075,
+     0.000771604938271604,
+     0.010655520560445,
+     0.00406184486373165,
+     0.0209630552096305
+    ],
+    "alternateAlleleFrequencies": [
+     0.0131990943687075,
+     0.000771604938271604,
+     0.010655520560445,
+     0.00406184486373165,
+     0.0209630552096305
+    ],
+    "note": null
+   }
+  ],
+  "D12ATA63": [
+   {
+    "rs": "rs948656449",
+    "type": "Substitution",
+    "chrom": "chr12",
+    "start": 107928497,
+    "end": 107928497,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     2.94247462115639e-05,
+     0.0010482180293501,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     2.94247462115639e-05,
+     0.0010482180293501,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs377016006",
+    "type": "Substitution",
+    "chrom": "chr12",
+    "start": 107928711,
+    "end": 107928711,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00291666666666666
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00291666666666666
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs12423685",
+    "type": "Substitution",
+    "chrom": "chr12",
+    "start": 107928730,
+    "end": 107928730,
+    "ref": "C",
+    "alt": "A",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.122171179883945,
+     0.267180094786729,
+     0.435954558866922,
+     0.342337013669821,
+     0.361728913134704
+    ],
+    "alternateAlleleFrequencies": [
+     0.122171179883945,
+     0.267180094786729,
+     0.435954558866922,
+     0.342337013669821,
+     0.361728913134704
+    ],
+    "note": null
+   }
+  ],
+  "D13S317": [
+   {
+    "rs": "rs80193377",
+    "type": "Substitution",
+    "chrom": "chr13",
+    "start": 82147927,
+    "end": 82147927,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.000626808100289296,
+     0,
+     0.00405317769130998,
+     0.00184428928994862,
+     0.00041631973355537
+    ],
+    "alternateAlleleFrequencies": [
+     0.000626808100289296,
+     0,
+     0.00405317769130998,
+     0.00184428928994862,
+     0.00041631973355537
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs73525369",
+    "type": "Substitution",
+    "chrom": "chr13",
+    "start": 82147972,
+    "end": 82147972,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.0510164662707035,
+     0.000194931773879142,
+     0.000132755111071776,
+     0.00633579725448785,
+     0.000208073241781106
+    ],
+    "alternateAlleleFrequencies": [
+     0.0510164662707035,
+     0.000194931773879142,
+     0.000132755111071776,
+     0.00633579725448785,
+     0.000208073241781106
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs73250432",
+    "type": "Substitution",
+    "chrom": "chr13",
+    "start": 82148000,
+    "end": 82148000,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.0037979582950312,
+     0.000195541650371529,
+     0.0233341209829867,
+     0.00689198144466534,
+     0.00270833333333333
+    ],
+    "alternateAlleleFrequencies": [
+     0.0037979582950312,
+     0.000195541650371529,
+     0.0233341209829867,
+     0.00689198144466534,
+     0.00270833333333333
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs146621667",
+    "type": "Substitution",
+    "chrom": "chr13",
+    "start": 82148001,
+    "end": 82148001,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.0110760262326937,
+     0,
+     5.9175099118291e-05,
+     0.000799467021985343,
+     0.000209819555182543
+    ],
+    "alternateAlleleFrequencies": [
+     0.0110760262326937,
+     0,
+     5.9175099118291e-05,
+     0.000799467021985343,
+     0.000209819555182543
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs9546005",
+    "type": "Substitution",
+    "chrom": "chr13",
+    "start": 82148069,
+    "end": 82148069,
+    "ref": "A",
+    "alt": "T",
+    "iupac": "W",
+    "minorAlleleFrequencies": [
+     0.138044751279048,
+     0.223483094025011,
+     0.195123972421108,
+     0.145342030439872,
+     0.220100502512562
+    ],
+    "alternateAlleleFrequencies": [
+     0.138044751279048,
+     0.223483094025011,
+     0.195123972421108,
+     0.145342030439872,
+     0.220100502512562
+    ],
+    "note": "Alternate allele results in continuation of repeat motif"
+   },
+   {
+    "rs": "rs202043589",
+    "type": "Substitution",
+    "chrom": "chr13",
+    "start": 82148073,
+    "end": 82148073,
+    "ref": "A",
+    "alt": "T",
+    "iupac": "W",
+    "minorAlleleFrequencies": [
+     0.00059178267485769,
+     0.0312632023658639,
+     0.00077928107176018,
+     0.000235997482693517,
+     0.00311601150527325
+    ],
+    "alternateAlleleFrequencies": [
+     0.00059178267485769,
+     0.0312632023658639,
+     0.00077928107176018,
+     0.000235997482693517,
+     0.00311601150527325
+    ],
+    "note": "Alternate allele results in continuation of repeat motif"
+   },
+   {
+    "rs": "rs1442523705",
+    "type": "Indel",
+    "chrom": "chr13",
+    "start": 82148077,
+    "end": 82148080,
+    "ref": "ATCT",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": null,
+    "alternateAlleleFrequencies": null,
+    "note": "Indel results in extension of minimum range"
+   },
+   {
+    "rs": "rs561167308",
+    "type": "Indel",
+    "chrom": "chr13",
+    "start": 82148090,
+    "end": 82148093,
+    "ref": "TCTG",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.007403,
+     0,
+     1.481e-05,
+     0.001335,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.007403,
+     0,
+     1.481e-05,
+     0.001335,
+     0
+    ],
+    "note": "Indel results in extension of minimum range"
+   },
+   {
+    "rs": "rs9531308",
+    "type": "Substitution",
+    "chrom": "chr13",
+    "start": 82148183,
+    "end": 82148183,
+    "ref": "A",
+    "alt": "C",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.219661835748792,
+     0.498435054773082,
+     0.364625790064386,
+     0.315939153439153,
+     0.471017514595496
+    ],
+    "alternateAlleleFrequencies": [
+     0.219661835748792,
+     0.498435054773082,
+     0.364625790064386,
+     0.315939153439153,
+     0.471017514595496
+    ],
+    "note": null
+   }
+  ],
+  "D14S1434": [
+   {
+    "rs": "rs557004012",
+    "type": "Substitution",
+    "chrom": "chr14",
+    "start": 94841959,
+    "end": 94841959,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.000385245112202638,
+     0,
+     0.00177883625885742,
+     0.000588004704037632,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.000385245112202638,
+     0,
+     0.00177883625885742,
+     0.000588004704037632,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs146160879",
+    "type": "Substitution",
+    "chrom": "chr14",
+    "start": 94841993,
+    "end": 94841993,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.002647412755716,
+     0,
+     4.41124573579578e-05,
+     0.00209259743656814,
+     0.00020755500207555
+    ],
+    "alternateAlleleFrequencies": [
+     0.002647412755716,
+     0,
+     4.41124573579578e-05,
+     0.00209259743656814,
+     0.00020755500207555
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs112858516",
+    "type": "Substitution",
+    "chrom": "chr14",
+    "start": 94842052,
+    "end": 94842052,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.058783120706575,
+     0,
+     8.8487744447394e-05,
+     0.00508769580934529,
+     0.00021404109589041
+    ],
+    "alternateAlleleFrequencies": [
+     0.058783120706575,
+     0,
+     8.8487744447394e-05,
+     0.00508769580934529,
+     0.00021404109589041
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs146350460",
+    "type": "Substitution",
+    "chrom": "chr14",
+    "start": 94842157,
+    "end": 94842157,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.000337300631234038,
+     0.00135291843834557,
+     5.88096918372147e-05,
+     0,
+     0.00519102990033222
+    ],
+    "alternateAlleleFrequencies": [
+     0.000337300631234038,
+     0.00135291843834557,
+     5.88096918372147e-05,
+     0,
+     0.00519102990033222
+    ],
+    "note": null
+   }
+  ],
+  "Penta E": [
+   {
+    "rs": "rs148636467",
+    "type": "Substitution",
+    "chrom": "chr15",
+    "start": 96831016,
+    "end": 96831016,
+    "ref": "C",
+    "alt": "A",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.00825,
+     0,
+     0.0002058,
+     0.0009506,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00825,
+     0,
+     0.0002058,
+     0.0009506,
+     0
+    ],
+    "note": "rs148636467 substitution is the historical forensic placement of this change; rs1567090836 insertion (GRCh38 15:96831010-96831011 [-/ATTTT]) is a different representation and corresponds to the frequencies in gnomAD v3.1.2 shown here"
+   },
+   {
+    "rs": "rs796732936",
+    "type": "Indel",
+    "chrom": "chr15",
+    "start": 96831037,
+    "end": 96831037,
+    "ref": "T",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     2.451e-05,
+     0,
+     1.476e-05,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     2.451e-05,
+     0,
+     1.476e-05,
+     0,
+     0
+    ],
+    "note": "Alternate allele results in x.4 microvariant"
+   },
+   {
+    "rs": "rs372852255",
+    "type": "Substitution",
+    "chrom": "chr15",
+    "start": 96831040,
+    "end": 96831040,
+    "ref": "G",
+    "alt": "T",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0.00367107195301027,
+     0.0394736842105263,
+     0.00607287449392712,
+     0.00719424460431654,
+     0.0208333333333333
+    ],
+    "alternateAlleleFrequencies": [
+     0.00367107195301027,
+     0.0394736842105263,
+     0.00607287449392712,
+     0.00719424460431654,
+     0.0208333333333333
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1472962229",
+    "type": "Substitution",
+    "chrom": "chr15",
+    "start": 96831043,
+    "end": 96831043,
+    "ref": "A",
+    "alt": "T",
+    "iupac": "W",
+    "minorAlleleFrequencies": [
+     0.001274,
+     0,
+     0.001322,
+     0.007634,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.001274,
+     0,
+     0.001322,
+     0.007634,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs2053374527",
+    "type": "Substitution",
+    "chrom": "chr15",
+    "start": 96831054,
+    "end": 96831054,
+    "ref": "C",
+    "alt": "G",
+    "iupac": "S",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00434782608695652
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00434782608695652
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs371973814",
+    "type": "Substitution",
+    "chrom": "chr15",
+    "start": 96831061,
+    "end": 96831061,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.000859291084854994,
+     0,
+     0.000104101603164688,
+     0,
+     0.00282485875706214
+    ],
+    "alternateAlleleFrequencies": [
+     0.000859291084854994,
+     0,
+     0.000104101603164688,
+     0,
+     0.00282485875706214
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1041015739",
+    "type": "Substitution",
+    "chrom": "chr15",
+    "start": 96831066,
+    "end": 96831066,
+    "ref": "G",
+    "alt": "C",
+    "iupac": "S",
+    "minorAlleleFrequencies": [
+     0.000265345834070405,
+     0,
+     0,
+     0.00114155251141552,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.000265345834070405,
+     0,
+     0,
+     0.00114155251141552,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs372999459",
+    "type": "Substitution",
+    "chrom": "chr15",
+    "start": 96831083,
+    "end": 96831083,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0.000361794500723589,
+     7.96558865700175e-05,
+     0,
+     0.00118858954041204
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.000361794500723589,
+     7.96558865700175e-05,
+     0,
+     0.00118858954041204
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs188309642",
+    "type": "Substitution",
+    "chrom": "chr15",
+    "start": 96831146,
+    "end": 96831146,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.0141329074100963,
+     0,
+     4.4204756431792e-05,
+     0.00145291242900541,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.0141329074100963,
+     0,
+     4.4204756431792e-05,
+     0.00145291242900541,
+     0
+    ],
+    "note": "Suggested mobility-shift effect"
+   },
+   {
+    "rs": "rs8036258",
+    "type": "Substitution",
+    "chrom": "chr15",
+    "start": 96831162,
+    "end": 96831162,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.0880290205562273,
+     0.0557504873294346,
+     0.0743819894055326,
+     0.0460465728193658,
+     0.0578529657477026
+    ],
+    "alternateAlleleFrequencies": [
+     0.911970979443772,
+     0.944249512670565,
+     0.925618010594467,
+     0.953953427180634,
+     0.942147034252297
+    ],
+    "note": "Reference allele is minor allele"
+   },
+   {
+    "rs": "rs974127191",
+    "type": "Substitution",
+    "chrom": "chr15",
+    "start": 96831302,
+    "end": 96831302,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.000651167277638433,
+     0.00485814224640497,
+     7.3518600205852e-05,
+     0.000131302521008403,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.000651167277638433,
+     0.00485814224640497,
+     7.3518600205852e-05,
+     0.000131302521008403,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs8031599",
+    "type": "Substitution",
+    "chrom": "chr15",
+    "start": 96831307,
+    "end": 96831307,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.0880381852369702,
+     0.0563133281371784,
+     0.0743535433765775,
+     0.0457700366684127,
+     0.0584819576939029
+    ],
+    "alternateAlleleFrequencies": [
+     0.911961814763029,
+     0.943686671862821,
+     0.925646456623422,
+     0.954229963331587,
+     0.941518042306097
+    ],
+    "note": "Reference allele is minor allele"
+   }
+  ],
+  "D16S539": [
+   {
+    "rs": "rs1728369",
+    "type": "Substitution",
+    "chrom": "chr16",
+    "start": 86352607,
+    "end": 86352607,
+    "ref": "A",
+    "alt": "C",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.406597121607263,
+     0.226393188854489,
+     0.172633405895157,
+     0.159275248560962,
+     0.168534661685346
+    ],
+    "alternateAlleleFrequencies": [
+     0.406597121607263,
+     0.226393188854489,
+     0.172633405895157,
+     0.159275248560962,
+     0.168534661685346
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs555136289",
+    "type": "Substitution",
+    "chrom": "chr16",
+    "start": 86352670,
+    "end": 86352670,
+    "ref": "T",
+    "alt": "A",
+    "iupac": "W",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00440251572327044
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00440251572327044
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs563997442",
+    "type": "Substitution",
+    "chrom": "chr16",
+    "start": 86352692,
+    "end": 86352692,
+    "ref": "C",
+    "alt": "G",
+    "iupac": "S",
+    "minorAlleleFrequencies": [
+     0.000269585377689114,
+     0.00299785867237687,
+     0.000527999503059291,
+     0.00119260584376863,
+     0.0420978363123236
+    ],
+    "alternateAlleleFrequencies": [
+     0.000269585377689114,
+     0.00299785867237687,
+     0.000527999503059291,
+     0.00119260584376863,
+     0.0420978363123236
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs925658351",
+    "type": "Substitution",
+    "chrom": "chr16",
+    "start": 86352694,
+    "end": 86352694,
+    "ref": "G",
+    "alt": "C",
+    "iupac": "S",
+    "minorAlleleFrequencies": [
+     0,
+     0.00129926375054136,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.00129926375054136,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs11642858",
+    "type": "Substitution",
+    "chrom": "chr16",
+    "start": 86352761,
+    "end": 86352761,
+    "ref": "A",
+    "alt": "C",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.221947434778392,
+     0.434046692607003,
+     0.102772523055095,
+     0.271137409598948,
+     0.241537818637693
+    ],
+    "alternateAlleleFrequencies": [
+     0.221947434778392,
+     0.434046692607003,
+     0.102772523055095,
+     0.271137409598948,
+     0.241537818637693
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs114697632",
+    "type": "Substitution",
+    "chrom": "chr16",
+    "start": 86352779,
+    "end": 86352779,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.0139082727753982,
+     0.000193050193050193,
+     8.82171317669891e-05,
+     0.00150405440753335,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.0139082727753982,
+     0.000193050193050193,
+     8.82171317669891e-05,
+     0.00150405440753335,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs148505465",
+    "type": "Substitution",
+    "chrom": "chr16",
+    "start": 86352783,
+    "end": 86352783,
+    "ref": "T",
+    "alt": "A",
+    "iupac": "W",
+    "minorAlleleFrequencies": [
+     0.0185336735185096,
+     0,
+     2.94013877455015e-05,
+     0.00111082070047046,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.0185336735185096,
+     0,
+     2.94013877455015e-05,
+     0.00111082070047046,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs564010793",
+    "type": "Substitution",
+    "chrom": "chr16",
+    "start": 86352803,
+    "end": 86352803,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.00295900692840646,
+     0,
+     0,
+     6.53680219636553e-05,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00295900692840646,
+     0,
+     0,
+     6.53680219636553e-05,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "D17S1301": [
+   {
+    "rs": "rs141305228",
+    "type": "Substitution",
+    "chrom": "chr17",
+    "start": 74684759,
+    "end": 74684759,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.00130045275021674,
+     0,
+     1.47089106580766e-05,
+     0.000458295142071494,
+     0.000207986688851913
+    ],
+    "alternateAlleleFrequencies": [
+     0.00130045275021674,
+     0,
+     1.47089106580766e-05,
+     0.000458295142071494,
+     0.000207986688851913
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs562497737",
+    "type": "Substitution",
+    "chrom": "chr17",
+    "start": 74684761,
+    "end": 74684761,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     2.40731824747231e-05,
+     0,
+     1.47028552944981e-05,
+     0.00124231724859422,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     2.40731824747231e-05,
+     0,
+     1.47028552944981e-05,
+     0.00124231724859422,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "D18S51": [
+   {
+    "rs": "rs541481631",
+    "type": "Indel",
+    "chrom": "chr18",
+    "start": 63281573,
+    "end": 63281575,
+    "ref": "AGG",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.00038712799419308,
+     0,
+     0,
+     0,
+     0.00458715596330275
+    ],
+    "alternateAlleleFrequencies": [
+     0.00038712799419308,
+     0,
+     0,
+     0,
+     0.00458715596330275
+    ],
+    "note": "Alternate allele results in x.1 microvariant"
+   },
+   {
+    "rs": "rs575219471",
+    "type": "Indel",
+    "chrom": "chr18",
+    "start": 63281737,
+    "end": 63281738,
+    "ref": "AA",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     2.681e-05,
+     0,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     2.681e-05,
+     0,
+     0,
+     0,
+     0
+    ],
+    "note": "Alternate allele results in x.2 microvariant"
+   },
+   {
+    "rs": "rs535823682",
+    "type": "Substitution",
+    "chrom": "chr18",
+    "start": 63281740,
+    "end": 63281740,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.000503497986008056,
+     0,
+     4.51861670080732e-05,
+     0.000824289050693776,
+     0.00108932461873638
+    ],
+    "alternateAlleleFrequencies": [
+     0.000503497986008056,
+     0,
+     4.51861670080732e-05,
+     0.000824289050693776,
+     0.00108932461873638
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs141950432",
+    "type": "Substitution",
+    "chrom": "chr18",
+    "start": 63281782,
+    "end": 63281782,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.0012988262459111,
+     0,
+     0,
+     6.54022236756049e-05,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.0012988262459111,
+     0,
+     0,
+     6.54022236756049e-05,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "D19S433": [
+   {
+    "rs": "rs562703517",
+    "type": "Substitution",
+    "chrom": "chr19",
+    "start": 29926203,
+    "end": 29926203,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0,
+     0.00174893120870579,
+     1.47362216327733e-05,
+     0.000131787032156035,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.00174893120870579,
+     1.47362216327733e-05,
+     0.000131787032156035,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs903567912",
+    "type": "Indel",
+    "chrom": "chr19",
+    "start": 29926216,
+    "end": 29926219,
+    "ref": "TCTC",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.0001215,
+     0,
+     2.948e-05,
+     6.619e-05,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.0001215,
+     0,
+     2.948e-05,
+     6.619e-05,
+     0
+    ],
+    "note": "Indel results in extension of minimum range"
+   },
+   {
+    "rs": "rs745607776",
+    "type": "Indel",
+    "chrom": "chr19",
+    "start": 29926229,
+    "end": 29926230,
+    "ref": "CT",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     7.559e-05,
+     0,
+     0.0007473,
+     0.0004132,
+     0.003255
+    ],
+    "alternateAlleleFrequencies": [
+     7.559e-05,
+     0,
+     0.0007473,
+     0.0004132,
+     0.003255
+    ],
+    "note": "Alternate allele results in x.2 microvariant"
+   },
+   {
+    "rs": "rs147936416",
+    "type": "Indel",
+    "chrom": "chr19",
+    "start": 29926290,
+    "end": 29926291,
+    "ref": "TC",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.1456,
+     0.1512,
+     0.03594,
+     0.1017,
+     0.08678
+    ],
+    "alternateAlleleFrequencies": [
+     0.1456,
+     0.1512,
+     0.03594,
+     0.1017,
+     0.08678
+    ],
+    "note": "Alternate allele results in x.2 microvariant"
+   }
+  ],
+  "D20S482": [
+   {
+    "rs": "rs545048877",
+    "type": "Substitution",
+    "chrom": "chr20",
+    "start": 4525592,
+    "end": 4525592,
+    "ref": "G",
+    "alt": "T",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0.00115640358485111,
+     0,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00115640358485111,
+     0,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs143045636",
+    "type": "Substitution",
+    "chrom": "chr20",
+    "start": 4525597,
+    "end": 4525597,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0.00173410404624277,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.00173410404624277,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs151133985",
+    "type": "Substitution",
+    "chrom": "chr20",
+    "start": 4525643,
+    "end": 4525643,
+    "ref": "C",
+    "alt": "G",
+    "iupac": "S",
+    "minorAlleleFrequencies": [
+     0.0243092583616093,
+     0,
+     0.000250088266446981,
+     0.00249573098647051,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.0243092583616093,
+     0,
+     0.000250088266446981,
+     0.00249573098647051,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs77560248",
+    "type": "Substitution",
+    "chrom": "chr20",
+    "start": 4525680,
+    "end": 4525680,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.0512557136253916,
+     0.0320952765442067,
+     0.0978639600060597,
+     0.0809332594849072,
+     0.0981745325022261
+    ],
+    "alternateAlleleFrequencies": [
+     0.0512557136253916,
+     0.0320952765442067,
+     0.0978639600060597,
+     0.0809332594849072,
+     0.0981745325022261
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs551422781",
+    "type": "Substitution",
+    "chrom": "chr20",
+    "start": 4525847,
+    "end": 4525847,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.00478987146777066,
+     0,
+     0,
+     0.000261506276150627,
+     0.000207468879668049
+    ],
+    "alternateAlleleFrequencies": [
+     0.00478987146777066,
+     0,
+     0,
+     0.000261506276150627,
+     0.000207468879668049
+    ],
+    "note": null
+   }
+  ],
+  "D21S11": [
+   {
+    "rs": "rs139303514",
+    "type": "Indel",
+    "chrom": "chr21",
+    "start": 19182094,
+    "end": 19182095,
+    "ref": "-",
+    "alt": "AT",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.01087,
+     0.008274,
+     0.0288,
+     0.0167,
+     0.02559
+    ],
+    "alternateAlleleFrequencies": [
+     0.01087,
+     0.008274,
+     0.0288,
+     0.0167,
+     0.02559
+    ],
+    "note": "Alternate allele results in x.2 microvariant"
+   },
+   {
+    "rs": "rs577898774",
+    "type": "Substitution",
+    "chrom": "chr21",
+    "start": 19182169,
+    "end": 19182169,
+    "ref": "T",
+    "alt": "A",
+    "iupac": "W",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00145348837209302
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00145348837209302
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs11908851",
+    "type": "Substitution",
+    "chrom": "chr21",
+    "start": 19182197,
+    "end": 19182197,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.0719790011077397,
+     0,
+     0.00157302049336979,
+     0.0134267749541524,
+     0.000621632822213012
+    ],
+    "alternateAlleleFrequencies": [
+     0.0719790011077397,
+     0,
+     0.00157302049336979,
+     0.0134267749541524,
+     0.000621632822213012
+    ],
+    "note": null
+   }
+  ],
+  "Penta D": [
+   {
+    "rs": "rs181880885",
+    "type": "Substitution",
+    "chrom": "chr21",
+    "start": 43636120,
+    "end": 43636120,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.00704868154158215,
+     0,
+     1.49584156046191e-05,
+     0.000831716107568616,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00704868154158215,
+     0,
+     1.49584156046191e-05,
+     0.000831716107568616,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1190908807",
+    "type": "Indel",
+    "chrom": "chr21",
+    "start": 43636189,
+    "end": 43636201,
+    "ref": "AAGAAAGAAAAAA",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.1523,
+     0,
+     0.0008979,
+     0.02478,
+     0.001497
+    ],
+    "alternateAlleleFrequencies": [
+     0.1523,
+     0,
+     0.0008979,
+     0.02478,
+     0.001497
+    ],
+    "note": "rs1190908807 from dbSNP is the 5'-most placement of this deletion; rs1568932236 corresponds to the frequencies in gnomAD"
+   },
+   {
+    "rs": "rs186259515",
+    "type": "Substitution",
+    "chrom": "chr21",
+    "start": 43636273,
+    "end": 43636273,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.00044431279620853,
+     0.000197784810126582,
+     0.00131490428719955,
+     0.000539592607581276,
+     0.000661375661375661
+    ],
+    "alternateAlleleFrequencies": [
+     0.00044431279620853,
+     0.000197784810126582,
+     0.00131490428719955,
+     0.000539592607581276,
+     0.000661375661375661
+    ],
+    "note": "Alternate allele results in continuation of repeat motif"
+   },
+   {
+    "rs": "rs536566765",
+    "type": "Indel",
+    "chrom": "chr21",
+    "start": 43636277,
+    "end": 43636277,
+    "ref": "A",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     2.55e-05,
+     0,
+     0.0002425,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     2.55e-05,
+     0,
+     0.0002425,
+     0,
+     0
+    ],
+    "note": "Alternate allele results in x.4 microvariant"
+   },
+   {
+    "rs": "rs7279663",
+    "type": "Substitution",
+    "chrom": "chr21",
+    "start": 43636331,
+    "end": 43636331,
+    "ref": "T",
+    "alt": "G",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0.00469460845997483,
+     0.000193798449612403,
+     0.0301151461470327,
+     0.00953069541212041,
+     0.0324539363484087
+    ],
+    "alternateAlleleFrequencies": [
+     0.00469460845997483,
+     0.000193798449612403,
+     0.0301151461470327,
+     0.00953069541212041,
+     0.0324539363484087
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs190979420",
+    "type": "Substitution",
+    "chrom": "chr21",
+    "start": 43636334,
+    "end": 43636334,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0,
+     0.0023130300693909,
+     1.47058823529411e-05,
+     0,
+     0.00062266500622665
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.0023130300693909,
+     1.47058823529411e-05,
+     0,
+     0.00062266500622665
+    ],
+    "note": null
+   }
+  ],
+  "D22S1045": [
+   {
+    "rs": "rs554502154",
+    "type": "Substitution",
+    "chrom": "chr22",
+    "start": 37140182,
+    "end": 37140182,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.00607053382154557,
+     0.000193050193050193,
+     0.000323529411764705,
+     0.000719612717519298,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00607053382154557,
+     0.000193050193050193,
+     0.000323529411764705,
+     0.000719612717519298,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs190864081",
+    "type": "Substitution",
+    "chrom": "chr22",
+    "start": 37140272,
+    "end": 37140272,
+    "ref": "G",
+    "alt": "T",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0.00828309562319266,
+     0,
+     4.44352282489557e-05,
+     0.000475156122726038,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00828309562319266,
+     0,
+     4.44352282489557e-05,
+     0.000475156122726038,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "DXS10135": [
+   {
+    "rs": "rs749790974",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9338264,
+    "end": 9338264,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.00664201588605861,
+     0,
+     3.83884527534117e-05,
+     0.00145727074008535,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00664201588605861,
+     0,
+     3.83884527534117e-05,
+     0.00145727074008535,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs201630737",
+    "type": "Indel",
+    "chrom": "chrX",
+    "start": 9338410,
+    "end": 9338412,
+    "ref": "AAG",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.2082,
+     0.0005679,
+     0.06403,
+     0.03735,
+     0.02514
+    ],
+    "alternateAlleleFrequencies": [
+     0.2082,
+     0.0005679,
+     0.06403,
+     0.03735,
+     0.02514
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1160574523",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9338411,
+    "end": 9338411,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.000175029171528588,
+     0.000339558573853989,
+     0.000280992157764324,
+     0,
+     0.0130861504907306
+    ],
+    "alternateAlleleFrequencies": [
+     0.000175029171528588,
+     0.000339558573853989,
+     0.000280992157764324,
+     0,
+     0.0130861504907306
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs112650498",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9338417,
+    "end": 9338417,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     3.56150722985967e-05,
+     0,
+     0.000150573253888016,
+     0,
+     0.0121273370389085
+    ],
+    "alternateAlleleFrequencies": [
+     3.56150722985967e-05,
+     0,
+     0.000150573253888016,
+     0,
+     0.0121273370389085
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1925527782",
+    "type": "Indel",
+    "chrom": "chrX",
+    "start": 9338424,
+    "end": 9338425,
+    "ref": "-",
+    "alt": "TAGAAAAG",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     5.74910888812234e-05,
+     0,
+     0.00907297830374753
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     5.74910888812234e-05,
+     0,
+     0.00907297830374753
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1006203731",
+    "type": "Indel",
+    "chrom": "chrX",
+    "start": 9338428,
+    "end": 9338439,
+    "ref": "AGAAAAGAAAAA",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00126689189189189
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00126689189189189
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs12835803",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9338432,
+    "end": 9338432,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     5.68612585291887e-05,
+     0,
+     0.00891818534315626
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     5.68612585291887e-05,
+     0,
+     0.00891818534315626
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1040039066",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9338436,
+    "end": 9338436,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     3.78314985056558e-05,
+     0,
+     0.00234283483014447
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     3.78314985056558e-05,
+     0,
+     0.00234283483014447
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs12835811",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9338439,
+    "end": 9338439,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     5.67118471048602e-05,
+     0,
+     0.00888373889532638
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     5.67118471048602e-05,
+     0,
+     0.00888373889532638
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs373401281",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9338493,
+    "end": 9338493,
+    "ref": "G",
+    "alt": "C",
+    "iupac": "S",
+    "minorAlleleFrequencies": [
+     0.000195554396714686,
+     0,
+     0.00143320509919287,
+     0.000285062713797035,
+     0.000737735153080044
+    ],
+    "alternateAlleleFrequencies": [
+     0.000195554396714686,
+     0,
+     0.00143320509919287,
+     0.000285062713797035,
+     0.000737735153080044
+    ],
+    "note": null
+   }
+  ],
+  "DXS8378": [
+   {
+    "rs": "rs752831050",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9401976,
+    "end": 9401976,
+    "ref": "C",
+    "alt": "A",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.00502446982055464,
+     0,
+     0,
+     0.000862730061349693,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00502446982055464,
+     0,
+     0,
+     0.000862730061349693,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs2405542",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9401978,
+    "end": 9401978,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.485302402651201,
+     0.122263292578902,
+     0.430749368722826,
+     0.435934769947583,
+     0.280735350440444
+    ],
+    "alternateAlleleFrequencies": [
+     0.485302402651201,
+     0.122263292578902,
+     0.569250631277173,
+     0.435934769947583,
+     0.280735350440444
+    ],
+    "note": "Reference allele is minor allele for European"
+   },
+   {
+    "rs": "rs149963015",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9402092,
+    "end": 9402092,
+    "ref": "T",
+    "alt": "G",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0,
+     0.00938833570412517,
+     0,
+     0,
+     0.00155038759689922
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.00938833570412517,
+     0,
+     0,
+     0.00155038759689922
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs757696662",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9402108,
+    "end": 9402108,
+    "ref": "G",
+    "alt": "T",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00341167551175132
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00341167551175132
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs186035766",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9402123,
+    "end": 9402123,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.120971186384991,
+     0,
+     0.000490390237462041,
+     0.0126594511016621,
+     0.0003813882532418
+    ],
+    "alternateAlleleFrequencies": [
+     0.120971186384991,
+     0,
+     0.000490390237462041,
+     0.0126594511016621,
+     0.0003813882532418
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs746432722",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9402124,
+    "end": 9402124,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.00291592949348011,
+     0,
+     0.000170215985172296,
+     0.000193535900909618,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00291592949348011,
+     0,
+     0.000170215985172296,
+     0.000193535900909618,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs7051457",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9402143,
+    "end": 9402143,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.00614419243087783,
+     0,
+     5.64865373752588e-05,
+     0.000868977503137974,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00614419243087783,
+     0,
+     5.64865373752588e-05,
+     0.000868977503137974,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs771863510",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9402232,
+    "end": 9402232,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00184672206832871
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00184672206832871
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs760255988",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9402249,
+    "end": 9402249,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00142857142857142
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00142857142857142
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs867174547",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9402257,
+    "end": 9402257,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     6.59848234905971e-05,
+     0.00158478605388272,
+     0,
+     0,
+     0.00188679245283018
+    ],
+    "alternateAlleleFrequencies": [
+     6.59848234905971e-05,
+     0.00158478605388272,
+     0,
+     0,
+     0.00188679245283018
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs190889713",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9402261,
+    "end": 9402261,
+    "ref": "T",
+    "alt": "G",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0.001141,
+     0,
+     0,
+     0.0001175,
+     0.001114
+    ],
+    "alternateAlleleFrequencies": [
+     0.001141,
+     0,
+     0,
+     0.0001175,
+     0.001114
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs763030504",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 9402328,
+    "end": 9402328,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.00931625353518549,
+     0,
+     5.7042896257986e-05,
+     0.000785083415112855,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00931625353518549,
+     0,
+     5.7042896257986e-05,
+     0.000785083415112855,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "DXS7132": [
+   {
+    "rs": "rs778986795",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 65435703,
+    "end": 65435703,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     7.42997250910171e-05,
+     0.0274744628390278,
+     4.14499181364116e-05,
+     0.000673325103804286,
+     0.000429922613929492
+    ],
+    "alternateAlleleFrequencies": [
+     7.42997250910171e-05,
+     0.0274744628390278,
+     4.14499181364116e-05,
+     0.000673325103804286,
+     0.000429922613929492
+    ],
+    "note": "Alternate allele results in continuation of repeat motif"
+   }
+  ],
+  "DXS10074": [
+   {
+    "rs": "rs760733602",
+    "type": "Indel",
+    "chrom": "chrX",
+    "start": 67757315,
+    "end": 67757316,
+    "ref": "AC",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.0004497,
+     0,
+     0.002163,
+     0.0001326,
+     0.001071
+    ],
+    "alternateAlleleFrequencies": null,
+    "note": "Alternate allele results in x.2 microvariant"
+   },
+   {
+    "rs": "rs56195635",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 67757322,
+    "end": 67757322,
+    "ref": "C",
+    "alt": "G",
+    "iupac": "S",
+    "minorAlleleFrequencies": [
+     0.014971472695294,
+     0.000824062628759785,
+     0.0358822673713814,
+     0.0307300254834357,
+     0.00569620253164557
+    ],
+    "alternateAlleleFrequencies": [
+     0.014971472695294,
+     0.000824062628759785,
+     0.0358822673713814,
+     0.0307300254834357,
+     0.00569620253164557
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1346168465",
+    "type": "Indel",
+    "chrom": "chrX",
+    "start": 67757323,
+    "end": 67757324,
+    "ref": "AG",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0,
+     0.0004112,
+     9.707e-05,
+     0.0003008,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.0004112,
+     9.707e-05,
+     0.0003008,
+     0
+    ],
+    "note": "Alternate allele results in x.2 microvariant"
+   },
+   {
+    "rs": "rs771349963",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 67757338,
+    "end": 67757338,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.00365959558367448,
+     0,
+     0.0340243241912452,
+     0.00361228175797712,
+     0.015299026425591
+    ],
+    "alternateAlleleFrequencies": [
+     0.00365959558367448,
+     0,
+     0.0340243241912452,
+     0.00361228175797712,
+     0.015299026425591
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs944565513",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 67757339,
+    "end": 67757339,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0.00190114068441064,
+     3.85891795940418e-05,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.00190114068441064,
+     3.85891795940418e-05,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs866693367",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 67757404,
+    "end": 67757404,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     9.439e-05,
+     0,
+     0,
+     0.0001591,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     9.439e-05,
+     0,
+     0,
+     0.0001591,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs774577988",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 67757463,
+    "end": 67757463,
+    "ref": "T",
+    "alt": "A",
+    "iupac": "W",
+    "minorAlleleFrequencies": [
+     0.002378935019227,
+     0,
+     1.88405524049965e-05,
+     0.000190530627798418,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.002378935019227,
+     0,
+     1.88405524049965e-05,
+     0.000190530627798418,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs58274447",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 67757513,
+    "end": 67757513,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.363354549351977,
+     0.00171086398631308,
+     0.202643088399568,
+     0.155378102751587,
+     0.0898573081372927
+    ],
+    "alternateAlleleFrequencies": [
+     0.363354549351977,
+     0.00171086398631308,
+     0.202643088399568,
+     0.155378102751587,
+     0.0898573081372927
+    ],
+    "note": null
+   }
+  ],
+  "DXS10103": [
+   {
+    "rs": "rs201358215",
+    "type": "Indel",
+    "chrom": "chrX",
+    "start": 134284867,
+    "end": 134284867,
+    "ref": "C",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.136851222599773,
+     0.411574618096357,
+     0.104409057262702,
+     0.336802827965436,
+     0.302814110186286
+    ],
+    "alternateAlleleFrequencies": [
+     0.136851222599773,
+     0.411574618096357,
+     0.104409057262702,
+     0.336802827965436,
+     0.302814110186286
+    ],
+    "note": "Alternate allele results in x.1 microvariant"
+   },
+   {
+    "rs": "rs1181702298",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 134284903,
+    "end": 134284903,
+    "ref": "T",
+    "alt": "A",
+    "iupac": "W",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     1.90099612196791e-05,
+     0.00235455704895516,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     1.90099612196791e-05,
+     0.00235455704895516,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs112400988",
+    "type": "Indel",
+    "chrom": "chrX",
+    "start": 134284909,
+    "end": 134284910,
+    "ref": "-",
+    "alt": "AC",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.00577897938492734,
+     0.00144885540423065,
+     0.00137168910956125,
+     0.0023004600920184,
+     0.00241643173580346
+    ],
+    "alternateAlleleFrequencies": [
+     0.00577897938492734,
+     0.00144885540423065,
+     0.00137168910956125,
+     0.0023004600920184,
+     0.00241643173580346
+    ],
+    "note": "Alternate allele results in x.2 microvariant"
+   },
+   {
+    "rs": "rs184282796",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 134285065,
+    "end": 134285065,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.000683883153678314,
+     0,
+     0.00402793201453067,
+     0.000378787878787878,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.000683883153678314,
+     0,
+     0.00402793201453067,
+     0.000378787878787878,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "HPRTB": [
+   {
+    "rs": "rs746450828",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 134481395,
+    "end": 134481395,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.00350888592871763,
+     0,
+     3.76159040042129e-05,
+     9.62463907603464e-05,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00350888592871763,
+     0,
+     3.76159040042129e-05,
+     9.62463907603464e-05,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs770018386",
+    "type": "Indel",
+    "chrom": "chrX",
+    "start": 134481428,
+    "end": 134481428,
+    "ref": "C",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.00352101196492028,
+     0,
+     0,
+     0.000193704600484261,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00352101196492028,
+     0,
+     0,
+     0.000193704600484261,
+     0
+    ],
+    "note": "Alternate allele results in x.1 microvariant"
+   },
+   {
+    "rs": "rs763109190",
+    "type": "Indel",
+    "chrom": "chrX",
+    "start": 134481484,
+    "end": 134481489,
+    "ref": "TCTCTA",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00387596899224806
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00387596899224806
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1437195944",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 134481485,
+    "end": 134481485,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.00126582278481012,
+     0,
+     0,
+     0.000216896215161045,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00126582278481012,
+     0,
+     0,
+     0.000216896215161045,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs768895696",
+    "type": "Indel",
+    "chrom": "chrX",
+    "start": 134481492,
+    "end": 134481495,
+    "ref": "TCTA",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": null,
+    "alternateAlleleFrequencies": null,
+    "note": "Indel results in extension of minimum range"
+   },
+   {
+    "rs": "rs774347605",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 134481495,
+    "end": 134481495,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     7.48250963373115e-05,
+     0,
+     0.00118862201819821,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     7.48250963373115e-05,
+     0,
+     0.00118862201819821,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs7472760",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 134481505,
+    "end": 134481505,
+    "ref": "C",
+    "alt": "A",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.00674863282007524,
+     0,
+     8.31687285580621e-05,
+     0.00082275505406676,
+     0.000522739153162571
+    ],
+    "alternateAlleleFrequencies": [
+     0.00674863282007524,
+     0,
+     8.31687285580621e-05,
+     0.00082275505406676,
+     0.000522739153162571
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs188409694",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 134481576,
+    "end": 134481576,
+    "ref": "C",
+    "alt": "G",
+    "iupac": "S",
+    "minorAlleleFrequencies": [
+     0,
+     0.00172562553925798,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.00172562553925798,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs778717401",
+    "type": "Indel",
+    "chrom": "chrX",
+    "start": 134481609,
+    "end": 134481610,
+    "ref": "AG",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.000363384096990519,
+     0,
+     0.0030445717743613,
+     0.00245459008345606,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.000363384096990519,
+     0,
+     0.0030445717743613,
+     0.00245459008345606,
+     0
+    ],
+    "note": "Alternate allele results in x.2 microvariant"
+   }
+  ],
+  "DXS7423": [
+   {
+    "rs": "rs782500841",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 150542440,
+    "end": 150542440,
+    "ref": "C",
+    "alt": "G",
+    "iupac": "S",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00113378684807256
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00113378684807256
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs17279108",
+    "type": "Substitution",
+    "chrom": "chrX",
+    "start": 150542651,
+    "end": 150542651,
+    "ref": "A",
+    "alt": "T",
+    "iupac": "W",
+    "minorAlleleFrequencies": [
+     0.326103691803059,
+     0.247470367158138,
+     0.116455792393328,
+     0.198071866783523,
+     0.250494657696873
+    ],
+    "alternateAlleleFrequencies": [
+     0.326103691803059,
+     0.247470367158138,
+     0.116455792393328,
+     0.198071866783523,
+     0.250494657696873
+    ],
+    "note": null
+   }
+  ],
+  "DYS393": [
+   {
+    "rs": "rs2051557523",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 3263014,
+    "end": 3263014,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.00231396906588722,
+     0,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00231396906588722,
+     0,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1603319016",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 3263111,
+    "end": 3263111,
+    "ref": "A",
+    "alt": "C",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.003185,
+     0,
+     0.01347,
+     0,
+     0.01173
+    ],
+    "alternateAlleleFrequencies": [
+     0.003185,
+     0,
+     0.01347,
+     0,
+     0.01173
+    ],
+    "note": null
+   }
+  ],
+  "DYS505": [
+   {
+    "rs": "rs2124558410",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 3772884,
+    "end": 3772884,
+    "ref": "C",
+    "alt": "A",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.000199242877067144,
+     0.00129870129870129,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.000199242877067144,
+     0.00129870129870129,
+     0,
+     0,
+     0
+    ],
+    "note": "rs number is from dbSNP"
+   },
+   {
+    "rs": "rs28791505",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 3772933,
+    "end": 3772933,
+    "ref": "G",
+    "alt": "T",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0.00016061676839062,
+     0,
+     0.00363636363636363
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0.00016061676839062,
+     0,
+     0.00363636363636363
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs2051848730",
+    "type": "Indel",
+    "chrom": "chrY",
+    "start": 3772929,
+    "end": 3772933,
+    "ref": "TCCTG",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0.000578502834663889,
+     0.00283687943262411,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0.000578502834663889,
+     0.00283687943262411,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs2051848811",
+    "type": "Indel",
+    "chrom": "chrY",
+    "start": 3772937,
+    "end": 3772946,
+    "ref": "TTTCCTTTCT",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.000828271673108779,
+     0,
+     0.00167810831426392,
+     0,
+     0.00300751879699248
+    ],
+    "alternateAlleleFrequencies": [
+     0.000828271673108779,
+     0,
+     0.00167810831426392,
+     0,
+     0.00300751879699248
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs1222558139",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 3772938,
+    "end": 3772938,
+    "ref": "T",
+    "alt": "G",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0.00084841628959276,
+     0,
+     0.00304878048780487,
+     0.00402010050251256,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00084841628959276,
+     0,
+     0.00304878048780487,
+     0.00402010050251256,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs2051848876",
+    "type": "Indel",
+    "chrom": "chrY",
+    "start": 3772942,
+    "end": 3772946,
+    "ref": "TTTCT",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.00154894671623296,
+     0,
+     0.0190431955411054,
+     0.0194552529182879,
+     0.0126126126126126
+    ],
+    "alternateAlleleFrequencies": [
+     0.00154894671623296,
+     0,
+     0.0190431955411054,
+     0.0194552529182879,
+     0.0126126126126126
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs28799374",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 3772946,
+    "end": 3772946,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.01576,
+     0,
+     0.03839,
+     0.1027,
+     0.02268
+    ],
+    "alternateAlleleFrequencies": [
+     0.01576,
+     0,
+     0.03839,
+     0.1027,
+     0.02268
+    ],
+    "note": null
+   }
+  ],
+  "DYS456": [
+   {
+    "rs": null,
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 4402826,
+    "end": 4402826,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0.00150875075437537,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0.00150875075437537,
+     0
+    ],
+    "note": "no corresponding rs number in gnomAD or dbSNP"
+   },
+   {
+    "rs": "rs1602777396",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 4402867,
+    "end": 4402867,
+    "ref": "A",
+    "alt": "T",
+    "iupac": "W",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.001468
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.001468
+    ],
+    "note": null
+   }
+  ],
+  "DYS576": [
+   {
+    "rs": "rs754193694",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 7185389,
+    "end": 7185389,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0.000195733020160501,
+     0.00555555555555555,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0.000195733020160501,
+     0.00555555555555555,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs757752030",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 7185404,
+    "end": 7185404,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.000122579063495954,
+     0,
+     0.0001573192794777,
+     0.000569151963574274,
+     0.0167682926829268
+    ],
+    "alternateAlleleFrequencies": [
+     0.000122579063495954,
+     0,
+     0.0001573192794777,
+     0.000569151963574274,
+     0.0167682926829268
+    ],
+    "note": null
+   }
+  ],
+  "DYS522": [
+   {
+    "rs": "rs371507752",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 7547499,
+    "end": 7547499,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.000378024193548387,
+     0.012531328320802,
+     7.66753565404079e-05,
+     0,
+     0.0153396639883126
+    ],
+    "alternateAlleleFrequencies": [
+     0.000378024193548387,
+     0.012531328320802,
+     7.66753565404079e-05,
+     0,
+     0.0153396639883126
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs767186426",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 7547571,
+    "end": 7547571,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00127551020408163
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00127551020408163
+    ],
+    "note": null
+   }
+  ],
+  "DYS458": [
+   {
+    "rs": "rs759316786",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 7999838,
+    "end": 7999838,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "note": "Alternate allele results in continuation of repeat motif"
+   },
+   {
+    "rs": "rs751568503",
+    "type": "Indel",
+    "chrom": "chrY",
+    "start": 7999891,
+    "end": 7999892,
+    "ref": "-",
+    "alt": "AA",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.0007568,
+     0,
+     0.003138,
+     0.01114,
+     0.003051
+    ],
+    "alternateAlleleFrequencies": [
+     0.0007568,
+     0,
+     0.003138,
+     0.01114,
+     0.003051
+    ],
+    "note": "Alternate allele results in x.2 microvariant"
+   },
+   {
+    "rs": "rs2014518849",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 7999927,
+    "end": 7999927,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00292184075967859
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0.00292184075967859
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs763542382",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 8000005,
+    "end": 8000005,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0.0127442650807136,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.0127442650807136,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "DYS481": [
+   {
+    "rs": "rs368663163",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 8558321,
+    "end": 8558321,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0.00056338028169014,
+     0,
+     0.112521150592216
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0.00056338028169014,
+     0,
+     0.112521150592216
+    ],
+    "note": "Suggested mobility-shift effect"
+   },
+   {
+    "rs": "rs2015234485",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 8558329,
+    "end": 8558329,
+    "ref": "G",
+    "alt": "T",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0,
+     0.00140845070422535,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.00140845070422535,
+     0,
+     0,
+     0
+    ],
+    "note": "rs number is from dbSNP"
+   },
+   {
+    "rs": "rs370750300",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 8558336,
+    "end": 8558336,
+    "ref": "G",
+    "alt": "T",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0.006024,
+     0.0303,
+     0.001864,
+     0.0006301,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.006024,
+     0.0303,
+     0.001864,
+     0.0006301,
+     0
+    ],
+    "note": "Alternate allele results in continuation of repeat motif"
+   },
+   {
+    "rs": "rs375658920",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 8558339,
+    "end": 8558339,
+    "ref": "T",
+    "alt": "G",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0.0006177,
+     0.001485,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0.0006177,
+     0.001485,
+     0
+    ],
+    "note": "Alternate allele results in new repeat motif"
+   },
+   {
+    "rs": "rs769329768",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 8558403,
+    "end": 8558403,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "note": "Alternate allele results in continuation of repeat motif"
+   }
+  ],
+  "DYS627": [
+   {
+    "rs": "rs2015502831",
+    "type": "Indel",
+    "chrom": "chrY",
+    "start": 8781944,
+    "end": 8781947,
+    "ref": "AGAA",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0.0002,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0.0002,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs2015502831",
+    "type": "Indel",
+    "chrom": "chrY",
+    "start": 8781944,
+    "end": 8781951,
+    "ref": "AGAAAGAA",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.0007653,
+     0,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.0007653,
+     0,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs2015504558",
+    "type": "Indel",
+    "chrom": "chrY",
+    "start": 8782058,
+    "end": 8782059,
+    "ref": "-",
+    "alt": "G",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.0008467,
+     0.003673,
+     0.0009524,
+     0.000324,
+     0.0009901
+    ],
+    "alternateAlleleFrequencies": [
+     0.0008467,
+     0.003673,
+     0.0009524,
+     0.000324,
+     0.0009901
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs571126660",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 8782059,
+    "end": 8782059,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.000781983109164842,
+     0.00787401574803149,
+     0.000842903803603413,
+     0,
+     0.00111234705228031
+    ],
+    "alternateAlleleFrequencies": [
+     0.000781983109164842,
+     0.00787401574803149,
+     0.000842903803603413,
+     0,
+     0.00111234705228031
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs2015504612",
+    "type": "Indel",
+    "chrom": "chrY",
+    "start": 8782059,
+    "end": 8782060,
+    "ref": "-",
+    "alt": "AAGAAAG",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0,
+     0.001124,
+     0.0003161,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.001124,
+     0.0003161,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs2015504612",
+    "type": "Indel",
+    "chrom": "chrY",
+    "start": 8782059,
+    "end": 8782060,
+    "ref": "-",
+    "alt": "AAG",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.000945,
+     0.003371,
+     0.0008429,
+     0.0003857,
+     0.00112
+    ],
+    "alternateAlleleFrequencies": [
+     0.000945,
+     0.003371,
+     0.0008429,
+     0.0003857,
+     0.00112
+    ],
+    "note": null
+   },
+   {
+    "rs": null,
+    "type": "Indel",
+    "chrom": "chrY",
+    "start": 8782066,
+    "end": 8782069,
+    "ref": "AGAG",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.0002804,
+     0,
+     8.586e-05,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.0002804,
+     0,
+     8.586e-05,
+     0,
+     0
+    ],
+    "note": "No corresponding rs number in gnomAD or dbSNP"
+   },
+   {
+    "rs": "rs1030585693",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 8782152,
+    "end": 8782152,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0.00125195618153364,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0.00125195618153364,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "DYS19": [
+   {
+    "rs": "rs2016240232",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 9684507,
+    "end": 9684507,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0.00293180369662205,
+     0,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00293180369662205,
+     0,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "DYS437": [
+   {
+    "rs": "rs754120426",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 12346173,
+    "end": 12346173,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0,
+     0.00244498777506112,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.00244498777506112,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs9786886",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 12346264,
+    "end": 12346264,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.267795999279149,
+     0,
+     0.0036026049605099,
+     0.0788177339901477,
+     0.0100334448160535
+    ],
+    "alternateAlleleFrequencies": [
+     0.73220400072085,
+     0,
+     0.0036026049605099,
+     0.0788177339901477,
+     0.0100334448160535
+    ],
+    "note": "Reference allele is minor allele for African/African American"
+   },
+   {
+    "rs": "rs1603182940",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 12346421,
+    "end": 12346421,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0.00268336314847942,
+     0,
+     0,
+     0.00155642023346303
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.00268336314847942,
+     0,
+     0,
+     0.00155642023346303
+    ],
+    "note": null
+   }
+  ],
+  "DYS439": [
+   {
+    "rs": "rs750746218",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 12403455,
+    "end": 12403455,
+    "ref": "C",
+    "alt": "T",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.000635081925568398,
+     0,
+     0.00246723207401696,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.000635081925568398,
+     0,
+     0.00246723207401696,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": null,
+    "type": "Indel",
+    "chrom": "chrY",
+    "start": 12403510,
+    "end": 12403511,
+    "ref": "-",
+    "alt": "ATG",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0,
+     0.00123456790123456,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.00123456790123456,
+     0,
+     0,
+     0
+    ],
+    "note": "No corresponding rs number in gnomAD or dbSNP"
+   }
+  ],
+  "DYS389": [
+   {
+    "rs": "rs2053316914",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 12500532,
+    "end": 12500532,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.000766048720698636,
+     0,
+     0.00230190349712262,
+     0.000397298371076678,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.000766048720698636,
+     0,
+     0.00230190349712262,
+     0.000397298371076678,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "DYS438": [
+   {
+    "rs": "rs760613324",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 12825955,
+    "end": 12825955,
+    "ref": "A",
+    "alt": "C",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.00387654689130758,
+     0,
+     0.00956979049918096,
+     0.0280515542077331,
+     0.0155306298533218
+    ],
+    "alternateAlleleFrequencies": [
+     0.00387654689130758,
+     0,
+     0.00956979049918096,
+     0.0280515542077331,
+     0.0155306298533218
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs761843885",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 12825969,
+    "end": 12825969,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.00365774003919007,
+     0,
+     0.000155823918971562,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00365774003919007,
+     0,
+     0.000155823918971562,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs2053545798",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 12825993,
+    "end": 12825993,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0.00262697022767075,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.00262697022767075,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "DYS612": [
+   {
+    "rs": "rs555095027",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 13640861,
+    "end": 13640861,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0,
+     0.000979431929480901,
+     0,
+     0,
+     0.0616161616161616
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.000979431929480901,
+     0,
+     0,
+     0.0616161616161616
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs574356875",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 13640936,
+    "end": 13640936,
+    "ref": "G",
+    "alt": "T",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0.000640697078421322,
+     0,
+     0.0050698073473208,
+     0.00528771384136858,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.000640697078421322,
+     0,
+     0.0050698073473208,
+     0.00528771384136858,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "DYS390": [
+   {
+    "rs": "rs758940870",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 15163163,
+    "end": 15163163,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": [
+     0.0001265,
+     0,
+     0.0001632,
+     0.0003048,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.0001265,
+     0,
+     0.0001632,
+     0.0003048,
+     0
+    ],
+    "note": "Alternate allele results in continuation of repeat motif"
+   },
+   {
+    "rs": "rs766823340",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 15163167,
+    "end": 15163167,
+    "ref": "T",
+    "alt": "G",
+    "iupac": "K",
+    "minorAlleleFrequencies": [
+     0.00171191000244558,
+     0,
+     0.00513174019607843,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00171191000244558,
+     0,
+     0.00513174019607843,
+     0,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "DYS533": [
+   {
+    "rs": "rs997776572",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 16281279,
+    "end": 16281279,
+    "ref": "C",
+    "alt": "A",
+    "iupac": "M",
+    "minorAlleleFrequencies": [
+     0.00215807930941462,
+     0,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.00215807930941462,
+     0,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs2124086968",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 16281302,
+    "end": 16281302,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0.00102494021182097,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0.00102494021182097,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs2124086969",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 16281307,
+    "end": 16281307,
+    "ref": "C",
+    "alt": "G",
+    "iupac": "S",
+    "minorAlleleFrequencies": [
+     0.0016220600162206,
+     0,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.0016220600162206,
+     0,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs2043932315",
+    "type": "Indel",
+    "chrom": "chrY",
+    "start": 16281496,
+    "end": 16281497,
+    "ref": "-",
+    "alt": "T",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.000494926998267755,
+     0,
+     0.0026742053789731,
+     0.00611246943765281,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.000494926998267755,
+     0,
+     0.0026742053789731,
+     0.00611246943765281,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "Y-GATA-H4": [
+   {
+    "rs": "rs887446089",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 16631777,
+    "end": 16631777,
+    "ref": "C",
+    "alt": "G",
+    "iupac": "S",
+    "minorAlleleFrequencies": [
+     0,
+     0.00166666666666666,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.00166666666666666,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "DYS385 b": [
+   {
+    "rs": "rs2044517970",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 18639664,
+    "end": 18639664,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0.00309597523219814,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0.00309597523219814,
+     0
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs2044517981",
+    "type": "Indel",
+    "chrom": "chrY",
+    "start": 18639709,
+    "end": 18639710,
+    "ref": "TC",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0.0002211,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0.0002211,
+     0,
+     0
+    ],
+    "note": "rs number is from dbSNP"
+   }
+  ],
+  "DYS385 a": [
+   {
+    "rs": "rs2124056680",
+    "type": "Indel",
+    "chrom": "chrY",
+    "start": 18680563,
+    "end": 18680571,
+    "ref": "AGAAAAAGA",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0.00309597523219814,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0,
+     0.00309597523219814,
+     0
+    ],
+    "note": "rs number is from dbSNP, not in gnomAD"
+   },
+   {
+    "rs": "rs2044536750",
+    "type": "Indel",
+    "chrom": "chrY",
+    "start": 18680690,
+    "end": 18680691,
+    "ref": "GA",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0.000124,
+     0,
+     0,
+     0.0003701,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0.000124,
+     0,
+     0,
+     0.0003701,
+     0
+    ],
+    "note": "rs number is from dbSNP"
+   }
+  ],
+  "DYS461": [
+   {
+    "rs": "rs1603536921",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 18888811,
+    "end": 18888811,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0.0068259385665529,
+     0,
+     0.000427350427350427,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.0068259385665529,
+     0,
+     0.000427350427350427,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "DYS549": [
+   {
+    "rs": null,
+    "type": "Indel",
+    "chrom": "chrY",
+    "start": 19358334,
+    "end": 19358340,
+    "ref": "AGATGAT",
+    "alt": "-",
+    "iupac": null,
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0.00012244398187829,
+     0,
+     0.00163934426229508
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0.00012244398187829,
+     0,
+     0.00163934426229508
+    ],
+    "note": "Alternate allele results in x.1 microvariant; no corresponding rs number in gnomAD or dbSNP"
+   }
+  ],
+  "DYS392": [
+   {
+    "rs": "rs941310787",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 20472205,
+    "end": 20472205,
+    "ref": "G",
+    "alt": "C",
+    "iupac": "S",
+    "minorAlleleFrequencies": [
+     0,
+     0,
+     0.00108141510891395,
+     0.000606060606060606,
+     0.000730994152046783
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0,
+     0.00108141510891395,
+     0.000606060606060606,
+     0.000730994152046783
+    ],
+    "note": null
+   },
+   {
+    "rs": "rs2124349124",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 20472222,
+    "end": 20472222,
+    "ref": "G",
+    "alt": "A",
+    "iupac": "R",
+    "minorAlleleFrequencies": [
+     0,
+     0.0058972198820556,
+     0,
+     0,
+     0
+    ],
+    "alternateAlleleFrequencies": [
+     0,
+     0.0058972198820556,
+     0,
+     0,
+     0
+    ],
+    "note": null
+   }
+  ],
+  "DYF387S1 fragment 1": [
+   {
+    "rs": "rs2124027342",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 23785504,
+    "end": 23785504,
+    "ref": "A",
+    "alt": "G",
+    "iupac": "R",
+    "minorAlleleFrequencies": null,
+    "alternateAlleleFrequencies": null,
+    "note": "rs number is from dbSNP, labeled as rs1603600992 gnomAD, reported as +4 A>G in STRSeq (e.g. MZ908776.1)"
+   }
+  ],
+  "DYF387S1 fragment 2": [
+   {
+    "rs": "rs2124031934",
+    "type": "Substitution",
+    "chrom": "chrY",
+    "start": 25884577,
+    "end": 25884577,
+    "ref": "T",
+    "alt": "C",
+    "iupac": "Y",
+    "minorAlleleFrequencies": null,
+    "alternateAlleleFrequencies": null,
+    "note": "rs number is from dbSNP, not in gnomAD, reported as -4 C>T in STRSeq (e.g. MZ908776.1)"
+   }
+  ]
+ }
+}

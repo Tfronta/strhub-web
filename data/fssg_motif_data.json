@@ -142,9 +142,9 @@
       "ForenSeq Signature Prep/Plus and MainstAY": {
         "chrom": "chr1",
         "start": 230769555,
-        "end": 230769682,
-        "length": 128,
-        "sequence": "TTCAGAGAAATAGAATCACTAGGGAACCAAATATATATACATACAATTAAACACACACACACCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCT",
+        "end": 230769687,
+        "length": 133,
+        "sequence": "TTCAGAGAAATAGAATCACTAGGGAACCAAATATATATACATACAATTAAACACACACACACCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTACATC",
         "clippedToFullRange": false
       },
       "Precision ID GlobalFiler NGS STR Panel v2": {
@@ -155,7 +155,15 @@
         "sequence": "GAGAAATAGAATCACTAGGGAACCAAATATATATACATACAATTAAACACACACACACCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTACATCACACAGTTGACCCTTGAGCA",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr1",
+        "start": 230769584,
+        "end": 230769689,
+        "length": 106,
+        "sequence": "AATATATATACATACAATTAAACACACACACACCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTACATCAC",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr1",
         "start": 230769584,
         "end": 230769689,
@@ -164,7 +172,7 @@
         "clippedToFullRange": false
       }
     },
-    "notes": "ForenSeq MainstAY/Signature Prep range shown is exclusive of primer, inferred bases may be included in UAS output.",
+    "notes": "UAS v2.7 Flanking Region Report (for ForenSeq MainstAY/Signature Prep/Plus) includes inferred bases to reach ISFG Minimum Range, see lighter colored shading on Common Use tab.",
     "segments": [
       {
         "seq": "TTAAACACACACACA",
@@ -278,10 +286,10 @@
       },
       "ForenSeq Signature Prep/Plus and MainstAY": {
         "chrom": "chr2",
-        "start": 1489657,
-        "end": 1489689,
-        "length": 33,
-        "sequence": "AATGAATGAATGAATGAATGAATGAATGTTTGG",
+        "start": 1489647,
+        "end": 1489692,
+        "length": 46,
+        "sequence": "TCACTGAATGAATGAATGAATGAATGAATGAATGAATGTTTGGGCA",
         "clippedToFullRange": false
       },
       "Precision ID GlobalFiler NGS STR Panel v2": {
@@ -292,7 +300,15 @@
         "sequence": "CCAGAACCGTCGACTGGCACAGAACAGGCACTTAGGGAACCCTCACTGAATGAATGAATGAATGAATGAATGAATGAATGTTTGGGCAAATAAACGCTGACAAGGACAGAAGGGCCTAGCGGGAAGGG",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr2",
+        "start": 1489646,
+        "end": 1489689,
+        "length": 44,
+        "sequence": "CTCACTGAATGAATGAATGAATGAATGAATGAATGAATGTTTGG",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr2",
         "start": 1489646,
         "end": 1489689,
@@ -301,7 +317,7 @@
         "clippedToFullRange": false
       }
     },
-    "notes": "ForenSeq MainstAY/Signature Prep range shown is exclusive of primer, inferred bases may be included in UAS output. Originally characterized on the reverse strand.",
+    "notes": "UAS v2.7 Flanking Region Report (for ForenSeq MainstAY/Signature Prep/Plus) includes inferred bases to reach ISFG Minimum Range, see lighter colored shading on Common Use tab. Originally characterized on the reverse strand.",
     "segments": [
       {
         "seq": "TCACTG",
@@ -396,7 +412,15 @@
         "sequence": "GAGCCAGGAACTGTGGCTCATCTATGAAAACTTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATATCATAACACCACAGCCACTTAGCTCCAATTTAAAAGATTAAT",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr2",
+        "start": 68011912,
+        "end": 68011996,
+        "length": 85,
+        "sequence": "CATGAGCCAGGAACTGTGGCTCATCTATGAAAACTTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATA",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr2",
         "start": 68011912,
         "end": 68011996,
@@ -591,10 +615,10 @@
       },
       "ForenSeq Signature Prep/Plus and MainstAY": {
         "chrom": "chr2",
-        "start": 218014856,
+        "start": 218014855,
         "end": 218014964,
-        "length": 109,
-        "sequence": "GAGGGAAGGAAGGACGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGCAGGCAGGCAGGCAGGCAGGCAGGCAAGGCCAAGCCATTT",
+        "length": 110,
+        "sequence": "GGAGGGAAGGAAGGACGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGCAGGCAGGCAGGCAGGCAGGCAGGCAAGGCCAAGCCATTT",
         "clippedToFullRange": false
       },
       "Precision ID GlobalFiler NGS STR Panel v2": {
@@ -605,7 +629,15 @@
         "sequence": "GCAGGAGGGAAGGAAGGACGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGCAGGCAGGCAGGCAGGCAGGCAGGCAAGGCCAAGCCATTTCTGTTTCCAAATCCACTGGC",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr2",
+        "start": 218014800,
+        "end": 218014953,
+        "length": 154,
+        "sequence": "TGGTACCTGCAGGTGGCCCATAATCATGAGTTATTCAGTAAGTTAAAGGATTGCAGGAGGGAAGGAAGGACGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGCAGGCAGGCAGGCAGGCAGGCAGGCAAGG",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr2",
         "start": 218014800,
         "end": 218014953,
@@ -614,7 +646,7 @@
         "clippedToFullRange": false
       }
     },
-    "notes": "Originally characterized on the reverse strand",
+    "notes": "UAS v2.7 Flanking Region Report (for ForenSeq MainstAY/Signature Prep/Plus) includes inferred bases to reach ISFG Minimum Range, see lighter colored shading on Common Use tab. Originally characterized on the reverse strand.",
     "segments": [
       {
         "seq": "GGAG",
@@ -766,7 +798,15 @@
         "sequence": "CAGAGGCTTGCATGTATCTATCTGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATGAGACAGGGTCTTGCTCTGTCACCCAGATTG",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr3",
+        "start": 45540738,
+        "end": 45540815,
+        "length": 78,
+        "sequence": "ATCTATCTGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATGAGACAGGGTCT",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr3",
         "start": 45540738,
         "end": 45540815,
@@ -989,7 +1029,15 @@
         "sequence": "AAATTCAGCAAGTTAAGAACTTCTACATTTAAGGTACATAACAGTTCAATAGAAAGCTATGCATCTATCTATCTATCTATCTATCTATCTATCTATCTAATGGTTACTATTTTTCAGTCA",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr4",
+        "start": 31302770,
+        "end": 31302835,
+        "length": 66,
+        "sequence": "TACATAACAGTTCAATAGAAAGCTATGCATCTATCTATCTATCTATCTATCTATCTATCTATCTAA",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr4",
         "start": 31302770,
         "end": 31302835,
@@ -1096,7 +1144,15 @@
         "sequence": "AAGAAAGGAAGAAAGGAAGGAAGGAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAGAAAAAAGAAAGAAAGAAACTAGCTTGTAAATAT",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr4",
+        "start": 154587718,
+        "end": 154587826,
+        "length": 109,
+        "sequence": "AAAAAAGAAAGGAAGAAAGGAAGGAAGGAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAGAAAAAAGAAAGAAAGAAACTA",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr4",
         "start": 154587718,
         "end": 154587826,
@@ -1105,7 +1161,7 @@
         "clippedToFullRange": false
       }
     },
-    "notes": "PowerSeq 46GY range shown is exclusive of primer, inferred bases may be included in GeneMarker HTS v2.6.1 output. Originally characterized on the reverse strand",
+    "notes": "PowerSeq 46GY range shown is exclusive of primer, inferred bases may be included in GeneMarker HTS v2.6.1 output. Originally characterized on the reverse strand.",
     "segments": [
       {
         "seq": "GAAGAAA",
@@ -1368,7 +1424,15 @@
         "sequence": "ACAACATTTGTATCTTTATCTGTATCCTTATTTATACCTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTTCAAAATATTACATAAGGATACCAAA",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr5",
+        "start": 123775521,
+        "end": 123775614,
+        "length": 94,
+        "sequence": "TTTGTATCTTTATCTGTATCCTTATTTATACCTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTTCAAAATATTACATA",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr5",
         "start": 123775521,
         "end": 123775614,
@@ -1481,7 +1545,15 @@
         "sequence": "CTGTGTCAGACCCTGTTCTAAGTACTTCCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTAATCTATCTATCTTCTATCTATGAAGGCAGTTACTGTTAATAT",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr5",
+        "start": 150076324,
+        "end": 150076417,
+        "length": 94,
+        "sequence": "ATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTAATCTATCTATCTTCTATCTATGAAGGCAGTTACTGTTAATA",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr5",
         "start": 150076324,
         "end": 150076417,
@@ -1592,7 +1664,15 @@
         "clippedToFullRange": false,
         "note": "MainstAY only"
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr6",
+        "start": 88277121,
+        "end": 88277367,
+        "length": 247,
+        "sequence": "GTAACTTGCTCTTTCTTTCCTTCCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTCTTTCTTTCTTTCTCTTTCTTTCTTTTTCTTTCTTTTTCTTCCTTCCTTCCTTTCTCTCTCTCTCTCTTTCTTTCTTTCTAACTCTCTTTGTCTCTTTCTTTCTTTCTTTTGACGGAGTT",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr6",
         "start": 88277121,
         "end": 88277367,
@@ -1804,7 +1884,15 @@
         "sequence": "AATAAATCCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTGATCTATCAATCTATTGATCCACCCATCCTTGCACACTATTGCTTCTATCTCTCTGGAGAGCTAAT",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr6",
+        "start": 91740223,
+        "end": 91740289,
+        "length": 67,
+        "sequence": "CTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTGATCTATCAATCTATTG",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr6",
         "start": 91740223,
         "end": 91740289,
@@ -2035,7 +2123,15 @@
         "sequence": "AAAAAAAACTATCAATCTGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCGTTAGTTCGTTCTAAACTAT",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr7",
+        "start": 84160161,
+        "end": 84160291,
+        "length": 131,
+        "sequence": "AATATTGGTAATTAAATGTTTACTATAGACTATTTAGTGAGATTAAAAAAAACTATCAATCTGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCGTTAGTTCGTTCTA",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr7",
         "start": 84160161,
         "end": 84160291,
@@ -2145,10 +2241,10 @@
       },
       "ForenSeq Signature Prep/Plus and MainstAY": {
         "chrom": "chr8",
-        "start": 124894867,
-        "end": 124894921,
-        "length": 55,
-        "sequence": "TATCTGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATTCCC",
+        "start": 124894859,
+        "end": 124894922,
+        "length": 64,
+        "sequence": "TTCGTATCTATCTGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATTCCCC",
         "clippedToFullRange": false
       },
       "Precision ID GlobalFiler NGS STR Panel v2": {
@@ -2159,7 +2255,15 @@
         "sequence": "TCATGTGTACATTCGTATCTATCTGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATTCCCCACAGTGAAAATAATCTACAGGATAGGTAAATAAATTAAGGCATATTCA",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr8",
+        "start": 124894849,
+        "end": 124894920,
+        "length": 72,
+        "sequence": "CATGTGTACATTCGTATCTATCTGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATTCC",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr8",
         "start": 124894849,
         "end": 124894920,
@@ -2168,7 +2272,7 @@
         "clippedToFullRange": false
       }
     },
-    "notes": "ForenSeq MainstAY/Signature Prep range shown is exclusive of primer, inferred bases may be included in UAS output.",
+    "notes": "UAS v2.7 Flanking Region Report (for ForenSeq MainstAY/Signature Prep/Plus) includes inferred bases to reach ISFG Minimum Range, see lighter colored shading on Common Use tab.",
     "segments": [
       {
         "seq": "TTCGTA",
@@ -2265,7 +2369,15 @@
         "sequence": "AGATAACTGTAGATAGGTAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATATTAAT",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr9",
+        "start": 77073818,
+        "end": 77073880,
+        "length": 63,
+        "sequence": "TAGATAGGTAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATATTAAT",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr9",
         "start": 77073818,
         "end": 77073880,
@@ -2382,7 +2494,15 @@
         "sequence": "TTAATGAATTGAACAAATGAGTGAGTGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAATGAAGACAATACAACCAGAGTTGTTCCTTTAATAACAAGACA",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr10",
+        "start": 129294235,
+        "end": 129294297,
+        "length": 63,
+        "sequence": "TGAGTGAGTGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAAT",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr10",
         "start": 129294235,
         "end": 129294297,
@@ -2503,7 +2623,15 @@
         "sequence": "GCAGGTCACAGGGAACACAGACTCCATGGTGAATGAATGAATGAATGAATGAATGAATGAGGGAAATAAGGGAGGAACAGGCCAATGGGAATCACCCC",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr11",
+        "start": 2171082,
+        "end": 2171118,
+        "length": 37,
+        "sequence": "ATGGTGAATGAATGAATGAATGAATGAATGAATGAGG",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr11",
         "start": 2171082,
         "end": 2171118,
@@ -2602,7 +2730,15 @@
         "sequence": "TGATAAATACATAGGATGGATGGATAGATGGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGACAGACAGACAGACAGACAGATAGATCAATCCAAGTCACATA",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr12",
+        "start": 5983956,
+        "end": 5984055,
+        "length": 100,
+        "sequence": "TAGGATGGATGGATAGATGGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGACAGACAGACAGACAGACAGATAGATCAATCCAAGT",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr12",
         "start": 5983956,
         "end": 5984055,
@@ -2742,7 +2878,15 @@
         "sequence": "ATCAATGGATGCATAGGTAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGACAGACAGACAGACAGACAGACAGACAGATGAGAGGGGATTTATTAGAGGAATTA",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr12",
+        "start": 12297010,
+        "end": 12297095,
+        "length": 86,
+        "sequence": "ATGCATAGGTAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGACAGACAGACAGACAGACAGACAGACAGAT",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr12",
         "start": 12297010,
         "end": 12297095,
@@ -2987,7 +3131,15 @@
         "sequence": "TCTGACCCATCTAACGCCTATCTGTATTTACAAATACATTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCAATCAATCATCTATCTATCTTTCTGTCTGTCTTTTTGGGCT",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr13",
+        "start": 82147997,
+        "end": 82148093,
+        "length": 97,
+        "sequence": "TAACGCCTATCTGTATTTACAAATACATTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCAATCAATCATCTATCTATCTTTCTG",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr13",
         "start": 82147997,
         "end": 82148093,
@@ -3160,16 +3312,16 @@
     },
     "fullRange": {
       "chrom": "chr15",
-      "start": 96830908,
-      "end": 96831154,
-      "length": 247
+      "start": 96830898,
+      "end": 96831309,
+      "length": 412
     },
     "canonicalBracketing": [
       "TTTTC[n]"
     ],
     "canonicalReference": null,
     "historicalBracketing": "[TCTTT]5",
-    "fullRangeSequence": "ATAATGATTACATAACATACATGTGTGTAAAGTGCTTAGTATCATGATTGATACATGGAAAGAATTCTCTTATTTGGGTTATTAATTGAGAAAACTCCTTACAATTTTCTTTTCTTTTCTTTTCTTTTCTTTGAGACTGAGTCTTGCTCAGTCGCCCAGGCTGGAGTGCAATGGCGTGATCTCGGCTCACTTCAATCTCCACCTCCTGGGTTCAAGTGATTCTCCTGTTTCAGCCTCCAGAGTAGCT",
+    "fullRangeSequence": "CATGCATGATATAATGATTACATAACATACATGTGTGTAAAGTGCTTAGTATCATGATTGATACATGGAAAGAATTCTCTTATTTGGGTTATTAATTGAGAAAACTCCTTACAATTTTCTTTTCTTTTCTTTTCTTTTCTTTGAGACTGAGTCTTGCTCAGTCGCCCAGGCTGGAGTGCAATGGCGTGATCTCGGCTCACTTCAATCTCCACCTCCTGGGTTCAAGTGATTCTCCTGTTTCAGCCTCCAGAGTAGCTGGGATTACAGGTGCCTACCACCACACCCAGCTAATTTTTTGTATTTTAGTAGAGACGGGGTTTCACCATGTTGCCCAGGCTGGTCTTGATCTCCTGAGCTCAGGTAATACACCTGCATCGGCCTCCCAAAGTGCTAGGATTGCAGGCGTGAATCA",
     "sequenceReference": null,
     "minimumRangeSequence": "ACAATTTTCTTTTCTTTTCTTTTCTTTTCTTTGAGAC",
     "kits": {
@@ -3186,8 +3338,8 @@
         "start": 96830996,
         "end": 96831308,
         "length": 313,
-        "sequence": "AGAAAACTCCTTACAATTTTCTTTTCTTTTCTTTTCTTTTCTTTGAGACTGAGTCTTGCTCAGTCGCCCAGGCTGGAGTGCAATGGCGTGATCTCGGCTCACTTCAATCTCCACCTCCTGGGTTCAAGTGATTCTCCTGTTTCAGCCTCCAGAGTAGCT",
-        "clippedToFullRange": true
+        "sequence": "AGAAAACTCCTTACAATTTTCTTTTCTTTTCTTTTCTTTTCTTTGAGACTGAGTCTTGCTCAGTCGCCCAGGCTGGAGTGCAATGGCGTGATCTCGGCTCACTTCAATCTCCACCTCCTGGGTTCAAGTGATTCTCCTGTTTCAGCCTCCAGAGTAGCTGGGATTACAGGTGCCTACCACCACACCCAGCTAATTTTTTGTATTTTAGTAGAGACGGGGTTTCACCATGTTGCCCAGGCTGGTCTTGATCTCCTGAGCTCAGGTAATACACCTGCATCGGCCTCCCAAAGTGCTAGGATTGCAGGCGTGAATC",
+        "clippedToFullRange": false
       },
       "Precision ID GlobalFiler NGS STR Panel v2": {
         "chrom": "chr15",
@@ -3197,7 +3349,15 @@
         "sequence": "TATTTGGGTTATTAATTGAGAAAACTCCTTACAATTTTCTTTTCTTTTCTTTTCTTTTCTTTGAGACTGAGTCTTGCTCAGTCGCCCAGGCTGGAGTGCAATGGCGTGATCTCGGCTCAC",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr15",
+        "start": 96831011,
+        "end": 96831044,
+        "length": 34,
+        "sequence": "ATTTTCTTTTCTTTTCTTTTCTTTTCTTTGAGAC",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr15",
         "start": 96831011,
         "end": 96831044,
@@ -3286,7 +3446,15 @@
         "sequence": "TCTTCCCTAGATCAATACAGACAGACAGACAGGTGGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATATCATTGAAAGACAAAACAGAGATGGATGATAGATACATGCTT",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr16",
+        "start": 86352587,
+        "end": 86352761,
+        "length": 175,
+        "sequence": "AAGCACTGAAAGAAGAATCCAGAAAACCACAGTTCCCATTTTTATATGGGAGCAAACAAAGGCAGATCCCAAGCTCTTCCTCTTCCCTAGATCAATACAGACAGACAGACAGGTGGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATATCATTGAAAGACAAAA",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr16",
         "start": 86352587,
         "end": 86352761,
@@ -3383,7 +3551,15 @@
         "sequence": "ATATGTGTGAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATCCATCATAGGAATTTT",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr17",
+        "start": 74684826,
+        "end": 74684902,
+        "length": 77,
+        "sequence": "ATGCATGTGTTTATTTATACATATGTGTGAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGAT",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr17",
         "start": 74684826,
         "end": 74684902,
@@ -3501,7 +3677,15 @@
         "sequence": "CTGAGTGACAAATTGAGACCTTGTCTCAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAAAGAGAGAGGAAAGAAAGAGAAAAAGAAAAGAAATAGTAGCAACTGTTATT",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr18",
+        "start": 63281664,
+        "end": 63281777,
+        "length": 114,
+        "sequence": "CTCAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAAAGAGAGAGGAAAGAAAGAGAAAAAGAAAAGAAATAGT",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr18",
         "start": 63281664,
         "end": 63281777,
@@ -3643,7 +3827,15 @@
         "sequence": "AAAAATCTTCTCTCTTTCTTCCTCTCTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTACCTTCTTTCCTTCAACAGAATCTTATTCTGTTGCCCAGGCTGGAGTGCAGT",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr19",
+        "start": 29926229,
+        "end": 29926307,
+        "length": 79,
+        "sequence": "CTCTCTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTACCTTCTTTCCTTCAACAGAAT",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr19",
         "start": 29926229,
         "end": 29926307,
@@ -3760,7 +3952,15 @@
         "sequence": "AGACACCGAACCAATAAGAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGAGATTTATTATAGGAATTGATT",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr20",
+        "start": 4525692,
+        "end": 4525756,
+        "length": 65,
+        "sequence": "AGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGAGATTTA",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr20",
         "start": 4525692,
         "end": 4525756,
@@ -3888,7 +4088,15 @@
         "sequence": "AATTGCCTTCTATCTATCTATCTATCTGTCTGTCTGTCTGTCTGTCTGTCTATCTATCTATATCTATCTATCTATCATCTATCTATCCATATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCGTCTATCTATCCAGTCTATC",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr21",
+        "start": 19181967,
+        "end": 19182122,
+        "length": 156,
+        "sequence": "TTGCCTTCTATCTATCTATCTATCTGTCTGTCTGTCTGTCTGTCTGTCTATCTATCTATATCTATCTATCTATCATCTATCTATCCATATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCGTCTATCTATCCAGTCTATCT",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr21",
         "start": 19181967,
         "end": 19182122,
@@ -4086,7 +4294,15 @@
         "sequence": "AGAAAAAAAAGAAAGAAAAGAAAAGAAAAGAAAAGAAAAGAAAAGAAAAGAAAAGAAAAGAAAAGAAAAGAAAAGAAAAAACGAAGGGGAAAAAAAGAGAATCATAAACATAAATGTAAAATTTCTCAAAAAAAT",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr21",
+        "start": 43636196,
+        "end": 43636322,
+        "length": 127,
+        "sequence": "AAAAAAAAGAAAGAAAAGAAAAGAAAAGAAAAGAAAAGAAAAGAAAAGAAAAGAAAAGAAAAGAAAAGAAAAGAAAAAACGAAGGGGAAAAAAAGAGAATCATAAACATAAATGTAAAATTTCTCAA",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr21",
         "start": 43636196,
         "end": 43636322,
@@ -4207,7 +4423,15 @@
         "sequence": "ATGATAGTAGTCTCATTATTATTATTATTATTATTATTATTATTATTATTATTATTACTATTATTGTTATAAAAATATTGCCAATCATACATTCGCGTGATCACTCACACTGTGCCGGGCACTCTTGAGAGCACTTTACATATATTGTCTCATTTA",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chr22",
+        "start": 37140269,
+        "end": 37140342,
+        "length": 74,
+        "sequence": "CCCGATGATAGTAGTCTCATTATTATTATTATTATTATTATTATTATTATTATTATTATTACTATTATTGTTAT",
+        "clippedToFullRange": false
+      },
+      "IDseek OmniSTR Global": {
         "chrom": "chr22",
         "start": 37140269,
         "end": 37140342,
@@ -4330,14 +4554,22 @@
       },
       "ForenSeq Signature Prep/Plus and MainstAY": {
         "chrom": "chrY",
-        "start": 3263111,
+        "start": 3263107,
         "end": 3263183,
-        "length": 73,
-        "sequence": "AGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATATGTATGTCTTTTCTATGAGACATA",
+        "length": 77,
+        "sequence": "ATACAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATATGTATGTCTTTTCTATGAGACATA",
         "clippedToFullRange": false,
         "note": "MainstAY only"
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 3263105,
+        "end": 3263231,
+        "length": 127,
+        "sequence": "CAATACAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATATGTATGTCTTTTCTATGAGACATACCTCATTTTTTGGACTTGAGTTTTATTTTTTTAAATTATGCAGCTGAT",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 3263105,
         "end": 3263231,
@@ -4346,7 +4578,7 @@
         "clippedToFullRange": false
       }
     },
-    "notes": "PowerSeq 46GY range shown is exclusive of primer, inferred bases may be included in GeneMarker HTS v2.6.1 output. PowerSeq 46GY user manual cautions interpretation of sequence at GRCh38 CHRY:3263111. This position is part of the PowerSeq 46GY primer sequence and is a degenerate base to account for rs1603319016.",
+    "notes": "PowerSeq 46GY range shown is exclusive of primer, inferred bases may be included in GeneMarker HTS v2.6.1 output. PowerSeq 46GY user manual cautions interpretation of sequence at GRCh38 CHRY:3263111. This position is part of the PowerSeq 46GY primer sequence and is a degenerate base to account for rs1603319016. UAS v2.7 Flanking Region Report (for ForenSeq MainstAY) includes inferred bases to reach ISFG Minimum Range, see lighter colored shading on Common Use tab.",
     "segments": [
       {
         "seq": "ATAC",
@@ -4438,7 +4670,15 @@
         "sequence": "GTTTACTTTCTTTCTCTTTTTCTCTTTTTTTCTTTATTTTTCTTTCTCTGTTCTTTTTCTCTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCTTTCCCTCCTTCTTTCTCTTTA",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 3772730,
+        "end": 3772861,
+        "length": 132,
+        "sequence": "TTTACTTTCTTTCTCTTTTTCTCTTTTTTTCTTTATTTTTCTTTCTCTGTTCTTTTTCTCTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCCTTCTTTCCCTCCTTCTTTCTCTTTA",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 3772730,
         "end": 3772861,
@@ -4539,7 +4779,15 @@
         "sequence": "ATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATATTCCATTAGTTCTGTCCCTCTAGAGAACCCTAATACATCAGTTTAAGAA",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 4402916,
+        "end": 4403014,
+        "length": 99,
+        "sequence": "GTAAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATATTCCATTAGTTCTGTCCCTCTAGAGAACCCTAATA",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 4402916,
         "end": 4403014,
@@ -4660,7 +4908,15 @@
         "sequence": "GTAGAAATCCTGGCTGTGTCCTCCAAGTTCCTTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTTTGTAGATAGG",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 6993189,
+        "end": 6993263,
+        "length": 75,
+        "sequence": "TTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTTTG",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 6993189,
         "end": 6993263,
@@ -4789,12 +5045,20 @@
         "sequence": "TCAGCCAAGCAACATAGCAAGACCTCATCTCTGAATAAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAAAGCCAAGACAAATACGCTTATTACTCCCATCTCCT",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
         "chrom": "chrY",
-        "start": 7185316,
-        "end": 7185391,
-        "length": 76,
-        "sequence": "TAAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAAAG",
+        "start": 7185282,
+        "end": 7185419,
+        "length": 138,
+        "sequence": "CAGCCAAGCAACATAGCAAGACCTCATCTCTGAATAAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAAAGCCAAGACAAATACGCTTATTACTCCCAT",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
+        "chrom": "chrY",
+        "start": 7185282,
+        "end": 7185419,
+        "length": 138,
+        "sequence": "CAGCCAAGCAACATAGCAAGACCTCATCTCTGAATAAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAAAGCCAAGACAAATACGCTTATTACTCCCAT",
         "clippedToFullRange": false
       }
     },
@@ -4910,7 +5174,15 @@
         "sequence": "AAATCTGTGCATGGGGAAGCTCTGATTGAGTACACACTGAAGCACATTTCCATAGTAGGAATAGTTAGAGAGAGAGATGATGGATAGATAAATAGATAGATGATAGATGAATAGATAGGCGGGTAATAGATTTTATATAGATAGATGATAGCTAGATAATGGATAGACATAGGTGACAGATGATAAATACATAGATAAATAGATGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGACAGATGTCCACCATGAGGTTC",
         "clippedToFullRange": true
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 7547382,
+        "end": 7547642,
+        "length": 261,
+        "sequence": "ATCTGTGCATGGGGAAGCTCTGATTGAGTACACACTGAAGCACATTTCCATAGTAGGAATAGTTAGAGAGAGAGATGATGGATAGATAAATAGATAGATGATAGATGAATAGATAGGCGGGTAATAGATTTTATATAGATAGATGATAGCTAGATAATGGATAGACATAGGTGACAGATGATAAATACATAGATAAATAGATGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGACAGATGTCCACCATGAG",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 7547382,
         "end": 7547642,
@@ -5003,12 +5275,20 @@
         "sequence": "GAAAGAAAGAAAAGGAAGGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGGAGGGTGGGCGTGGTGGCTCATGCTTGTAATGCCAGAACTTTGGGAGGCCGAGGTGG",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
         "chrom": "chrY",
-        "start": 7999808,
-        "end": 7999934,
-        "length": 127,
-        "sequence": "ATGAAACTCCAATGAAAGAAAGAAAAGGAAGGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGGAGGGTGGGCGTGGTGGCTCATGCTTGTAAT",
+        "start": 7999785,
+        "end": 7999923,
+        "length": 139,
+        "sequence": "GCACTGCAGACTGAGCAACAGGAATGAAACTCCAATGAAAGAAAGAAAAGGAAGGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGGAGGGTGGGCGTGGTGGCTC",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
+        "chrom": "chrY",
+        "start": 7999785,
+        "end": 7999923,
+        "length": 139,
+        "sequence": "GCACTGCAGACTGAGCAACAGGAATGAAACTCCAATGAAAGAAAGAAAAGGAAGGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGGAGGGTGGGCGTGGTGGCTC",
         "clippedToFullRange": false
       }
     },
@@ -5123,12 +5403,20 @@
       "ForenSeq Signature Prep/Plus and MainstAY": {
         "chrom": "chrY",
         "start": 8558313,
-        "end": 8558408,
-        "length": 96,
-        "sequence": "TGGCTAACGCTGTTCAGCATGCTGCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTTTTTGA",
+        "end": 8558409,
+        "length": 97,
+        "sequence": "TGGCTAACGCTGTTCAGCATGCTGCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTTTTTGAG",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 8558313,
+        "end": 8558405,
+        "length": 93,
+        "sequence": "TGGCTAACGCTGTTCAGCATGCTGCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTTTT",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 8558313,
         "end": 8558405,
@@ -5137,7 +5425,7 @@
         "clippedToFullRange": false
       }
     },
-    "notes": null,
+    "notes": "UAS v2.7 Flanking Region Report (for ForenSeq MainstAY) includes inferred bases to reach ISFG Minimum Range, see lighter colored shading on Common Use tab.",
     "segments": [
       {
         "seq": "AGCATGCTG",
@@ -5261,7 +5549,15 @@
     "sequenceReference": null,
     "minimumRangeSequence": "AGGGAGAAAGAAAGAAAGGAAAAAAGAAAGAAAGAGAGAGAGAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAAAGAGAAAGAGAGAGGGAG",
     "kits": {
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 8781943,
+        "end": 8782155,
+        "length": 213,
+        "sequence": "GAGAAAGAAAGAAAGGAAAAAAGAAAGAAAGAGAGAGAGAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAAAGAGAAAGAGAGAGGGAGGGAGGAGGGAGGGAGGAAGTAAAGAAGGTAAGAAGGAAGGATGGAAGTAAGGAAGGAAAGAAGGAAGGAAGGAACGAA",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 8781943,
         "end": 8782155,
@@ -5406,7 +5702,15 @@
         "sequence": "TGGTCAATCTCTGCACCTGGAAATAGTGGCTGGGGCACCAGGAGTAATACTTCGGGCCATGGCCATGTAGTGAGGACAAGGAGTCCATCTGGGTTAAGGAGAGTGTCACTATATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTACCTATCTATCTATCTAAAACACTATATATATATAACACTATATATATAATACTATATATATATTAAAAAACACTATAA",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 9684330,
+        "end": 9684489,
+        "length": 160,
+        "sequence": "CATGTAGTGAGGACAAGGAGTCCATCTGGGTTAAGGAGAGTGTCACTATATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTACCTATCTATCTATCTAAAACACTATATATATATAACACTATATATATAATACTATATATATA",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 9684330,
         "end": 9684489,
@@ -5539,7 +5843,7 @@
         "sequence": "TCATACACCCATATCTGTCTGTCTGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTGCCTATCTGCCTGCCTACCTA",
         "clippedToFullRange": false
       },
-      "IDSeek OmniSTR Global": {
+      "IDseek CombiSTR Plus": {
         "chrom": "chrY",
         "start": 11982049,
         "end": 11982159,
@@ -5547,7 +5851,15 @@
         "sequence": "TATCTATTCATTCAATCATACACCCATATCTGTCTGTCTGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTGCCTATCTGCCTGCCTACCTATCC",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek OmniSTR Global": {
+        "chrom": "chrY",
+        "start": 11982049,
+        "end": 11982159,
+        "length": 111,
+        "sequence": "TATCTATTCATTCAATCATACACCCATATCTGTCTGTCTGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTGCCTATCTGCCTGCCTACCTATCC",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 11982049,
         "end": 11982159,
@@ -5653,7 +5965,15 @@
         "sequence": "AAGACACTTGCACATACATTGTTTATAGCAGCAAAATTCACAGTTGGAAAAATGTGGAACCAGCCCAAATATCCATCAATCAATGAATGGATAAAGAAAATGTGATAGATAGATAGATAGATAGATAGATAGATAGATAGATACATACATAGATAGATACATACATAGATAGATACATACATAGATAGATAGATAGAGATTCTATGCAAAGTGAGAAGCCA",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 12258851,
+        "end": 12258953,
+        "length": 103,
+        "sequence": "AAAATGTGATAGATAGATAGATAGATAGATAGATAGATAGATAGATACATACATAGATAGATACATACATAGATAGATACATACATAGATAGATAGATAGAGA",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 12258851,
         "end": 12258953,
@@ -5777,16 +6097,16 @@
     },
     "fullRange": {
       "chrom": "chrY",
-      "start": 12346163,
+      "start": 12346148,
       "end": 12346432,
-      "length": 270
+      "length": 285
     },
     "canonicalBracketing": [
       "TCTA[n]TCTG[n]TCTA[4]"
     ],
     "canonicalReference": null,
     "historicalBracketing": "[TCTA]9 [TCTG]2 [TCTA]4",
-    "fullRangeSequence": "ATAATCACAGCTCACTGCAGCCTCAATTTCCTGGTCTCAAGTGATCCTCCTACCTCAGTCTCCTGAGTAGCTGGGACTATGGGCGTGAGTGCATGCCCATCCGGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTGTCTGTCTATCTATCTATCTATCATCTATCATCTGTGAATGATGTCTATCTACTTATCTATGAATGATATTTATCTGTGGTTATCTATCTATCTATATCATCTGTGAATGACAGGGTCTTCCTCTGT",
+    "fullRangeSequence": "ATACAGCGCACTGGCATAATCACAGCTCACTGCAGCCTCAATTTCCTGGTCTCAAGTGATCCTCCTACCTCAGTCTCCTGAGTAGCTGGGACTATGGGCGTGAGTGCATGCCCATCCGGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTGTCTGTCTATCTATCTATCTATCATCTATCATCTGTGAATGATGTCTATCTACTTATCTATGAATGATATTTATCTGTGGTTATCTATCTATCTATATCATCTGTGAATGACAGGGTCTTCCTCTGT",
     "sequenceReference": null,
     "minimumRangeSequence": "CCGGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTGTCTGTCTATCTATCTATCTATCATCT",
     "kits": {
@@ -5806,12 +6126,20 @@
         "sequence": "ATGCCCATCCGGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTGTCTGTCTATCTATCTATCTATCATCTATCATCTGTGAATGATGTCTATCTACTTATCTATGAATGATATTTATCTGTGGTTATCTATCTATCTATATCATCTGTGAATGACAGGGTCTTCCTCTG",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
         "chrom": "chrY",
-        "start": 12346251,
-        "end": 12346404,
-        "length": 154,
-        "sequence": "GTGCATGCCCATCCGGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTGTCTGTCTATCTATCTATCTATCATCTATCATCTGTGAATGATGTCTATCTACTTATCTATGAATGATATTTATCTGTGGTTATCTATCTATCTATATC",
+        "start": 12346153,
+        "end": 12346396,
+        "length": 244,
+        "sequence": "GCGCACTGGCATAATCACAGCTCACTGCAGCCTCAATTTCCTGGTCTCAAGTGATCCTCCTACCTCAGTCTCCTGAGTAGCTGGGACTATGGGCGTGAGTGCATGCCCATCCGGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTGTCTGTCTATCTATCTATCTATCATCTATCATCTGTGAATGATGTCTATCTACTTATCTATGAATGATATTTATCTGTGGTTATCTATCTA",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
+        "chrom": "chrY",
+        "start": 12346153,
+        "end": 12346396,
+        "length": 244,
+        "sequence": "GCGCACTGGCATAATCACAGCTCACTGCAGCCTCAATTTCCTGGTCTCAAGTGATCCTCCTACCTCAGTCTCCTGAGTAGCTGGGACTATGGGCGTGAGTGCATGCCCATCCGGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTGTCTGTCTATCTATCTATCTATCATCTATCATCTGTGAATGATGTCTATCTACTTATCTATGAATGATATTTATCTGTGGTTATCTATCTA",
         "clippedToFullRange": false
       }
     },
@@ -5927,7 +6255,15 @@
         "sequence": "AAGGTGATAGATATACAGATAGATAGATACATAGGTGGAGACAGATAGATGATAAATAGAAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGAAAGTATAAGTAAAGAGATGAT",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 12403416,
+        "end": 12403577,
+        "length": 162,
+        "sequence": "TAACATTTAAGTCTTTAATCTATCTTGAATTAATAGATTCAAGGTGATAGATATACAGATAGATAGATACATAGGTGGAGACAGATAGATGATAAATAGAAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGAAAGTATAAGTA",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 12403416,
         "end": 12403577,
@@ -6036,7 +6372,15 @@
         "sequence": "AAGAATGTCATAGATAGATGATGGACTGCTAGATAAATAGATAGATTGATAGAGGGAGGGATAGATAGATAGATAGATAGATAGATAGATAGATAGACAGACAGACAGATACATAGATAATACAGAT",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 12500394,
+        "end": 12500497,
+        "length": 104,
+        "sequence": "TCATAGATAGATGATGGACTGCTAGATAAATAGATAGATTGATAGAGGGAGGGATAGATAGATAGATAGATAGATAGATAGATAGATAGACAGACAGACAGATA",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 12500394,
         "end": 12500497,
@@ -6131,9 +6475,9 @@
     "kits": {
       "PowerSeq 46GY": {
         "chrom": "chrY",
-        "start": 12500439,
+        "start": 12500394,
         "end": 12500613,
-        "length": 175,
+        "length": 220,
         "sequence": null,
         "clippedToFullRange": false
       },
@@ -6145,7 +6489,15 @@
         "sequence": null,
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 12500394,
+        "end": 12500617,
+        "length": 224,
+        "sequence": null,
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 12500394,
         "end": 12500617,
@@ -6196,12 +6548,20 @@
         "sequence": "GGTAAACAGTATATTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTATTTGAAATGGAGTTTCACTCTTGTTGCCCAGGCT",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
         "chrom": "chrY",
-        "start": 12825885,
-        "end": 12825982,
-        "length": 98,
-        "sequence": "TATATTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTATTTGAAATGGAGTTTCACTCTTGTTGCCCAGG",
+        "start": 12825859,
+        "end": 12825952,
+        "length": 94,
+        "sequence": "GTGGGGAATAGTTGAACGGTAAACAGTATATTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTATT",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
+        "chrom": "chrY",
+        "start": 12825859,
+        "end": 12825952,
+        "length": 94,
+        "sequence": "GTGGGGAATAGTTGAACGGTAAACAGTATATTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTATT",
         "clippedToFullRange": false
       }
     },
@@ -6296,6 +6656,22 @@
         "end": 13640937,
         "length": 233,
         "sequence": "TTTCACACAGGTTCAGAGGTTTGCCTCCTCCTCCTCCTCTTTCTTCTTCTTCTCCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTGTCACTTTTCCAAATTATTTTCTTTTGCCTTCCCTCAGTTCCCTTTTTGGCTCTAGATACCCATGGCAAGTGTCAAGCAATGCACAAGAATGAACAAAAGGC",
+        "clippedToFullRange": false
+      },
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 13640655,
+        "end": 13640859,
+        "length": 205,
+        "sequence": "TAAGACATAGGACTCCCCCATGCCAGTAAGAATAAAATTACAGCATGAAGTTTCACACAGGTTCAGAGGTTTGCCTCCTCCTCCTCCTCTTTCTTCTTCTTCTCCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTGTCACTTTTCCAAATTATTTTCTT",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
+        "chrom": "chrY",
+        "start": 13640655,
+        "end": 13640859,
+        "length": 205,
+        "sequence": "TAAGACATAGGACTCCCCCATGCCAGTAAGAATAAAATTACAGCATGAAGTTTCACACAGGTTCAGAGGTTTGCCTCCTCCTCCTCCTCTTTCTTCTTCTTCTCCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTTCTGTCACTTTTCCAAATTATTTTCTT",
         "clippedToFullRange": false
       }
     },
@@ -6496,7 +6872,15 @@
         "sequence": "AGAAATGGATGACAGTAAAATGAAAACATTGCAATGTGTATACTCAGAAACAAGGAAAGATAGATAGATGATAGATAGATAGATAGACAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGACAGACAGACAGACAGACAGACAGACAGACAGATAGATAGAATATATTATGGGGTACCAAAATGCAGGGCCCAAAAATGTGTAAAATATATGTGTGAATGTAATAAACCTAATATCCATGGATTA",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 15163052,
+        "end": 15163176,
+        "length": 125,
+        "sequence": "AAGATAGATAGATGATAGATAGATAGATAGACAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGACAGACAGACAGACAGACAGACAGACAGACAGATAGATAGAATATAT",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 15163052,
         "end": 15163176,
@@ -6653,7 +7037,15 @@
         "sequence": "TGATTTTTGCAGGTGTTCACTGCAAGCCATGCCTGGTTAAACTACTGTGCCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTCTTTTTAAAACTT",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 15314125,
+        "end": 15314226,
+        "length": 102,
+        "sequence": "ACTGTGCCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTTCTTTCTTTTTAAAACTTTTTACTTCAGTAGAATTTTGGGG",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 15314125,
         "end": 15314226,
@@ -6758,7 +7150,15 @@
         "sequence": "TAACTATATAACTATGTATTATCTATCAATCTTCTACCTATCATCTTTCTAGCTAGCTATCATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCATCTATCATCTTCTATTGTTT",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 16281245,
+        "end": 16281407,
+        "length": 163,
+        "sequence": "TACCTAATATTTATCTATATCATTCTAATTATGTCTCTTCTAACTATATAACTATGTATTATCTATCAATCTTCTACCTATCATCTTTCTAGCTAGCTATCATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCATCTATCATCT",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 16281245,
         "end": 16281407,
@@ -6867,7 +7267,15 @@
         "sequence": "CTATCTATCTATCTATTCATCCATCTAATCTATCCATTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTACCTACCTACCTATCTATCTATAGATCTATCTATCTATCT",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 16631618,
+        "end": 16631764,
+        "length": 147,
+        "sequence": "AATCACCTATCTATGTATCTATCTATCTATCTATTCATCCATCTAATCTATCCATTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTACCTACCTACCTATCTATCTATAGATCTATCTATCTATCTTAAAT",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 16631618,
         "end": 16631764,
@@ -6976,7 +7384,15 @@
         "sequence": "TCCTTTCTTTTTCTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCCCTTCCTTCCTTCCTTCCTTCCTTTCTTTCTCTTTCCTCTTTCTCTTTCTTCTCTTTCTTTCTTTTTCTCTTTTTCTCTTTCTTTCTTTTTTACTTTCTTTCTCCTTCCTTCCTTCCTTTCTGAATTTCATTTCTTTTCTT",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 18639705,
+        "end": 18639902,
+        "length": 198,
+        "sequence": "TTTTTCTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCTTTCCCTTCCTTCCTTCCTTCCTTCCTTTCTTTCTCTTTCCTCTTTCTCTTTCTTCTCTTTCTTTCTTTTTCTCTTTTTCTCTTTCTTTCTTTTTTACTTTCTTTCTCCTTCCTTCCTTCCTTTCTGAATTTCATTTCTTTTCTTTGTTG",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 18639705,
         "end": 18639902,
@@ -7090,8 +7506,8 @@
       "PowerSeq 46GY": {
         "chrom": "chrY",
         "start": 18680490,
-        "end": 18680694,
-        "length": 205,
+        "end": 18680695,
+        "length": 206,
         "sequence": null,
         "clippedToFullRange": false
       },
@@ -7104,11 +7520,19 @@
         "clippedToFullRange": false,
         "reversedInSource": true
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
         "chrom": "chrY",
-        "start": 18680485,
+        "start": 18680486,
         "end": 18680695,
-        "length": 211,
+        "length": 210,
+        "sequence": null,
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
+        "chrom": "chrY",
+        "start": 18680486,
+        "end": 18680695,
+        "length": 210,
         "sequence": null,
         "clippedToFullRange": false
       }
@@ -7148,7 +7572,15 @@
         "clippedToFullRange": false,
         "note": "Included in range of DYS460"
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 18888780,
+        "end": 18889001,
+        "length": 222,
+        "sequence": "CACTATATTTCTGTTTCTCTCTTATCTGTCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTACCTATCTTCTATCTACCTATTATCTATCATCTACCTATTAGATATATCTGTCTATCCATATCATCTATCCTCTGCCTATCATTTATTATGTATTTGTCTATTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATGTCAGA",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 18888780,
         "end": 18889001,
@@ -7249,7 +7681,15 @@
         "sequence": null,
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 18888780,
+        "end": 18889001,
+        "length": 222,
+        "sequence": null,
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 18888780,
         "end": 18889001,
@@ -7300,7 +7740,15 @@
         "sequence": "TAATAAGGTAGACATAGCAATTAGGTAGGTAAAGAGGAAGATGATAGATGATTAGAAAGATGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGAAAAAATCTACATAAACAAAATCACAAATGGAAAAGGGGACATTACCA",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 19358317,
+        "end": 19358396,
+        "length": 80,
+        "sequence": "ATGATAGATGATTAGAAAGATGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGAAAAAA",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 19358317,
         "end": 19358396,
@@ -7385,15 +7833,15 @@
     "fullRange": {
       "chrom": "chrY",
       "start": 20471882,
-      "end": 20472130,
-      "length": 249
+      "end": 20472255,
+      "length": 374
     },
     "canonicalBracketing": [
       "AAT[n]"
     ],
     "canonicalReference": null,
     "historicalBracketing": "[ATA]13",
-    "fullRangeSequence": "GATGCAATGTAAATTCCTACAGTCAAAGTGGAAAGTAGTCTGGAAATATCTCAAAGAAGTCAAAACAGAGGGATCATTAAACCTACCAATCCCATTCCTTAGTAAATAATAATAATAATAATAATAATAATAATAATAATAATAAATAAATGGTGATACAAGAAAAAAATTTGTTTTCCTTCTTGGCTTTTAAATAACAAACACTTGAAATCAAATTAGTTGTTTTTAAAAGCTAGATTAATGAAGAAA",
+    "fullRangeSequence": "GATGCAATGTAAATTCCTACAGTCAAAGTGGAAAGTAGTCTGGAAATATCTCAAAGAAGTCAAAACAGAGGGATCATTAAACCTACCAATCCCATTCCTTAGTAAATAATAATAATAATAATAATAATAATAATAATAATAATAAATAAATGGTGATACAAGAAAAAAATTTGTTTTCCTTCTTGGCTTTTAAATAACAAACACTTGAAATCAAATTAGTTGTTTTTAAAAGCTAGATTAATGAAGAAAATATGGATGAACATATGGTAAATATGGTCTATGTAGACCATAAAATACTATACAACCATTTACAGTAAAATTGGGTCCTTTGGAGCAACATGGATGGAGATGTTGCAAGATCACTTGGGCCACTG",
     "sequenceReference": null,
     "minimumRangeSequence": "AGTAAATAATAATAATAATAATAATAATAATAATAATAATAATAAATAA",
     "kits": {
@@ -7410,10 +7858,18 @@
         "start": 20471958,
         "end": 20472254,
         "length": 297,
-        "sequence": "TTAAACCTACCAATCCCATTCCTTAGTAAATAATAATAATAATAATAATAATAATAATAATAATAATAAATAAATGGTGATACAAGAAAAAAATTTGTTTTCCTTCTTGGCTTTTAAATAACAAACACTTGAAATCAAATTAGTTGTTTTTAAAAGCTAGATTAATGAAGAAA",
-        "clippedToFullRange": true
+        "sequence": "TTAAACCTACCAATCCCATTCCTTAGTAAATAATAATAATAATAATAATAATAATAATAATAATAATAAATAAATGGTGATACAAGAAAAAAATTTGTTTTCCTTCTTGGCTTTTAAATAACAAACACTTGAAATCAAATTAGTTGTTTTTAAAAGCTAGATTAATGAAGAAAATATGGATGAACATATGGTAAATATGGTCTATGTAGACCATAAAATACTATACAACCATTTACAGTAAAATTGGGTCCTTTGGAGCAACATGGATGGAGATGTTGCAAGATCACTTGGGCCACT",
+        "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 20471985,
+        "end": 20472050,
+        "length": 66,
+        "sequence": "AAATAATAATAATAATAATAATAATAATAATAATAATAATAAATAAATGGTGATACAAGAAAAAAA",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 20471985,
         "end": 20472050,
@@ -7498,24 +7954,24 @@
     "fullRange": {
       "chrom": "chrY",
       "start": 22218819,
-      "end": 22219187,
-      "length": 369
+      "end": 22219217,
+      "length": 399
     },
     "canonicalBracketing": [
       "AGAGAT[n]ATAGAG[2]AG[1]ATAGAG[2]ATAG[2]ATAGAG[1]AAAGAG[1]ATAGAG[n]"
     ],
     "canonicalReference": null,
     "historicalBracketing": "[AGAGAT]11 [atagag]2 [agatag]3 [atag]2 agaa [AGAGAT]8",
-    "fullRangeSequence": "GGAGAGGCAAGGATCCAAATAAAGAACAGAGAAGTGTCAAAGAGCTTCAATGGAGATTAGAAATAGAGATCGCGAGACAGAAAGGGAGATAGAGACATGGATAAAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATATAGAGATAGAGAGATAGAGATAGAGATAGATAGATAGAGAAAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGAGGTAAAGATAGAGATAAATTTCCAGACCGGCCAGAAATATGAGGAAATTCACGTTAAGGAAGAAAAGGTCTCCAACACAGGGAATCAAGAAATAACCTCCACTC",
+    "fullRangeSequence": "GGAGAGGCAAGGATCCAAATAAAGAACAGAGAAGTGTCAAAGAGCTTCAATGGAGATTAGAAATAGAGATCGCGAGACAGAAAGGGAGATAGAGACATGGATAAAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATATAGAGATAGAGAGATAGAGATAGAGATAGATAGATAGAGAAAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGAGGTAAAGATAGAGATAAATTTCCAGACCGGCCAGAAATATGAGGAAATTCACGTTAAGGAAGAAAAGGTCTCCAACACAGGGAATCAAGAAATAACCTCCACTCAGGAAAGAGGCTAGAAAAAAGGGAACCCAG",
     "sequenceReference": null,
     "minimumRangeSequence": "ATAAAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATATAGAGATAGAGAGATAGAGATAGAGATAGATAGATAGAGAAAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGAGGTA",
     "kits": {
       "PowerSeq 46GY": {
         "chrom": "chrY",
         "start": 22218911,
-        "end": 22219096,
-        "length": 186,
-        "sequence": "AGACATGGATAAAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATATAGAGATAGAGAGATAGAGATAGAGATAGATAGATAGAGAAAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGAGGTAAAGATAGAG",
+        "end": 22219095,
+        "length": 185,
+        "sequence": "AGACATGGATAAAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATATAGAGATAGAGAGATAGAGATAGAGATAGATAGATAGAGAAAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGAGGTAAAGATAGA",
         "clippedToFullRange": false
       },
       "ForenSeq Signature Prep/Plus and MainstAY": {
@@ -7523,10 +7979,18 @@
         "start": 22218904,
         "end": 22219214,
         "length": 311,
-        "sequence": "GAGATAGAGACATGGATAAAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATATAGAGATAGAGAGATAGAGATAGAGATAGATAGATAGAGAAAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGAGGTAAAGATAGAGATAAATTTCCAGACCGGCCAGAAATATGAGGAAATTCACGTTAAGGAAGAAAAGGTCTCCAACACAGGGAATCAAGAAATAACCTCCACTC",
-        "clippedToFullRange": true
+        "sequence": "GAGATAGAGACATGGATAAAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATATAGAGATAGAGAGATAGAGATAGAGATAGATAGATAGAGAAAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGAGGTAAAGATAGAGATAAATTTCCAGACCGGCCAGAAATATGAGGAAATTCACGTTAAGGAAGAAAAGGTCTCCAACACAGGGAATCAAGAAATAACCTCCACTCAGGAAAGAGGCTAGAAAAAAGGGAACC",
+        "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 22218904,
+        "end": 22219096,
+        "length": 193,
+        "sequence": "GAGATAGAGACATGGATAAAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATATAGAGATAGAGAGATAGAGATAGAGATAGATAGATAGAGAAAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGATAGAGAGGTAAAGATAGAG",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 22218904,
         "end": 22219096,
@@ -7687,7 +8151,15 @@
         "sequence": "GAAGAAAGAGAAAAAAAGAAAGAAAGGTAGGAAGGAAGGAAGGAAGAAAGAAAGGAAGAAAGAAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAATAAAAAAAACTGTGGTA",
         "clippedToFullRange": false
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 23785329,
+        "end": 23785508,
+        "length": 180,
+        "sequence": "ACAAGAAAAAAAGAAGAAGAAGAAAGAGAAAAAAAGAAAGAAAGGTAGGAAGGAAGGAAGGAAGAAAGAAAGGAAGAAAGAAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGGAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAATAAA",
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 23785329,
         "end": 23785508,
@@ -7879,7 +8351,15 @@
         "clippedToFullRange": false,
         "reversedInSource": true
       },
-      "IDSeek mYSTR": {
+      "IDseek CombiSTR Plus": {
+        "chrom": "chrY",
+        "start": 25884573,
+        "end": 25884756,
+        "length": 184,
+        "sequence": null,
+        "clippedToFullRange": false
+      },
+      "IDseek mYSTR": {
         "chrom": "chrY",
         "start": 25884573,
         "end": 25884756,
@@ -7916,14 +8396,14 @@
     "kits": {
       "ForenSeq Signature Prep/Plus and MainstAY": {
         "chrom": "chrX",
-        "start": 9338302,
+        "start": 9338298,
         "end": 9338520,
-        "length": 219,
-        "sequence": "AAGAAAGAAAGAGAAAGGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAAGAGAATAGAAAAGAAGAGAAGAGAAAAGAGAAAAGAAAAAAGAAAAGAAACACATTGGTTCACATAACTGCAAATGTCATGTGTGGTCTTCAGGCTTGGCTAGATCCAGGTATTCCCATGC",
+        "length": 223,
+        "sequence": "CTACAAGAAAGAAAGAGAAAGGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAAGAGAATAGAAAAGAAGAGAAGAGAAAAGAGAAAAGAAAAAAGAAAAGAAACACATTGGTTCACATAACTGCAAATGTCATGTGTGGTCTTCAGGCTTGGCTAGATCCAGGTATTCCCATGC",
         "clippedToFullRange": false
       }
     },
-    "notes": "Locus included ForenSeq Signature Prep only, not MainstAY",
+    "notes": "Locus included ForenSeq Signature Prep/Plus only, not MainstAY. UAS v2.7 Flanking Region Report (for ForenSeq MainstAY) includes inferred bases to reach ISFG Minimum Range, see lighter colored shading on Common Use tab.",
     "segments": [
       {
         "seq": "CTAC",
@@ -8042,16 +8522,16 @@
     },
     "fullRange": {
       "chrom": "chrX",
-      "start": 9402156,
+      "start": 9401971,
       "end": 9402405,
-      "length": 250
+      "length": 435
     },
     "canonicalBracketing": [
       "ATAG[n]"
     ],
     "canonicalReference": null,
     "historicalBracketing": "[ATAG]10",
-    "fullRangeSequence": "GCTTGAACTCAGGAGGTGGAGGTTGCAGTGAGCTGAGATGGTGCCACTGAACTCCAGCCTGGGCGACAAGAGCGAAACTCCAACTCAAAAAATAAATAAATAAAATATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGTGACCTGCCAGGAGCAGGGGACCACCGGGTTGCCTAAGGAGGGGTGAACTGTCCCAGGATGGAAATGAAACAGGTCAAACCTCCTGTGTTGATCAATAGTGGGA",
+    "fullRangeSequence": "TGGCTCATGCTTGTAATCCCAGCACTTTGGGAGGCAAAGGCATGTAGATCACCTGAGGTCAGGAGTTCGTGACCAGCCAGGTCAACATGGCAAAACCCCATCTCTACAAAAAATAGAAAAATTAGCCTGACGTGGTGGCGGGTGCCTGTAATCGCAGCTACTTGGGAGGCTGAGGCAGGAGAATCGCTTGAACTCAGGAGGTGGAGGTTGCAGTGAGCTGAGATGGTGCCACTGAACTCCAGCCTGGGCGACAAGAGCGAAACTCCAACTCAAAAAATAAATAAATAAAATATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGTGACCTGCCAGGAGCAGGGGACCACCGGGTTGCCTAAGGAGGGGTGAACTGTCCCAGGATGGAAATGAAACAGGTCAAACCTCCTGTGTTGATCAATAGTGGGA",
     "sequenceReference": null,
     "minimumRangeSequence": "TAAAATATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGTGAC",
     "kits": {
@@ -8060,11 +8540,11 @@
         "start": 9401976,
         "end": 9402373,
         "length": 398,
-        "sequence": "GCTTGAACTCAGGAGGTGGAGGTTGCAGTGAGCTGAGATGGTGCCACTGAACTCCAGCCTGGGCGACAAGAGCGAAACTCCAACTCAAAAAATAAATAAATAAAATATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGTGACCTGCCAGGAGCAGGGGACCACCGGGTTGCCTAAGGAGGGGTGAACTGTCCCAGGATGGAAATGAAACA",
-        "clippedToFullRange": true
+        "sequence": "CATGCTTGTAATCCCAGCACTTTGGGAGGCAAAGGCATGTAGATCACCTGAGGTCAGGAGTTCGTGACCAGCCAGGTCAACATGGCAAAACCCCATCTCTACAAAAAATAGAAAAATTAGCCTGACGTGGTGGCGGGTGCCTGTAATCGCAGCTACTTGGGAGGCTGAGGCAGGAGAATCGCTTGAACTCAGGAGGTGGAGGTTGCAGTGAGCTGAGATGGTGCCACTGAACTCCAGCCTGGGCGACAAGAGCGAAACTCCAACTCAAAAAATAAATAAATAAAATATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGTGACCTGCCAGGAGCAGGGGACCACCGGGTTGCCTAAGGAGGGGTGAACTGTCCCAGGATGGAAATGAAACA",
+        "clippedToFullRange": false
       }
     },
-    "notes": "Locus included ForenSeq Signature Prep only, not MainstAY. Originally characterized on the reverse strand.",
+    "notes": "Locus included ForenSeq Signature Prep/Plus only, not MainstAY. Originally characterized on the reverse strand.",
     "segments": [
       {
         "seq": "TAAAAT",
@@ -8149,7 +8629,7 @@
         "clippedToFullRange": false
       }
     },
-    "notes": "Locus included ForenSeq Signature Prep only, not MainstAY",
+    "notes": "Locus included ForenSeq Signature Prep/Plus only, not MainstAY",
     "segments": [
       {
         "seq": "ATAGGA",
@@ -8250,7 +8730,7 @@
         "clippedToFullRange": false
       }
     },
-    "notes": "Locus included ForenSeq Signature Prep only, not MainstAY",
+    "notes": "Locus included ForenSeq Signature Prep/Plus only, not MainstAY",
     "segments": [
       {
         "seq": "GCATACACACACAGAGAGAGAGAGAGAGAAAAAG",
@@ -8345,13 +8825,13 @@
       "ForenSeq Signature Prep/Plus and MainstAY": {
         "chrom": "chrX",
         "start": 134284908,
-        "end": 134285040,
-        "length": 133,
-        "sequence": "TAACACACACACACACACACACATGCATACATGCATGCACATACACATAACTAGATAGACTGACAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGACAGACAGACAGACAGATAGATA",
+        "end": 134285044,
+        "length": 137,
+        "sequence": "TAACACACACACACACACACACATGCATACATGCATGCACATACACATAACTAGATAGACTGACAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGATAGACAGACAGACAGACAGATAGATATTCA",
         "clippedToFullRange": false
       }
     },
-    "notes": "Locus included ForenSeq Signature Prep only, not MainstAY",
+    "notes": "Locus included ForenSeq Signature Prep/Plus only, not MainstAY. UAS v2.7 Flanking Region Report (for ForenSeq MainstAY) includes inferred bases to reach ISFG Minimum Range, see lighter colored shading on Common Use tab.",
     "segments": [
       {
         "seq": "TAAC",
@@ -8476,7 +8956,7 @@
         "clippedToFullRange": false
       }
     },
-    "notes": "Locus included ForenSeq Signature Prep only, not MainstAY. Originally characterized on the reverse strand.",
+    "notes": "Locus included ForenSeq Signature Prep/Plus only, not MainstAY. Originally characterized on the reverse strand.",
     "segments": [
       {
         "seq": "TATCTCTATCTGTCTATCTCT",
@@ -8573,7 +9053,7 @@
         "clippedToFullRange": false
       }
     },
-    "notes": "Locus included ForenSeq Signature Prep only, not MainstAY. Originally characterized on the reverse strand.",
+    "notes": "Locus included ForenSeq Signature Prep/Plus only, not MainstAY. Originally characterized on the reverse strand.",
     "segments": [
       {
         "seq": "TATG",

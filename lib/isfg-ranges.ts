@@ -10,7 +10,8 @@
 // Gettings et al. (2024), Forensic Science International: Genetics 68:102946,
 // https://doi.org/10.1016/j.fsigen.2023.102946.
 // lib/isfg-ranges.test.ts checks every row against this repo's own FSSG
-// extraction (data/fssg_motif_data.json).
+// extraction (data/fssg_motif_data.json, from FSSG v7.0, which gives these 22
+// ranges, CE values and structures as FSSG v6-1 does).
 //
 // - start/end: 1-based, inclusive (lengthBp = end - start + 1).
 // - ceRef: CE allele designation of the GRCh38 reference over the range.

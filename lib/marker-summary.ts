@@ -20,6 +20,14 @@ import {
 } from "@/app/tools/str-motif-explorer/data/fssgData";
 import { IGV_MARKER_IDS } from "@/app/tools/igv-viewer/markers";
 import strnamingNames from "@/data/strnaming_names.json";
+import { FSSG_COMPONENTS } from "@/lib/fssgMarkerPages";
+import {
+  FSSG_VARIANT_GNOMAD,
+  FSSG_VARIANT_POPULATIONS,
+  fssgVariantsOf,
+  variantRegion,
+  type FssgVariantRegion,
+} from "@/lib/fssgVariants";
 import { HARMONIZED_NOMENCLATURE } from "@/lib/nomenclatureHarmonization";
 
 export type VariantNameStatus = "ok" | "held" | "not_covered";
@@ -133,6 +141,29 @@ export type FssgComponentSummary = {
   }>;
   /** The row's Notes cell, verbatim, in English as STRidER writes it. */
   notes: string | null;
+  /** The row's SNPs and indels from the FSSG sheet "Variant Frequencies", in genomic order. */
+  variants: FssgVariantSummary[];
+};
+
+export type FssgVariantSummary = {
+  /** rsID as the FSSG writes it; null where it gives none. */
+  rs: string | null;
+  type: string;
+  chrom: string;
+  start: number;
+  end: number;
+  ref: string | null;
+  alt: string | null;
+  /** Position relative to the row's ISFG minimum range (GRCh38 forward strand); null when the row has none. */
+  region: FssgVariantRegion | null;
+  /**
+   * Five frequencies, one per FSSG population group: of the alternate allele
+   * where the FSSG gives them, else of the minor allele; null when it gives none.
+   */
+  frequencies: number[] | null;
+  frequencyOf: "alternate" | "minor" | null;
+  /** The FSSG note of the variant, verbatim. */
+  note: string | null;
 };
 
 export type MarkerSummary = {
@@ -162,7 +193,11 @@ export type MarkerSummary = {
    * The FSSG rows for this marker: one for most loci, one per physical copy for
    * the two multi-copy loci (DYS385 a/b, DYF387S1 fragments 1/2).
    */
-  fssg: { components: FssgComponentSummary[] } | null;
+  fssg: {
+    components: FssgComponentSummary[];
+    /** Heading data of the variant table: gnomAD release and population groups, as the FSSG gives them. */
+    variantSource: { gnomad: string; populations: string[] };
+  } | null;
   ce: { populations: PopulationSummary[]; table: FrequencyTable } | null;
   ngs: { populations: string[]; hasRao: boolean } | null;
   variants: { count: number; alleles: string[] } | null;
@@ -206,11 +241,8 @@ export function markerKind(category: string): MarkerKind {
 
 // FSSG rows are keyed by display name ("Penta E", "Y-GATA-H4", "DYS385 b");
 // markerData by a slug. Match on a stripped lowercase form. The two multi-copy
-// loci have one marker page and one FSSG row per physical copy, listed here.
-const FSSG_COMPONENTS: Record<string, string[]> = {
-  dys385ab: ["DYS385 a", "DYS385 b"],
-  dyf387s1: ["DYF387S1 fragment 1", "DYF387S1 fragment 2"],
-};
+// loci have one marker page and one FSSG row per physical copy
+// (FSSG_COMPONENTS, lib/fssgMarkerPages.ts).
 
 const fssgByStrippedName: Record<string, string> = Object.fromEntries(
   Object.keys(FSSG_MARKERS).map((locus) => [
@@ -230,11 +262,12 @@ export function fssgFor(id: string): FssgMarker[] {
 const FSSG_KIT_HEADERS: Record<string, string> = {
   "PowerSeq 46GY": "PowerSeq 46GY (GeneMarker HTS 2.6.1)",
   "ForenSeq Signature Prep/Plus and MainstAY":
-    "ForenSeq Signature Prep/Plus and MainstAY (UAS v 2.7 Maximum Range from Flanking Region Report)",
+    "ForenSeq Signature Prep/Plus and MainstAY (UAS v2.7 Flanking Region Report maximum, reported range varies with sample quality)",
   "Precision ID GlobalFiler NGS STR Panel v2":
-    "Precision ID GlobalFiler NGS STR Panel v2 (TSS plug-in .bed file)",
-  "IDSeek OmniSTR Global": "IDSeek OmniSTR Global (personal communication)",
-  "IDSeek mYSTR": "IDSeek mYSTR (personal communication)",
+    "Precision ID GlobalFiler NGS STR Panel v2 (TSS plug-in Targets_v1.1.bed file)",
+  "IDseek CombiSTR Plus": "IDseek CombiSTR Plus (library file for FDSTools v2.2.0)",
+  "IDseek OmniSTR Global": "IDseek OmniSTR Global (library file for FDSTools v2.2.0)",
+  "IDseek mYSTR": "IDseek mYSTR (library file for FDSTools v2.2.0)",
 };
 
 // "See DYS385b sequence", "See DYS389I sequence", "See DYF387S1 fragment 1 formatting".
@@ -274,6 +307,25 @@ function fssgComponent(row: FssgMarker): FssgComponentSummary {
         : null,
     })),
     notes: row.notes,
+    variants: fssgVariantsOf(row.locus, Object.keys(FSSG_MARKERS))
+      .map((v) => ({
+        rs: v.rs,
+        type: v.type,
+        chrom: v.chrom,
+        start: v.start,
+        end: v.end,
+        ref: v.ref,
+        alt: v.alt,
+        region: row.minimumRange ? variantRegion(v, row.minimumRange) : null,
+        frequencies: v.alternateAlleleFrequencies ?? v.minorAlleleFrequencies,
+        frequencyOf: v.alternateAlleleFrequencies
+          ? ("alternate" as const)
+          : v.minorAlleleFrequencies
+            ? ("minor" as const)
+            : null,
+        note: v.note,
+      }))
+      .sort((a, b) => a.start - b.start || a.end - b.end),
   };
 }
 
@@ -281,10 +333,10 @@ function fssgComponent(row: FssgMarker): FssgComponentSummary {
 // MainstAY". Two FSSG statements narrow it for a row, and a badge with the bare
 // header would claim both kits:
 // - the cell itself reads "MainstAY only" (SE33, DYS393);
-// - the row's Notes read "Locus included ForenSeq Signature Prep only, not
-//   MainstAY" (seven X-STRs). Plus is not named there, so it is not claimed.
+// - the row's Notes read "Locus included ForenSeq Signature Prep/Plus only, not
+//   MainstAY" (seven X-STRs).
 const FORENSEQ_COLUMN = "ForenSeq Signature Prep/Plus and MainstAY";
-const SIGNATURE_PREP_ONLY = "Locus included ForenSeq Signature Prep only, not MainstAY";
+const SIGNATURE_PREP_ONLY = "Locus included ForenSeq Signature Prep/Plus only, not MainstAY";
 
 function kitProduct(
   column: string,
@@ -294,7 +346,7 @@ function kitProduct(
   if (column !== FORENSEQ_COLUMN) return { name: column, note: cellNote };
   if (cellNote === "MainstAY only") return { name: "ForenSeq MainstAY", note: null };
   if (rowNotes?.includes(SIGNATURE_PREP_ONLY))
-    return { name: "ForenSeq Signature Prep", note: cellNote };
+    return { name: "ForenSeq Signature Prep/Plus", note: cellNote };
   return { name: column, note: cellNote };
 }
 
@@ -485,7 +537,13 @@ export function buildMarkerSummary(id: string): MarkerSummary | null {
       marker.coordinates?.grch37?.end ?? null
     ),
     coordinatesCopy,
-    fssg: fssgRows.length > 0 ? { components: fssgRows.map(fssgComponent) } : null,
+    fssg:
+      fssgRows.length > 0
+        ? {
+            components: fssgRows.map(fssgComponent),
+            variantSource: { gnomad: FSSG_VARIANT_GNOMAD, populations: FSSG_VARIANT_POPULATIONS },
+          }
+        : null,
     ce: ceSummary(key),
     ngs: ngsSummary(key),
     variants:

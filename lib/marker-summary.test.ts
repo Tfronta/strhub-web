@@ -195,7 +195,7 @@ describe("FSSG kit ranges", () => {
     components(id)[copy]?.kits.find((k) => k.fssgColumn === FORENSEQ);
 
   it("includes the ForenSeq ranges whose FSSG cells carry a qualifier", () => {
-    // FSSG v6.1 (STRidER; distributed as FSSG_v6-1_beta.xlsx), Common Locus Information.
+    // FSSG v7.0 (STRidER; distributed as FSSG_v7.0.xlsx), Common Locus Information.
     // "MainstAY only" in the cell names the kit; the badge says MainstAY, not both.
     expect(forenseq("se33")).toMatchObject({
       name: "ForenSeq MainstAY", note: null,
@@ -203,7 +203,7 @@ describe("FSSG kit ranges", () => {
     });
     expect(forenseq("dys393")).toMatchObject({
       name: "ForenSeq MainstAY", note: null,
-      chrom: "chrY", start: 3263111, end: 3263183, length: 73,
+      chrom: "chrY", start: 3263107, end: 3263183, length: 77,
     });
     // DYS461's cell reads "Included in range of DYS460"; the range is DYS460's ForenSeq range.
     expect(forenseq("dys461")).toMatchObject({
@@ -211,22 +211,22 @@ describe("FSSG kit ranges", () => {
     });
   });
 
-  it("does not claim MainstAY for the X-STRs the FSSG restricts to Signature Prep", () => {
-    // Each row's Notes: "Locus included ForenSeq Signature Prep only, not MainstAY".
+  it("does not claim MainstAY for the X-STRs the FSSG restricts to Signature Prep/Plus", () => {
+    // Each row's Notes: "Locus included ForenSeq Signature Prep/Plus only, not MainstAY".
     const xStrs = ["dxs10074", "dxs10103", "dxs10135", "dxs7132", "dxs7423", "dxs8378", "hprtb"];
     for (const id of xStrs) {
-      expect(forenseq(id)?.name, id).toBe("ForenSeq Signature Prep");
+      expect(forenseq(id)?.name, id).toBe("ForenSeq Signature Prep/Plus");
     }
     for (const id of indexableMarkerIds()) {
       const notes = components(id).map((c) => c.notes ?? "").join(" ");
-      if (!notes.includes("Signature Prep only, not MainstAY")) continue;
+      if (!notes.includes("Signature Prep/Plus only, not MainstAY")) continue;
       expect(xStrs, id).toContain(id);
     }
   });
 
   it("carries the FSSG row notes verbatim", () => {
     expect(components("hprtb")[0].notes).toBe(
-      "Locus included ForenSeq Signature Prep only, not MainstAY. Originally characterized on the reverse strand."
+      "Locus included ForenSeq Signature Prep/Plus only, not MainstAY. Originally characterized on the reverse strand."
     );
     expect(components("d12ata63")[0].notes).toBeNull();
   });
@@ -245,7 +245,7 @@ describe("multi-copy loci and FSSG cross-references", () => {
   const components = (id: string) => buildMarkerSummary(id)?.fssg?.components ?? [];
 
   it("shows both copies of DYS385 and DYF387S1, each with its own range and CE", () => {
-    // FSSG v6.1, Common Locus Information.
+    // FSSG v7.0, Common Locus Information.
     expect(components("dys385ab").map((c) => [c.locus, c.ce, c.minimumRange?.start])).toEqual([
       ["DYS385 a", "14", 18680604],
       ["DYS385 b", "11", 18639700],
@@ -278,28 +278,32 @@ describe("multi-copy loci and FSSG cross-references", () => {
     }
   });
 
-  it("imports the ten kit ranges of the four cross-reference rows", () => {
+  it("imports the fourteen kit ranges of the four cross-reference rows", () => {
     const kits = (id: string, copy = 0) =>
       components(id)[copy].kits.map((k) => [k.fssgColumn, k.start, k.end, k.reversedInSource]);
     const FORENSEQ = "ForenSeq Signature Prep/Plus and MainstAY";
     expect(kits("dys385ab", 0)).toEqual([
-      ["PowerSeq 46GY", 18680490, 18680694, false],
+      ["PowerSeq 46GY", 18680490, 18680695, false],
       // Written 18680702-18680491 in the FSSG (reverse strand).
       [FORENSEQ, 18680491, 18680702, true],
-      ["IDSeek mYSTR", 18680485, 18680695, false],
+      ["IDseek CombiSTR Plus", 18680486, 18680695, false],
+      ["IDseek mYSTR", 18680486, 18680695, false],
     ]);
     expect(kits("dyf387s1", 1)).toEqual([
       [FORENSEQ, 25884560, 25884738, true],
-      ["IDSeek mYSTR", 25884573, 25884756, false],
+      ["IDseek CombiSTR Plus", 25884573, 25884756, false],
+      ["IDseek mYSTR", 25884573, 25884756, false],
     ]);
     expect(kits("dys389ii")).toEqual([
-      ["PowerSeq 46GY", 12500439, 12500613, false],
+      ["PowerSeq 46GY", 12500394, 12500613, false],
       [FORENSEQ, 12500387, 12500633, false],
-      ["IDSeek mYSTR", 12500394, 12500617, false],
+      ["IDseek CombiSTR Plus", 12500394, 12500617, false],
+      ["IDseek mYSTR", 12500394, 12500617, false],
     ]);
     expect(kits("dys460")).toEqual([
       [FORENSEQ, 18888748, 18889046, false],
-      ["IDSeek mYSTR", 18888780, 18889001, false],
+      ["IDseek CombiSTR Plus", 18888780, 18889001, false],
+      ["IDseek mYSTR", 18888780, 18889001, false],
     ]);
   });
 
@@ -322,14 +326,16 @@ describe("kit coverage of the ISFG minimum range", () => {
     buildMarkerSummary(id)?.fssg?.components[copy].kits.find((k) => k.fssgColumn === column);
 
   it("flags kit ranges that start or end inside the minimum range", () => {
-    // TPOX minimum chr2:1,489,647-692; ForenSeq chr2:1,489,657-689 (FSSG v6.1).
-    expect(kit("tpox", "ForenSeq Signature Prep/Plus and MainstAY")?.coversMinimum).toBe(false);
-    // CSF1PO minimum starts at 150,076,318; IDSeek OmniSTR Global at 150,076,324.
-    expect(kit("csf1po", "IDSeek OmniSTR Global")?.coversMinimum).toBe(false);
+    // SE33 minimum chr6:88,277,125-281; ForenSeq MainstAY chr6:88,277,130-367 (FSSG v7.0).
+    expect(kit("se33", "ForenSeq Signature Prep/Plus and MainstAY")?.coversMinimum).toBe(false);
+    // TPOX minimum chr2:1,489,647-692; ForenSeq has the same range since FSSG v7.0.
+    expect(kit("tpox", "ForenSeq Signature Prep/Plus and MainstAY")?.coversMinimum).toBe(true);
+    // CSF1PO minimum starts at 150,076,318; IDseek OmniSTR Global at 150,076,324.
+    expect(kit("csf1po", "IDseek OmniSTR Global")?.coversMinimum).toBe(false);
     expect(kit("tpox", "PowerSeq 46GY")?.coversMinimum).toBe(true);
   });
 
-  it("counts the 56 partial kit and row pairs of the FSSG, the audit's count", () => {
+  it("counts the 80 partial kit and row pairs of FSSG v7.0", () => {
     let partial = 0;
     for (const row of Object.values(FSSG_MARKERS)) {
       const min = row.minimumRange;
@@ -338,7 +344,7 @@ describe("kit coverage of the ISFG minimum range", () => {
         if (range.start > min.start || range.end < min.end) partial++;
       }
     }
-    expect(partial).toBe(56);
+    expect(partial).toBe(80);
   });
 
   it("names every kit column with the full FSSG header, software version included", () => {

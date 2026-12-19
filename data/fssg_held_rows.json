@@ -1,0 +1,34 @@
+{
+ "source": {
+  "fssg": "FSSG v7.0 (STRidER; distributed as FSSG_v7.0.xlsx), SHA-256 e258ed7a56cf207ad26dc211a825eb02192828a2685b755f1cf0cbd62b909fa9, sheet 'Common Locus Information'.",
+  "rule": "Rows left out of data/fssg_motif_data.json and data/fssg_strnaming_regions.json by scripts/fssg-extract.py; see its header."
+ },
+ "rows": {
+  "DYS449": {
+   "reason": "The STRNaming name of the row's sequence over the sheet's ISFG minimum range does not have the sheet's CE or fit a template of the row.",
+   "sheetMinimumRange": "chrY:8349969-8350143",
+   "ce": 29,
+   "templates": [
+    "TCTT[n]TC[5]CTCC[1]TCTT[2]TCCT[1]TCTT[3]TTCC[1]TCTT[1]TCCT[1]TCTT[n]TC[2]TCTT[1]"
+   ],
+   "strnamingName": "CE29_TCTT[14]TC[5]CTCC[1]TCTT[2]TCCT[1]TCTT[3]TTCC[1]TCTT[1]TCCT[1]TCTT[14]TC[2]TCTt[1]"
+  },
+  "DYS518": {
+   "reason": "The STRNaming name of the row's sequence over the sheet's ISFG minimum range does not have the sheet's CE or fit a template of the row.",
+   "sheetMinimumRange": "chrY:15207984-15208193",
+   "ce": 38,
+   "templates": [
+    "AAAG[3]GAAG[1]AAAG[n]GGAG[1]AAAG[4]GAAG[1]AG[1]AAAG[n]GAA[1]GAGG[2]"
+   ],
+   "strnamingName": "CE38_AAAG[3]GAAG[1]AAAG[16]GGAG[1]AAAG[4]GAAG[1]AG[1]AAAG[13]GAA[1]GAGG[2]GAA[3]AAGAAA[1]GAAG[4]GAGG[1]GAa[1]"
+  }
+ },
+ "sequenceRanges": {
+  "DYS522": {
+   "reason": "The sheet's sequence string is not as long as the sheet's full range; fullRange in data/fssg_motif_data.json is the range the string covers in the grid.",
+   "sheetFullRange": "chrY:7547375-7547729",
+   "sequenceLength": 350,
+   "sequenceRange": "chrY:7547380-7547729"
+  }
+ }
+}

@@ -3,7 +3,7 @@
   "copyOf": "data/strnaming_names.json (field 'reference'); kept identical by lib/strnaming-names.test.ts. A separate small file so the client-side STR Motif Explorer does not ship the STRbase names.",
   "tool": "STRNaming 1.2.1 (PyPI, 2026-08-10), CLI `strnaming name-sequences -r <BED>`",
   "generated": "2026-09-27",
-  "ranges": "ISFG minimum range from FSSG v6.1 (STRidER; distributed as FSSG_v6-1_beta.xlsx), accessed 2026-09-28 (SHA-256 acf2fa7f16e911474152e52654e77c160d7b34f3d7a72e158def303fff9449e1, identical to the copy used), GRCh38; inputs on the GRCh38 forward strand, BED strand '+'",
+  "ranges": "ISFG minimum range from FSSG v7.0 (STRidER; distributed as FSSG_v7.0.xlsx), accessed 2026-12-19 (SHA-256 e258ed7a56cf207ad26dc211a825eb02192828a2685b755f1cf0cbd62b909fa9), GRCh38; inputs on the GRCh38 forward strand, BED strand '+'. The names were generated with the ranges of FSSG v6.1 (FSSG_v6-1_beta.xlsx, SHA-256 acf2fa7f16e911474152e52654e77c160d7b34f3d7a72e158def303fff9449e1); FSSG v7.0 gives the same range for every row named here, and the 69 reference names, the 1576 STRbase windows and the 1569 published STRbase names were regenerated from it on 2026-12-19 with no change.",
   "reference": "Name of the GRCh38 reference sequence over the ISFG minimum range. Verified: the CE in the name equals the FSSG CE and the structure fits one of STRidER's canonical bracketing templates."
  },
  "reference": {

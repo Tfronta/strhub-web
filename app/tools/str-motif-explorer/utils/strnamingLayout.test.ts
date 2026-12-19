@@ -27,17 +27,16 @@ describe("strnamingLayout", () => {
     expect(layout.flank3).toBe("AAACTAG");
   });
 
-  it("matches the repeat region of STRidER's FSSG STRNaming row, except two Y rows", () => {
+  it("matches the repeat region of STRidER's FSSG STRNaming row, except one Y row", () => {
     const differ: string[] = [];
     for (const [locus, name] of Object.entries(reference)) {
       const m = FSSG_MARKERS[locus];
       const layout = strnamingLayout(m.minimumRangeSequence!, name, m.canonicalBracketing)!;
       if (!agreesWithFssgGrid(locus, layout.start, layout.end)) differ.push(locus);
     }
-    // DYS389I sits in the shared DYS389I/II grid block and DYS461 in the shared
-    // DYS461/DYS460 block; in both the FSSG row starts the region one base after
-    // the STRNaming name does.
-    expect(differ.sort()).toEqual(["DYS389I", "DYS461"]);
+    // DYS385 b: the bold outline of the FSSG v7.0 row starts after CTTT[2], the
+    // first block of the STRNaming name and of the row's own template.
+    expect(differ.sort()).toEqual(["DYS385 b"]);
   });
 
   it("finds the GRCh38 base of every template variant at its position", () => {

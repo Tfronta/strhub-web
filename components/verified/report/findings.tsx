@@ -138,7 +138,7 @@ export function BuildFailedCard({
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-medium">{txt.cleanTitle}</span>
                 {txt.item && (
-                  <code className="break-all rounded border bg-background px-2 py-0.5 font-mono text-xs sm:text-sm text-foreground">
+                  <code className="break-all rounded border bg-background px-2 py-0.5 font-mono text-sm sm:text-sm text-foreground">
                     {txt.item}
                   </code>
                 )}
@@ -308,7 +308,7 @@ export function ManualOffer({ report, slug }: { report: VerifiedReport; slug: st
               {t("verified.manual.cta")}
               <ArrowLeft className="h-3.5 w-3.5 rotate-180" />
             </Link>
-            <p className="pt-1 text-xs text-muted-foreground">
+            <p className="pt-1 text-sm text-muted-foreground">
               {t("verified.manual.reasonCodeLabel")}{" "}
               <code className="rounded bg-muted px-1 py-0.5">{manual.reason_code}</code> ({manual.basis})
             </p>
@@ -400,7 +400,7 @@ export function ReadmeCheck({ check }: { check: VerifiedReadmeCheck | null | und
     <div className="mt-5 rounded-lg border bg-muted/25 p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="text-sm font-semibold text-foreground">{t("verified.readme.heading")}</p>
-        <span className="text-xs font-medium text-muted-foreground">
+        <span className="text-sm font-medium text-muted-foreground">
           {check.partialCount
             ? t("verified.readme.scoreWithPartial", {
                 score: String(check.score),
@@ -410,7 +410,7 @@ export function ReadmeCheck({ check }: { check: VerifiedReadmeCheck | null | und
             : `${check.score}/${check.max}`}
         </span>
       </div>
-      <p className="mt-1 text-xs sm:text-sm text-muted-foreground">
+      <p className="mt-1 text-sm sm:text-sm text-muted-foreground">
         {t("verified.readme.note")}
       </p>
       <ul className="mt-3 grid gap-1.5 sm:grid-cols-2 text-sm">
@@ -422,7 +422,7 @@ export function ReadmeCheck({ check }: { check: VerifiedReadmeCheck | null | und
             <li key={key} className="flex items-center gap-2">
               <span
                 className={cn(
-                  "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[11px] font-bold leading-none",
+                  "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-xs font-bold leading-none",
                   present
                     ? "bg-success/15 text-success dark:bg-success/25"
                     : partial

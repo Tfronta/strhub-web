@@ -149,7 +149,7 @@ export function PlatformSelectorCard({
                 ? t("verified.platformSelector.starting")
                 : t("verified.platformSelector.shortReadsLabel")}
             </p>
-            <p className="mt-0.5 text-xs text-muted-foreground">
+            <p className="mt-0.5 text-sm text-muted-foreground">
               {t("verified.platformSelector.shortReadsSub")}
             </p>
           </div>
@@ -172,7 +172,7 @@ export function PlatformSelectorCard({
                 ? t("verified.platformSelector.starting")
                 : t("verified.platformSelector.longReadsLabel")}
             </p>
-            <p className="mt-0.5 text-xs text-muted-foreground">
+            <p className="mt-0.5 text-sm text-muted-foreground">
               {t("verified.platformSelector.longReadsSub")}
             </p>
           </div>
@@ -187,7 +187,7 @@ export function PlatformSelectorCard({
       {error && (
         <p
           role="alert"
-          className="mt-3 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs sm:text-sm text-destructive dark:bg-destructive/20"
+          className="mt-3 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm sm:text-sm text-destructive dark:bg-destructive/20"
         >
           {error}
         </p>

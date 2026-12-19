@@ -296,7 +296,7 @@ export default function IgvViewerPage() {
                       {t("tools.igvHelp.sectionTitle")}
                     </span>
                   </div>
-                  <span className="shrink-0 text-xs font-medium text-primary underline-offset-4 group-hover:underline">
+                  <span className="shrink-0 text-sm font-medium text-primary underline-offset-4 group-hover:underline">
                     {helpOpen ? t("tools.igvHelp.hide") : t("tools.igvHelp.show")}
                   </span>
                 </CollapsibleTrigger>
@@ -401,7 +401,7 @@ export default function IgvViewerPage() {
                   className="w-full h-[820px] md:h-[950px]"
                 />
               </div>
-              <div className="px-6 pt-3 text-xs md:text-sm text-muted-foreground border-t bg-muted/30">
+              <div className="px-6 pt-3 text-sm md:text-sm text-muted-foreground border-t bg-muted/30">
                 <p className="font-semibold text-foreground mb-1">
                   {t("tools.igvViewer.dataIntegration")}
                 </p>

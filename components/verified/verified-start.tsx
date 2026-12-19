@@ -64,7 +64,7 @@ export function ExistingEvaluationBanner({
     : null;
 
   return (
-    <div className="mt-2.5 rounded-lg border border-border bg-muted/35 p-3.5 text-xs">
+    <div className="mt-2.5 rounded-lg border border-border bg-muted/35 p-3.5 text-sm">
       <div className="flex items-start gap-2">
         <Info
           className="mt-0.5 h-4 w-4 shrink-0 text-info"
@@ -347,7 +347,7 @@ export function VerifiedStart({
               <option value="pacbio-hifi-bam-hg38-med">{t("verified.start.datasets.pacbioBamMedical")}</option>
             </optgroup>
           </select>
-          <p className="text-xs text-muted-foreground">{t("verified.start.datasetHint")}</p>
+          <p className="text-sm text-muted-foreground">{t("verified.start.datasetHint")}</p>
         </div>
         <div className="space-y-2">
           <Label htmlFor="trial-ref">{t("verified.start.refLabel")}</Label>
@@ -363,12 +363,12 @@ export function VerifiedStart({
             }}
           />
           {resolving ? (
-            <p className="flex items-center gap-1.5 text-xs text-muted-foreground" aria-live="polite">
+            <p className="flex items-center gap-1.5 text-sm text-muted-foreground" aria-live="polite">
               <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />
               {t("verified.start.refResolving")}
             </p>
           ) : resolved ? (
-            <div className="space-y-1 text-xs" aria-live="polite">
+            <div className="space-y-1 text-sm" aria-live="polite">
               <p>
                 <span className="font-medium text-foreground">{t("verified.start.refPinnedLabel")}</span>{" "}
                 <code className="rounded bg-muted px-1.5 py-0.5 font-mono">{resolved.sha.slice(0, 7)}</code>{" "}
@@ -393,9 +393,9 @@ export function VerifiedStart({
               })()}
             </div>
           ) : unresolved ? (
-            <p className="text-xs text-warning" aria-live="polite">{t("verified.start.refUnresolved")}</p>
+            <p className="text-sm text-warning" aria-live="polite">{t("verified.start.refUnresolved")}</p>
           ) : (
-            <p className="text-xs text-muted-foreground">{t("verified.start.refHint")}</p>
+            <p className="text-sm text-muted-foreground">{t("verified.start.refHint")}</p>
           )}
         </div>
 
@@ -443,10 +443,10 @@ export function VerifiedStart({
                 <h2 className="text-base font-semibold text-foreground">
                   {t("verified.start.readmeTipsTitle")}
                 </h2>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   {t("verified.start.readmeTipsSubtitle")}
                 </p>
-                <ul className="mt-3 list-disc space-y-1.5 pl-4 text-xs text-muted-foreground">
+                <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm text-muted-foreground">
                   <li>{t("verified.start.readmeTips.command")}</li>
                   <li>{t("verified.start.readmeTips.inputs")}</li>
                   <li>{t("verified.start.readmeTips.environment")}</li>
@@ -455,7 +455,7 @@ export function VerifiedStart({
                 <div className="pt-3">
                   <Link
                     href={GUIDE_URL}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
                   >
                     {t("verified.start.readmeTips.guideLink")}
                   </Link>

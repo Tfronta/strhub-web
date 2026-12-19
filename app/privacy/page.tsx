@@ -39,7 +39,7 @@ export default function PrivacyPage() {
   return (
     <div className="container mx-auto max-w-3xl px-4 py-10">
       <PageTitle title={p("title")} description={p("lead")} />
-      <p className="mt-2 text-xs text-muted-foreground">{p("updated")}</p>
+      <p className="mt-2 text-sm text-muted-foreground">{p("updated")}</p>
 
       <div className="mt-8 space-y-8">
         <Section heading={p("who.heading")}>
@@ -69,7 +69,7 @@ export default function PrivacyPage() {
                 {[p("storage.name"), p("storage.purpose"), p("storage.duration")].map((h) => (
                   <th
                     key={h}
-                    className="border-b px-2 py-2 text-left text-xs font-semibold text-muted-foreground"
+                    className="border-b px-2 py-2 text-left text-sm font-semibold text-muted-foreground"
                   >
                     {h}
                   </th>
@@ -83,14 +83,14 @@ export default function PrivacyPage() {
                     {row.names.map((name) => (
                       <code
                         key={name}
-                        className="mr-1 inline-block rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground"
+                        className="mr-1 inline-block rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-foreground"
                       >
                         {name}
                       </code>
                     ))}
                   </td>
                   <td className="block pt-1 sm:table-cell sm:px-2 sm:py-2">{row.purpose}</td>
-                  <td className="block pt-0.5 text-xs sm:table-cell sm:whitespace-nowrap sm:px-2 sm:py-2 sm:text-sm">
+                  <td className="block pt-0.5 text-sm sm:table-cell sm:whitespace-nowrap sm:px-2 sm:py-2 sm:text-sm">
                     {row.duration}
                   </td>
                 </tr>

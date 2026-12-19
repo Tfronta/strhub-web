@@ -33,7 +33,7 @@ export function SiteFooter() {
         </p>
 
         {/* Clear, non-promotional academic citation line */}
-        <p className="text-xs sm:text-sm text-muted-foreground">
+        <p className="text-sm sm:text-sm text-muted-foreground">
           <span className="font-medium text-foreground">
             {t("home.footer.citeLabel")}
           </span>{" "}
@@ -53,7 +53,7 @@ export function SiteFooter() {
         {/* Non-redundant secondary links (nothing duplicated from the sticky top header) */}
         <nav
           aria-label="Footer"
-          className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm text-muted-foreground"
+          className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1 text-sm sm:text-sm text-muted-foreground"
         >
           <Link
             href="/projects"

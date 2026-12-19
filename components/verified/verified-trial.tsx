@@ -228,7 +228,7 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
                         <span className="font-semibold text-muted-foreground">
                           {t("verified.trial.manualReview.topicAffectedItem")}
                         </span>
-                        <code className="break-all rounded border bg-background px-2 py-0.5 font-mono text-xs sm:text-sm text-foreground">
+                        <code className="break-all rounded border bg-background px-2 py-0.5 font-mono text-sm sm:text-sm text-foreground">
                           {txt.item}
                         </code>
                       </div>
@@ -569,14 +569,14 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
                   <h2 className="text-base font-semibold text-foreground">
                     {t("verified.trial.waitingBannerTitle")}
                   </h2>
-                  <span className="rounded bg-info/10 px-2 py-0.5 font-mono text-xs font-medium text-info dark:bg-info/20">
+                  <span className="rounded bg-info/10 px-2 py-0.5 font-mono text-sm font-medium text-info dark:bg-info/20">
                     {t("verified.trial.elapsed", { minutes: String(elapsedMin) })}
                   </span>
                 </div>
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   {t("verified.trial.waitingBannerDescription")}
                 </p>
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-info/20 pt-3 text-xs">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-info/20 pt-3 text-sm">
                   <span className="text-muted-foreground">
                     <span className="font-medium text-foreground">{t("verified.trial.currentStatusLabel")}:</span>{" "}
                     {t(`verified.trial.state.${stalled ? "stalled" : status?.state ?? "pending"}`)}
@@ -593,7 +593,7 @@ export function VerifiedTrial({ id, role }: { id: string; role: TrialRole }) {
                   )}
                 </div>
                 {elapsedMin >= 2 && (status?.state === "pending" || !status?.state || status?.state === "queued") && (
-                  <p className="mt-2 rounded border border-warning/30 bg-warning/10 p-2.5 text-xs text-warning dark:bg-warning/20">
+                  <p className="mt-2 rounded border border-warning/30 bg-warning/10 p-2.5 text-sm text-warning dark:bg-warning/20">
                     {t("verified.trial.queueDelayNotice")}
                   </p>
                 )}

@@ -73,7 +73,7 @@ export function VerificationStatusTags({
   const pillSize =
     size === "md"
       ? "px-2.5 py-1 text-xs gap-1.5"
-      : "px-2 py-0.5 text-[11px] gap-1.5";
+      : "px-2 py-0.5 text-xs gap-1.5";
 
   const autoIconState =
     auto.kind === "invalid" || auto.kind === "out_of_scope" || auto.kind === "cli_paused"
@@ -167,7 +167,7 @@ export function VerificationStatusTags({
       {autoNote ? (
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 max-w-full">
           {autoPill}
-          <span className="text-[11px] tabular-nums text-muted-foreground">
+          <span className="text-xs tabular-nums text-muted-foreground">
             {autoNote}
           </span>
         </div>
@@ -179,7 +179,7 @@ export function VerificationStatusTags({
         (manualNote ? (
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 max-w-full">
             {manualPill}
-            <span className="text-[11px] font-medium tabular-nums text-success">
+            <span className="text-xs font-medium tabular-nums text-success">
               {manualNote}
             </span>
           </div>

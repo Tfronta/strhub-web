@@ -440,7 +440,7 @@ export function MotifStructure({
                       <VariantChips
                         suffix={cut === -1 ? null : f.slice(cut + 1)}
                         variantTip={variantTip}
-                        className={`${VARIANT_CHIP} py-0 text-xs`}
+                        className={`${VARIANT_CHIP} py-0 text-sm`}
                       />
                       {referenceForm === i + 1 ? (
                         <span className={BADGE}>{strings.referenceBadge}</span>

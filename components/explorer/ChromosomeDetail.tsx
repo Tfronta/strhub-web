@@ -140,8 +140,8 @@ function ChromosomeDiagram({
               </g>
             </TooltipTrigger>
             <TooltipContent side="top" className="text-white">
-              <p className="text-xs font-medium">{t("explorer.pArmTooltip")}</p>
-              <p className="text-xs text-white/90 mt-0.5">
+              <p className="text-sm font-medium">{t("explorer.pArmTooltip")}</p>
+              <p className="text-sm text-white/90 mt-0.5">
                 {t("explorer.pArmTooltipDesc")}
               </p>
             </TooltipContent>
@@ -170,10 +170,10 @@ function ChromosomeDiagram({
               </g>
             </TooltipTrigger>
             <TooltipContent side="top" className="text-white">
-              <p className="text-xs font-medium">
+              <p className="text-sm font-medium">
                 {t("explorer.centromereTooltip")}
               </p>
-              <p className="text-xs text-white/90 mt-0.5">
+              <p className="text-sm text-white/90 mt-0.5">
                 {t("explorer.centromereTooltipDesc")}
               </p>
             </TooltipContent>
@@ -199,8 +199,8 @@ function ChromosomeDiagram({
               </g>
             </TooltipTrigger>
             <TooltipContent side="top" className="text-white">
-              <p className="text-xs font-medium">{t("explorer.qArmTooltip")}</p>
-              <p className="text-xs text-white/90 mt-0.5">
+              <p className="text-sm font-medium">{t("explorer.qArmTooltip")}</p>
+              <p className="text-sm text-white/90 mt-0.5">
                 {t("explorer.qArmTooltipDesc")}
               </p>
             </TooltipContent>
@@ -278,7 +278,7 @@ function ChromosomeDiagram({
                     <Link
                       key={loc.id}
                       href={`/marker/${loc.id}?from=basics`}
-                      className="block text-xs font-medium text-white hover:text-white hover:underline py-0.5"
+                      className="block text-sm font-medium text-white hover:text-white hover:underline py-0.5"
                     >
                       {loc.name}
                       {loc.cytoband ? ` (${loc.cytoband})` : ""}
@@ -347,12 +347,12 @@ export function ChromosomeDetail({ chromosomeId, markers, onBack, t }: Props) {
                 </span>
                 <Badge
                   variant={CATEGORY_BADGE_VARIANT[m.category] ?? "outline"}
-                  className="text-[10px] shrink-0"
+                  className="text-xs shrink-0"
                 >
                   {m.category}
                 </Badge>
               </div>
-              <div className="flex items-center gap-4 text-xs text-muted-foreground shrink-0">
+              <div className="flex items-center gap-4 text-sm text-muted-foreground shrink-0">
                 {m.type && <span>{m.type}</span>}
                 {coords?.cytoband && <span>{coords.cytoband}</span>}
               </div>

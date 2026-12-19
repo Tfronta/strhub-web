@@ -468,7 +468,7 @@ export default function AdminDashboard() {
                         <TableRow key={sub.slug}>
                           <TableCell>
                             <div className="font-medium">{sub.toolName}</div>
-                            <div className="text-xs text-muted-foreground font-mono">{sub.slug}</div>
+                            <div className="text-sm text-muted-foreground font-mono">{sub.slug}</div>
                           </TableCell>
                           <TableCell>
                             <a
@@ -480,7 +480,7 @@ export default function AdminDashboard() {
                               {sub.repo.replace("https://github.com/", "")}
                               <ExternalLink className="h-3 w-3" />
                             </a>
-                            <div className="text-xs text-muted-foreground font-mono">@{sub.ref}</div>
+                            <div className="text-sm text-muted-foreground font-mono">@{sub.ref}</div>
                           </TableCell>
                           <TableCell className="text-sm text-muted-foreground">
                             {new Date(sub.createdAt).toLocaleString("es-AR")}
@@ -523,7 +523,7 @@ export default function AdminDashboard() {
                           <TableRow key={sub.slug + sub.createdAt}>
                             <TableCell>
                               <div className="text-sm font-medium">{sub.toolName}</div>
-                              <div className="text-xs text-muted-foreground font-mono">{sub.slug}</div>
+                              <div className="text-sm text-muted-foreground font-mono">{sub.slug}</div>
                             </TableCell>
                             <TableCell>
                               {sub.status === "dispatched" ? (
@@ -583,7 +583,7 @@ export default function AdminDashboard() {
                     <TableRow key={entry.slug}>
                       <TableCell>
                         <div className="text-sm font-medium">{entry.name}</div>
-                        <div className="font-mono text-xs text-muted-foreground">
+                        <div className="font-mono text-sm text-muted-foreground">
                           {entry.slug}
                         </div>
                       </TableCell>

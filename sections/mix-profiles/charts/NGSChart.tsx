@@ -245,7 +245,7 @@ function IsfgSequence({
           <span className="text-muted-foreground cursor-default">{s.t}</span>
         </TooltipTrigger>
         <TooltipContent className="bg-muted text-muted-foreground border-muted-foreground/20">
-          <p className="text-xs">
+          <p className="text-sm">
             {side === "5"
               ? t("mixProfiles.ngs.flank5Tooltip")
               : t("mixProfiles.ngs.flank3Tooltip")}
@@ -266,7 +266,7 @@ function IsfgSequence({
           </span>
         </TooltipTrigger>
         <TooltipContent>
-          <p className="text-xs font-mono">{isfgBlockLabel(s.t)}</p>
+          <p className="text-sm font-mono">{isfgBlockLabel(s.t)}</p>
         </TooltipContent>
       </UITooltip>
     </TooltipProvider>
@@ -365,12 +365,12 @@ export default function NGSChart({
                     </TooltipTrigger>
                     <TooltipContent className="max-w-xs space-y-1">
                       {hasHipstr ? (
-                        <p className="text-xs">
+                        <p className="text-sm">
                           {t("mixProfiles.ngs.tableCoverageTooltip")}
                         </p>
                       ) : null}
                       {hasSimulated ? (
-                        <p className="text-xs">
+                        <p className="text-sm">
                           {/* Plain text: renderBold's dark label is unreadable on bg-primary. */}
                           {t("mixProfiles.ngs.simulatedNote").replace(/\*\*/g, "")}
                         </p>
@@ -394,13 +394,13 @@ export default function NGSChart({
                     </TooltipTrigger>
                     <TooltipContent className="w-max max-w-sm">
                       {/* Hook: why the repeat count and the CE allele differ. */}
-                      <p className="text-xs font-semibold">
+                      <p className="text-sm font-semibold">
                         {t("mixProfiles.ngs.ceExplainTitle")}
                       </p>
-                      <p className="text-xs mt-1">
+                      <p className="text-sm mt-1">
                         {t("mixProfiles.ngs.ceExplainBody")}
                       </p>
-                      <p className="text-xs mt-2">
+                      <p className="text-sm mt-2">
                         <a
                           href="https://www.fsigenetics.com/article/S1872-4973(23)00121-7/fulltext"
                           target="_blank"
@@ -441,11 +441,11 @@ export default function NGSChart({
                       </button>
                     </TooltipTrigger>
                     <TooltipContent className="w-max max-w-md">
-                      <p className="text-xs">
+                      <p className="text-sm">
                         {t("mixProfiles.ngs.fullSequenceNote")}
                       </p>
                       {locusId && ISFG_RANGES[locusId] ? (
-                        <p className="text-xs mt-2">
+                        <p className="text-sm mt-2">
                           {t("mixProfiles.ngs.strnamingVerifyNote")}{" "}
                           <span className="font-mono">
                             {ISFG_RANGES[locusId]}
@@ -498,7 +498,7 @@ export default function NGSChart({
                           <UITooltip>
                             <TooltipTrigger asChild>
                               <span
-                                className="text-[11px] text-muted-foreground cursor-help"
+                                className="text-sm text-muted-foreground cursor-help"
                                 title={t("mixProfiles.ngs.isoTooltip")}
                               >
                                 iso
@@ -523,7 +523,7 @@ export default function NGSChart({
                       {r.coverage}
                       {mixedSources && !isHipstr(r) ? (
                         <abbr
-                          className="text-[11px] text-muted-foreground no-underline cursor-help"
+                          className="text-sm text-muted-foreground no-underline cursor-help"
                           title={t("mixProfiles.ngs.simulatedTagTitle")}
                         >
                           {t("mixProfiles.ngs.simulatedTag")}
@@ -531,7 +531,7 @@ export default function NGSChart({
                       ) : null}
                     </span>
                   </td>
-                  <td className="px-2.5 py-2 text-left font-mono text-xs break-words align-top">
+                  <td className="px-2.5 py-2 text-left font-mono text-sm break-words align-top">
                     {/* Only present a real STRNaming name (CE<n>_...) as such.
                         A bare bracketed pattern must never appear under the
                         "Copy STRNaming name" action. */}
@@ -553,7 +553,7 @@ export default function NGSChart({
                   {/* max-w-0 + w-full: the sequence column takes the width the
                       other columns leave and scrolls inside its own cell, so a
                       long amplicon never widens the table past the card. */}
-                  <td className="px-2.5 py-2 text-left font-mono text-xs align-top w-full max-w-0">
+                  <td className="px-2.5 py-2 text-left font-mono text-sm align-top w-full max-w-0">
                     {(() => {
                       const raw = String(r.fullSequence ?? "").trim();
                       const segs = r.fullSequenceSegments;
@@ -588,7 +588,7 @@ export default function NGSChart({
                                     </span>
                                   </TooltipTrigger>
                                   <TooltipContent className="bg-muted text-muted-foreground border-muted-foreground/20">
-                                    <p className="text-xs">
+                                    <p className="text-sm">
                                       {t("mixProfiles.ngs.flank5Tooltip")}
                                     </p>
                                   </TooltipContent>
@@ -604,7 +604,7 @@ export default function NGSChart({
                                     </span>
                                   </TooltipTrigger>
                                   <TooltipContent>
-                                    <p className="text-xs">
+                                    <p className="text-sm">
                                       {t("mixProfiles.ngs.repeatRegionTooltip")}
                                     </p>
                                   </TooltipContent>
@@ -620,7 +620,7 @@ export default function NGSChart({
                                     </span>
                                   </TooltipTrigger>
                                   <TooltipContent className="bg-muted text-muted-foreground border-muted-foreground/20">
-                                    <p className="text-xs">
+                                    <p className="text-sm">
                                       {t("mixProfiles.ngs.flank3Tooltip")}
                                     </p>
                                   </TooltipContent>
@@ -650,7 +650,7 @@ export default function NGSChart({
                                       </span>
                                     </TooltipTrigger>
                                     <TooltipContent className="bg-muted text-muted-foreground border-muted-foreground/20">
-                                      <p className="text-xs">
+                                      <p className="text-sm">
                                         {t("mixProfiles.ngs.flank5Tooltip")}
                                       </p>
                                     </TooltipContent>
@@ -670,7 +670,7 @@ export default function NGSChart({
                                     </span>
                                   </TooltipTrigger>
                                   <TooltipContent>
-                                    <p className="text-xs">
+                                    <p className="text-sm">
                                       {t("mixProfiles.ngs.repeatRegionTooltip")}
                                     </p>
                                   </TooltipContent>
@@ -685,7 +685,7 @@ export default function NGSChart({
                                       </span>
                                     </TooltipTrigger>
                                     <TooltipContent className="bg-muted text-muted-foreground border-muted-foreground/20">
-                                      <p className="text-xs">
+                                      <p className="text-sm">
                                         {t("mixProfiles.ngs.flank3Tooltip")}
                                       </p>
                                     </TooltipContent>

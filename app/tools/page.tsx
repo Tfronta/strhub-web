@@ -133,7 +133,7 @@ export default function ToolsPage() {
           <Button
             variant="outline"
             size="sm"
-            className="text-xs font-normal"
+            className="text-sm font-normal"
             asChild
           >
             <Link href="/about#contact">
@@ -195,7 +195,7 @@ export default function ToolsPage() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="text-xs gap-1.5"
+                  className="text-sm gap-1.5"
                   aria-label={t("tools.filters.filtersButton")}
                 >
                   <Filter className="h-3.5 w-3.5" />
@@ -208,7 +208,7 @@ export default function ToolsPage() {
               >
                 <div className="space-y-4">
                   <div>
-                    <p className="text-xs font-medium text-muted-foreground mb-2">
+                    <p className="text-sm font-medium text-muted-foreground mb-2">
                       {t("tools.filters.technology")}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -234,7 +234,7 @@ export default function ToolsPage() {
                     </div>
                   </div>
                   <div>
-                    <p className="text-xs font-medium text-muted-foreground mb-2">
+                    <p className="text-sm font-medium text-muted-foreground mb-2">
                       {t("tools.filters.analysis")}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -264,7 +264,7 @@ export default function ToolsPage() {
                     </div>
                   </div>
                   <div>
-                    <p className="text-xs font-medium text-muted-foreground mb-2">
+                    <p className="text-sm font-medium text-muted-foreground mb-2">
                       {t("tools.filters.usage")}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -349,7 +349,7 @@ export default function ToolsPage() {
               <Button
                 variant="outline"
                 size="sm"
-                className="text-xs ml-auto sm:ml-0"
+                className="text-sm ml-auto sm:ml-0"
                 onClick={resetFilters}
                 aria-label={t("tools.filters.resetFilters")}
               >
@@ -580,7 +580,7 @@ export default function ToolsPage() {
               </div>
             </div>
 
-            <p className="text-xs mt-6 opacity-70">
+            <p className="text-sm mt-6 opacity-70">
               {t("tools.commands.installation.guideSoon")}
             </p>
           </div>

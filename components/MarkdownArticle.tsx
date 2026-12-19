@@ -102,13 +102,13 @@ export default function MarkdownArticle({ markdown }: { markdown: string }) {
             ol: ({ node, ...props }) => <ol className="list-decimal pl-6 my-4" {...props} />,
             blockquote: ({ node, ...props }) => <blockquote className="my-4 border-l-4 border-border pl-4 text-muted-foreground" {...props} />,
             table: ({ node, ...props }) => (
-              <table className="w-full border-collapse border border-border text-center text-[13px] my-4" {...props} />
+              <table className="w-full border-collapse border border-border text-center text-sm my-4" {...props} />
             ),
             thead: ({ node, ...props }) => <thead className="bg-muted" {...props} />,
             th: ({ node, ...props }) => (
-              <th className="border border-border px-3 py-2 font-semibold text-[13px]" {...props} />
+              <th className="border border-border px-3 py-2 font-semibold text-sm" {...props} />
             ),
-            td: ({ node, ...props }) => <td className="border border-border px-3 py-2 text-[13px]" {...props} />,
+            td: ({ node, ...props }) => <td className="border border-border px-3 py-2 text-sm" {...props} />,
             tr: ({ node, ...props }) => (
               <tr className="odd:bg-background even:bg-muted/40 border-b border-border" {...props} />
             ),

@@ -61,7 +61,7 @@ export function CommandBlock({
       data-variant={variant}
     >
       <div className="flex items-center justify-between gap-2 min-h-8 mb-1">
-        <p className="text-xs font-semibold text-foreground truncate">
+        <p className="text-sm font-semibold text-foreground truncate">
           {title}
         </p>
         <div className="flex items-center gap-0.5 shrink-0">
@@ -83,7 +83,7 @@ export function CommandBlock({
           ) : null}
         </div>
       </div>
-      <pre className="bg-background border rounded-md p-3 overflow-x-auto text-xs whitespace-pre font-mono">
+      <pre className="bg-background border rounded-md p-3 overflow-x-auto text-sm whitespace-pre font-mono">
         <code>{command}</code>
       </pre>
     </div>

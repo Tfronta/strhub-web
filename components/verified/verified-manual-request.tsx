@@ -91,7 +91,7 @@ export function VerifiedManualRequest({
               <p className="mt-3 text-sm text-muted-foreground">
                 {t("verified.manual.notAFault")}
               </p>
-              <dl className="mt-4 grid gap-x-6 gap-y-1 text-xs text-muted-foreground sm:grid-cols-[auto_1fr]">
+              <dl className="mt-4 grid gap-x-6 gap-y-1 text-sm text-muted-foreground sm:grid-cols-[auto_1fr]">
                 {/* Absent on the pre-flight path: there is no attestation yet,
                     which is the whole point of catching it before the run. */}
                 {slug && (
@@ -129,7 +129,7 @@ export function VerifiedManualRequest({
                   </a>
                 </Button>
               )}
-              <p className="mt-3 text-xs text-muted-foreground">
+              <p className="mt-3 text-sm text-muted-foreground">
                 {t("verified.manual.emailHint")}
               </p>
             </section>

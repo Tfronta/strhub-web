@@ -136,7 +136,7 @@ export default function ArticlePageClient({
                       </p>
                     )}
                     {item.fields.postReadMinutes > 0 && (
-                      <p className="mt-2 flex items-center gap-1 text-xs text-muted-foreground">
+                      <p className="mt-2 flex items-center gap-1 text-sm text-muted-foreground">
                         <Clock className="h-3 w-3" />
                         {item.fields.postReadMinutes} {t("basics.readTime")}
                       </p>

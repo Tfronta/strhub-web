@@ -105,7 +105,7 @@ export function ExplorePanel() {
                             }}
                           >
                             {m.name}
-                            <span className="ml-auto text-xs text-muted-foreground">
+                            <span className="ml-auto text-sm text-muted-foreground">
                               Chr {m.chromosome}
                             </span>
                           </Button>
@@ -118,7 +118,7 @@ export function ExplorePanel() {
             </Popover>
           </div>
           {current && (
-            <Button variant="ghost" size="sm" className="h-9 text-xs" asChild>
+            <Button variant="ghost" size="sm" className="h-9 text-sm" asChild>
               <Link href={`/marker/${current.id}?tab=frequencies`}>
                 <ExternalLink className="h-3.5 w-3.5 mr-1.5" />
                 {t("globalFrequencies.openMarkerPage")}

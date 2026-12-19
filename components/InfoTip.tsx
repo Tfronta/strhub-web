@@ -51,10 +51,10 @@ export function InfoTip({
           </button>
         </TooltipTrigger>
         <TooltipContent className="max-w-xs">
-          <p className="text-xs font-semibold">{entry.term}</p>
-          <p className="mt-1 text-xs">{entry.short}</p>
+          <p className="text-sm font-semibold">{entry.term}</p>
+          <p className="mt-1 text-sm">{entry.short}</p>
           {GLOSSARY_ARTICLE_PUBLISHED ? (
-            <p className="mt-2 text-xs">
+            <p className="mt-2 text-sm">
               <Link
                 href={glossaryArticleHref(language, entry.anchor)}
                 className="underline"

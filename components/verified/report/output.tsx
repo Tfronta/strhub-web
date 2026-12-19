@@ -52,7 +52,7 @@ export function OutputPreviewCard({
           </span>
         )}
       </div>
-      <p className="mt-1 text-xs text-muted-foreground">
+      <p className="mt-1 text-sm text-muted-foreground">
         {t("verified.content.previewMeta", {
           leg: legLabel,
           file: preview.file,
@@ -60,11 +60,11 @@ export function OutputPreviewCard({
         })}
       </p>
       {preview.binary ? (
-        <p className="mt-2.5 rounded border border-dashed bg-muted/30 px-3 py-2 text-xs italic text-muted-foreground">
+        <p className="mt-2.5 rounded border border-dashed bg-muted/30 px-3 py-2 text-sm italic text-muted-foreground">
           {t("verified.content.previewBinary")}
         </p>
       ) : preview.lines.length > 0 ? (
-        <pre className="mt-2.5 max-h-80 overflow-auto rounded-md border bg-muted/60 p-3 font-mono text-xs leading-relaxed text-foreground">
+        <pre className="mt-2.5 max-h-80 overflow-auto rounded-md border bg-muted/60 p-3 font-mono text-sm leading-relaxed text-foreground">
           <code>{preview.lines.join("\n")}</code>
         </pre>
       ) : null}
@@ -102,9 +102,9 @@ export function VcfEvidence({ io }: { io?: VerifiedIoOutput }) {
   return (
     <section className="my-4 rounded-lg border p-4">
       <h3 className="font-semibold">{t("verified.vcfEvidence.heading")}</h3>
-      <p className="mt-1 text-xs text-muted-foreground">{t("verified.vcfEvidence.scope")}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{t("verified.vcfEvidence.scope")}</p>
       <div className="mt-3 overflow-x-auto">
-        <table className="w-full text-left text-xs">
+        <table className="w-full text-left text-sm">
           <thead><tr>{["file", "status", "records", "called", "uncalled", "withoutGt"].map((key) =>
             <th key={key} className="p-2">{t(`verified.vcfEvidence.${key}`)}</th>)}</tr></thead>
           <tbody>{files.map((file, index) => {
@@ -131,7 +131,7 @@ function Stat({ label, value, detail }: { label: string; value: string; detail?:
     <div>
       <p className="text-xs text-muted-foreground uppercase tracking-wider">{label}</p>
       <p className="text-2xl font-bold tabular-nums mt-1">{value}</p>
-      {detail && <p className="text-xs text-muted-foreground font-mono">{detail}</p>}
+      {detail && <p className="text-sm text-muted-foreground font-mono">{detail}</p>}
     </div>
   );
 }
@@ -215,8 +215,8 @@ export function OutputContent({
         <>
           <dt className="text-muted-foreground">{t("verified.content.outputFile")}</dt>
           <dd>
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs break-all">{outputFile}</code>
-            {format && <span className="ml-2 text-xs text-muted-foreground">{t("verified.content.format")}: {format}</span>}
+            <code className="rounded bg-muted px-1.5 py-0.5 text-sm break-all">{outputFile}</code>
+            {format && <span className="ml-2 text-sm text-muted-foreground">{t("verified.content.format")}: {format}</span>}
           </dd>
         </>
       )}
@@ -304,8 +304,8 @@ export function OutputContent({
             {coverage.notCalled.length > 0 && (
               <p className="mt-2 text-sm">
                 <span className="text-muted-foreground">{t("verified.content.notCalled")}</span>{" "}
-                <span className="font-mono text-xs">{coverage.notCalled.join(", ")}</span>
-                <span className="mt-0.5 block text-xs text-muted-foreground">{t("verified.content.notCalledHint")}</span>
+                <span className="font-mono text-sm">{coverage.notCalled.join(", ")}</span>
+                <span className="mt-0.5 block text-sm text-muted-foreground">{t("verified.content.notCalledHint")}</span>
               </p>
             )}
           </div>
@@ -314,7 +314,7 @@ export function OutputContent({
         {stats.str_loci && stats.str_loci.length > 0 && (
           <div className="mt-5 pt-4 border-t">
             <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">{t("verified.content.strLociList")}</p>
-            <p className="text-xs font-mono text-muted-foreground leading-relaxed">{stats.str_loci.join(", ")}</p>
+            <p className="text-sm font-mono text-muted-foreground leading-relaxed">{stats.str_loci.join(", ")}</p>
           </div>
         )}
       </div>

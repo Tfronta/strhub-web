@@ -55,7 +55,7 @@ export function TerminalBlock({
         <button
           type="button"
           onClick={handleCopy}
-          className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-zinc-800/80 px-2 py-0.5 text-xs text-zinc-100 hover:bg-zinc-700"
+          className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-zinc-800/80 px-2 py-0.5 text-sm text-zinc-100 hover:bg-zinc-700"
         >
           {copied ? <Check className="h-3 w-3" aria-hidden /> : <Copy className="h-3 w-3" aria-hidden />}
           {copied ? t("tools.tutorialPage.copied") : t("tools.tutorialPage.copy")}
@@ -63,7 +63,7 @@ export function TerminalBlock({
       )}
       <pre
         className={cn(
-          "overflow-x-auto whitespace-pre font-mono text-[13px] leading-relaxed",
+          "overflow-x-auto whitespace-pre font-mono text-sm leading-relaxed",
           isCommand ? "px-4 pb-3 pt-9" : "px-4 py-3",
         )}
       >

@@ -89,7 +89,7 @@ export function WhatWasVerified({
                   <span className="text-foreground/85">{t(key)}</span>
                 </span>
                 {aState && aState !== state ? (
-                  <span className="text-xs font-semibold tracking-wide shrink-0 text-right">
+                  <span className="text-sm font-semibold tracking-wide shrink-0 text-right">
                     <span className="text-muted-foreground">
                       {labelFor(state)} ({t("verified.whatVerified.docShort")})
                     </span>
@@ -326,7 +326,7 @@ export function VerificationData({
                             : "verified.data.lociCount",
                       )}
                     </p>
-                    <p className="text-xs font-mono text-muted-foreground/80 leading-relaxed">
+                    <p className="text-sm font-mono text-muted-foreground/80 leading-relaxed">
                       {ds.loci.join(", ")}
                     </p>
                   </dd>

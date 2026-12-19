@@ -498,7 +498,7 @@ export function MarkerView({
               <p>{t("marker.frequencies.datasetNotes.full1")}</p>
               <p>{t("marker.frequencies.datasetNotes.full2")}</p>
               <p>{t("marker.frequencies.datasetNotes.full3")}</p>
-              <p className="text-xs">
+              <p className="text-sm">
                 <span className="font-semibold">
                   {t("marker.frequencies.datasetNotes.referenceLabel")}
                 </span>
@@ -730,7 +730,7 @@ export function MarkerView({
             setLatamSubpopPopoverOpen(true);
           }
         }}
-        className="h-7 text-xs font-normal rounded-sm px-2"
+        className="h-7 text-sm font-normal rounded-sm px-2"
       >
         {label}
       </Button>
@@ -765,7 +765,7 @@ export function MarkerView({
                           key={country}
                           className="space-y-2"
                         >
-                          <p className="text-xs font-semibold text-muted-foreground">
+                          <p className="text-sm font-semibold text-muted-foreground">
                             {country}
                           </p>
                           <div className="flex flex-col gap-1.5">
@@ -796,7 +796,7 @@ export function MarkerView({
                                     {subpop.country} —{" "}
                                     {subpop.region}
                                   </span>
-                                  <span className="text-xs text-muted-foreground">
+                                  <span className="text-sm text-muted-foreground">
                                     Kit: {subpop.kit} · N
                                     = {subpop.N}
                                   </span>
@@ -812,7 +812,7 @@ export function MarkerView({
               </Popover>
             </span>
           </TooltipTrigger>
-          <TooltipContent className="max-w-xs text-xs">
+          <TooltipContent className="max-w-xs text-sm">
             {populationAbbrevTooltip(pop)}
           </TooltipContent>
         </UITooltip>
@@ -822,7 +822,7 @@ export function MarkerView({
     return (
       <UITooltip key={pop}>
         <TooltipTrigger asChild>{button}</TooltipTrigger>
-        <TooltipContent className="max-w-xs text-xs">
+        <TooltipContent className="max-w-xs text-sm">
           {isXSTR
             ? (xstrTables?.[pop]?.label ?? pop)
             : populationAbbrevTooltip(pop)}
@@ -837,7 +837,7 @@ export function MarkerView({
     <>
       <Card className="border rounded-md shadow-none bg-card">
         <CardHeader className="pb-3 px-4">
-          <CardTitle className="flex items-center gap-2 text-sm font-semibold text-foreground">
+          <CardTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
             <BarChart3 className="h-4 w-4 text-muted-foreground" />
             {t("marker.alleleFreqDistribution")}
           </CardTitle>
@@ -846,7 +846,7 @@ export function MarkerView({
           {/* Names the source of the frequencies on screen, per technology.
               X-STR pages use only published X-STR tables and say so below. */}
           {!isXSTR && (
-            <div className="mb-4 flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-200">
+            <div className="mb-4 flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm leading-relaxed text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-200">
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
               <span>
                 {renderBold(
@@ -864,7 +864,7 @@ export function MarkerView({
               {selectedTechnology !== "NGS" && (
                 <div className="flex items-center gap-2 flex-wrap">
                   {!isXSTR && (
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-sm text-muted-foreground">
                       {t("marker.frequencies.groupPopStr")}
                     </span>
                   )}
@@ -885,12 +885,12 @@ export function MarkerView({
                               setShowAllPopulations(true);
                               setHiddenPopulations(new Set());
                             }}
-                            className="h-7 text-xs font-normal rounded-sm px-2"
+                            className="h-7 text-sm font-normal rounded-sm px-2"
                           >
                             {t("marker.frequencies.compareButton")}
                           </Button>
                         </TooltipTrigger>
-                        <TooltipContent className="max-w-xs text-xs">
+                        <TooltipContent className="max-w-xs text-sm">
                           {t("marker.frequencies.compareTooltip")}
                         </TooltipContent>
                       </UITooltip>
@@ -899,7 +899,7 @@ export function MarkerView({
                   {!isXSTR && availablePopulations.includes("LATAM") && (
                     <>
                       <div className="h-5 w-px bg-border" />
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-sm text-muted-foreground">
                         {t("marker.frequencies.groupLatam")}
                       </span>
                       {renderCePopulationButton("LATAM")}
@@ -911,7 +911,7 @@ export function MarkerView({
                 <div className="flex items-center gap-x-4 gap-y-2 flex-wrap">
                  {ngs1000GPops.length > 0 && (
                  <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-xs text-muted-foreground">
+                  <span className="text-sm text-muted-foreground">
                     {t("marker.frequencies.group1000G")}
                   </span>
                   {ngs1000GPops.map((pop) => (
@@ -929,12 +929,12 @@ export function MarkerView({
                             setShowAllPopulations(false);
                             setSelectedPopulation(pop);
                           }}
-                          className="h-7 text-xs font-normal rounded-sm px-2"
+                          className="h-7 text-sm font-normal rounded-sm px-2"
                         >
                           {pop}
                         </Button>
                       </TooltipTrigger>
-                      <TooltipContent className="max-w-xs text-xs">
+                      <TooltipContent className="max-w-xs text-sm">
                         {t("marker.frequencies.superpopulation1000G", {
                           name: t(`marker.frequencies.superpopulations1000G.${pop}`),
                           code: pop,
@@ -956,14 +956,14 @@ export function MarkerView({
                               setShowAllPopulations(true);
                               setHiddenPopulations(new Set());
                             }}
-                            className="h-7 text-xs font-normal rounded-sm px-2"
+                            className="h-7 text-sm font-normal rounded-sm px-2"
                           >
                             {t("marker.frequencies.compare1000GButton", {
                               n: String(ngs1000GPops.length),
                             })}
                           </Button>
                         </TooltipTrigger>
-                        <TooltipContent className="max-w-xs text-xs">
+                        <TooltipContent className="max-w-xs text-sm">
                           {t("marker.frequencies.ngs1000gTooltip")}
                         </TooltipContent>
                       </UITooltip>
@@ -973,7 +973,7 @@ export function MarkerView({
                  )}
                   {ngsRaoPops.length > 0 && (
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-sm text-muted-foreground">
                         {t("marker.frequencies.groupRao")}
                       </span>
                       {ngsRaoPops.map((pop) => (
@@ -991,12 +991,12 @@ export function MarkerView({
                                 setShowAllPopulations(false);
                                 setSelectedPopulation(pop);
                               }}
-                              className="h-7 text-xs font-normal rounded-sm px-2"
+                              className="h-7 text-sm font-normal rounded-sm px-2"
                             >
                               {pop}
                             </Button>
                           </TooltipTrigger>
-                          <TooltipContent className="max-w-xs text-xs">
+                          <TooltipContent className="max-w-xs text-sm">
                             {populationAbbrevTooltip(pop)}
                           </TooltipContent>
                         </UITooltip>
@@ -1008,7 +1008,7 @@ export function MarkerView({
 
               {availableTechnologies.length > 0 && (
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-normal text-muted-foreground">
+                  <span className="text-sm font-normal text-muted-foreground">
                     {t("marker.technology")}:
                   </span>
                   <div className="flex gap-2">
@@ -1055,7 +1055,7 @@ export function MarkerView({
                             setSelectedPopulation("AFR");
                           }
                         }}
-                        className="h-7 text-xs font-normal rounded-sm px-2"
+                        className="h-7 text-sm font-normal rounded-sm px-2"
                       >
                         {tech}
                       </Button>
@@ -1071,7 +1071,7 @@ export function MarkerView({
             : chartData.length > 0) ? (
             <>
               {showAllPopulations && !isXSTR && (
-                <p className="mb-2 text-xs text-muted-foreground">
+                <p className="mb-2 text-sm text-muted-foreground">
                   {t(
                     selectedTechnology === "NGS"
                       ? "marker.frequencies.compareSource1000G"
@@ -1180,7 +1180,7 @@ export function MarkerView({
                 </ResponsiveContainer>
               </div>
               {showAllPopulations && (
-                <p className="mt-1 text-center text-xs text-muted-foreground">
+                <p className="mt-1 text-center text-sm text-muted-foreground">
                   {t("marker.frequencies.legendClickHint")}
                 </p>
               )}
@@ -1199,7 +1199,7 @@ export function MarkerView({
                             <br />
                             {xstrTable?.label}
                           </p>
-                          <p className="text-xs">
+                          <p className="text-sm">
                             <span className="font-semibold">
                               {t(
                                 "marker.frequencies.datasetNotes.referenceLabel",
@@ -1275,7 +1275,7 @@ export function MarkerView({
                               )}
                             </p>
                           </div>
-                          <p className="text-xs">
+                          <p className="text-sm">
                             <span className="font-semibold">
                               {t(
                                 "marker.frequencies.datasetNotes.referenceLabel",
@@ -1337,7 +1337,7 @@ export function MarkerView({
                             variant="outline"
                             size="sm"
                             asChild
-                            className="text-xs"
+                            className="text-sm"
                           >
                             <a
                               href={citationUrl}
@@ -1366,7 +1366,7 @@ export function MarkerView({
                               variant="outline"
                               size="sm"
                               asChild
-                              className="text-xs"
+                              className="text-sm"
                             >
                               <a
                                 href={NGS_1000G_DATASET_LINKS.datasetUrl}
@@ -1382,7 +1382,7 @@ export function MarkerView({
                               variant="outline"
                               size="sm"
                               asChild
-                              className="text-xs"
+                              className="text-sm"
                             >
                               <a
                                 href={
@@ -1409,7 +1409,7 @@ export function MarkerView({
                               variant="outline"
                               size="sm"
                               asChild
-                              className="text-xs"
+                              className="text-sm"
                             >
                               <a
                                 href="http://spsmart.cesga.es/search.php?dataSet=strs_local"
@@ -1423,7 +1423,7 @@ export function MarkerView({
                               variant="outline"
                               size="sm"
                               asChild
-                              className="text-xs"
+                              className="text-sm"
                             >
                               <a
                                 href="https://pubmed.ncbi.nlm.nih.gov/18847484/"
@@ -1443,7 +1443,7 @@ export function MarkerView({
                           variant="outline"
                           size="sm"
                           asChild
-                          className="text-xs"
+                          className="text-sm"
                         >
                           <a
                             href={currentDataset.metadata.externalUrl}
@@ -1469,7 +1469,7 @@ export function MarkerView({
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-7 text-xs font-normal rounded-sm px-2"
+                    className="h-7 text-sm font-normal rounded-sm px-2"
                     onClick={() => {
                       // One row per population and allele, with the dataset's
                       // technology, allele type and source on every row.
@@ -1532,13 +1532,13 @@ export function MarkerView({
                       <table className="w-full">
                         <thead className="sticky top-0 z-10 border-b border-border bg-background">
                           <tr>
-                            <th className="text-left p-2 text-xs font-semibold text-foreground">
+                            <th className="text-left p-2 text-sm font-semibold text-foreground">
                               {t("common.allele")}
                             </th>
                             {activeAllPops.map((pop) => (
                               <th
                                 key={pop}
-                                className="text-left p-2 text-xs font-semibold text-foreground"
+                                className="text-left p-2 text-sm font-semibold text-foreground"
                               >
                                 <span className="flex items-center gap-1.5">
                                   <span
@@ -1565,13 +1565,13 @@ export function MarkerView({
                                   : "bg-muted/10"
                               }
                             >
-                              <td className="p-2 text-xs font-mono text-foreground">
+                              <td className="p-2 text-sm font-mono text-foreground">
                                 {item.allele}
                               </td>
                               {activeAllPops.map((pop) => (
                                 <td
                                   key={pop}
-                                  className="p-2 text-xs font-normal text-foreground"
+                                  className="p-2 text-sm font-normal text-foreground"
                                 >
                                   {item[pop] != null
                                     ? Number(item[pop]).toFixed(4)
@@ -1586,10 +1586,10 @@ export function MarkerView({
                       <table className="w-full">
                         <thead className="sticky top-0 z-10 border-b border-border bg-background">
                           <tr>
-                            <th className="text-left p-2 text-xs font-semibold text-foreground">
+                            <th className="text-left p-2 text-sm font-semibold text-foreground">
                               {t("common.allele")}
                             </th>
-                            <th className="text-left p-2 text-xs font-semibold text-foreground">
+                            <th className="text-left p-2 text-sm font-semibold text-foreground">
                               {t("common.frequency")}
                             </th>
                           </tr>
@@ -1618,10 +1618,10 @@ export function MarkerView({
                                     : "bg-muted/10"
                                 }
                               >
-                                <td className="p-2 text-xs font-mono text-foreground">
+                                <td className="p-2 text-sm font-mono text-foreground">
                                   {item.allele}
                                 </td>
-                                <td className="p-2 text-xs font-normal text-foreground">
+                                <td className="p-2 text-sm font-normal text-foreground">
                                   {item.frequency.toFixed(4)}
                                 </td>
                               </tr>
@@ -1659,7 +1659,7 @@ export function MarkerView({
                           )}
                         </p>
                       </div>
-                      <p className="text-xs">
+                      <p className="text-sm">
                         <span className="font-semibold">
                           {t(
                             "marker.frequencies.datasetNotes.referenceLabel",
@@ -1680,7 +1680,7 @@ export function MarkerView({
                         variant="outline"
                         size="sm"
                         asChild
-                        className="text-xs"
+                        className="text-sm"
                       >
                         <a
                           href={NGS_1000G_DATASET_LINKS.datasetUrl}
@@ -1696,7 +1696,7 @@ export function MarkerView({
                         variant="outline"
                         size="sm"
                         asChild
-                        className="text-xs"
+                        className="text-sm"
                       >
                         <a
                           href={NGS_1000G_DATASET_LINKS.publicationUrl}
@@ -1795,7 +1795,7 @@ export function MarkerView({
         </div>
 
         {activeTab !== "overview" && (
-          <div className="sticky top-0 z-10 mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-md border border-border bg-background/95 px-4 py-2 text-xs backdrop-blur">
+          <div className="sticky top-0 z-10 mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-md border border-border bg-background/95 px-4 py-2 text-sm backdrop-blur">
             <span>
               <span className="text-muted-foreground">Chr</span>{" "}
               <span className="text-foreground">{marker.chromosome}</span>
@@ -1875,14 +1875,14 @@ export function MarkerView({
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-4">
               <Card className="border rounded-md shadow-none bg-card">
                 <CardHeader className="pb-3 px-4">
-                  <CardTitle className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                  <CardTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
                     {t("marker.basicInfo")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="px-4 space-y-4">
                   <div className="grid grid-cols-2 gap-x-4 gap-y-4">
                     <div className="space-y-1">
-                      <Label className="text-xs font-normal text-muted-foreground">
+                      <Label className="text-sm font-semibold text-foreground">
                         {t("marker.chromosome")}
                       </Label>
                       <p className="text-sm font-normal text-foreground">
@@ -1891,7 +1891,7 @@ export function MarkerView({
                     </div>
                     {marker.cytogeneticLocation && (
                       <div className="space-y-1">
-                        <Label className="text-xs font-normal text-muted-foreground">
+                        <Label className="text-sm font-semibold text-foreground">
                           {t("marker.cytogeneticLocation")}
                         </Label>
                         <p className="text-sm font-normal text-foreground">
@@ -1900,7 +1900,7 @@ export function MarkerView({
                       </div>
                     )}
                     <div className="space-y-1">
-                      <Label className="text-xs font-normal text-muted-foreground">
+                      <Label className="text-sm font-semibold text-foreground">
                         {t(
                           shownMotif?.kind === "fssgTemplate"
                             ? "marker.motifTemplate"
@@ -1920,7 +1920,7 @@ export function MarkerView({
                       )}
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs font-normal text-muted-foreground">
+                      <Label className="text-sm font-semibold text-foreground">
                         {t("marker.type")}
                       </Label>
                       <p
@@ -1932,7 +1932,7 @@ export function MarkerView({
                     {marker.alternativeMotifs &&
                       marker.alternativeMotifs.length > 0 && (
                         <div className="col-span-2 space-y-1">
-                          <Label className="text-xs font-normal text-muted-foreground">
+                          <Label className="text-sm font-semibold text-foreground">
                             {t("marker.alternativeMotifs")}
                           </Label>
                           <div className="flex flex-wrap gap-1 mt-1">
@@ -1950,7 +1950,7 @@ export function MarkerView({
                       )}
                     {summary?.referenceAllele && (
                       <div className="space-y-1">
-                        <Label className="text-xs font-normal text-muted-foreground">
+                        <Label className="text-sm font-semibold text-foreground">
                           {t("marker.referenceAllele")}
                         </Label>
                         <p className="text-sm font-normal text-foreground">
@@ -1960,7 +1960,7 @@ export function MarkerView({
                     )}
                     {summary?.nomenclatureNote && (
                       <NomenclatureNote
-                        className="col-span-2 text-xs text-muted-foreground"
+                        className="col-span-2 text-sm text-muted-foreground"
                         text={t(`marker.nomenclatureNotes.${summary.id}`)}
                       />
                     )}
@@ -1968,7 +1968,7 @@ export function MarkerView({
                   {motifExplorerMarker && (
                     <div className="pt-4 border-t border-border space-y-3">
                       <div className="space-y-1.5">
-                        <p className="text-xs font-semibold text-foreground">
+                        <p className="text-sm font-semibold text-foreground">
                           {t("overview.motifExplorer.title")}
                         </p>
                         <p className="text-sm text-muted-foreground">
@@ -1977,7 +1977,7 @@ export function MarkerView({
                       </div>
                       <Button
                         size="sm"
-                        className="h-8 px-3 text-xs font-semibold"
+                        className="h-8 px-3 text-sm font-semibold"
                         asChild
                       >
                         <Link
@@ -1991,7 +1991,7 @@ export function MarkerView({
                   {isMarkerInIgv && (
                     <div className="pt-4 border-t border-border space-y-3">
                       <div className="space-y-1.5">
-                        <p className="text-xs font-semibold text-foreground">
+                        <p className="text-sm font-semibold text-foreground">
                           {t("overview.igvViewer.title")}
                         </p>
                         <p className="text-sm text-muted-foreground">
@@ -2001,7 +2001,7 @@ export function MarkerView({
                       <Button
                         size="sm"
                         variant="outline"
-                        className="h-8 px-3 text-xs font-semibold"
+                        className="h-8 px-3 text-sm font-semibold"
                         asChild
                       >
                         <Link href={`/tools/igv-viewer?marker=${markerId}`}>
@@ -2015,7 +2015,7 @@ export function MarkerView({
 
               <Card className="border rounded-md shadow-none bg-card">
                 <CardHeader className="pb-3 px-4">
-                  <CardTitle className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                  <CardTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
                     <Database className="h-4 w-4 text-muted-foreground" />
                     {t("marker.genomicCoords")}
                   </CardTitle>
@@ -2024,11 +2024,11 @@ export function MarkerView({
                   {grch38Region ? (
                     <div className="space-y-4">
                       <div className="space-y-3">
-                        <h4 className="text-xs font-semibold text-foreground">
+                        <h4 className="text-base font-semibold text-foreground">
                           GRCh38/hg38
                         </h4>
                         <div className="space-y-1">
-                          <Label className="text-xs font-normal text-muted-foreground">
+                          <Label className="text-sm font-semibold text-foreground">
                             {t("marker.repeatRegion")}
                             {summary?.coordinatesCopy ? ` (${summary.coordinatesCopy})` : ""}
                           </Label>
@@ -2040,11 +2040,11 @@ export function MarkerView({
 
                       {grch37Region && (
                         <div className="pt-3 border-t border-border space-y-3">
-                          <h4 className="text-xs font-semibold text-foreground">
+                          <h4 className="text-base font-semibold text-foreground">
                             GRCh37/hg19
                           </h4>
                           <div className="space-y-1">
-                            <Label className="text-xs font-normal text-muted-foreground">
+                            <Label className="text-sm font-semibold text-foreground">
                               {t("marker.repeatRegion")}
                               {summary?.coordinatesCopy ? ` (${summary.coordinatesCopy})` : ""}
                             </Label>
@@ -2058,7 +2058,7 @@ export function MarkerView({
                       {/* Verified 2026-09-28 against GRCh38 for every marker with
                           coordinates: the motif and all STRbase sequences read on
                           the forward strand. */}
-                      <p className="pt-3 border-t border-border text-xs text-muted-foreground">
+                      <p className="pt-3 border-t border-border text-sm text-muted-foreground">
                         {t("marker.forwardStrandNote")}
                       </p>
                     </div>
@@ -2087,11 +2087,11 @@ export function MarkerView({
           <TabsContent value="statistics" className="space-y-4">
             <Card className="border rounded-md shadow-none bg-card">
               <CardHeader className="pb-3 px-4">
-                <CardTitle className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                <CardTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
                   <BarChart3 className="h-4 w-4 text-muted-foreground" />
                   {t("marker.statistics.title")}
                 </CardTitle>
-                <CardDescription className="text-xs font-normal mt-1">
+                <CardDescription className="text-sm font-normal mt-1">
                   {t("marker.statistics.description")}
                 </CardDescription>
               </CardHeader>
@@ -2132,31 +2132,31 @@ export function MarkerView({
                           <table className="w-full text-sm">
                             <thead>
                               <tr className="bg-muted/50 border-b border-border">
-                                <th className="text-left px-3 py-2 text-xs font-semibold text-muted-foreground">
+                                <th className="text-left px-3 py-2 text-sm font-semibold text-muted-foreground">
                                   {t("marker.statistics.population")}
                                 </th>
                                 {showN ? (
-                                  <th className="text-right px-3 py-2 text-xs font-semibold text-muted-foreground">
+                                  <th className="text-right px-3 py-2 text-sm font-semibold text-muted-foreground">
                                     N
                                   </th>
                                 ) : null}
                                 {showHobs ? (
-                                  <th className="text-right px-3 py-2 text-xs font-semibold text-muted-foreground">
+                                  <th className="text-right px-3 py-2 text-sm font-semibold text-muted-foreground">
                                     H<sub>obs</sub>
                                   </th>
                                 ) : null}
                                 {showHexp ? (
-                                  <th className="text-right px-3 py-2 text-xs font-semibold text-muted-foreground">
+                                  <th className="text-right px-3 py-2 text-sm font-semibold text-muted-foreground">
                                     H<sub>exp</sub>
                                   </th>
                                 ) : null}
                                 {showFis ? (
-                                  <th className="text-right px-3 py-2 text-xs font-semibold text-muted-foreground">
+                                  <th className="text-right px-3 py-2 text-sm font-semibold text-muted-foreground">
                                     F<sub>is</sub>
                                   </th>
                                 ) : null}
                                 {showFst ? (
-                                  <th className="text-right px-3 py-2 text-xs font-semibold text-muted-foreground">
+                                  <th className="text-right px-3 py-2 text-sm font-semibold text-muted-foreground">
                                     F<sub>st</sub>
                                   </th>
                                 ) : null}
@@ -2225,7 +2225,7 @@ export function MarkerView({
                           </table>
                         </div>
                       </div>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-sm text-muted-foreground">
                         {footerText}
                       </p>
                     </div>
@@ -2267,11 +2267,11 @@ export function MarkerView({
           <TabsContent value="variants" className="space-y-4">
             <Card className="border rounded-md shadow-none bg-card">
               <CardHeader className="pb-3 px-4">
-                <CardTitle className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                <CardTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
                   <Database className="h-4 w-4 text-muted-foreground" />
                   {t("marker.variantAlleles")}
                 </CardTitle>
-                <CardDescription className="text-xs font-normal mt-1">
+                <CardDescription className="text-sm font-normal mt-1">
                   {t("marker.variantAllelesDescription")}
                 </CardDescription>
               </CardHeader>
@@ -2285,18 +2285,18 @@ export function MarkerView({
                         <table className="w-max min-w-full border-separate border-spacing-0">
                           <thead>
                             <tr>
-                              <th className="sticky left-0 top-0 z-30 border-b border-r border-border bg-background text-left px-3 py-2 text-xs font-semibold text-foreground">
+                              <th className="sticky left-0 top-0 z-30 border-b border-r border-border bg-background text-left px-3 py-2 text-sm font-semibold text-foreground">
                                 {t("marker.alleleDesignation")}
                               </th>
                               {variantNames && (
-                                <th className="sticky top-0 z-20 border-b border-border bg-background text-left px-3 py-2 text-xs font-semibold text-foreground whitespace-nowrap">
+                                <th className="sticky top-0 z-20 border-b border-border bg-background text-left px-3 py-2 text-sm font-semibold text-foreground whitespace-nowrap">
                                   <span className="inline-flex items-center gap-1">
                                     {t("marker.strnamingName")}
                                     <InfoTip term="strbaseStrnamingName" />
                                   </span>
                                 </th>
                               )}
-                              <th className="sticky top-0 z-20 border-b border-border bg-background text-left px-3 py-2 text-xs font-semibold text-foreground whitespace-nowrap">
+                              <th className="sticky top-0 z-20 border-b border-border bg-background text-left px-3 py-2 text-sm font-semibold text-foreground whitespace-nowrap">
                                 <span className="inline-flex items-center gap-1">
                                   {t("marker.sequence")}
                                   <InfoTip term="strbaseSequence" />
@@ -2315,11 +2315,11 @@ export function MarkerView({
                               const named = variantNames?.[index];
                               return (
                                 <tr key={`${seq.allele}-${index}`}>
-                                  <td className={`sticky left-0 z-10 border-r border-border ${stripe} px-3 py-2 font-mono font-normal text-xs text-foreground whitespace-nowrap`}>
+                                  <td className={`sticky left-0 z-10 border-r border-border ${stripe} px-3 py-2 font-mono font-normal text-sm text-foreground whitespace-nowrap`}>
                                     {seq.allele}
                                   </td>
                                   {variantNames && (
-                                    <td className={`${stripe} px-3 py-2 font-mono text-xs whitespace-nowrap`}>
+                                    <td className={`${stripe} px-3 py-2 font-mono text-sm whitespace-nowrap`}>
                                       {/* Held names (CE mismatch, pending validation) stay blank. */}
                                       {named?.name ? (
                                         <span className="text-foreground">{named.name}</span>
@@ -2333,7 +2333,7 @@ export function MarkerView({
                                       ) : null}
                                     </td>
                                   )}
-                                  <td className={`${stripe} px-3 py-2 font-mono text-xs font-normal whitespace-nowrap text-foreground`}>
+                                  <td className={`${stripe} px-3 py-2 font-mono text-sm font-normal whitespace-nowrap text-foreground`}>
                                     {seq.sequence}
                                   </td>
                                 </tr>
@@ -2347,7 +2347,7 @@ export function MarkerView({
                     <div className="flex flex-col items-center gap-2 pt-2">
                       <Button
                         variant="default"
-                        className="h-7 text-xs font-normal rounded-sm px-3"
+                        className="h-7 text-sm font-normal rounded-sm px-3"
                         onClick={() =>
                           downloadCsv(
                             variantAllelesCsv({
@@ -2366,7 +2366,7 @@ export function MarkerView({
                         {t("marker.download")}
                       </Button>
 
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-sm text-muted-foreground">
                         {t("marker.source")}:{" "}
                         <a
                           href="https://strbase.nist.gov/"
@@ -2386,7 +2386,7 @@ export function MarkerView({
                     </p>
                     <Button
                       variant="default"
-                      className="h-8 text-xs font-normal rounded-sm px-4"
+                      className="h-8 text-sm font-normal rounded-sm px-4"
                       asChild
                     >
                       <Link href="/about#contact">
@@ -2404,7 +2404,7 @@ export function MarkerView({
               <CardHeader className="pb-0 pt-2 px-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <CardTitle className="text-sm font-semibold text-foreground leading-tight">
+                    <CardTitle className="text-base font-semibold text-foreground leading-tight">
                       {t("marker.toolsCompatibility")}
                     </CardTitle>
                   </div>
@@ -2412,7 +2412,7 @@ export function MarkerView({
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-7 text-xs font-normal rounded-sm px-2.5 py-1.5"
+                      className="h-7 text-sm font-normal rounded-sm px-2.5 py-1.5"
                       asChild
                     >
                       <Link href="/tools">
@@ -2423,7 +2423,7 @@ export function MarkerView({
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-7 text-xs font-normal rounded-sm px-2.5 py-1.5"
+                      className="h-7 text-sm font-normal rounded-sm px-2.5 py-1.5"
                       asChild
                     >
                       <Link href="/about#contact">
@@ -2446,7 +2446,7 @@ export function MarkerView({
                         <Info className="h-3.5 w-3.5" />
                       </span>
                     </TooltipTrigger>
-                    <TooltipContent className="max-w-sm text-xs">
+                    <TooltipContent className="max-w-sm text-sm">
                       {t("marker.toolsDisclaimer")}
                     </TooltipContent>
                   </UITooltip>

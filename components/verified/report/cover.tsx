@@ -195,7 +195,7 @@ export function Cover({
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                 </a>
                 {fork?.parent && (
-                  <p className="text-xs leading-relaxed text-muted-foreground">
+                  <p className="text-sm leading-relaxed text-muted-foreground">
                     <span>{t("verified.certificate.cover.forkOfLead")} </span>
                     <a
                       href={forkParentUrl}
@@ -243,7 +243,7 @@ export function Cover({
             )}
           </span>
           {upstreamNote && (
-            <p className={cn("text-xs", refIsFinding ? "text-warning" : "text-muted-foreground")}>
+            <p className={cn("text-sm", refIsFinding ? "text-warning" : "text-muted-foreground")}>
               {upstreamNote}
             </p>
           )}
@@ -400,7 +400,7 @@ export function Cover({
               href={pdfUrl}
               download
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-md border bg-background/95 px-3 py-1.5 text-xs sm:text-sm font-semibold shadow-sm transition-colors",
+                "inline-flex items-center gap-1.5 rounded-md border bg-background/95 px-3 py-1.5 text-sm sm:text-sm font-semibold shadow-sm transition-colors",
                 headerTheme === "teal"
                   ? "border-success/40 text-success hover:bg-success/10"
                   : "border-border text-foreground hover:bg-muted",
@@ -524,7 +524,7 @@ export function Cover({
                       <p className="text-base font-semibold leading-snug text-foreground">
                         {t("verified.levels.card1Title")}
                       </p>
-                      <span className="inline-flex items-center rounded-md border border-border bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
+                      <span className="inline-flex items-center rounded-md border border-border bg-muted px-2 py-0.5 text-sm font-semibold text-muted-foreground">
                         {t("verified.levels.badgeAuto")}
                       </span>
                     </div>
@@ -576,7 +576,7 @@ export function Cover({
                       <p className="text-base font-semibold leading-snug text-foreground">
                         {t("verified.levels.card2Title")}
                       </p>
-                      <span className="inline-flex items-center rounded-md border border-border bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
+                      <span className="inline-flex items-center rounded-md border border-border bg-muted px-2 py-0.5 text-sm font-semibold text-muted-foreground">
                         {t("verified.levels.badgeAuto")}
                       </span>
                     </div>
@@ -652,7 +652,7 @@ export function Cover({
                       <p className="text-base font-semibold leading-snug text-foreground">
                         {t("verified.levels.card3Title")}
                       </p>
-                      <span className="inline-flex items-center rounded-md border border-border bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
+                      <span className="inline-flex items-center rounded-md border border-border bg-muted px-2 py-0.5 text-sm font-semibold text-muted-foreground">
                         {manualCompanion && manualPatched
                           ? t("verified.levels.badgeManualPatch")
                           : t("verified.levels.badgeManual")}

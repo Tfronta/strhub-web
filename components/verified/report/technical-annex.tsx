@@ -55,7 +55,7 @@ function AnnexCodeCard({
         </button>
       </div>
       {note && <p className="text-sm text-muted-foreground">{note}</p>}
-      <pre className="max-h-72 overflow-auto rounded-md border border-border bg-muted p-3 font-mono text-xs sm:text-sm leading-relaxed">
+      <pre className="max-h-72 overflow-auto rounded-md border border-border bg-muted p-3 font-mono text-sm sm:text-sm leading-relaxed">
         <code>{code}</code>
       </pre>
     </div>

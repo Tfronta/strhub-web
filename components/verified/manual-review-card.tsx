@@ -108,7 +108,7 @@ export function ManualReviewCard({
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               {t("verified.trial.manualReview.sentTitle")}
             </p>
-            <p className="mt-1 text-xs leading-relaxed text-foreground/85">
+            <p className="mt-1 text-sm leading-relaxed text-foreground/85">
               {t("verified.trial.manualReview.sentBody")}
             </p>
           </div>
@@ -123,7 +123,7 @@ export function ManualReviewCard({
               <Send className="mr-1.5 h-3.5 w-3.5" />
               {t("verified.trial.manualReview.cta")}
             </Button>
-            <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
+            <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
               {t("verified.trial.manualReview.scopeNote")}
             </p>
           </div>
@@ -141,7 +141,7 @@ export function ManualReviewCard({
               aria-hidden="true"
             />
             <div>
-              <label htmlFor={`manual-email-${trialId}`} className="block text-xs font-medium">
+              <label htmlFor={`manual-email-${trialId}`} className="block text-sm font-medium">
                 {t("verified.trial.manualReview.emailLabel")}
               </label>
               <input
@@ -155,7 +155,7 @@ export function ManualReviewCard({
               />
             </div>
             <div>
-              <label htmlFor={`manual-notes-${trialId}`} className="block text-xs font-medium">
+              <label htmlFor={`manual-notes-${trialId}`} className="block text-sm font-medium">
                 {t("verified.trial.manualReview.notesLabel")}
               </label>
               <textarea
@@ -168,7 +168,7 @@ export function ManualReviewCard({
               />
             </div>
             {error && (
-              <p role="alert" className="text-xs text-destructive">
+              <p role="alert" className="text-sm text-destructive">
                 {error}
               </p>
             )}
@@ -199,7 +199,7 @@ export function ManualReviewCard({
                 {t("verified.trial.manualReview.cancel")}
               </Button>
             </div>
-            <p className="text-xs leading-relaxed text-muted-foreground">
+            <p className="text-sm leading-relaxed text-muted-foreground">
               {t("verified.trial.manualReview.scopeNote")}
             </p>
           </form>

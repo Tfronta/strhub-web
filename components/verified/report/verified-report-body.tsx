@@ -926,7 +926,7 @@ export function VerifiedReportBody({
                         <div className="mt-3">
                           <Link
                             href={publishedManualHref}
-                            className="inline-flex items-center gap-1.5 rounded-md border border-success/30 bg-success/10 px-3 py-1.5 text-xs sm:text-sm font-semibold text-success transition-colors hover:bg-success/15 dark:bg-success/20 dark:hover:bg-success/30"
+                            className="inline-flex items-center gap-1.5 rounded-md border border-success/30 bg-success/10 px-3 py-1.5 text-sm sm:text-sm font-semibold text-success transition-colors hover:bg-success/15 dark:bg-success/20 dark:hover:bg-success/30"
                           >
                             <BookOpen className="h-3.5 w-3.5" aria-hidden />
                             <span>{t("verified.levels.openPublishedManual")}</span>

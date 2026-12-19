@@ -66,7 +66,7 @@ function CopyableCommandBlock({
         <button
           type="button"
           onClick={copy}
-          className="inline-flex items-center gap-1 rounded border bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="inline-flex items-center gap-1 rounded border bg-background px-2 py-0.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           {copied ? (
             <Check className="h-3 w-3 text-success" aria-hidden />
@@ -80,7 +80,7 @@ function CopyableCommandBlock({
           </span>
         </button>
       </div>
-      <pre className="mt-1.5 overflow-x-auto rounded-md border bg-muted p-3 font-mono text-xs leading-relaxed">
+      <pre className="mt-1.5 overflow-x-auto rounded-md border bg-muted p-3 font-mono text-sm leading-relaxed">
         <code>{code}</code>
       </pre>
     </div>
@@ -103,7 +103,7 @@ export function CompanionManualBanner({ row }: { row: HistoryRow }) {
       </p>
       <Link
         href={rowHref(row)}
-        className="inline-flex items-center gap-1.5 rounded-md border bg-background px-3 py-1.5 text-xs sm:text-sm font-medium text-foreground transition-colors hover:bg-muted shrink-0"
+        className="inline-flex items-center gap-1.5 rounded-md border bg-background px-3 py-1.5 text-sm sm:text-sm font-medium text-foreground transition-colors hover:bg-muted shrink-0"
       >
         <span>{t("verified.strhubDid.companionCta")}</span>
         <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -131,7 +131,7 @@ export function NotDocumentedNotice({ documented }: { documented: HistoryRow | u
       {documented && (
         <Link
           href={rowHref(documented)}
-          className="inline-flex items-center gap-1.5 rounded-md border bg-background px-3 py-1.5 text-xs sm:text-sm font-medium text-foreground transition-colors hover:bg-muted shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-md border bg-background px-3 py-1.5 text-sm sm:text-sm font-medium text-foreground transition-colors hover:bg-muted shrink-0"
         >
           <span>{t("verified.strhubDid.notice.viewAutoReport")}</span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -239,7 +239,7 @@ export function ManualExecutionContext({ run }: { run: VerifiedReport }) {
                 : t("verified.strhubDid.upstreamPassedTitle")}
             </p>
             {failurePhase && (
-              <p className="text-xs font-medium text-muted-foreground">
+              <p className="text-sm font-medium text-muted-foreground">
                 {t(`verified.trial.failurePhase.${failurePhase}`)}
               </p>
             )}
@@ -254,7 +254,7 @@ export function ManualExecutionContext({ run }: { run: VerifiedReport }) {
               />
             </p>
             {contentUnverified && (
-              <p className="text-xs font-medium text-warning">
+              <p className="text-sm font-medium text-warning">
                 {t("verified.content.unverifiedTitle")}
               </p>
             )}
@@ -317,7 +317,7 @@ export function ManualReproSteps({ run }: { run: VerifiedReport }) {
           <p className="text-xs font-semibold uppercase tracking-wider text-warning">
             {t("verified.strhubDid.reproPatchTitle")}
           </p>
-          <p className="text-xs text-muted-foreground leading-relaxed">
+          <p className="text-sm text-muted-foreground leading-relaxed">
             {t("verified.strhubDid.reproPatchDisclaimer")}
           </p>
         </div>
@@ -363,7 +363,7 @@ export function ManualReproSteps({ run }: { run: VerifiedReport }) {
               );
               return (
                 <li key={f.path}>
-                  <code className="rounded bg-muted px-1 py-0.5 text-xs text-foreground">{f.path}</code>
+                  <code className="rounded bg-muted px-1 py-0.5 text-sm text-foreground">{f.path}</code>
                   {replacesNote ? (
                     <>
                       {" ("}
@@ -391,7 +391,7 @@ export function ManualReproSteps({ run }: { run: VerifiedReport }) {
                 href={prUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
+                className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
               >
                 <GitPullRequest className="h-3.5 w-3.5" aria-hidden />
                 {t("verified.strhubDid.openPrCta")}
@@ -403,7 +403,7 @@ export function ManualReproSteps({ run }: { run: VerifiedReport }) {
                 href={forkUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
+                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-sm font-semibold text-foreground hover:bg-muted"
               >
                 <GitFork className="h-3.5 w-3.5" aria-hidden />
                 {t("verified.strhubDid.openForkCta")}
@@ -415,7 +415,7 @@ export function ManualReproSteps({ run }: { run: VerifiedReport }) {
                 href={guideUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
+                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-sm font-semibold text-foreground hover:bg-muted"
               >
                 <BookOpen className="h-3.5 w-3.5" aria-hidden />
                 {t("verified.strhubDid.openGuideCta")}
@@ -423,7 +423,7 @@ export function ManualReproSteps({ run }: { run: VerifiedReport }) {
               </a>
             )}
           </div>
-          <p className="text-xs text-muted-foreground leading-relaxed">
+          <p className="text-sm text-muted-foreground leading-relaxed">
             {t("verified.strhubDid.forkAttribution")}
           </p>
         </div>
@@ -462,7 +462,7 @@ export function ManualSuggestions({ run }: { run: VerifiedReport }) {
       <div className="mt-3">
         <Link
           href={GUIDE_URL}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
         >
           {t("verified.strhubDid.viewRequirementsCta")} <ArrowRight className="h-3.5 w-3.5" />
         </Link>

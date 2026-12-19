@@ -57,7 +57,7 @@ export function InfoTooltip({
     <div
       id={id}
       role="tooltip"
-      className="text-xs whitespace-pre-line"
+      className="text-sm whitespace-pre-line"
       style={contentStyle}
     >
       {content}
@@ -85,7 +85,7 @@ export function InfoTooltip({
           side={placementToSide(side)}
           align="end"
           sideOffset={6}
-          className="py-2 px-3 text-xs w-auto max-w-[min(280px,85vw)]"
+          className="py-2 px-3 text-sm w-auto max-w-[min(280px,85vw)]"
           onOpenAutoFocus={(e) => e.preventDefault()}
         >
           {contentNode}

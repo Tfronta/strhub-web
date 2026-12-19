@@ -798,7 +798,7 @@ export function DownloadPanel() {
                     onOpenChange={setDatasetInfoDialogOpen}
                   >
                     <DialogTrigger asChild>
-                      <Button variant="outline" size="sm" className="text-xs">
+                      <Button variant="outline" size="sm" className="text-sm">
                         {t("datasets.viewDatasetInformation")}
                       </Button>
                     </DialogTrigger>
@@ -894,7 +894,7 @@ export function DownloadPanel() {
                             variant="outline"
                             size="sm"
                             asChild
-                            className="text-xs"
+                            className="text-sm"
                           >
                             <a
                               href={currentDataset.publicationUrl}
@@ -925,7 +925,7 @@ export function DownloadPanel() {
                       variant="outline"
                       size="sm"
                       onClick={selectAllPopulations}
-                      className="text-xs h-7"
+                      className="text-sm h-7"
                     >
                       {t("datasets.selectAll")}
                     </Button>
@@ -933,7 +933,7 @@ export function DownloadPanel() {
                       variant="outline"
                       size="sm"
                       onClick={clearAllPopulations}
-                      className="text-xs h-7"
+                      className="text-sm h-7"
                     >
                       {t("datasets.clear")}
                     </Button>
@@ -948,7 +948,7 @@ export function DownloadPanel() {
                         variant={isSelected ? "default" : "outline"}
                         size="sm"
                         onClick={() => togglePopulation(pop)}
-                        className="text-xs h-7"
+                        className="text-sm h-7"
                       >
                         {pop}
                       </Button>
@@ -956,7 +956,7 @@ export function DownloadPanel() {
                   })}
                 </div>
                 {selectedPopulations.size === 0 && (
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-sm text-muted-foreground">
                     {t("datasets.noPopulationsSelected")}
                   </p>
                 )}
@@ -1051,7 +1051,7 @@ export function DownloadPanel() {
               <Card className="mb-4 border rounded-md shadow-none bg-card">
                 <CardContent className="px-4 py-3">
                   <div className="flex flex-wrap items-center gap-3">
-                    <Label className="text-xs font-medium text-muted-foreground">
+                    <Label className="text-sm font-medium text-muted-foreground">
                       Filters:
                     </Label>
 
@@ -1065,7 +1065,7 @@ export function DownloadPanel() {
                           variant="outline"
                           size="sm"
                           role="combobox"
-                          className="w-[200px] justify-between text-xs h-8"
+                          className="w-[200px] justify-between text-sm h-8"
                         >
                           {locusFilter && locusFilter !== "all"
                             ? locusFilter
@@ -1117,7 +1117,7 @@ export function DownloadPanel() {
                           placeholder="Allele (exact match)"
                           value={alleleFilter}
                           onChange={(e) => setAlleleFilter(e.target.value)}
-                          className="w-[150px] h-8 text-xs"
+                          className="w-[150px] h-8 text-sm"
                         />
                       </div>
                     )}
@@ -1128,7 +1128,7 @@ export function DownloadPanel() {
                         variant="ghost"
                         size="sm"
                         onClick={clearFilters}
-                        className="h-8 text-xs"
+                        className="h-8 text-sm"
                       >
                         <X className="h-3 w-3 mr-1" />
                         Clear filters
@@ -1146,16 +1146,16 @@ export function DownloadPanel() {
                   <table className="w-full caption-bottom text-sm">
                     <TableHeader>
                       <TableRow className="border-b">
-                        <TableHead className="text-xs font-semibold text-foreground bg-muted sticky top-0 left-0 z-30 border-r py-3">
+                        <TableHead className="text-sm font-semibold text-foreground bg-muted sticky top-0 left-0 z-30 border-r py-3">
                           {t("datasets.locus")}
                         </TableHead>
-                        <TableHead className="text-xs font-semibold text-foreground bg-muted sticky top-0 z-30 py-3">
+                        <TableHead className="text-sm font-semibold text-foreground bg-muted sticky top-0 z-30 py-3">
                           {t("datasets.population")}
                         </TableHead>
                         {parameterColumns.map((key) => (
                           <TableHead
                             key={key}
-                            className="text-xs font-semibold text-foreground text-right bg-muted sticky top-0 z-30 py-3"
+                            className="text-sm font-semibold text-foreground text-right bg-muted sticky top-0 z-30 py-3"
                           >
                             {key}
                           </TableHead>
@@ -1168,10 +1168,10 @@ export function DownloadPanel() {
                           key={`${row.locus}-${row.population}`}
                           className="border-b bg-background hover:bg-muted/50"
                         >
-                          <TableCell className="text-xs font-mono text-foreground bg-background sticky left-0 z-20 border-r">
+                          <TableCell className="text-sm font-mono text-foreground bg-background sticky left-0 z-20 border-r">
                             {row.locus}
                           </TableCell>
-                          <TableCell className="text-xs text-foreground">
+                          <TableCell className="text-sm text-foreground">
                             {row.population}
                           </TableCell>
                           {parameterColumns.map((key) => {
@@ -1179,7 +1179,7 @@ export function DownloadPanel() {
                             return (
                               <TableCell
                                 key={key}
-                                className="text-xs text-right tabular-nums text-foreground"
+                                className="text-sm text-right tabular-nums text-foreground"
                               >
                                 {typeof value !== "number"
                                   ? "–"
@@ -1196,7 +1196,7 @@ export function DownloadPanel() {
                     </TableBody>
                   </table>
                 </div>
-                <p className="mt-2 text-xs text-muted-foreground">
+                <p className="mt-2 text-sm text-muted-foreground">
                   {parametersSource}{" "}
                   {selectedDataset === "CE"
                     ? `${t("marker.statistics.legendN")}; ${t("marker.statistics.legendHobs")}; ${t("marker.statistics.legendHexp")}; ${t("marker.statistics.legendFis")}; ${t("marker.statistics.legendFst")}.`
@@ -1251,10 +1251,10 @@ export function DownloadPanel() {
                     </colgroup>
                     <TableHeader>
                       <TableRow className="border-b">
-                        <TableHead className="text-xs font-semibold text-foreground bg-muted sticky top-0 left-0 z-30 border-r shadow-[2px_0_4px_rgba(0,0,0,0.05)] shadow-sm py-3">
+                        <TableHead className="text-sm font-semibold text-foreground bg-muted sticky top-0 left-0 z-30 border-r shadow-[2px_0_4px_rgba(0,0,0,0.05)] shadow-sm py-3">
                           {t("datasets.locus")}
                         </TableHead>
-                        <TableHead className="text-xs font-semibold text-foreground bg-muted sticky top-0 left-[200px] z-30 border-r shadow-[2px_0_4px_rgba(0,0,0,0.05)] shadow-sm text-center py-3">
+                        <TableHead className="text-sm font-semibold text-foreground bg-muted sticky top-0 left-[200px] z-30 border-r shadow-[2px_0_4px_rgba(0,0,0,0.05)] shadow-sm text-center py-3">
                           {viewType === "frequencies"
                             ? t("datasets.allele")
                             : t("datasets.genotype")}
@@ -1264,7 +1264,7 @@ export function DownloadPanel() {
                           .map((pop) => (
                             <TableHead
                               key={pop}
-                              className="text-xs font-semibold text-foreground text-center bg-muted sticky top-0 z-30 shadow-sm py-3"
+                              className="text-sm font-semibold text-foreground text-center bg-muted sticky top-0 z-30 shadow-sm py-3"
                             >
                               {pop}
                             </TableHead>
@@ -1277,10 +1277,10 @@ export function DownloadPanel() {
                           key={idx}
                           className="border-b bg-background hover:bg-muted/50"
                         >
-                          <TableCell className="text-xs font-mono text-foreground bg-background sticky left-0 z-20 border-r shadow-[2px_0_4px_rgba(0,0,0,0.05)]">
+                          <TableCell className="text-sm font-mono text-foreground bg-background sticky left-0 z-20 border-r shadow-[2px_0_4px_rgba(0,0,0,0.05)]">
                             {row.locus}
                           </TableCell>
-                          <TableCell className="text-xs font-mono text-foreground bg-background sticky left-[200px] z-20 border-r shadow-[2px_0_4px_rgba(0,0,0,0.05)] text-center">
+                          <TableCell className="text-sm font-mono text-foreground bg-background sticky left-[200px] z-20 border-r shadow-[2px_0_4px_rgba(0,0,0,0.05)] text-center">
                             {row.allele}
                           </TableCell>
                           {Array.from(selectedPopulations)
@@ -1290,7 +1290,7 @@ export function DownloadPanel() {
                               return (
                                 <TableCell
                                   key={pop}
-                                  className="text-xs text-center text-foreground bg-background"
+                                  className="text-sm text-center text-foreground bg-background"
                                 >
                                   {typeof value === "number"
                                     ? value.toFixed(6)

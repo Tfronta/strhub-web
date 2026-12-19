@@ -117,7 +117,7 @@ function ChromosomeSVG({
           x={cx}
           y={CHR_MAX_HEIGHT + 32}
           textAnchor="middle"
-          className={`text-[10px] font-medium select-none ${
+          className={`text-xs font-medium select-none ${
             isSelected ? "fill-primary" : "fill-muted-foreground"
           }`}
         >
@@ -170,7 +170,7 @@ export function KaryotypeView({
                   onSelect={() => onSelect(spec.id)}
                   countLabel={countLabel}
                 />
-                <TooltipContent side="top" className="text-xs">
+                <TooltipContent side="top" className="text-sm">
                   <p>{countLabel}</p>
                 </TooltipContent>
               </Tooltip>

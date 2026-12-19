@@ -47,7 +47,7 @@ export function FailurePhaseBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold",
+        "inline-flex items-center rounded-md border px-2.5 py-0.5 text-sm font-semibold",
         FAILURE_PHASE_STYLE[phase] ?? FAILURE_PHASE_STYLE.pre_execution,
       )}
     >
@@ -118,7 +118,7 @@ export function ReadmeTemplatePreviewPanel({ report }: { report: VerifiedReport 
       <p className="mb-2.5 text-sm text-muted-foreground">
         {t("verified.trial.step1.templateHint")}
       </p>
-      <pre className="overflow-x-auto rounded-md border bg-background p-3.5 text-xs sm:text-sm leading-relaxed">
+      <pre className="overflow-x-auto rounded-md border bg-background p-3.5 text-sm sm:text-sm leading-relaxed">
         <code>{snippet}</code>
       </pre>
     </div>

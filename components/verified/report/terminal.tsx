@@ -107,21 +107,21 @@ export function RecordedTerminal({
               id={picker}
               value={selected.leg}
               onChange={(event) => setLeg(event.target.value)}
-              className="max-w-72 rounded border border-slate-600 bg-slate-900 px-2 py-1 text-xs"
+              className="max-w-72 rounded border border-slate-600 bg-slate-900 px-2 py-1 text-sm"
             >
               {logs.map((log) => <option key={log.leg} value={log.leg}>{log.label}</option>)}
             </select>
           </div>
-        ) : <span className="text-xs text-slate-300">{selected.label}</span>}
-        <a href={selected.href} target="_blank" rel="noopener noreferrer" className="text-xs underline underline-offset-2">
+        ) : <span className="text-sm text-slate-300">{selected.label}</span>}
+        <a href={selected.href} target="_blank" rel="noopener noreferrer" className="text-sm underline underline-offset-2">
           {t("verified.log.openOriginal")}
         </a>
       </figcaption>
       {!selected.hasInvocation && (
-        <p className="px-4 pt-3 text-xs text-slate-300">{t("verified.log.commandUnavailable")}</p>
+        <p className="px-4 pt-3 text-sm text-slate-300">{t("verified.log.commandUnavailable")}</p>
       )}
       {typeof result?.text === "string" ? (
-        <pre ref={preRef} tabIndex={0} className="max-h-96 overflow-auto whitespace-pre p-4 font-mono text-xs leading-relaxed">
+        <pre ref={preRef} tabIndex={0} className="max-h-96 overflow-auto whitespace-pre p-4 font-mono text-sm leading-relaxed">
           <code>{result.text}</code>
         </pre>
       ) : (
@@ -142,7 +142,7 @@ export function RecordedTerminal({
           parts.push(t("verified.log.snpsCount", { count: fmt(outputSummary.snps) }));
         }
         return (
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900/70 px-4 py-2.5 text-xs text-slate-300">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900/70 px-4 py-2.5 text-sm text-slate-300">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               {outputSummary.passed ? (
                 <Check className="h-3.5 w-3.5 shrink-0 text-green-400" aria-hidden />
@@ -152,7 +152,7 @@ export function RecordedTerminal({
               <span className="font-medium text-slate-200">
                 {t(outputSummary.passed ? "verified.log.outputVerified" : "verified.log.outputFailed")}:
               </span>
-              <code className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[11px] text-slate-100 break-all">
+              <code className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-sm text-slate-100 break-all">
                 {outputSummary.file}
               </code>
               {parts.length > 0 && (

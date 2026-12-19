@@ -77,7 +77,7 @@ export function VerifiedCheck({ index }: { index: VerifiedIndex }) {
         <Card className="mt-4">
           <CardHeader>
             <CardTitle className="text-base">{t("verified.check.found")}</CardTitle>
-            <p className="text-xs text-muted-foreground">{t("verified.check.foundHint")}</p>
+            <p className="text-sm text-muted-foreground">{t("verified.check.foundHint")}</p>
           </CardHeader>
           <CardContent>
             <ul className="divide-y text-sm">
@@ -112,7 +112,7 @@ export function VerifiedCheck({ index }: { index: VerifiedIndex }) {
                       <Link href={href} className="font-medium underline underline-offset-2">
                         {m.name || m.slug}
                       </Link>
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-sm text-muted-foreground">
                         {t("verified.check.publishedCommit", { commit: commitLabel })}
                       </span>
                       {m.ci_run && (
@@ -120,7 +120,7 @@ export function VerifiedCheck({ index }: { index: VerifiedIndex }) {
                           href={m.ci_run}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs underline underline-offset-2"
+                          className="inline-flex items-center gap-1 text-sm underline underline-offset-2"
                         >
                           log <ExternalLink className="h-3 w-3" />
                         </a>
@@ -152,7 +152,7 @@ export function VerifiedCheck({ index }: { index: VerifiedIndex }) {
           placeholder={t("verified.check.errorPlaceholder")}
           value={log}
           onChange={(e) => setLog(e.target.value)}
-          className="font-mono text-xs"
+          className="font-mono text-sm"
         />
         <Button type="button" variant="outline" onClick={() => setFindings(classifyLog(log))} disabled={!log.trim()}>
           {t("verified.check.errorCta")}
@@ -169,9 +169,9 @@ export function VerifiedCheck({ index }: { index: VerifiedIndex }) {
                 {findings.map((f) => (
                   <li key={f.kind}>
                     <p className="font-medium">{t(`verified.check.errorKind.${f.kind}`)}</p>
-                    <pre className="mt-1 overflow-x-auto rounded bg-muted p-2 text-xs"><code>{f.line}</code></pre>
+                    <pre className="mt-1 overflow-x-auto rounded bg-muted p-2 text-sm"><code>{f.line}</code></pre>
                     {matches.length > 0 && (
-                      <p className="mt-1 text-xs text-muted-foreground">
+                      <p className="mt-1 text-sm text-muted-foreground">
                         {f.side === "tool" || (f.side === "either" && anyReportedErrors)
                           ? t("verified.check.seenHere")
                           : t("verified.check.notSeenHere")}

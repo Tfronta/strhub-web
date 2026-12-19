@@ -109,7 +109,7 @@ export function StuckHere({
               rows={4}
               value={what}
               onChange={(e) => setWhat(e.target.value)}
-              className="bg-background font-mono text-xs"
+              className="bg-background font-mono text-sm"
             />
           </div>
           <Button type="submit" size="sm">

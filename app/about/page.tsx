@@ -134,7 +134,7 @@ export default function AboutPage() {
                     <p className="text-xs font-semibold uppercase tracking-wide text-primary">
                       {t("about.citation.label")}
                     </p>
-                    <p className="text-xs sm:text-sm text-muted-foreground">
+                    <p className="text-sm sm:text-sm text-muted-foreground">
                       {t("about.citation.intro")}
                     </p>
                     <p className="text-sm leading-relaxed text-foreground">

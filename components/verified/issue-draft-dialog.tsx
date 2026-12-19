@@ -156,7 +156,7 @@ export function IssueDraftDialog({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 rows={2}
-                className="font-mono text-xs"
+                className="font-mono text-sm"
               />
             </div>
 
@@ -166,7 +166,7 @@ export function IssueDraftDialog({
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
                 rows={16}
-                className="font-mono text-xs"
+                className="font-mono text-sm"
               />
             </div>
 
@@ -180,7 +180,7 @@ export function IssueDraftDialog({
                 <span>
                   Incluir la(s) {report.caveats.items.length} nota(s) de la lectura
                   del repositorio
-                  <span className="mt-0.5 block text-xs text-muted-foreground">
+                  <span className="mt-0.5 block text-sm text-muted-foreground">
                     Extraídas automáticamente, nunca establecidas corriendo nada.
                     Leelas antes de agregarlas: una afirmación equivocada y segura de sí
                     misma sobre código ajeno es lo único que no hay que mandarle a nadie.
@@ -190,7 +190,7 @@ export function IssueDraftDialog({
             ) : null}
 
             {tooLong && (
-              <p className="flex items-start gap-2 text-xs text-warning">
+              <p className="flex items-start gap-2 text-sm text-warning">
                 <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 Demasiado largo para precargar el formulario de GitHub sin truncarlo.
                 Copialo y pegalo allá.

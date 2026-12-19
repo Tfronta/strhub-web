@@ -126,7 +126,7 @@ export function ToolCardCompact({
           {isMarker && badgeLabel && (
             <Badge
               variant="outline"
-              className="shrink-0 text-[11px] font-normal px-1.5 py-0 border-muted-foreground/20"
+              className="shrink-0 text-xs font-normal px-1.5 py-0 border-muted-foreground/20"
             >
               {badgeLabel}
             </Badge>
@@ -166,7 +166,7 @@ export function ToolCardCompact({
             </div>
           )}
           {interfaceTeaser && (
-            <div className="text-xs text-muted-foreground">
+            <div className="text-sm text-muted-foreground">
               {isMarker ? (
                 <>
                   {t("marker.interfaceAvailable")}{" "}
@@ -199,7 +199,7 @@ export function ToolCardCompact({
             <>
               <div className="flex flex-wrap gap-2">
                 {card.tutorial && (
-                  <Button size="sm" className="text-xs h-7 py-1.5 px-2.5" asChild>
+                  <Button size="sm" className="text-sm h-7 py-1.5 px-2.5" asChild>
                     <Link href={card.tutorial}>
                       <GraduationCap className="h-3.5 w-3.5 mr-1" />
                       {t("tools.common.tutorial")}
@@ -210,7 +210,7 @@ export function ToolCardCompact({
                   <Button
                     size="sm"
                     variant="outline"
-                    className="text-xs h-7 py-1.5 px-2.5"
+                    className="text-sm h-7 py-1.5 px-2.5"
                     asChild
                   >
                     <Link href={card.verifiedReport}>
@@ -223,7 +223,7 @@ export function ToolCardCompact({
                   <Button
                     size="sm"
                     variant="outline"
-                    className="text-xs h-7 py-1.5 px-2.5"
+                    className="text-sm h-7 py-1.5 px-2.5"
                     asChild
                   >
                     <a
@@ -240,7 +240,7 @@ export function ToolCardCompact({
                   <Button
                     size="sm"
                     variant="outline"
-                    className="text-xs h-7 py-1.5 px-2.5"
+                    className="text-sm h-7 py-1.5 px-2.5"
                     asChild
                   >
                     <a
@@ -257,7 +257,7 @@ export function ToolCardCompact({
                   <Button
                     size="sm"
                     variant="outline"
-                    className="text-xs h-7 py-1.5 px-2.5"
+                    className="text-sm h-7 py-1.5 px-2.5"
                     asChild
                   >
                     <a

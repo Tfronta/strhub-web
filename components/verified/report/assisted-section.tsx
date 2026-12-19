@@ -61,7 +61,7 @@ function CopyBlock({
           </span>
         </button>
       </div>
-      <pre className="overflow-x-auto rounded-md border border-border bg-muted p-3 font-mono text-xs sm:text-sm leading-relaxed">
+      <pre className="overflow-x-auto rounded-md border border-border bg-muted p-3 font-mono text-sm sm:text-sm leading-relaxed">
         <code>{code}</code>
       </pre>
       {hint && <p className="text-sm text-muted-foreground">{hint}</p>}

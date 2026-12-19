@@ -81,7 +81,7 @@ export function ConsentBanner() {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Button
                 size="sm"
-                className="h-7 px-4 text-[13px]"
+                className="h-7 px-4 text-sm"
                 onClick={() => choose("granted")}
               >
                 {t("consent.accept")}
@@ -89,7 +89,7 @@ export function ConsentBanner() {
               <button
                 type="button"
                 onClick={() => choose("denied")}
-                className="rounded-sm text-[13px] font-medium text-foreground/80 underline decoration-foreground/30 underline-offset-2 transition-colors hover:text-foreground hover:decoration-foreground/70 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="rounded-sm text-sm font-medium text-foreground/80 underline decoration-foreground/30 underline-offset-2 transition-colors hover:text-foreground hover:decoration-foreground/70 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
                 {t("consent.decline")}
               </button>

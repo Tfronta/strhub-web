@@ -445,11 +445,11 @@ function FrequenciesCard({
   return (
     <Card className="border rounded-md shadow-none bg-card">
       <CardHeader className="pb-3 px-4">
-        <CardTitle className="flex items-center gap-2 text-sm font-semibold text-foreground">
+        <CardTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
           <BarChart3 className="h-4 w-4 text-muted-foreground" />
           {s("frequenciesTitle")}
         </CardTitle>
-        <CardDescription className="text-xs font-normal mt-1">
+        <CardDescription className="text-sm font-normal mt-1">
           {s("frequenciesIntro")}{" "}
           <a
             href={POPSTR_URL}
@@ -466,7 +466,7 @@ function FrequenciesCard({
         <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-4">
           {ce.populations.map((p) => (
             <div key={p.pop} className="space-y-0.5">
-              <dt className="text-xs font-normal text-muted-foreground">
+              <dt className="text-sm font-semibold text-foreground">
                 {populationName(p.pop, t)}
               </dt>
               <dd className="text-sm text-foreground">
@@ -485,7 +485,7 @@ function FrequenciesCard({
 
         <div className="border border-border rounded-md overflow-hidden">
           <div className="max-h-80 overflow-auto">
-            <table className="w-full text-xs">
+            <table className="w-full text-sm">
               <caption className="sr-only">{s("frequenciesTableCaption")}</caption>
               <thead className="sticky top-0 z-10 bg-background border-b border-border">
                 <tr>
@@ -529,13 +529,13 @@ function FrequenciesCard({
             </table>
           </div>
         </div>
-        <p className="text-xs text-muted-foreground">{s("frequenciesTableCaption")}</p>
+        <p className="text-sm text-muted-foreground">{s("frequenciesTableCaption")}</p>
 
         <Button
           type="button"
           size="sm"
           variant="outline"
-          className="h-8 px-3 text-xs font-semibold"
+          className="h-8 px-3 text-sm font-semibold"
           onClick={onOpenFrequencies}
         >
           {s("openFrequencies")}
@@ -560,7 +560,7 @@ function VariantsNote({
   return (
     <Card className="border rounded-md shadow-none bg-card">
       <CardHeader className="pb-3 px-4">
-        <CardTitle className="flex items-center gap-2 text-sm font-semibold text-foreground">
+        <CardTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
           <Database className="h-4 w-4 text-muted-foreground" />
           {t("marker.variantAlleles")}
         </CardTitle>
@@ -589,7 +589,7 @@ function VariantsNote({
           type="button"
           size="sm"
           variant="outline"
-          className="h-8 px-3 text-xs font-semibold"
+          className="h-8 px-3 text-sm font-semibold"
           onClick={onOpenVariants}
         >
           {s("openVariants")}
@@ -615,7 +615,7 @@ function RelatedCard({ summary, t }: { summary: MarkerSummary; t: Translate }) {
   return (
     <Card className="border rounded-md shadow-none bg-card">
       <CardHeader className="pb-3 px-4">
-        <CardTitle className="flex items-center gap-2 text-sm font-semibold text-foreground">
+        <CardTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
           <Link2 className="h-4 w-4 text-muted-foreground" />
           {s("relatedTitle")}
         </CardTitle>
@@ -623,13 +623,13 @@ function RelatedCard({ summary, t }: { summary: MarkerSummary; t: Translate }) {
       <CardContent className="px-4 space-y-4">
         {groups.map((group) => (
           <div key={group.key} className="space-y-1.5">
-            <p className="text-xs font-normal text-muted-foreground">{group.title}</p>
+            <p className="text-sm font-normal text-muted-foreground">{group.title}</p>
             <ul className="flex flex-wrap gap-1.5">
               {group.items.map((m) => (
                 <li key={m.id}>
                   <Link
                     href={`/marker/${m.id}`}
-                    className="inline-flex items-center rounded-md border border-border px-2 py-0.5 text-xs text-foreground hover:bg-muted transition-colors"
+                    className="inline-flex items-center rounded-md border border-border px-2 py-0.5 text-sm text-foreground hover:bg-muted transition-colors"
                   >
                     {m.name}
                   </Link>
@@ -638,7 +638,7 @@ function RelatedCard({ summary, t }: { summary: MarkerSummary; t: Translate }) {
             </ul>
           </div>
         ))}
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           <Link href="/catalog" className="text-primary hover:underline">
             {s("relatedCatalog")}
           </Link>

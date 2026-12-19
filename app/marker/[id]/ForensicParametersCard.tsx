@@ -40,11 +40,11 @@ export function ForensicParametersCard({
   return (
     <Card className="border rounded-md shadow-none bg-card">
       <CardHeader className="pb-3 px-4">
-        <CardTitle className="flex items-center gap-2 text-sm font-semibold text-foreground">
+        <CardTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
           <BarChart3 className="h-4 w-4 text-muted-foreground" />
           {title}
         </CardTitle>
-        <CardDescription className="text-xs font-normal mt-1">
+        <CardDescription className="text-sm font-normal mt-1">
           {before}
           <a
             href={citationUrl}
@@ -63,13 +63,13 @@ export function ForensicParametersCard({
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-muted/50 border-b border-border">
-                  <th className="text-left px-3 py-2 text-xs font-semibold text-muted-foreground">
+                  <th className="text-left px-3 py-2 text-sm font-semibold text-muted-foreground">
                     {populationLabel}
                   </th>
                   {COLUMNS.map((key) => (
                     <th
                       key={key}
-                      className="text-right px-3 py-2 text-xs font-semibold text-muted-foreground"
+                      className="text-right px-3 py-2 text-sm font-semibold text-muted-foreground"
                     >
                       {key}
                     </th>
@@ -110,7 +110,7 @@ export function ForensicParametersCard({
             </table>
           </div>
         </div>
-        <p className="text-xs text-muted-foreground">{legend}</p>
+        <p className="text-sm text-muted-foreground">{legend}</p>
       </CardContent>
     </Card>
   );

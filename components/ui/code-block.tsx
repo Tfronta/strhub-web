@@ -30,7 +30,7 @@ export function CodeBlock({ code, className, label, onCopyButtonClick }: CodeBlo
     <div className={cn("mt-2", className)}>
       {label && (
         <div className="flex items-center justify-between mb-1">
-          <p className="text-xs font-semibold text-foreground">{label}</p>
+          <p className="text-sm font-semibold text-foreground">{label}</p>
           <Button
             variant="ghost"
             size="sm"
@@ -46,7 +46,7 @@ export function CodeBlock({ code, className, label, onCopyButtonClick }: CodeBlo
           </Button>
         </div>
       )}
-      <pre className="bg-background border rounded-md p-3 overflow-x-auto text-xs whitespace-pre font-mono">
+      <pre className="bg-background border rounded-md p-3 overflow-x-auto text-sm whitespace-pre font-mono">
         <code>{code}</code>
       </pre>
     </div>

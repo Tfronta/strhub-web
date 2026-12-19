@@ -296,7 +296,7 @@ export default function CEChart(props: {
           <TooltipContent
             side="left"
             align="end"
-            className="max-w-xs text-xs whitespace-pre-line"
+            className="max-w-xs text-sm whitespace-pre-line"
           >
             {t("mixProfiles.ceChart.advancedModeTooltip")}
           </TooltipContent>
@@ -306,7 +306,7 @@ export default function CEChart(props: {
             <button
               type="button"
               aria-label={t("mixProfiles.ceChart.infoLabel")}
-              className="flex h-6 w-6 items-center justify-center rounded-full border text-[10px] text-muted-foreground bg-background/80 backdrop-blur-sm hover:bg-accent transition"
+              className="flex h-6 w-6 items-center justify-center rounded-full border text-xs text-muted-foreground bg-background/80 backdrop-blur-sm hover:bg-accent transition"
             >
               <Info className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -314,7 +314,7 @@ export default function CEChart(props: {
           <TooltipContent
             side="left"
             align="end"
-            className="max-w-xs text-xs whitespace-pre-line"
+            className="max-w-xs text-sm whitespace-pre-line"
           >
             {t("mixProfiles.ceChart.infoText")}
           </TooltipContent>
@@ -708,7 +708,7 @@ export default function CEChart(props: {
                     lines.push(
                       <p
                         key="stutterNote"
-                        className="text-muted-foreground text-[11px]"
+                        className="text-muted-foreground text-sm"
                       >
                         {t(
                           "mixProfiles.ceChart.tooltipStutterMayIncludeMultiple",
@@ -826,7 +826,7 @@ export default function CEChart(props: {
               if (!lines.length) return null;
 
               return (
-                <div className="rounded-lg border bg-background px-3 py-2 text-xs shadow-md space-y-0.5">
+                <div className="rounded-lg border bg-background px-3 py-2 text-sm shadow-md space-y-0.5">
                   {lines}
                 </div>
               );

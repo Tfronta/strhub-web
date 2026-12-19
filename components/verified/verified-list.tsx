@@ -169,13 +169,13 @@ function VerificationRowCard({
     <div className={cn("rounded-lg border p-3 transition-colors space-y-2", tone.cardBorder)}>
       <VerificationStatusTags autoRow={autoRow} manualRow={manualRow} size="sm" />
 
-      <div className="flex items-center gap-2 flex-wrap text-xs">
+      <div className="flex items-center gap-2 flex-wrap text-sm">
         <span className="font-medium text-foreground">{versionLabel(row)}</span>
-        <code className="rounded bg-background/80 border px-1.5 py-0 text-[10px] text-muted-foreground">
+        <code className="rounded bg-background/80 border px-1.5 py-0 text-sm text-muted-foreground">
           {shortSha(row.sha)}
         </code>
         {panelLabel && (
-          <span className="text-[10px] border rounded bg-background/60 px-1.5 py-0 text-muted-foreground shrink-0">
+          <span className="text-sm border rounded bg-background/60 px-1.5 py-0 text-muted-foreground shrink-0">
             {panelLabel}
           </span>
         )}
@@ -183,7 +183,7 @@ function VerificationRowCard({
 
       <div className="flex items-center justify-between gap-2 pt-0.5 flex-wrap">
         {generated ? (
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             {t("verified.history.verifiedOn", {
               date: formatDate(generated, language),
             })}
@@ -194,7 +194,7 @@ function VerificationRowCard({
         <Link
           href={rowHref(row)}
           className={cn(
-            "inline-flex items-center gap-1 rounded-md border bg-background px-2.5 py-1 text-xs font-semibold transition-colors shrink-0",
+            "inline-flex items-center gap-1 rounded-md border bg-background px-2.5 py-1 text-sm font-semibold transition-colors shrink-0",
             tone.ctaStyle,
           )}
         >
@@ -394,7 +394,7 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
                       variant="ghost"
                       size="sm"
                       onClick={() => setFilter("all")}
-                      className="shrink-0 text-xs text-muted-foreground hover:text-foreground"
+                      className="shrink-0 text-sm text-muted-foreground hover:text-foreground"
                     >
                       {t("verified.catalog.clearFilters")}
                     </Button>
@@ -492,7 +492,7 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
                             />
                           )}
                         </div>
-                        <div className="flex items-center gap-3 text-xs text-muted-foreground pt-1 flex-wrap">
+                        <div className="flex items-center gap-3 text-sm text-muted-foreground pt-1 flex-wrap">
                           <a
                             href={group.repo}
                             target="_blank"
@@ -506,15 +506,15 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
                             <ExternalLink className="h-3 w-3 shrink-0" />
                           </a>
                           {singleItem ? (
-                            <div className="flex items-center gap-1.5 flex-wrap text-xs">
+                            <div className="flex items-center gap-1.5 flex-wrap text-sm">
                               <span className="font-medium text-foreground">
                                 {versionLabel(singleItem.row)}
                               </span>
-                              <code className="rounded bg-muted/70 border px-1.5 py-0 text-[10px] text-muted-foreground">
+                              <code className="rounded bg-muted/70 border px-1.5 py-0 text-sm text-muted-foreground">
                                 {shortSha(singleItem.row.sha)}
                               </code>
                               {singlePanelLabel && (
-                                <span className="text-[10px] border rounded bg-muted/50 px-1.5 py-0 text-muted-foreground shrink-0">
+                                <span className="text-sm border rounded bg-muted/50 px-1.5 py-0 text-muted-foreground shrink-0">
                                   {singlePanelLabel}
                                 </span>
                               )}
@@ -533,7 +533,7 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
                         <CardContent className="pt-3.5">
                           <div className="flex items-center justify-between gap-2 border-t pt-3.5 flex-wrap">
                             {singleGenerated ? (
-                              <p className="text-[11px] text-muted-foreground">
+                              <p className="text-sm text-muted-foreground">
                                 {t("verified.history.verifiedOn", {
                                   date: formatDate(singleGenerated, language),
                                 })}
@@ -544,7 +544,7 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
                             <Link
                               href={rowHref(singleItem.row)}
                               className={cn(
-                                "inline-flex items-center gap-1 rounded-md border bg-background px-2.5 py-1 text-xs font-semibold transition-colors shrink-0",
+                                "inline-flex items-center gap-1 rounded-md border bg-background px-2.5 py-1 text-sm font-semibold transition-colors shrink-0",
                                 singleTone?.ctaStyle,
                               )}
                             >
@@ -577,7 +577,7 @@ export function VerifiedList({ index }: { index: VerifiedIndex }) {
           </>
         )}
 
-        <p className="mt-10 text-xs text-muted-foreground">
+        <p className="mt-10 text-sm text-muted-foreground">
           {t("verified.disclaimer")}
         </p>
       </div>

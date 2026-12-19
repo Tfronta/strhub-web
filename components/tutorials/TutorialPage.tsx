@@ -34,7 +34,7 @@ function ErrorBox({ error, title }: { error: TutorialError; title: string }) {
         <TriangleAlert className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden />
         {title}
       </p>
-      <pre className="mt-2 overflow-x-auto whitespace-pre-wrap font-mono text-xs [overflow-wrap:anywhere]">
+      <pre className="mt-2 overflow-x-auto whitespace-pre-wrap font-mono text-sm [overflow-wrap:anywhere]">
         {error.error}
       </pre>
       <p className="mt-2 leading-relaxed">
@@ -68,7 +68,7 @@ function Table({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
         <thead className="hidden sm:table-header-group">
           <tr>
             {head.map((h) => (
-              <th key={h} className="whitespace-nowrap border-b px-2 py-2 text-left text-xs font-semibold text-muted-foreground">
+              <th key={h} className="whitespace-nowrap border-b px-2 py-2 text-left text-sm font-semibold text-muted-foreground">
                 {h}
               </th>
             ))}
@@ -246,7 +246,7 @@ export function TutorialPage({ tutorial, poster }: { tutorial: Tutorial; poster?
             poster={poster}
             tutorialId={tutorial.id}
           />
-          {tutorial.youtube && <p className="text-xs text-muted-foreground">{tp("subtitles")}</p>}
+          {tutorial.youtube && <p className="text-sm text-muted-foreground">{tp("subtitles")}</p>}
         </section>
 
         <section id="before-you-start" className="mt-10 scroll-mt-24 space-y-5">
@@ -361,7 +361,7 @@ export function TutorialPage({ tutorial, poster }: { tutorial: Tutorial; poster?
               {step.output && (
                 <Disclosure summary={tp("output")}>
                   {step.output_note && (
-                    <p className="text-xs text-muted-foreground">{step.output_note}</p>
+                    <p className="text-sm text-muted-foreground">{step.output_note}</p>
                   )}
                   <TerminalBlock code={step.output} variant="output" />
                 </Disclosure>

@@ -156,7 +156,7 @@ export function VerifiedRequirements() {
             </Button>
           </CardHeader>
           <CardContent>
-            <pre className="overflow-x-auto rounded-md bg-muted p-4 text-xs sm:text-sm leading-relaxed">
+            <pre className="overflow-x-auto rounded-md bg-muted p-4 text-sm sm:text-sm leading-relaxed">
               <code>{TEMPLATE_SNIPPET}</code>
             </pre>
           </CardContent>

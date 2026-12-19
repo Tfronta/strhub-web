@@ -120,7 +120,7 @@ export function ImageUpload({ onImageUploaded, className }: ImageUploadProps) {
               )}
             </Button>
           </div>
-          <p className="text-xs text-muted-foreground">Supports: JPG, PNG, GIF, WebP (max 5MB)</p>
+          <p className="text-sm text-muted-foreground">Supports: JPG, PNG, GIF, WebP (max 5MB)</p>
         </div>
       </div>
     </div>

@@ -363,7 +363,7 @@ export function GlobalHeader() {
                                   {t(item.labelKey)}
                                 </span>
                                 {item.descriptionKey && (
-                                  <span className="text-xs leading-snug text-muted-foreground">
+                                  <span className="text-sm leading-snug text-muted-foreground">
                                     {t(item.descriptionKey)}
                                   </span>
                                 )}

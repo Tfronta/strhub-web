@@ -647,7 +647,7 @@ export default function CatalogPage() {
             <SheetTitle className="text-base leading-tight">
               {t("catalog.filterByCategory")}
             </SheetTitle>
-            <SheetDescription className="text-xs leading-snug">
+            <SheetDescription className="text-sm leading-snug">
               {t("catalog.showing")} {filteredMarkers.length} {t("catalog.of")}{" "}
               {markers.length} {t("catalog.markersFound")}
             </SheetDescription>
@@ -743,14 +743,14 @@ export default function CatalogPage() {
             {/* Additional filters */}
             <div className="grid grid-cols-2 gap-2 px-4 pb-2 pt-2">
               <div className="space-y-1">
-                <label className="text-xs font-medium text-muted-foreground">
+                <label className="text-sm font-medium text-muted-foreground">
                   {t("catalog.chromosome")}
                 </label>
                 <Select
                   value={selectedChromosome}
                   onValueChange={setSelectedChromosome}
                 >
-                  <SelectTrigger className="h-9 w-full text-xs">
+                  <SelectTrigger className="h-9 w-full text-sm">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -765,14 +765,14 @@ export default function CatalogPage() {
                 </Select>
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-medium text-muted-foreground">
+                <label className="text-sm font-medium text-muted-foreground">
                   {t("catalog.repeatType")}
                 </label>
                 <Select
                   value={selectedRepeatType}
                   onValueChange={setSelectedRepeatType}
                 >
-                  <SelectTrigger className="h-9 w-full text-xs">
+                  <SelectTrigger className="h-9 w-full text-sm">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -787,11 +787,11 @@ export default function CatalogPage() {
                 </Select>
               </div>
               <div className="col-span-2 space-y-1">
-                <label className="text-xs font-medium text-muted-foreground">
+                <label className="text-sm font-medium text-muted-foreground">
                   {t("catalog.sortBy")}
                 </label>
                 <Select value={sortBy} onValueChange={setSortBy}>
-                  <SelectTrigger className="h-9 w-full text-xs">
+                  <SelectTrigger className="h-9 w-full text-sm">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

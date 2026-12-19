@@ -684,7 +684,7 @@ export default function MixProfilesDemo({
             </div>
             {/* A locus left out is named, with the reason, instead of just missing. */}
             {LOCI_NOT_OFFERED.map(({ locus, missingIn }) => (
-              <p key={locus} className="mt-2 text-xs text-muted-foreground">
+              <p key={locus} className="mt-2 text-sm text-muted-foreground">
                 {t("mixProfiles.controls.locusNotOffered")
                   .replace("{locus}", locus)
                   .replace("{samples}", missingIn.join(", "))}
@@ -725,40 +725,40 @@ export default function MixProfilesDemo({
                             className="flex items-center justify-between border-b pb-2 last:border-b-0 last:pb-0"
                           >
                             <div className="flex flex-col gap-1">
-                              <span className="text-xs font-medium">
+                              <span className="text-sm font-medium">
                                 {t("mixProfiles.controls.contributor", {
                                   label,
                                 })}
                               </span>
-                              <span className="text-xs text-muted-foreground">
+                              <span className="text-sm text-muted-foreground">
                                 {sampleId ??
                                   t("mixProfiles.trueGenotypes.notSelected")}
                               </span>
                             </div>
                             <div className="flex items-center gap-2">
                               {!sampleId ? (
-                                <span className="text-xs text-muted-foreground">
+                                <span className="text-sm text-muted-foreground">
                                   {t("mixProfiles.trueGenotypes.none")}
                                 </span>
                               ) : genotype ? (
-                                <span className="text-xs font-mono">
+                                <span className="text-sm font-mono">
                                   {genotype.allele1}, {genotype.allele2}
                                   {genotype.allele3 != null && `, ${genotype.allele3}`}
                                 </span>
                               ) : noCall ? (
                                 // Visible reason, so a no-call never reads as missing data.
                                 <div className="max-w-[15rem] text-right">
-                                  <span className="text-xs font-medium text-muted-foreground">
+                                  <span className="text-sm font-medium text-muted-foreground">
                                     {t("mixProfiles.trueGenotypes.noCall")}
                                   </span>
-                                  <p className="text-[11px] leading-snug text-muted-foreground">
+                                  <p className="text-sm leading-snug text-muted-foreground">
                                     {t("mixProfiles.trueGenotypes.noCallReason")}
                                   </p>
                                 </div>
                               ) : (
                                 <Tooltip>
                                   <TooltipTrigger asChild>
-                                    <span className="text-xs text-muted-foreground cursor-help underline decoration-dotted">
+                                    <span className="text-sm text-muted-foreground cursor-help underline decoration-dotted">
                                       {t("mixProfiles.trueGenotypes.na")}
                                     </span>
                                   </TooltipTrigger>
@@ -792,7 +792,7 @@ export default function MixProfilesDemo({
                         label: contributor.label,
                       })}
                     </span>
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-sm text-muted-foreground">
                       {contributor.sampleId ??
                         t("mixProfiles.trueGenotypes.noSample")}
                     </span>
@@ -910,7 +910,7 @@ export default function MixProfilesDemo({
                         }
                         disabled={!contributor.sampleId}
                       />
-                      <span className="text-xs text-muted-foreground">%</span>
+                      <span className="text-sm text-muted-foreground">%</span>
                     </div>
                   </div>
                 </div>
@@ -1044,7 +1044,7 @@ export default function MixProfilesDemo({
             </div>
             {(AT > IT || AT < 0 || kDeg < 0 || kDeg > 0.03 || noise < 0 ||
               stutterScale < 0.5 || stutterScale > 2) && (
-              <p role="alert" className="mt-2 text-xs text-amber-700 dark:text-amber-400">
+              <p role="alert" className="mt-2 text-sm text-amber-700 dark:text-amber-400">
                 {t("mixProfiles.parameters.inputWarning")}
               </p>
             )}
@@ -1162,7 +1162,7 @@ export default function MixProfilesDemo({
           here too, so it reads as a genotyping decision even with the true
           genotypes panel hidden. */}
       {trueGenotypes.some((item) => item.noCall && item.sampleId) && (
-        <div className="flex items-start gap-2 rounded-md border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+        <div className="flex items-start gap-2 rounded-md border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
           <div className="space-y-0.5">
             {trueGenotypes
@@ -1250,29 +1250,29 @@ export default function MixProfilesDemo({
                 aria-label={t("mixProfiles.ngs.igvGuideTitle")}
               >
                 <Info className="h-3.5 w-3.5" />
-                <span className="text-xs font-medium">IGV</span>
+                <span className="text-sm font-medium">IGV</span>
               </Button>
             </PopoverTrigger>
             <PopoverContent align="end" className="w-80">
               <p className="font-semibold text-sm mb-1.5">
                 {t("mixProfiles.ngs.igvGuideTitle")}
               </p>
-              <p className="text-xs text-muted-foreground mb-3">
+              <p className="text-sm text-muted-foreground mb-3">
                 {t("mixProfiles.ngs.igvGuideBody")}
               </p>
-              <ol className="text-xs text-muted-foreground list-decimal list-inside space-y-0.5 mb-3">
+              <ol className="text-sm text-muted-foreground list-decimal list-inside space-y-0.5 mb-3">
                 <li>{t("mixProfiles.ngs.igvGuideStep1")}</li>
                 <li>{t("mixProfiles.ngs.igvGuideStep2")}</li>
                 <li>{t("mixProfiles.ngs.igvGuideStep3")}</li>
               </ol>
-              <p className="text-xs text-muted-foreground italic mb-3">
+              <p className="text-sm text-muted-foreground italic mb-3">
                 {t("mixProfiles.ngs.igvGuideNote")}
               </p>
               <Link
                 href={`/tools/igv-viewer?marker=${encodeURIComponent(
                   String(selectedMarker).toLowerCase()
                 )}`}
-                className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+                className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
               >
                 <span>{t("mixProfiles.ngs.igvGuideCta")}</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -1286,7 +1286,7 @@ export default function MixProfilesDemo({
           .map((item) => (
             <p
               key={item.label}
-              className="mb-2 flex items-start gap-1.5 text-xs text-muted-foreground"
+              className="mb-2 flex items-start gap-1.5 text-sm text-muted-foreground"
             >
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
               {t("mixProfiles.trueGenotypes.noCallNgs", {

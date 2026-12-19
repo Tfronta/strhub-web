@@ -56,10 +56,10 @@ export function ToolProfileSections({ details, t }: ToolProfileSectionsProps) {
     <div className="space-y-3 text-sm">
       {/* Configuration */}
       <div>
-        <span className="text-xs font-semibold text-foreground">
+        <span className="text-sm font-semibold text-foreground">
           {t("marker.configuration")}:
         </span>
-        <div className="text-xs text-muted-foreground space-y-1 mt-1">
+        <div className="text-sm text-muted-foreground space-y-1 mt-1">
           <div>
             <span className="font-medium">{t("marker.targetFileFormat")}:</span>{" "}
             {translateToolText(t, toolId, "config", "targetFileFormat", details.config.target_file_format)}
@@ -82,10 +82,10 @@ export function ToolProfileSections({ details, t }: ToolProfileSectionsProps) {
 
       {/* Compatibility */}
       <div className={sep}>
-        <span className="text-xs font-semibold text-foreground">
+        <span className="text-sm font-semibold text-foreground">
           {t("marker.compatibility")}:
         </span>
-        <div className="text-xs text-muted-foreground space-y-1 mt-1">
+        <div className="text-sm text-muted-foreground space-y-1 mt-1">
           <div className="flex items-center gap-2">
             <span className="font-medium">{t("marker.status")}:</span>
             <Badge
@@ -116,7 +116,7 @@ export function ToolProfileSections({ details, t }: ToolProfileSectionsProps) {
           {details.compatibility.docker_image && (
             <div>
               <span className="font-medium">{t("marker.dockerImage")}:</span>{" "}
-              <code className="text-xs bg-muted px-1 py-0.5 rounded">{details.compatibility.docker_image}</code>
+              <code className="text-sm bg-muted px-1 py-0.5 rounded">{details.compatibility.docker_image}</code>
             </div>
           )}
         </div>
@@ -125,19 +125,19 @@ export function ToolProfileSections({ details, t }: ToolProfileSectionsProps) {
       {/* Interfaces */}
       {details.interfaces && details.interfaces.length > 0 && (
         <div className={sep}>
-          <span className="text-xs font-semibold text-foreground">
+          <span className="text-sm font-semibold text-foreground">
             {t("marker.interfaces")}:
           </span>
           <div className="space-y-2 mt-1">
             {details.interfaces.map((iface, idx) => (
               <div key={idx} className="space-y-1">
-                <Button variant="outline" size="sm" className="h-7 text-xs font-normal rounded-sm px-2" asChild>
+                <Button variant="outline" size="sm" className="h-7 text-sm font-normal rounded-sm px-2" asChild>
                   <a href={iface.url} target="_blank" rel="noopener noreferrer">
                     <ExternalLink className="h-3 w-3 mr-1" />
                     {iface.name}
                   </a>
                 </Button>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   {translateToolText(t, toolId, "interfaces", interfaceKey(iface.name), iface.description)}
                 </p>
               </div>
@@ -149,10 +149,10 @@ export function ToolProfileSections({ details, t }: ToolProfileSectionsProps) {
       {/* Limitations */}
       {details.limitations && details.limitations.length > 0 && (
         <div className={sep}>
-          <span className="text-xs font-semibold text-foreground">
+          <span className="text-sm font-semibold text-foreground">
             {t("marker.limitations")}:
           </span>
-          <ul className="list-disc list-inside space-y-1 text-xs text-muted-foreground mt-1">
+          <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground mt-1">
             {details.limitations.map((limitation, idx) => {
               const key = limitationTranslationKey(limitation);
               const text = key ? translateToolText(t, toolId, "limitations", key, limitation) : limitation;
@@ -165,7 +165,7 @@ export function ToolProfileSections({ details, t }: ToolProfileSectionsProps) {
       {/* Links */}
       <div className={`${sep} flex flex-wrap gap-2`}>
         {details.repo_url && (
-          <Button size="sm" variant="outline" className="h-7 text-xs font-normal rounded-sm px-2" asChild>
+          <Button size="sm" variant="outline" className="h-7 text-sm font-normal rounded-sm px-2" asChild>
             <a href={details.repo_url} target="_blank" rel="noopener noreferrer">
               <ExternalLink className="h-3 w-3 mr-1" />
               {t("marker.repository")}
@@ -173,7 +173,7 @@ export function ToolProfileSections({ details, t }: ToolProfileSectionsProps) {
           </Button>
         )}
         {details.paper_doi && (
-          <Button size="sm" variant="outline" className="h-7 text-xs font-normal rounded-sm px-2" asChild>
+          <Button size="sm" variant="outline" className="h-7 text-sm font-normal rounded-sm px-2" asChild>
             <a
               href={details.paper_doi.startsWith("http") ? details.paper_doi : `https://doi.org/${details.paper_doi}`}
               target="_blank"
@@ -185,7 +185,7 @@ export function ToolProfileSections({ details, t }: ToolProfileSectionsProps) {
           </Button>
         )}
         {details.docs_url && (
-          <Button size="sm" variant="outline" className="h-7 text-xs font-normal rounded-sm px-2" asChild>
+          <Button size="sm" variant="outline" className="h-7 text-sm font-normal rounded-sm px-2" asChild>
             <a href={details.docs_url} target="_blank" rel="noopener noreferrer">
               <FileText className="h-3 w-3 mr-1" />
               {t("marker.documentation")}
@@ -193,7 +193,7 @@ export function ToolProfileSections({ details, t }: ToolProfileSectionsProps) {
           </Button>
         )}
         {details.online_version && (
-          <Button size="sm" variant="outline" className="h-7 text-xs font-normal rounded-sm px-2" asChild>
+          <Button size="sm" variant="outline" className="h-7 text-sm font-normal rounded-sm px-2" asChild>
             <a href={details.online_version} target="_blank" rel="noopener noreferrer">
               <ExternalLink className="h-3 w-3 mr-1" />
               {t("marker.onlineVersion")}
@@ -205,17 +205,17 @@ export function ToolProfileSections({ details, t }: ToolProfileSectionsProps) {
       {/* Notes */}
       {details.notes && (
         <div className={sep}>
-          <span className="text-xs font-semibold text-foreground">
+          <span className="text-sm font-semibold text-foreground">
             {t("marker.notes")}:
           </span>
-          <p className="text-xs text-muted-foreground leading-relaxed mt-1">
+          <p className="text-sm text-muted-foreground leading-relaxed mt-1">
             {translateToolText(t, toolId, "notes", undefined, details.notes)}
           </p>
         </div>
       )}
 
       {/* Last checked */}
-      <div className={`${sep} text-xs text-muted-foreground`}>
+      <div className={`${sep} text-sm text-muted-foreground`}>
         {t("marker.lastChecked")}: {details.last_checked}
       </div>
     </div>

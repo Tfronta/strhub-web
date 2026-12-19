@@ -139,7 +139,7 @@ export function PublishTrialCard({
 
   if (phase === "dismissed") {
     return (
-      <div className="my-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-muted/25 px-4 py-2.5 text-xs text-muted-foreground">
+      <div className="my-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-muted/25 px-4 py-2.5 text-sm text-muted-foreground">
         <span className="inline-flex items-center gap-1.5">
           <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden />
           {t("verified.trial.publishCard.keptPrivateNote")}
@@ -161,7 +161,7 @@ export function PublishTrialCard({
         <Globe className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
         <div className="min-w-0 flex-1 space-y-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
               {t("verified.trial.publishCard.eyebrow")}
             </p>
             <h3 className="mt-1 text-base font-semibold text-foreground sm:text-lg">
@@ -175,7 +175,7 @@ export function PublishTrialCard({
           {phase === "error" && errorMsg && (
             <p
               role="alert"
-              className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+              className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
             >
               {errorMsg}
             </p>

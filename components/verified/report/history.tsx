@@ -56,7 +56,7 @@ export function VersionHistory({
       <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
         {t("verified.history.heading")}
       </h2>
-      <p className="mt-1 text-xs text-muted-foreground">{t("verified.history.note")}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{t("verified.history.note")}</p>
       {shown.length > 1 && (
         <ol className="mt-3 divide-y rounded-md border">
           {listed.map(({ row, strhub }) => {
@@ -70,24 +70,24 @@ export function VersionHistory({
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className="font-medium">{versionLabel(row)}</span>
-                    <code className="rounded bg-muted px-1 text-xs">{shortSha(row.sha)}</code>
+                    <code className="rounded bg-muted px-1 text-sm">{shortSha(row.sha)}</code>
                     {panel && (
-                      <span className="rounded-full border px-1.5 text-[10px] text-muted-foreground">{t(`verified.panel.${panel}`)}</span>
+                      <span className="rounded-full border px-1.5 text-xs text-muted-foreground">{t(`verified.panel.${panel}`)}</span>
                     )}
                     {row.isNewest && row.instrument !== "curated" && (
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-primary">{t("verified.history.newest")}</span>
+                      <span className="text-xs font-semibold uppercase tracking-wider text-primary">{t("verified.history.newest")}</span>
                     )}
                     {isCurrent && (
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{t("verified.history.thisPage")}</span>
+                      <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("verified.history.thisPage")}</span>
                     )}
                   </div>
-                  <p className="mt-0.5 text-xs text-muted-foreground">
+                  <p className="mt-0.5 text-sm text-muted-foreground">
                     {row.generated
                       ? t("verified.history.verifiedOn", { date: formatDate(row.generated, language) })
                       : ""}
                   </p>
                 </div>
-                <Badge className={cn("shrink-0 text-[10px]", TONE[level.tone])}>{level.label}</Badge>
+                <Badge className={cn("shrink-0 text-xs", TONE[level.tone])}>{level.label}</Badge>
               </>
             );
             const cls = cn(
@@ -108,12 +108,12 @@ export function VersionHistory({
                 {strhub && (
                   <Link
                     href={rowHref(strhub)}
-                    className={cn("flex items-center gap-2 px-3 pb-2 pl-10 text-xs text-muted-foreground hover:text-primary", strhubIsCurrent && "bg-muted/60")}
+                    className={cn("flex items-center gap-2 px-3 pb-2 pl-10 text-sm text-muted-foreground hover:text-primary", strhubIsCurrent && "bg-muted/60")}
                     aria-current={strhubIsCurrent ? "page" : undefined}
                   >
                     <span>{t("verified.strhubDid.rowNote", { label: reachedLabel(strhub.level, t) })}</span>
                     {strhubIsCurrent && (
-                      <span className="text-[10px] font-semibold uppercase tracking-wider">{t("verified.history.thisPage")}</span>
+                      <span className="text-xs font-semibold uppercase tracking-wider">{t("verified.history.thisPage")}</span>
                     )}
                   </Link>
                 )}
@@ -126,7 +126,7 @@ export function VersionHistory({
         <button
           type="button"
           onClick={() => setShowOlder((v) => !v)}
-          className="mt-2 text-xs font-medium text-primary hover:underline"
+          className="mt-2 text-sm font-medium text-primary hover:underline"
         >
           {showOlder
             ? t("verified.history.hideOlder")
@@ -137,7 +137,7 @@ export function VersionHistory({
         <Link href={anotherVersionHref(repo)} className="inline-flex items-center gap-1 font-medium text-primary hover:underline">
           {t("verified.history.another")} <ArrowRight className="h-3.5 w-3.5" />
         </Link>
-        <span className="ml-2 text-xs text-muted-foreground">{t("verified.history.anotherHint")}</span>
+        <span className="ml-2 text-sm text-muted-foreground">{t("verified.history.anotherHint")}</span>
       </p>
     </div>
   );

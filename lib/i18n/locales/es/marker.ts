@@ -270,6 +270,23 @@ marker: {
   strnamingName: "Nombre STRNaming 1.2.1 (ISFG minimum range)",
   strnamingNotAvailable: "n/a",
   strnamingNotCovered: "Esta secuencia de STRbase no cubre el ISFG minimum range",
+  variantNamesMethod:
+    "Las designaciones de alelo y las secuencias se muestran tal como están reportadas en STRbase (NIST). Los nombres STRNaming no forman parte de STRbase: fueron generados por STRhub a partir de esas secuencias. Cada secuencia de STRbase se recortó al ISFG minimum range del locus{range}, sin agregar ni cambiar ninguna base, y ese segmento se nombró con STRNaming 1.2.1, según las recomendaciones ISFG 2024.",
+  variantNamesRule:
+    "Un nombre se muestra solo cuando su alelo CE coincide con la designación de alelo de STRbase.",
+  variantNamesRange: " ({range}, GRCh38, {fssg})",
+  variantNamesAll: "Las {total} secuencias de STRbase de este marcador tienen nombre STRNaming.",
+  variantNamesSome: "{ok} de las {total} secuencias de STRbase de este marcador tienen nombre STRNaming.",
+  variantNamesNotCoveredOne: "1 secuencia figura como \"n/a\" porque no cubre todo el ISFG minimum range y por eso no se puede nombrar.",
+  variantNamesNotCoveredOther: "{n} secuencias figuran como \"n/a\" porque no cubren todo el ISFG minimum range y por eso no se pueden nombrar.",
+  variantNamesHeldOne: "1 secuencia figura como \"sin nombre (CE distinto)\" porque el alelo CE que da STRNaming no coincide con la designación de alelo de STRbase.",
+  variantNamesHeldOther: "{n} secuencias figuran como \"sin nombre (CE distinto)\" porque el alelo CE que da STRNaming no coincide con la designación de alelo de STRbase.",
+  strnamingHeld: "sin nombre (CE distinto)",
+  strnamingHeldTitle: "STRNaming da CE{ce} para esta secuencia sobre el ISFG minimum range; la designación de STRbase es {allele}",
+  variantSourceSequences: "Secuencias y designaciones de alelo",
+  variantSourceCopy: "copia incluida en STRhub",
+  variantSourceNames: "Nombres STRNaming",
+  variantSourceNamesValue: "generados por STRhub con STRNaming 1.2.1 sobre el ISFG minimum range ({fssg})",
   sequence: "Secuencia",
   noFrequenciesMessage:
     "No hay datos disponibles. Las frecuencias poblacionales para este locus están siendo curadas.",

@@ -270,6 +270,23 @@ marker: {
   strnamingName: "Nome STRNaming 1.2.1 (ISFG minimum range)",
   strnamingNotAvailable: "n/a",
   strnamingNotCovered: "Esta sequência do STRbase não cobre o ISFG minimum range",
+  variantNamesMethod:
+    "As designações de alelo e as sequências são mostradas tal como relatadas no STRbase (NIST). Os nomes STRNaming não fazem parte do STRbase: foram gerados pelo STRhub a partir dessas sequências. Cada sequência do STRbase foi recortada no ISFG minimum range do locus{range}, sem acrescentar nem alterar nenhuma base, e esse segmento foi nomeado com o STRNaming 1.2.1, segundo as recomendações ISFG 2024.",
+  variantNamesRule:
+    "Um nome é mostrado só quando o seu alelo CE coincide com a designação de alelo do STRbase.",
+  variantNamesRange: " ({range}, GRCh38, {fssg})",
+  variantNamesAll: "As {total} sequências do STRbase deste marcador têm nome STRNaming.",
+  variantNamesSome: "{ok} das {total} sequências do STRbase deste marcador têm nome STRNaming.",
+  variantNamesNotCoveredOne: "1 sequência aparece como \"n/a\" porque não cobre todo o ISFG minimum range e por isso não pode ser nomeada.",
+  variantNamesNotCoveredOther: "{n} sequências aparecem como \"n/a\" porque não cobrem todo o ISFG minimum range e por isso não podem ser nomeadas.",
+  variantNamesHeldOne: "1 sequência aparece como \"sem nome (CE diferente)\" porque o alelo CE que o STRNaming dá não coincide com a designação de alelo do STRbase.",
+  variantNamesHeldOther: "{n} sequências aparecem como \"sem nome (CE diferente)\" porque o alelo CE que o STRNaming dá não coincide com a designação de alelo do STRbase.",
+  strnamingHeld: "sem nome (CE diferente)",
+  strnamingHeldTitle: "O STRNaming dá CE{ce} para esta sequência sobre o ISFG minimum range; a designação do STRbase é {allele}",
+  variantSourceSequences: "Sequências e designações de alelo",
+  variantSourceCopy: "cópia incluída no STRhub",
+  variantSourceNames: "Nomes STRNaming",
+  variantSourceNamesValue: "gerados pelo STRhub com o STRNaming 1.2.1 sobre o ISFG minimum range ({fssg})",
   sequence: "Sequência",
   noFrequenciesMessage:
     "Nenhum dado disponível. As frequências populacionais para este locus estão sendo curadas.",

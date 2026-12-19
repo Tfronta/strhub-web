@@ -110,6 +110,7 @@ function FssgComponentFields({
   s: Scoped;
 }) {
   const pointers = component.crossReference;
+  const hasNotes = component.variants.some((v) => v.note);
   return (
     <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
       {component.canonicalBracketing.length > 0 && (
@@ -303,15 +304,17 @@ function FssgComponentFields({
                       )
                     )}
                     {variantSource.populations.map((pop) => (
-                      <th key={pop} scope="col" className="text-right px-3 py-2 font-semibold text-muted-foreground">
+                      <th key={pop} scope="col" className="w-24 text-right px-3 py-2 font-semibold text-muted-foreground">
                         <abbr className="no-underline" title={pop}>
                           {GNOMAD_GROUP_CODES[pop] ?? pop}
                         </abbr>
                       </th>
                     ))}
-                    <th scope="col" className="text-left px-3 py-2 font-semibold text-muted-foreground">
-                      {s("variantColNote")}
-                    </th>
+                    {hasNotes && (
+                      <th scope="col" className="text-left px-3 py-2 font-semibold text-muted-foreground">
+                        {s("variantColNote")}
+                      </th>
+                    )}
                   </tr>
                 </thead>
                 <tbody>
@@ -320,10 +323,10 @@ function FssgComponentFields({
                       key={`${v.start}-${v.end}-${v.ref}-${v.alt}`}
                       className={index % 2 === 0 ? "bg-background" : "bg-muted/10"}
                     >
-                      <th scope="row" className="text-left px-3 py-1.5 font-mono font-normal text-foreground whitespace-nowrap">
+                      <th scope="row" className="text-left px-3 py-1.5 font-normal tabular-nums text-foreground whitespace-nowrap">
                         {v.rs ?? <span className="font-sans text-muted-foreground">{s("variantNoRs")}</span>}
                       </th>
-                      <td className="px-3 py-1.5 font-mono text-foreground whitespace-nowrap">
+                      <td className="px-3 py-1.5 tabular-nums text-foreground whitespace-nowrap">
                         {v.chrom}:{formatInt(v.start)}
                         {v.end !== v.start ? `-${formatInt(v.end)}` : ""}
                       </td>
@@ -334,7 +337,7 @@ function FssgComponentFields({
                         {v.region ? s(`variantRegion.${v.region}`) : ""}
                       </td>
                       {variantSource.populations.map((pop, i) => (
-                        <td key={pop} className="text-right px-3 py-1.5 font-mono text-foreground whitespace-nowrap">
+                        <td key={pop} className="text-right px-3 py-1.5 tabular-nums text-foreground whitespace-nowrap">
                           {v.frequencies ? (
                             <>
                               {formatVariantFreq(v.frequencies[i])}
@@ -347,9 +350,11 @@ function FssgComponentFields({
                           )}
                         </td>
                       ))}
-                      <td className="min-w-[18rem] px-3 py-1.5 text-foreground" lang="en">
-                        {v.note}
-                      </td>
+                      {hasNotes && (
+                        <td className="min-w-[18rem] px-3 py-1.5 text-foreground" lang="en">
+                          {v.note}
+                        </td>
+                      )}
                     </tr>
                   ))}
                 </tbody>
@@ -512,13 +517,13 @@ function FrequenciesCard({
                     key={row.allele}
                     className={index % 2 === 0 ? "bg-background" : "bg-muted/10"}
                   >
-                    <th scope="row" className="text-left px-3 py-1.5 font-mono font-normal text-foreground">
+                    <th scope="row" className="text-left px-3 py-1.5 font-normal tabular-nums text-foreground">
                       {row.allele}
                     </th>
                     {ce.table.pops.map((pop) => {
                       const value = row.byPop[pop];
                       return (
-                        <td key={pop} className="text-right px-3 py-1.5 font-mono text-foreground">
+                        <td key={pop} className="text-right px-3 py-1.5 tabular-nums text-foreground">
                           {value != null ? formatFreq(value) : <span className="text-muted-foreground">0</span>}
                         </td>
                       );

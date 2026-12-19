@@ -201,6 +201,13 @@ export function MarkerView({
   const motifExplorerMarker = summary?.tools.motifExplorer ?? null;
   // STRNaming names for the STRbase Variant Alleles, index-aligned with marker.sequences.
   const variantNames = summary?.variantNames ?? null;
+  const variantNameCounts = { ok: 0, held: 0, not_covered: 0 };
+  for (const named of variantNames ?? []) variantNameCounts[named.status] += 1;
+  // The range the names describe; a page that groups several FSSG rows has no single one.
+  const variantNamesRange =
+    summary?.fssg?.components.length === 1
+      ? summary.fssg.components[0].minimumRange
+      : null;
   const isMarkerInIgv = IGV_MARKER_IDS.has(markerId);
 
   // Helper function to translate marker descriptions
@@ -1565,7 +1572,7 @@ export function MarkerView({
                                   : "bg-muted/10"
                               }
                             >
-                              <td className="p-2 text-sm font-mono text-foreground">
+                              <td className="p-2 text-sm tabular-nums text-foreground">
                                 {item.allele}
                               </td>
                               {activeAllPops.map((pop) => (
@@ -1618,7 +1625,7 @@ export function MarkerView({
                                     : "bg-muted/10"
                                 }
                               >
-                                <td className="p-2 text-sm font-mono text-foreground">
+                                <td className="p-2 text-sm tabular-nums text-foreground">
                                   {item.allele}
                                 </td>
                                 <td className="p-2 text-sm font-normal text-foreground">
@@ -2274,6 +2281,50 @@ export function MarkerView({
                 <CardDescription className="text-sm font-normal mt-1">
                   {t("marker.variantAllelesDescription")}
                 </CardDescription>
+                {variantNames && variantNames.length > 0 ? (
+                  <div className="mt-2 space-y-2 text-sm leading-relaxed text-foreground">
+                    <p>
+                      <strong className="font-semibold">
+                      {t("marker.variantNamesMethod").replace(
+                        "{range}",
+                        variantNamesRange
+                          ? t("marker.variantNamesRange")
+                              .replace(
+                                "{range}",
+                                `${variantNamesRange.chrom}:${variantNamesRange.start}-${variantNamesRange.end}`,
+                              )
+                              .replace("{fssg}", FSSG_SOURCE.version)
+                          : "",
+                      )}
+                      </strong>{" "}
+                      {t("marker.variantNamesRule")}
+                    </p>
+                    <p>
+                      {[
+                        t(
+                          variantNameCounts.ok === variantNames.length
+                            ? "marker.variantNamesAll"
+                            : "marker.variantNamesSome",
+                        )
+                          .replace("{ok}", String(variantNameCounts.ok))
+                          .replace("{total}", String(variantNames.length)),
+                        ...(
+                          [
+                            ["NotCovered", variantNameCounts.not_covered],
+                            ["Held", variantNameCounts.held],
+                          ] as const
+                        )
+                          .filter(([, n]) => n > 0)
+                          .map(([kind, n]) =>
+                            t(`marker.variantNames${kind}${n === 1 ? "One" : "Other"}`).replace(
+                              "{n}",
+                              String(n),
+                            ),
+                          ),
+                      ].join(" ")}
+                    </p>
+                  </div>
+                ) : null}
               </CardHeader>
               <CardContent className="px-4">
                 {marker.sequences && marker.sequences.length > 0 ? (
@@ -2315,12 +2366,11 @@ export function MarkerView({
                               const named = variantNames?.[index];
                               return (
                                 <tr key={`${seq.allele}-${index}`}>
-                                  <td className={`sticky left-0 z-10 border-r border-border ${stripe} px-3 py-2 font-mono font-normal text-sm text-foreground whitespace-nowrap`}>
+                                  <td className={`sticky left-0 z-10 border-r border-border ${stripe} px-3 py-2 font-normal tabular-nums text-sm text-foreground whitespace-nowrap`}>
                                     {seq.allele}
                                   </td>
                                   {variantNames && (
                                     <td className={`${stripe} px-3 py-2 font-mono text-sm whitespace-nowrap`}>
-                                      {/* Held names (CE mismatch, pending validation) stay blank. */}
                                       {named?.name ? (
                                         <span className="text-foreground">{named.name}</span>
                                       ) : named?.status === "not_covered" ? (
@@ -2329,6 +2379,15 @@ export function MarkerView({
                                           title={t("marker.strnamingNotCovered")}
                                         >
                                           {t("marker.strnamingNotAvailable")}
+                                        </span>
+                                      ) : named?.status === "held" ? (
+                                        <span
+                                          className="font-sans text-muted-foreground cursor-help"
+                                          title={t("marker.strnamingHeldTitle")
+                                            .replace("{ce}", named.heldCe ?? "?")
+                                            .replace("{allele}", String(seq.allele))}
+                                        >
+                                          {t("marker.strnamingHeld")}
                                         </span>
                                       ) : null}
                                     </td>
@@ -2366,17 +2425,26 @@ export function MarkerView({
                         {t("marker.download")}
                       </Button>
 
-                      <p className="text-sm text-muted-foreground">
-                        {t("marker.source")}:{" "}
-                        <a
-                          href="https://strbase.nist.gov/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-primary hover:underline"
-                        >
-                          STRbase
-                        </a>
-                      </p>
+                      <div className="space-y-1 text-center text-sm text-muted-foreground">
+                        <p>
+                          {variantNames ? t("marker.variantSourceSequences") : t("marker.source")}:{" "}
+                          <a
+                            href="https://strbase.nist.gov/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-primary hover:underline"
+                          >
+                            STRbase
+                          </a>{" "}
+                          (NIST; {t("marker.variantSourceCopy")})
+                        </p>
+                        {variantNames ? (
+                          <p>
+                            {t("marker.variantSourceNames")}:{" "}
+                            {t("marker.variantSourceNamesValue").replace("{fssg}", FSSG_SOURCE.version)}
+                          </p>
+                        ) : null}
+                      </div>
                     </div>
                   </div>
                 ) : (

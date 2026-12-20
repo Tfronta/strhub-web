@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { markerData } from "@/lib/markerData";
 import { strbaseCopy, strbaseCopyDigest } from "@/lib/strbaseCopy";
-import { formatIsoDate, STRBASE_VERIFICATION } from "@/lib/strbaseSource";
+import { formatIsoDate } from "@/lib/dates";
+import { STRBASE_VERIFICATION } from "@/lib/strbaseSource";
 
 describe("STRbase verification record", () => {
   it("was made on the STRbase copy that markerData holds now", () => {

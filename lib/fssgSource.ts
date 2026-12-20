@@ -1,5 +1,5 @@
 // Citation for every FSSG-derived value on STRhub (marker pages, STR Motif
-// Explorer, STRNaming names, Mix Profiles ranges), written everywhere as
+// Explorer, STRNaming names), written everywhere as
 // "FSSG v7.0 (STRidER; distributed as FSSG_v7.0.xlsx)". Kept apart from the
 // FSSG data so client components can cite it without bundling the data file.
 //

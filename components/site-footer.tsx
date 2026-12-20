@@ -77,6 +77,12 @@ export function SiteFooter() {
             {t("home.footer.joinDiscussion")}
           </a>
           <Link
+            href="/updates"
+            className="transition-colors hover:text-foreground"
+          >
+            {t("updates.footerLink")}
+          </Link>
+          <Link
             href="/privacy"
             className="transition-colors hover:text-foreground"
           >

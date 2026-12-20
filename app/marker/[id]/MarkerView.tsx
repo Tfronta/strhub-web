@@ -91,7 +91,8 @@ import {
   type FrequencyRow,
 } from "./csvExport";
 import { FSSG_SOURCE } from "@/lib/fssgSource";
-import { formatIsoDate, STRBASE_VERIFICATION } from "@/lib/strbaseSource";
+import { formatIsoDate } from "@/lib/dates";
+import { STRBASE_VERIFICATION } from "@/lib/strbaseSource";
 import { cn } from "@/lib/utils";
 import type { MarkerSummary } from "@/lib/marker-summary";
 import { markerMotif } from "@/lib/markerMotif";

@@ -1,0 +1,22 @@
+export default {
+updates: {
+  title: "Updates",
+  lead: "Changes to the data behind STRhub: which source versions the site uses and since when.",
+  badge: "Updated",
+  changes: "See changes",
+  footerLink: "Updates",
+  entries: {
+    "fssg-v7": {
+      title: "Data updated to FSSG v7.0 (STRidER)",
+      status: "Data follow FSSG v7.0 from STRidER, updated on {date}.",
+      points: {
+        fssg: "[Marker pages](/catalog) and the [STR Motif Explorer](/tools/str-motif-explorer) now use data extracted from FSSG v7.0, the current version of the [STRidER Forensic STR Sequence Guide](https://strider.online/nomenclature). The ISFG minimum ranges, CE designations and STRNaming templates of the loci on STRhub are the same as in the previous version.",
+        kits: "The commercial kit ranges shown on marker pages (for example [D13S317](/marker/d13s317)) follow FSSG v7.0 and now include ForenSeq UAS v2.7 and the IDseek kits.",
+        variants: "New on marker pages: a table of the known variants in each locus and its flanks, with gnomAD v4.1.0 frequencies by population, as listed in FSSG v7.0. The [STR Motif Explorer](/tools/str-motif-explorer) links to the table of the selected marker.",
+        names: "The Variant Alleles tab of each marker (for example [CSF1PO](/marker/csf1po)) now states in visible text how STRhub generated the STRNaming names of the STRbase sequences.",
+        strbase: "The STRbase copy included in STRhub was compared with [STRbase online](https://strbase.nist.gov/), record by record, and is identical. The date of the comparison is shown under each Variant Alleles table.",
+      },
+    },
+  },
+},
+} as const

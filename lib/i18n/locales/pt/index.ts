@@ -9,6 +9,7 @@ import commonProjects from "./common-projects"
 import mix from "./mix"
 import verified from "./verified"
 import consent from "./consent"
+import updates from "./updates"
 
 const messages = {
   ...navigation,
@@ -22,6 +23,7 @@ const messages = {
   ...mix,
   ...verified,
   ...consent,
+  ...updates,
 } as const
 
 export default messages

@@ -24,10 +24,13 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/language-context";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { formatIsoDate } from "@/lib/dates";
+import { isRecentUpdate, latestUpdate, SITE_UPDATES } from "@/lib/updates";
 
 type ExploreModule = {
   id: string;
@@ -106,25 +109,30 @@ const CORE_3X3_MODULES: ExploreModule[] = [
 function UniformCard({
   item,
   t,
+  updated,
 }: {
   item: ExploreModule;
   t: (key: string) => string;
+  updated: boolean;
 }) {
   return (
     <Link href={item.href} className="block h-full">
       <Card className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-0 bg-gradient-to-br from-card to-card/50 h-full">
         <CardHeader className="h-full flex flex-col justify-start">
-          <div className="flex items-start justify-between mb-4">
+          <div className="flex w-full items-start justify-between mb-4">
             <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center shrink-0">
               <item.icon
                 className="h-6 w-6 text-primary-foreground"
                 aria-hidden
               />
             </div>
-            <ArrowRight
+            <div className="flex items-center gap-2">
+              {updated && <Badge variant="secondary">{t("updates.badge")}</Badge>}
+              <ArrowRight
               className="h-4 w-4 mt-1 text-muted-foreground/30 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-primary"
               aria-hidden
             />
+            </div>
           </div>
           <CardTitle className="group-hover:text-primary transition-colors">
             {t(item.titleKey)}
@@ -141,7 +149,17 @@ function UniformCard({
 export default function HomePageClient() {
   const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+
+  // The newest data update: stated under the search bar, and while it is
+  // recent the card that leads to where it is best seen is marked as updated.
+  // "Recent" depends on the visitor's date, so it is worked out after hydration.
+  const update = latestUpdate(SITE_UPDATES);
+  const [updatedHref, setUpdatedHref] = useState<string | null>(null);
+  useEffect(() => {
+    const today = new Date().toISOString().slice(0, 10);
+    setUpdatedHref(update?.feature && isRecentUpdate(update, today) ? update.feature.href : null);
+  }, [update]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -188,6 +206,21 @@ export default function HomePageClient() {
               </Button>
             </form>
           </div>
+
+          {update && (
+            <p className="mx-auto mt-4 max-w-3xl text-balance text-sm text-muted-foreground">
+              {t(`updates.entries.${update.id}.status`).replace(
+                "{date}",
+                formatIsoDate(update.date, language),
+              )}{" "}
+              <Link
+                href={`/updates#${update.id}`}
+                className="whitespace-nowrap font-medium text-primary underline-offset-2 hover:underline"
+              >
+                {t("updates.changes")}
+              </Link>
+            </p>
+          )}
         </div>
       </section>
 
@@ -200,7 +233,7 @@ export default function HomePageClient() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
             {CORE_3X3_MODULES.map((item) => (
-              <UniformCard key={item.id} item={item} t={t} />
+              <UniformCard key={item.id} item={item} t={t} updated={item.href === updatedHref} />
             ))}
           </div>
         </div>

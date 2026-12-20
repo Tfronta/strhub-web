@@ -1,0 +1,10 @@
+{
+  "verified": "2026-12-19",
+  "strbaseUpdated": "2026-11-20",
+  "source": "https://strbase.nist.gov/api/TabSequence/Sequence/Active/<locus id>",
+  "compared": "allele designation, bracketed pattern and sequence of every active record, in order",
+  "markersChecked": 228,
+  "markersWithRecords": 25,
+  "records": 1591,
+  "copySha256": "d948a00ddc7971159b2be3c0f38c10bbe57afd4696c9bcbf51ad4f814772de5a"
+}

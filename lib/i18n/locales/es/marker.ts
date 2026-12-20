@@ -285,6 +285,7 @@ marker: {
   strnamingHeldTitle: "STRNaming da CE{ce} para esta secuencia sobre el ISFG minimum range; la designación de STRbase es {allele}",
   variantSourceSequences: "Secuencias y designaciones de alelo",
   variantSourceCopy: "copia incluida en STRhub",
+  variantSourceVerified: "La copia se comparó con STRbase en línea el {date} y es idéntica. La última actualización de STRbase es del {updated}.",
   variantSourceNames: "Nombres STRNaming",
   variantSourceNamesValue: "generados por STRhub con STRNaming 1.2.1 sobre el ISFG minimum range ({fssg})",
   sequence: "Secuencia",

@@ -91,6 +91,7 @@ import {
   type FrequencyRow,
 } from "./csvExport";
 import { FSSG_SOURCE } from "@/lib/fssgSource";
+import { formatIsoDate, STRBASE_VERIFICATION } from "@/lib/strbaseSource";
 import { cn } from "@/lib/utils";
 import type { MarkerSummary } from "@/lib/marker-summary";
 import { markerMotif } from "@/lib/markerMotif";
@@ -2437,6 +2438,11 @@ export function MarkerView({
                             STRbase
                           </a>{" "}
                           (NIST; {t("marker.variantSourceCopy")})
+                        </p>
+                        <p>
+                          {t("marker.variantSourceVerified")
+                            .replace("{date}", formatIsoDate(STRBASE_VERIFICATION.verified, language))
+                            .replace("{updated}", formatIsoDate(STRBASE_VERIFICATION.strbaseUpdated, language))}
                         </p>
                         {variantNames ? (
                           <p>

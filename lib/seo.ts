@@ -11,11 +11,11 @@ export const OG_IMAGE = {
 export const BASICS_LOCALES = ["en", "es", "pt"] as const;
 
 /**
- * STRhub Verified is in a tester phase: reachable by direct link only.
- * Flip to true to add it to the header, footer and sitemap and let search
- * engines index it.
+ * STRhub Verified is public: its pages are in the sitemap and open to search
+ * engines. Set to false to take them out of both, leaving it reachable by
+ * direct link only.
  */
-export const VERIFIED_PUBLIC = false;
+export const VERIFIED_PUBLIC = true;
 export type BasicsLocale = (typeof BASICS_LOCALES)[number];
 
 export function isBasicsLocale(locale: string): locale is BasicsLocale {

@@ -30,7 +30,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { formatIsoDate } from "@/lib/dates";
-import { isRecentUpdate, latestUpdate, SITE_UPDATES } from "@/lib/updates";
+import { latestUpdate, recentFeatureBadges, SITE_UPDATES } from "@/lib/updates";
 
 type ExploreModule = {
   id: string;
@@ -109,11 +109,11 @@ const CORE_3X3_MODULES: ExploreModule[] = [
 function UniformCard({
   item,
   t,
-  updated,
+  badge,
 }: {
   item: ExploreModule;
   t: (key: string) => string;
-  updated: boolean;
+  badge: "new" | "updated" | undefined;
 }) {
   return (
     <Link href={item.href} className="block h-full">
@@ -127,7 +127,11 @@ function UniformCard({
               />
             </div>
             <div className="flex items-center gap-2">
-              {updated && <Badge variant="secondary">{t("updates.badge")}</Badge>}
+              {badge && (
+                <Badge variant={badge === "new" ? "default" : "secondary"}>
+                  {t(`updates.badge.${badge}`)}
+                </Badge>
+              )}
               <ArrowRight
               className="h-4 w-4 mt-1 text-muted-foreground/30 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-primary"
               aria-hidden
@@ -151,15 +155,14 @@ export default function HomePageClient() {
   const router = useRouter();
   const { t, language } = useLanguage();
 
-  // The newest data update: stated under the search bar, and while it is
-  // recent the card that leads to where it is best seen is marked as updated.
+  // The newest update is stated under the search bar. While an update is
+  // recent, the card that leads to where it is best seen carries a badge.
   // "Recent" depends on the visitor's date, so it is worked out after hydration.
   const update = latestUpdate(SITE_UPDATES);
-  const [updatedHref, setUpdatedHref] = useState<string | null>(null);
+  const [badges, setBadges] = useState<Record<string, "new" | "updated">>({});
   useEffect(() => {
-    const today = new Date().toISOString().slice(0, 10);
-    setUpdatedHref(update?.feature && isRecentUpdate(update, today) ? update.feature.href : null);
-  }, [update]);
+    setBadges(recentFeatureBadges(SITE_UPDATES, new Date().toISOString().slice(0, 10)));
+  }, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -233,7 +236,7 @@ export default function HomePageClient() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
             {CORE_3X3_MODULES.map((item) => (
-              <UniformCard key={item.id} item={item} t={t} updated={item.href === updatedHref} />
+              <UniformCard key={item.id} item={item} t={t} badge={badges[item.href]} />
             ))}
           </div>
         </div>

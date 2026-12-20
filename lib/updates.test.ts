@@ -1,8 +1,10 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { linksIn } from "./i18n/renderLinks";
 import { markerData } from "./markerData";
 import { translate, type Language } from "./translations";
-import { isRecentUpdate, latestUpdate, SITE_UPDATES, UPDATE_RECENT_DAYS, type SiteUpdate } from "./updates";
+import { isRecentUpdate, latestUpdate, recentFeatureBadges, SITE_UPDATES, UPDATE_RECENT_DAYS, type SiteUpdate } from "./updates";
 
 const LANGS: Language[] = ["en", "es", "pt"];
 
@@ -17,7 +19,7 @@ describe("site updates registry", () => {
 
   it("links the same pages from every language, and only pages that exist", () => {
     for (const u of SITE_UPDATES) {
-      if (u.feature) expect(u.feature.href.startsWith("/"), u.feature.href).toBe(true);
+      if (u.feature) expect(existsSync(join("app", u.feature.href, "page.tsx")), u.feature.href).toBe(true);
       for (const point of u.points) {
         const key = `updates.entries.${u.id}.points.${point}`;
         const hrefs = (lang: Language) => linksIn(translate(lang, key)).map((link) => link.href);
@@ -25,8 +27,10 @@ describe("site updates registry", () => {
         expect(hrefs("pt"), key).toEqual(hrefs("en"));
         for (const href of hrefs("en")) {
           expect(href.startsWith("/") || href.startsWith("https://"), href).toBe(true);
+          if (!href.startsWith("/")) continue;
           const marker = href.match(/^\/marker\/([^/#]+)$/);
           if (marker) expect(Object.keys(markerData), href).toContain(marker[1]);
+          else expect(existsSync(join("app", href.split("#")[0], "page.tsx")), href).toBe(true);
         }
       }
     }
@@ -70,6 +74,32 @@ describe("latestUpdate and isRecentUpdate", () => {
     expect(isRecentUpdate(newer, last)).toBe(true);
     expect(isRecentUpdate(newer, after)).toBe(false);
     expect(isRecentUpdate(newer, "2031-02-28")).toBe(false);
+  });
+});
+
+describe("recentFeatureBadges", () => {
+  const entry = (id: string, date: string, href: string, badge: "new" | "updated"): SiteUpdate => ({
+    id,
+    date,
+    points: [],
+    feature: { href, badge },
+  });
+
+  it("marks the page of every recent update and drops the ones past the period", () => {
+    const updates = [entry("a", "2031-03-01", "/one", "new"), entry("b", "2031-01-01", "/two", "updated")];
+    expect(recentFeatureBadges(updates, "2031-03-05")).toEqual({ "/one": "new" });
+    expect(recentFeatureBadges(updates, "2031-01-05")).toEqual({ "/two": "updated" });
+    expect(recentFeatureBadges(updates, "2032-01-01")).toEqual({});
+  });
+
+  it("lets the newest update decide when two name the same page", () => {
+    const updates = [entry("first", "2031-03-01", "/one", "new"), entry("later", "2031-03-10", "/one", "updated")];
+    expect(recentFeatureBadges(updates, "2031-03-12")).toEqual({ "/one": "updated" });
+    expect(recentFeatureBadges([...updates].reverse(), "2031-03-12")).toEqual({ "/one": "updated" });
+  });
+
+  it("ignores updates that name no page", () => {
+    expect(recentFeatureBadges([{ id: "x", date: "2031-03-01", points: [] }], "2031-03-02")).toEqual({});
   });
 });
 

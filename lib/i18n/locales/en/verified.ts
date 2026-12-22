@@ -327,6 +327,8 @@ export default {
       },
       cover: {
         date: "Verification date",
+        dateAuto: "Automated: {date}",
+        dateManual: "Manual: {date}",
         repository: "Repository",
         forkOfLead: "Fork of",
         forkCodeBody: "Modifies source code relative to upstream ({count} file(s) changed); this verification reflects this fork.",
@@ -821,6 +823,7 @@ export default {
     errorsBadgeSuffix: "(errors reported)",
     upstream: {
       behind: "{n} commit(s) have landed on {branch} since. That is context, not a fault: a pinned release is often meant to sit behind.",
+      diverged: "This commit is not part of {branch}, the repository's default branch. It belongs to another line of development in the same repository.",
       refGone: "This commit is no longer reachable in the repository. The result still describes what ran, but the source cannot be fetched to repeat it.",
       repoGone: "The public repository is no longer reachable at this URL, so nothing here can be re-checked against its source.",
     },

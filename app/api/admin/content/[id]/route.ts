@@ -29,7 +29,8 @@ function isAuthOk(req: NextRequest) {
 }
 
 // PUT: actualizar
-export async function PUT(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   try {
     if (!isAuthOk(request)) {
       return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
@@ -64,7 +65,8 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
 }
 
 // DELETE
-export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   try {
     if (!isAuthOk(request)) {
       return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });

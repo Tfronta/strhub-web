@@ -10,13 +10,14 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function VerifiedTrialPage({
-  params,
-  searchParams,
-}: {
-  params: { id: string };
-  searchParams: { as?: string };
-}) {
+export default async function VerifiedTrialPage(
+  props: {
+    params: Promise<{ id: string }>;
+    searchParams: Promise<{ as?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   if (!TRIAL_ID_RE.test(params.id)) notFound();
   const as = searchParams.as ?? "";
   const role: TrialRole = (TRIAL_ROLES as readonly string[]).includes(as) ? (as as TrialRole) : "user";

@@ -146,15 +146,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const cookieStore = cookies();
+export default async function RootLayout(
+  {
+    children,
+  }: Readonly<{
+    children: React.ReactNode;
+  }>
+) {
+  const cookieStore = await cookies();
   const cookieLanguage = cookieStore.get("strhub-language")?.value;
   // Set by middleware.ts on /basics/<locale>/<slug>: the URL wins over the cookie.
-  const routeLanguage = headers().get("x-strhub-locale");
+  const routeLanguage = (await headers()).get("x-strhub-locale");
   const supportedLanguages: Language[] = ["en", "es", "pt"];
   const pick = (value: string | null | undefined) =>
     value && supportedLanguages.includes(value as Language)
@@ -166,7 +168,7 @@ export default function RootLayout({
   // Consent Mode v2: ask in the EEA, UK and Switzerland (lib/consent.ts).
   // Preview deployments ask everyone, so the banner can be reviewed anywhere.
   const consentChoice = parseConsentChoice(cookieStore.get(CONSENT_COOKIE)?.value);
-  const consentIsRequired = consentRequired(headers().get("x-vercel-ip-country"), {
+  const consentIsRequired = consentRequired((await headers()).get("x-vercel-ip-country"), {
     askEveryone: process.env.VERCEL_ENV === "preview",
   });
   const analyticsStorage = initialAnalyticsStorage(consentIsRequired, consentChoice);

@@ -11,7 +11,7 @@ const LANGUAGES: Language[] = ["en", "es", "pt"];
  * client grids refetch only when the visitor switches language.
  */
 export default async function BasicsPage() {
-  const cookieLanguage = cookies().get("strhub-language")?.value;
+  const cookieLanguage = (await cookies()).get("strhub-language")?.value;
   const language: Language = LANGUAGES.includes(cookieLanguage as Language)
     ? (cookieLanguage as Language)
     : "en";

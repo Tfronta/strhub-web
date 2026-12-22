@@ -23,11 +23,12 @@ export const metadata: Metadata = {
   title: { absolute: "Manual verification | STRhub Verified" },
 };
 
-export default async function VerifiedManualPage({
-  searchParams,
-}: {
-  searchParams: { slug?: string; declared?: string };
-}) {
+export default async function VerifiedManualPage(
+  props: {
+    searchParams: Promise<{ slug?: string; declared?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const slug = searchParams.slug?.trim() || "";
   const publication = slug ? await getVerifiedReportOrIndexed(slug) : null;
   const report = publication?.record_type === "editorial_review" ? null : publication;

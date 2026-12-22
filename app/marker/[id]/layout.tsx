@@ -8,7 +8,7 @@ import { countNoun } from "@/lib/plural";
 import { markerMotif } from "@/lib/markerMotif";
 
 type Props = {
-  params: { id: string };
+  params: Promise<{ id: string }>;
   children: React.ReactNode;
 };
 
@@ -17,7 +17,8 @@ function getMarker(id: string) {
   return markerData[key];
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const marker = getMarker(params.id);
   // Internal links and the sitemap use the lowercase key; make it the canonical
   // form so /marker/CSF1PO and /marker/csf1po are not indexed as two pages.
@@ -82,7 +83,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default function MarkerLayout({ params, children }: Props) {
+export default async function MarkerLayout(props: Props) {
+  const params = await props.params;
+
+  const {
+    children
+  } = props;
+
   if (!getMarker(params.id)) {
     notFound();
   }

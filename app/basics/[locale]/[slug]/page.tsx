@@ -15,10 +15,11 @@ import { JsonLd } from "@/components/json-ld";
 export const revalidate = 60;
 
 type PageProps = {
-  params: { locale: string; slug: string };
+  params: Promise<{ locale: string; slug: string }>;
 };
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+  const params = await props.params;
   const { locale, slug } = params;
 
   if (!isBasicsLocale(locale)) {
@@ -58,7 +59,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function ArticlePage({ params }: PageProps) {
+export default async function ArticlePage(props: PageProps) {
+  const params = await props.params;
   if (!isBasicsLocale(params.locale)) {
     notFound();
   }

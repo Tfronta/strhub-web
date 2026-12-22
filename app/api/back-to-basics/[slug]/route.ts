@@ -4,13 +4,13 @@ import { fetchBasicsArticle } from "@/lib/back-to-basics-server";
 
 export const dynamic = "force-dynamic";
 
-type RouteContext = { params: { slug: string } };
+type RouteContext = { params: Promise<{ slug: string }> };
 
 export async function GET(request: Request, context: RouteContext) {
   try {
     const { searchParams } = new URL(request.url);
     const locale = searchParams.get("locale") || "en";
-    const { slug } = context.params;
+    const { slug } = (await context.params);
 
     const item = await fetchBasicsArticle(slug, locale);
 

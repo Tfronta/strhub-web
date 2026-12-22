@@ -23,13 +23,14 @@ function recipeParam(searchParams: Search): VerifiedInstrument | undefined {
   return recipe?.trim() === "curated" ? "curated" : undefined;
 }
 
-export async function generateMetadata({
-  params,
-  searchParams,
-}: {
-  params: { slug: string };
-  searchParams: Search;
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ slug: string }>;
+    searchParams: Promise<Search>;
+  }
+): Promise<Metadata> {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const loaded = await resolveVerifiedToolPage(params.slug, atParam(searchParams), recipeParam(searchParams));
   if (!loaded) return { title: "STRhub Verified" };
   const { report } = loaded;
@@ -41,13 +42,14 @@ export async function generateMetadata({
   };
 }
 
-export default async function VerifiedToolPage({
-  params,
-  searchParams,
-}: {
-  params: { slug: string };
-  searchParams: Search;
-}) {
+export default async function VerifiedToolPage(
+  props: {
+    params: Promise<{ slug: string }>;
+    searchParams: Promise<Search>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const loaded = await resolveVerifiedToolPage(params.slug, atParam(searchParams), recipeParam(searchParams));
   if (!loaded) notFound();
   return (

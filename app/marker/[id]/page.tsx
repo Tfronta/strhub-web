@@ -68,7 +68,8 @@ function markerJsonLd(summary: MarkerSummary) {
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
-export default function MarkerPage({ params }: { params: { id: string } }) {
+export default async function MarkerPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   // Computed on the server so the FSSG file and the frequency tables stay out
   // of the client bundle; MarkerView only receives the compact summary.
   const summary = buildMarkerSummary(params.id);

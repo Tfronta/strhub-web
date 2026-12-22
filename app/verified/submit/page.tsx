@@ -7,11 +7,12 @@ export const metadata: Metadata = {
     "Enter a public GitHub repository to check whether STRhub can run the documented procedure at a pinned commit. Results stay outside the public catalogue.",
 };
 
-export default function VerifiedSubmitPage({
-  searchParams,
-}: {
-  searchParams: { repo?: string | string[] };
-}) {
+export default async function VerifiedSubmitPage(
+  props: {
+    searchParams: Promise<{ repo?: string | string[] }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   // "Test another version" on a report arrives with the repository chosen.
   const repo = Array.isArray(searchParams.repo) ? searchParams.repo[0] : searchParams.repo;
   return <VerifiedStart role="owner" initialRepo={repo?.trim() ?? ""} />;

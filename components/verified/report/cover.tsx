@@ -22,6 +22,7 @@ import {
   type BadgeDisplay,
 } from "@/lib/verified/badge";
 import { classifyManual } from "@/lib/verified/status-summary";
+import { upstreamNote } from "@/lib/verified/upstream-note";
 import { formatDate } from "@/lib/verified/format-date";
 import { GUIDE_URL } from "@/lib/verified/step1";
 import { cn } from "@/lib/utils";
@@ -147,18 +148,7 @@ export function Cover({
   }
 
   const up = report.upstream;
-  const upstreamNote = !up
-    ? ""
-    : up.repo_exists === false
-      ? t("verified.upstream.repoGone")
-      : up.ref_exists === false
-        ? t("verified.upstream.refGone")
-        : (up.behind_by ?? 0) > 0
-          ? t("verified.upstream.behind", {
-              n: String(up.behind_by),
-              branch: up.default_branch ?? "",
-            })
-          : "";
+  const upstreamText = upstreamNote(up, t);
   const refIsFinding = up?.ref_exists === false || up?.repo_exists === false;
 
   const envAndDataValue = [report.environment?.os?.join(", "), datasetsLabel]
@@ -177,8 +167,18 @@ export function Cover({
         : t("verified.certificate.cover.forkDocOnlyBody", { count: forkFilesChanged })
     : "";
 
+  // Two runs, two dates: the manual run can be repeated later than the
+  // automated one, and one date alone would misdate it.
+  const manualGenerated = manualCompanion?.report.generated;
+  const dateValue = manualGenerated
+    ? [
+        t("verified.certificate.cover.dateAuto", { date: formatDate(report.generated, language) }),
+        t("verified.certificate.cover.dateManual", { date: formatDate(manualGenerated, language) }),
+      ].join(" · ")
+    : formatDate(report.generated, language);
+
   const rows: KvRow[] = [
-    { label: t("verified.certificate.cover.date"), value: formatDate(report.generated, language) },
+    { label: t("verified.certificate.cover.date"), value: dateValue },
     ...(repo
       ? [
           {
@@ -242,9 +242,9 @@ export function Cover({
               <span className="text-sm text-muted-foreground">{t("verified.commitMadeOn", { date: formatDate(report.source.committed, language) })}</span>
             )}
           </span>
-          {upstreamNote && (
+          {upstreamText && (
             <p className={cn("text-sm", refIsFinding ? "text-warning" : "text-muted-foreground")}>
-              {upstreamNote}
+              {upstreamText}
             </p>
           )}
         </div>

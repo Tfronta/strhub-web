@@ -5,6 +5,7 @@ import { useLanguage } from "@/contexts/language-context";
 import { useHeaded } from "./certificate";
 import { cn } from "@/lib/utils";
 import type { VerifiedReport } from "@/types/verified";
+import { upstreamNote } from "@/lib/verified/upstream-note";
 import { formatDate, formatDateTime } from "@/lib/verified/format-date";
 
 /**
@@ -42,18 +43,7 @@ export function SourceCard({
   // when the check could not be made, and then nothing is shown — a guess about
   // how current somebody's software is would be worse than the silence.
   const up = report.upstream;
-  const upstreamNote = !up
-    ? ""
-    : up.repo_exists === false
-      ? t("verified.upstream.repoGone")
-      : up.ref_exists === false
-        ? t("verified.upstream.refGone")
-        : (up.behind_by ?? 0) > 0
-          ? t("verified.upstream.behind", {
-              n: String(up.behind_by),
-              branch: up.default_branch ?? "",
-            })
-          : "";
+  const upstreamText = upstreamNote(up, t);
   const refIsFinding = up?.ref_exists === false || up?.repo_exists === false;
 
   const headed = useHeaded();
@@ -102,14 +92,14 @@ export function SourceCard({
             {report.source.committed ? `${t("verified.commitMadeOn", { date: formatDate(report.source.committed, language) })} ` : ""}
             {t("verified.commitPinnedHint")}
           </span>
-          {upstreamNote && (
+          {upstreamText && (
             <span
               className={cn(
                 "mt-1 block text-sm",
                 refIsFinding ? "text-warning" : "text-muted-foreground",
               )}
             >
-              {upstreamNote}
+              {upstreamText}
             </span>
           )}
         </dd>

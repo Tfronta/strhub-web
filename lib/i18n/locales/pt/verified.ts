@@ -327,6 +327,8 @@ export default {
       },
       cover: {
         date: "Data da verificação",
+        dateAuto: "Automática: {date}",
+        dateManual: "Manual: {date}",
         repository: "Repositório",
         forkOfLead: "Fork de",
         forkCodeBody: "Modifica código-fonte em relação ao repositório original ({count} arquivo(s) alterados); esta verificação refere-se a este fork.",
@@ -821,6 +823,7 @@ export default {
     errorsBadgeSuffix: "(erros reportados)",
     upstream: {
       behind: "Desde então entraram {n} commit(s) em {branch}. É contexto, não uma falha: uma release fixada costuma ficar para trás de propósito.",
+      diverged: "Este commit não faz parte de {branch}, o branch principal do repositório. Pertence a outra linha de desenvolvimento do mesmo repositório.",
       refGone: "Este commit não é mais alcançável no repositório. O resultado ainda descreve o que rodou, mas não dá para buscar o código para repetir.",
       repoGone: "O repositório público não é mais alcançável nesta URL, então nada aqui pode ser reconferido contra seu código.",
     },

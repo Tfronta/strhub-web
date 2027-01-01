@@ -75,7 +75,7 @@
     "sonner": "^1.7.4",
     "tailwind-merge": "^2.5.5",
     "tailwindcss": "^4.1.9",
-    "vaul": "^0.9.9",
+    "vaul": "^1.1.2",
     "write-excel-file": "^4.1.1",
     "zod": "3.25.67"
   },

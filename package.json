@@ -73,7 +73,7 @@
     "resend": "^6.14.0",
     "server-only": "^0.0.1",
     "sonner": "^1.7.4",
-    "tailwind-merge": "^2.5.5",
+    "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.1.9",
     "vaul": "^0.9.9",
     "write-excel-file": "^4.1.1",
